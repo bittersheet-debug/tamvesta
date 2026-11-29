@@ -529,7 +529,10 @@
       "source": "admin",
       "isDemo": false,
       "isVerified": true,
-      "badgeType": "blue"
+      "badgeType": "blue",
+      "following": [
+        "stu_1795839550817_nsfxm"
+      ]
     },
     {
       "id": "stu_1795962096990_fow9t",
@@ -1686,5 +1689,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1705
+  "syncVersion": 1710
 }
