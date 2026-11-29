@@ -635,9 +635,32 @@
       "userId": "stu_1795839550817_nsfxm",
       "favoriteIds": [],
       "favoriteTracks": [],
-      "recentlyPlayed": [],
+      "recentlyPlayed": [
+        {
+          "track": {
+            "id": "itunes_1458318150",
+            "title": "Don't Know What To Do",
+            "artist": "BLACKPINK",
+            "album": "KILL THIS LOVE - EP",
+            "genre": "K-Pop",
+            "durationSec": 30,
+            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/01/81/c0/0181c0eb-ae18-a303-a4d0-15ddcc3e92e4/eCover.jpg/400x400bb.jpg",
+            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/31/1c/f3/311cf3bf-486c-3261-1b0d-be31179664b7/mzaf_17157469197238890366.plus.aac.p.m4a",
+            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/31/1c/f3/311cf3bf-486c-3261-1b0d-be31179664b7/mzaf_17157469197238890366.plus.aac.p.m4a",
+            "sourceProvider": "itunes_preview",
+            "externalUrl": "https://music.apple.com/id/album/dont-know-what-to-do/1458318020?i=1458318150&uo=4",
+            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
+            "downloadAllowed": false,
+            "isPopular": true,
+            "isRecommended": true,
+            "isNewRelease": false,
+            "releaseYear": "2019"
+          },
+          "playedAt": "2026-11-29T10:48:55.175Z"
+        }
+      ],
       "playlists": [],
-      "updatedAt": "2026-11-29T10:48:49.885Z"
+      "updatedAt": "2026-11-29T10:48:55.175Z"
     }
   ],
   "pushSubscriptions": [],
@@ -1298,5 +1321,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 918
+  "syncVersion": 922
 }
