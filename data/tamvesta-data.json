@@ -791,9 +791,33 @@
       "userId": "stu_1795839550817_nsfxm",
       "favoriteIds": [],
       "favoriteTracks": [],
-      "recentlyPlayed": [],
+      "recentlyPlayed": [
+        {
+          "track": {
+            "id": "yt_avG00iein5Y",
+            "title": "Stuck (Lyrics)",
+            "artist": "LANY",
+            "album": "YouTube Music",
+            "genre": "Trending Indonesia",
+            "durationSec": 184,
+            "fullDurationSec": 184,
+            "coverUrl": "https://i.ytimg.com/vi/avG00iein5Y/hqdefault.jpg",
+            "audioUrl": "https://www.youtube.com/watch?v=avG00iein5Y",
+            "sourceProvider": "youtube_music",
+            "youtubeVideoId": "avG00iein5Y",
+            "externalUrl": "https://music.youtube.com/watch?v=avG00iein5Y",
+            "licenseLabel": "YouTube Music Resmi (Full)",
+            "downloadAllowed": false,
+            "isPopular": true,
+            "isRecommended": true,
+            "isNewRelease": true,
+            "releaseYear": "2026"
+          },
+          "playedAt": "2026-11-29T22:43:55.784Z"
+        }
+      ],
       "playlists": [],
-      "updatedAt": "2026-11-29T22:40:55.805Z"
+      "updatedAt": "2026-11-29T22:43:55.784Z"
     }
   ],
   "pushSubscriptions": [],
@@ -1790,5 +1814,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 2220
+  "syncVersion": 2232
 }
