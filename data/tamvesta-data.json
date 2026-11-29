@@ -710,13 +710,13 @@
   "gameRooms": [],
   "refreshSignals": [
     {
-      "id": "sig_1795867337397_z7k5",
+      "id": "sig_1795913169233_cxcp",
       "userId": "stu_1795839550817_nsfxm",
       "userName": "Alvaro Pratama Herlen",
       "userUsername": "kimel",
       "userKelas": "Kelas 8",
-      "timestamp": "2026-11-28T12:02:17.370Z",
-      "formattedTime": "12.02.17 WIB",
+      "timestamp": "2026-11-29T00:46:09.207Z",
+      "formattedTime": "00.46.09 WIB",
       "status": "received"
     },
     {
@@ -1006,5 +1006,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 579
+  "syncVersion": 587
 }
