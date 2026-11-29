@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T14:01:21.447Z",
+      "createdAt": "2026-11-29T13:49:51.846Z",
       "updatedAt": "2026-11-29T14:01:21.449Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T14:01:21.503Z",
+      "createdAt": "2026-11-29T13:49:51.920Z",
       "updatedAt": "2026-11-29T14:01:21.503Z"
     },
     {
@@ -705,18 +705,18 @@
   "highlights": [],
   "musicLibraries": [
     {
-      "userId": "stu_1795839550817_nsfxm",
+      "userId": "user_admin_tamansiswa",
       "favoriteIds": [],
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T14:04:24.332Z"
+      "updatedAt": "2026-11-29T14:05:47.907Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BBG5MQCBgVvOIUUwZH84ho7bfuJSLw9GgIXC7AhqKFbA1kqtxtsz_ViGA2tZ7zaibc8zXxFjq9IcTqhKksGFpeQ",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgpdZU4VR2HHS4Ftag\nplj48kqslbERszS/zoa+nJFqXvihRANCAAQRuTEAgYFbziFFMGR/OIaO237iUi8P\nRoCFwuwIaihWwNZKrcbbM/1YhgNrWe82om3PM18RY6vSHE6oSpLBhaXk\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BJM4ZzugvObeVZC0wLJ14OTBbb2qUcexVDQUVz1HF9XqMqqRTOVkBKfEXCMIb4RvCxJ2HxHT9zYppr38c8yDPsM",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgqXhCEMvH+Ulxextd\nwbQLHXWspiAx/KduRS2EPiuA+bihRANCAASTOGc7oLzm3lWQtMCydeDkwW29qlHH\nsVQ0FFc9RxfV6jKqkUzlZASnxFwjCG+EbwsSdh8R0/c2Kaa9/HPMgz7D\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1124,8 +1124,8 @@
       "username": "TAMANSISWA",
       "userName": "Administrator Tamansiswa Batam",
       "userRole": "admin",
-      "id": "sess_1795961143252_a7wp",
-      "lastActive": "2026-11-29T14:05:43.252Z",
+      "id": "sess_1795866901169_lq68",
+      "lastActive": "2026-11-28T11:55:01.168Z",
       "createdAt": "2026-11-28T11:55:01.168Z"
     },
     {
@@ -1218,6 +1218,19 @@
       "id": "sess_1795940062440_mvky",
       "lastActive": "2026-11-29T08:14:22.440Z",
       "createdAt": "2026-11-29T08:14:22.440Z"
+    },
+    {
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceName": "Android (Chrome)",
+      "userId": "user_admin_tamansiswa",
+      "username": "TAMANSISWA",
+      "userName": "Administrator Tamansiswa Batam",
+      "userRole": "admin",
+      "id": "sess_1795961143252_a7wp",
+      "lastActive": "2026-11-29T14:05:43.252Z",
+      "createdAt": "2026-11-28T11:55:01.168Z"
     }
   ],
   "schoolClasses": [
@@ -1372,5 +1385,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1572
+  "syncVersion": 1574
 }
