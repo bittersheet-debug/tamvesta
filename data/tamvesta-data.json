@@ -1126,6 +1126,16 @@
   "gameRooms": [],
   "refreshSignals": [
     {
+      "id": "sig_1795962099748_are3",
+      "userId": "user_admin_tamansiswa",
+      "userName": "Administrator Tamansiswa Batam",
+      "userUsername": "TAMANSISWA",
+      "userKelas": "-",
+      "timestamp": "2026-11-29T14:21:39.748Z",
+      "formattedTime": "14.21.39 WIB",
+      "status": "received"
+    },
+    {
       "id": "sig_1795962097077_j0my",
       "userId": "stu_1795962096990_fow9t",
       "userName": "Nur Kamila Assyfa",
@@ -1651,5 +1661,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1677
+  "syncVersion": 1680
 }
