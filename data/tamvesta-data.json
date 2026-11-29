@@ -392,8 +392,8 @@
       "role": "support",
       "jabatan": "Layanan Bantuan Akun & Keamanan Password",
       "isSupportHelpdesk": true,
-      "passwordHash": "pbkdf2v2$ffddf46054ba3235c24cb4e84bf4134679d4f7046901839018a6f13171816930e70aa02f311fb562ab53c67169ceb9999b5349fe12340356ac44a9fe538c936e",
-      "salt": "60fbacd5458bd88c26ddbaa7fb228166",
+      "passwordHash": "pbkdf2v2$17d851135d7f4385fbbd01d5f3151a195c3a902cda050f9fa3486f52706a4e8b6572114c0bdb4d6529d6ddaa9e15cc5e1bf67ad7ebce3790009163982fec160e",
+      "salt": "23414b431c94c36a41f7e8ef086b7efc",
       "tokenVersion": 0,
       "mustChangePassword": true,
       "isActive": true,
@@ -406,7 +406,7 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
       "createdAt": "2026-11-29T10:11:30.460Z",
-      "updatedAt": "2026-11-29T10:11:30.462Z"
+      "updatedAt": "2026-11-29T10:11:30.793Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -414,8 +414,8 @@
       "name": "OSIS Perguruan Tamansiswa Batam",
       "role": "osis",
       "jabatan": "Pengurus OSIS Terverifikasi",
-      "passwordHash": "pbkdf2v2$be7175a3f48ff23e68520601c3e6575ccad7c50b6f2f35f328873169d766ce406a983341c0beefd278f43d9059804865eb48e8d17b8b0ce578d89e1b688d96d0",
-      "salt": "1c50dcf4152163dc4b92ea8454cf9d69",
+      "passwordHash": "pbkdf2v2$43486b3cd516b51fde18002b1556b91daeb5f7c9570dd700d3dfb82874c06c8011da87a9ae939f0475b00e0f1f07f7547d5be67c059827d8fdd0ec7c62b25553",
+      "salt": "4b0ddd77152b44647f4939ffd8ac4b8d",
       "tokenVersion": 0,
       "mustChangePassword": false,
       "isActive": true,
@@ -428,7 +428,7 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "createdAt": "2026-11-29T10:11:30.534Z",
-      "updatedAt": "2026-11-29T10:11:30.534Z"
+      "updatedAt": "2026-11-29T10:11:30.847Z"
     },
     {
       "id": "stu_1795839550817_nsfxm",
@@ -458,7 +458,7 @@
       "following": [
         "stu_1795866977051_m9dt1"
       ],
-      "tsidNumber": "TSID-2026-242773",
+      "tsidNumber": "TSID-2026-171324",
       "tsidIssuedAt": "2026-11-28T04:19:10.817Z",
       "tsidIssuedBy": "Administrasi TAMVESTA",
       "tsidVersion": 1,
@@ -489,7 +489,7 @@
       "badgeType": "blue",
       "phone": "082172376541",
       "email": "lendnew33@gmail.com",
-      "tsidNumber": "TSID-2026-338357",
+      "tsidNumber": "TSID-2026-406994",
       "tsidIssuedAt": "2026-11-28T11:56:17.051Z",
       "tsidIssuedBy": "Administrasi TAMVESTA",
       "tsidVersion": 1,
@@ -630,7 +630,16 @@
   ],
   "stories": [],
   "highlights": [],
-  "musicLibraries": [],
+  "musicLibraries": [
+    {
+      "userId": "stu_1795839550817_nsfxm",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-11-29T10:44:44.911Z"
+    }
+  ],
   "pushSubscriptions": [
     {
       "id": "push_1795949083555_5d3s",
@@ -1303,5 +1312,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 836
+  "syncVersion": 838
 }
