@@ -392,8 +392,8 @@
       "role": "support",
       "jabatan": "Layanan Bantuan Akun & Keamanan Password",
       "isSupportHelpdesk": true,
-      "passwordHash": "pbkdf2v2$17d851135d7f4385fbbd01d5f3151a195c3a902cda050f9fa3486f52706a4e8b6572114c0bdb4d6529d6ddaa9e15cc5e1bf67ad7ebce3790009163982fec160e",
-      "salt": "23414b431c94c36a41f7e8ef086b7efc",
+      "passwordHash": "pbkdf2v2$ffddf46054ba3235c24cb4e84bf4134679d4f7046901839018a6f13171816930e70aa02f311fb562ab53c67169ceb9999b5349fe12340356ac44a9fe538c936e",
+      "salt": "60fbacd5458bd88c26ddbaa7fb228166",
       "tokenVersion": 0,
       "mustChangePassword": true,
       "isActive": true,
@@ -405,8 +405,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T10:11:30.791Z",
-      "updatedAt": "2026-11-29T10:11:30.793Z"
+      "createdAt": "2026-11-29T10:11:30.460Z",
+      "updatedAt": "2026-11-29T10:11:30.462Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -414,8 +414,8 @@
       "name": "OSIS Perguruan Tamansiswa Batam",
       "role": "osis",
       "jabatan": "Pengurus OSIS Terverifikasi",
-      "passwordHash": "pbkdf2v2$43486b3cd516b51fde18002b1556b91daeb5f7c9570dd700d3dfb82874c06c8011da87a9ae939f0475b00e0f1f07f7547d5be67c059827d8fdd0ec7c62b25553",
-      "salt": "4b0ddd77152b44647f4939ffd8ac4b8d",
+      "passwordHash": "pbkdf2v2$be7175a3f48ff23e68520601c3e6575ccad7c50b6f2f35f328873169d766ce406a983341c0beefd278f43d9059804865eb48e8d17b8b0ce578d89e1b688d96d0",
+      "salt": "1c50dcf4152163dc4b92ea8454cf9d69",
       "tokenVersion": 0,
       "mustChangePassword": false,
       "isActive": true,
@@ -427,8 +427,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T10:11:30.847Z",
-      "updatedAt": "2026-11-29T10:11:30.847Z"
+      "createdAt": "2026-11-29T10:11:30.534Z",
+      "updatedAt": "2026-11-29T10:11:30.534Z"
     },
     {
       "id": "stu_1795839550817_nsfxm",
@@ -458,7 +458,7 @@
       "following": [
         "stu_1795866977051_m9dt1"
       ],
-      "tsidNumber": "TSID-2026-171324",
+      "tsidNumber": "TSID-2026-242773",
       "tsidIssuedAt": "2026-11-28T04:19:10.817Z",
       "tsidIssuedBy": "Administrasi TAMVESTA",
       "tsidVersion": 1,
@@ -489,7 +489,7 @@
       "badgeType": "blue",
       "phone": "082172376541",
       "email": "lendnew33@gmail.com",
-      "tsidNumber": "TSID-2026-406994",
+      "tsidNumber": "TSID-2026-338357",
       "tsidIssuedAt": "2026-11-28T11:56:17.051Z",
       "tsidIssuedBy": "Administrasi TAMVESTA",
       "tsidVersion": 1,
@@ -630,20 +630,25 @@
   ],
   "stories": [],
   "highlights": [],
-  "musicLibraries": [
+  "musicLibraries": [],
+  "pushSubscriptions": [
     {
+      "id": "push_1795949083555_5d3s",
       "userId": "stu_1795839550817_nsfxm",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-11-29T10:44:40.532Z"
+      "role": "siswa",
+      "endpoint": "https://wns2-pn1p.notify.windows.com/w/?token=BQYAAACra%2bgVHr6dqgVFflcwaWTrNRCVicEcDzMM2qXqU%2b3fZj7RMMo40W3J16HOK1eVezixjnDvthWhE1tAGitj8drP3Te1m%2fMFHELaMZciHOCYKf%2bbxo1oZ%2bajZE2m8dSMvtxH9eBcy1R1pSqVK51IANbQE0eaoQ%2fynbvLxuJTRD4v3HPeqP3o1wO1cBNSJEQVOcp%2b5UbQjaGFr2zV%2bw%2fdO1%2bgbDW6mayQ3JmYpkN02krFMfWtMLAcBO5spiLN58IvhcX1Dxu0X2cAatRIcRs2W%2bnR6NrBQfkcLYZ%2bd1pretNAZm5mI6SoiYR9wf3MslK8%2bXMgLPWSd%2b0UNpJpHC5AEpg4",
+      "keys": {
+        "p256dh": "BJVzTtnD1y0MDTZTglBgRJUm4i0p0J93_Mt_NnsoVaWYLdCqhN82iCbFEjI7Vkyp7bg-FA41ZNutRlts7uPZ1Ns",
+        "auth": "0ibbjlSY_I55wOq7EItHdg"
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+      "createdAt": "2026-11-29T10:44:43.555Z",
+      "updatedAt": "2026-11-29T10:44:43.555Z"
     }
   ],
-  "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BO8Cv6HLoomPI6AUIJkw__CjJPymKwYxOFeus_e8DjwIbOcb29N1Klq-OLzSQkN0CQsnC-O3q8vCOATFOOveN6I",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgIp2Y8/Es98izeYeW\n1Qy0WoyOBgEMqWVhF1DaSVXYuHChRANCAATvAr+hy6KJjyOgFCCZMP/woyT8pisG\nMThXrrP3vA48CGznG9vTdSpavji80kJDdAkLJwvjt6vLwjgExTjr3jei\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BKYqC5eDANRVk2K7AthWXHjoXid6oLKeaZyCUVyc1EXA3UI4YG21dFUz2rHSoOIJomRxZD_DH-_bvZJFaJFyoD8",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgDQ3IviZqAyGR0Jw0\n1d4Dr1Bs9ZkDWe+zkLUeJ1flctChRANCAASmKguXgwDUVZNiuwLYVlx46F4neqCy\nnmmcglFcnNRFwN1COGBttXRVM9qx0qDiCaJkcWQ/wx/v272SRWiRcqA/\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1298,5 +1303,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 833
+  "syncVersion": 836
 }
