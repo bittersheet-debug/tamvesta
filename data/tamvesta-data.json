@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T11:01:14.282Z",
+      "createdAt": "2026-11-29T11:01:14.266Z",
       "updatedAt": "2026-11-29T11:01:14.284Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T11:01:14.355Z",
+      "createdAt": "2026-11-29T11:01:14.340Z",
       "updatedAt": "2026-11-29T11:01:14.355Z"
     },
     {
@@ -672,27 +672,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T11:01:15.350Z"
+      "updatedAt": "2026-11-29T11:09:04.138Z"
     }
   ],
-  "pushSubscriptions": [
-    {
-      "id": "push_1795950226057_oatk",
-      "userId": "stu_1795839550817_nsfxm",
-      "role": "siswa",
-      "endpoint": "https://fcm.googleapis.com/fcm/send/dsViMiE-Jw8:APA91bEgbkNzOD327gWRpLxyQ1F1y7CL3fst65ZUKxumJUmfz66Hktw_DgIGtM_j8JVquXYSe3tLSkpbGB4iv42boonJoS1bb2DzhyRW2reiAQkdrq7jVqcV3Taub8XYheoijNX46VK9",
-      "keys": {
-        "p256dh": "BJ--3PRDcDVIhqF_KfGpxY-b5ywDvnD59o8K5a5tm2jVhK2EwKiCNyc0sWKYrKMqYK86WX9VMcanRJpbD9iC68s",
-        "auth": "hMfvOYRn7xSsJgZmlqtexQ"
-      },
-      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
-      "createdAt": "2026-11-29T11:03:46.057Z",
-      "updatedAt": "2026-11-29T11:05:21.285Z"
-    }
-  ],
+  "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BKDU7GK9vA8WBnl9_sRuLlo9Gi2YV_2agdrHZ5UnQdPuItfZNBFxpPjPrwp7p0vzy_Oon7aUM3ZXldjM0LMnebk",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgIc15hEDSXIUvdduK\niDViU61GXyQG0BIF8vtgvqqsG7mhRANCAASg1OxivbwPFgZ5ff7Ebi5aPRotmFf9\nmoHax2eVJ0HT7iLX2TQRcaT4z68Ke6dL88vzqJ+2lDN2V5XYzNCzJ3m5\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BAr_RCqq_Ed0lTZkJwPQAvuzcHGoHHsI4vdseqjac4GTnrO4Ev1mtTE73FPMle-TprAk9-6AGgH-ffTvCLFShVo",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgDoBXp5AUZYQM0cCz\ngGC2FZdUTGEUoLwcce6+ZbVKHPKhRANCAAQK/0QqqvxHdJU2ZCcD0AL7s3BxqBx7\nCOL3bHqo2nOBk56zuBL9ZrUxO9xTzJXvk6awJPfugBoB/n307wixUoVa\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1347,5 +1333,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1147
+  "syncVersion": 1153
 }
