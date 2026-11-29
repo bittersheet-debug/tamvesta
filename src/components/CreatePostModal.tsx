@@ -584,7 +584,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                     ) : songCatalog.length === 0 ? (
                       <p className="text-xs text-slate-500 py-3 text-center">Lagu tidak ditemukan.</p>
                     ) : (
-                      songCatalog.slice(0, 12).map((track) => {
+                      songCatalog.slice(0, 25).map((track) => {
                         const isSelected = selectedSong?.trackId === track.id;
                         const isPlaying = previewPlayingTrackId === track.id;
                         return (
@@ -603,7 +603,11 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                               <div className="min-w-0">
                                 <p className="text-xs font-bold text-slate-900 truncate">{track.title}</p>
                                 <p className="text-[10px] text-slate-500 truncate">
-                                  {track.artist} • {formatMmSs(track.durationSec)} • {track.licenseLabel}
+                                  {track.artist} •{' '}
+                                  {track.fullDurationSec && track.fullDurationSec > track.durationSec + 5
+                                    ? `${formatMmSs(track.durationSec)} (Asli ${formatMmSs(track.fullDurationSec)})`
+                                    : formatMmSs(track.durationSec)}{' '}
+                                  • {track.licenseLabel}
                                 </p>
                               </div>
                             </div>
@@ -619,7 +623,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                               <button
                                 type="button"
                                 onClick={() => {
-                                  const totalDur = Math.max(30, Math.round(track.durationSec || 180));
+                                  const totalDur = Math.max(30, Math.round(track.durationSec || 30));
                                   const defaultClip = Math.min(30, totalDur);
                                   stopPreviewAudio();
                                   setSelectedSong({

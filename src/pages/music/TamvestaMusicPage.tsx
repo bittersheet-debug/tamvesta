@@ -26,6 +26,7 @@ import {
   Edit2,
   Check,
   X,
+  ExternalLink,
 } from 'lucide-react';
 import { api } from '../../lib/api.ts';
 import { useMusicPlayer } from '../../context/MusicPlayerContext.tsx';
@@ -114,17 +115,17 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
   }, [searchQuery, selectedGenre]);
 
   const recommendedTracks = useMemo(
-    () => catalog.filter((t) => t.isRecommended || t.sourceProvider === 'tamvesta_licensed').slice(0, 8),
+    () => catalog.filter((t) => t.isRecommended || t.sourceProvider === 'audius_full' || t.sourceProvider === 'deezer_preview').slice(0, 16),
     [catalog]
   );
   const popularTracks = useMemo(
-    () => catalog.filter((t) => t.isPopular).slice(0, 10),
+    () => catalog.filter((t) => t.isPopular).slice(0, 16),
     [catalog]
   );
-  const newReleaseTracks = useMemo(
-    () => catalog.filter((t) => t.isNewRelease).slice(0, 10),
-    [catalog]
-  );
+  const newReleaseTracks = useMemo(() => {
+    const newer = catalog.filter((t) => t.isNewRelease);
+    return (newer.length >= 4 ? newer : catalog).slice(0, 16);
+  }, [catalog]);
 
   const artistGroups = useMemo(() => {
     const map = new Map<string, MusicTrack[]>();
@@ -210,7 +211,10 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
               {track.artist} • {track.album} ({track.genre})
             </p>
             <span className="inline-block mt-0.5 text-[9px] font-bold text-slate-400">
-              {track.licenseLabel} • {formatSec(track.durationSec)}
+              {track.licenseLabel} •{' '}
+              {track.fullDurationSec && track.fullDurationSec > track.durationSec + 5
+                ? `Durasi asli ${formatSec(track.fullDurationSec)} (Putar ${formatSec(track.durationSec)})`
+                : formatSec(track.durationSec)}
             </span>
           </div>
         </div>
@@ -243,6 +247,18 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
           >
             <ListMusic className="w-4 h-4" />
           </button>
+          {track.externalUrl && (
+            <a
+              href={track.externalUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="p-2 rounded-xl hover:bg-violet-50 text-violet-600 transition"
+              title="Buka di Halaman Resmi Penyedia Musik"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <ExternalLink className="w-4 h-4" />
+            </a>
+          )}
           {track.downloadAllowed && (
             <button
               type="button"
@@ -438,7 +454,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
           />
         </div>
         <div className="flex items-center gap-2 overflow-x-auto pb-1">
-          {['Semua', 'Acoustic', 'Lo-Fi', 'Piano', 'Electronic', 'Ambient', 'Pop'].map((g) => (
+          {['Semua', 'Indonesia', 'Pop', 'K-Pop', 'Rock', 'Hip-Hop', 'R&B', 'Jazz', 'Lo-Fi', 'Electronic', 'Acoustic', 'Religi'].map((g) => (
             <button
               key={g}
               type="button"

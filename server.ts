@@ -3068,7 +3068,7 @@ app.get('/api/admin/activity-logs', authMiddleware, requireRole(['admin', 'osis'
 app.get('/api/music/audio/:id', (req, res) => {
   const wav = generateCuratedTrackWav(req.params.id);
   if (!wav) {
-    return res.status(404).json({ error: 'Track audio tidak ditemukan.' });
+    return res.status(410).json({ error: 'Audio sintesis telah dinonaktifkan; seluruh katalog menggunakan rekaman musik asli dunia.' });
   }
   const total = wav.length;
   res.setHeader('Content-Type', 'audio/wav');

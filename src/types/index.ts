@@ -396,10 +396,11 @@ export interface MusicTrack {
   album: string;
   genre: string;
   durationSec: number;
+  fullDurationSec?: number;
   coverUrl?: string;
   audioUrl: string;
   previewUrl?: string;
-  sourceProvider: 'tamvesta_licensed' | 'audius_full' | 'itunes_preview' | 'spotify_preview' | 'custom_full';
+  sourceProvider: 'audius_full' | 'deezer_preview' | 'itunes_preview' | 'spotify_preview' | 'custom_full' | 'tamvesta_licensed';
   spotifyTrackId?: string;
   externalUrl?: string;
   licenseLabel: string;
