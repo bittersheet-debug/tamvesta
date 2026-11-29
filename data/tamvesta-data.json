@@ -673,6 +673,28 @@
       "recentlyPlayed": [
         {
           "track": {
+            "id": "itunes_1879593796",
+            "title": "Prettiest Thing I’ve Ever Seen",
+            "artist": "LANY",
+            "album": "Soft 2",
+            "genre": "Pop",
+            "durationSec": 30,
+            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/87/c1/62/87c16211-2ca9-ae0c-f383-bd3ae78b6db4/00823375022114_Cover.jpg/400x400bb.jpg",
+            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/24/a1/ce/24a1cec1-5013-e233-802f-87279e936fab/mzaf_10046644892408684791.plus.aac.p.m4a",
+            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/24/a1/ce/24a1cec1-5013-e233-802f-87279e936fab/mzaf_10046644892408684791.plus.aac.p.m4a",
+            "sourceProvider": "itunes_preview",
+            "externalUrl": "https://music.apple.com/id/album/prettiest-thing-ive-ever-seen/1879593289?i=1879593796&uo=4",
+            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
+            "downloadAllowed": false,
+            "isPopular": true,
+            "isRecommended": true,
+            "isNewRelease": true,
+            "releaseYear": "2026"
+          },
+          "playedAt": "2026-11-29T10:52:17.170Z"
+        },
+        {
+          "track": {
             "id": "itunes_1817609516",
             "title": "I've Seen It",
             "artist": "Olivia Dean",
@@ -825,7 +847,7 @@
         }
       ],
       "playlists": [],
-      "updatedAt": "2026-11-29T10:51:46.760Z"
+      "updatedAt": "2026-11-29T10:52:17.170Z"
     }
   ],
   "pushSubscriptions": [],
@@ -1486,5 +1508,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 998
+  "syncVersion": 1002
 }
