@@ -800,6 +800,14 @@
       ],
       "playlists": [],
       "updatedAt": "2026-11-29T22:26:40.391Z"
+    },
+    {
+      "userId": "user_admin_tamansiswa",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-11-29T22:28:47.220Z"
     }
   ],
   "pushSubscriptions": [],
@@ -1769,5 +1777,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 2144
+  "syncVersion": 2147
 }
