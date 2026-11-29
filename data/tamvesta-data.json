@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T14:50:48.307Z",
+      "createdAt": "2026-11-29T14:50:48.281Z",
       "updatedAt": "2026-11-29T14:50:48.322Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T14:50:48.380Z",
+      "createdAt": "2026-11-29T14:50:48.355Z",
       "updatedAt": "2026-11-29T14:50:48.393Z"
     },
     {
@@ -787,13 +787,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T14:52:39.942Z"
+      "updatedAt": "2026-11-29T14:52:44.444Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BNzhGpDCmOsDRYkO6DjM7RVqDgfxTt9g6yNO5Vizhjj2Qc5Ojpls15yAUgkvgZqCP_oNdHAoqV_rhJ3jkQouHjg",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg1iLAzZ0uj/LD+PKw\nF32YBqzjG1QhZuMAHPHlGrODRyKhRANCAATc4RqQwpjrA0WJDug4zO0Vag4H8U7f\nYOsjTuVYs4Y49kHOTo6ZbNecgFIJL4Gagj/6DXRwKKlf64Sd45EKLh44\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BHeV0WDxYEAETeRYQJkSBbxFU_qtm-sAwtMfKM7QG19MwT6ujsWX5phHyUjohPbtiMTZYu3lhS-mmK-TOPA-qKw",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg7M7RhxWE7KQvZoUn\nlHvNXSwnnmVBglz3BVMeqL5p0GehRANCAAR3ldFg8WBABE3kWECZEgW8RVP6rZvr\nAMLTHyjO0BtfTME+ro7Fl+aYR8lI6IT27YjE2WLt5YUvppivkzjwPqis\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1742,5 +1742,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 2002
+  "syncVersion": 2003
 }
