@@ -351,7 +351,10 @@
       "phone": "0895410591097",
       "email": "paro.pratama.herlenn@gmail.com",
       "passwordChanged": true,
-      "tokenVersion": 1
+      "tokenVersion": 1,
+      "following": [
+        "stu_1795866977051_m9dt1"
+      ]
     },
     {
       "id": "stu_1795866977051_m9dt1",
@@ -710,16 +713,6 @@
   "gameRooms": [],
   "refreshSignals": [
     {
-      "id": "sig_1795913169233_cxcp",
-      "userId": "stu_1795839550817_nsfxm",
-      "userName": "Alvaro Pratama Herlen",
-      "userUsername": "kimel",
-      "userKelas": "Kelas 8",
-      "timestamp": "2026-11-29T00:46:09.207Z",
-      "formattedTime": "00.46.09 WIB",
-      "status": "received"
-    },
-    {
       "id": "sig_1794044519462_c63l",
       "userKelas": "-",
       "timestamp": "2026-11-07T09:41:59.462Z",
@@ -1006,5 +999,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 587
+  "syncVersion": 592
 }
