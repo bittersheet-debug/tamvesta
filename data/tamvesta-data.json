@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T10:23:30.353Z",
+      "createdAt": "2026-11-29T10:23:30.376Z",
       "updatedAt": "2026-11-29T10:23:30.572Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T10:23:30.415Z",
+      "createdAt": "2026-11-29T10:23:30.433Z",
       "updatedAt": "2026-11-29T10:23:30.644Z"
     },
     {
@@ -461,8 +461,8 @@
       "tsidNumber": "TSID-2026-171324",
       "tsidIssuedAt": "2026-11-28T04:19:10.817Z",
       "tsidIssuedBy": "Administrasi TAMVESTA",
-      "tsidVersion": 1,
-      "tsidStatus": "active"
+      "tsidStatus": "active",
+      "tsidVersion": 1
     },
     {
       "id": "stu_1795866977051_m9dt1",
@@ -492,8 +492,8 @@
       "tsidNumber": "TSID-2026-406994",
       "tsidIssuedAt": "2026-11-28T11:56:17.051Z",
       "tsidIssuedBy": "Administrasi TAMVESTA",
-      "tsidVersion": 1,
-      "tsidStatus": "active"
+      "tsidStatus": "active",
+      "tsidVersion": 1
     }
   ],
   "subjects": [],
@@ -635,104 +635,15 @@
       "userId": "stu_1795839550817_nsfxm",
       "favoriteIds": [],
       "favoriteTracks": [],
-      "recentlyPlayed": [
-        {
-          "track": {
-            "id": "itunes_1533366878",
-            "title": "Pretty Savage",
-            "artist": "BLACKPINK",
-            "album": "THE ALBUM",
-            "genre": "K-Pop",
-            "durationSec": 30,
-            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a4/b0/87/a4b08794-2b73-4a46-b346-4cfdcff685b3/BLACKPINK_Crown_0728.jpg/400x400bb.jpg",
-            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8c/bb/68/8cbb68cc-8fce-a98f-d600-735dbb3040f8/mzaf_7051899584980758213.plus.aac.p.m4a",
-            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8c/bb/68/8cbb68cc-8fce-a98f-d600-735dbb3040f8/mzaf_7051899584980758213.plus.aac.p.m4a",
-            "sourceProvider": "itunes_preview",
-            "externalUrl": "https://music.apple.com/id/album/pretty-savage/1533366575?i=1533366878&uo=4",
-            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
-            "downloadAllowed": false,
-            "isPopular": true,
-            "isRecommended": true,
-            "isNewRelease": false,
-            "releaseYear": "2020"
-          },
-          "playedAt": "2026-11-29T10:48:24.526Z"
-        },
-        {
-          "track": {
-            "id": "itunes_1844464069",
-            "title": "bittersweet",
-            "artist": "Madison Beer",
-            "album": "bittersweet - Single",
-            "genre": "Pop",
-            "durationSec": 30,
-            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f2/66/29/f266291b-75c0-2521-c8f1-c81a97d4cdc7/196873663302.jpg/400x400bb.jpg",
-            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/91/23/be/9123be2a-506d-0470-97c9-b7e7524ad87c/mzaf_11621720843486479319.plus.aac.p.m4a",
-            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/91/23/be/9123be2a-506d-0470-97c9-b7e7524ad87c/mzaf_11621720843486479319.plus.aac.p.m4a",
-            "sourceProvider": "itunes_preview",
-            "externalUrl": "https://music.apple.com/id/album/bittersweet/1844464061?i=1844464069&uo=4",
-            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
-            "downloadAllowed": false,
-            "isPopular": true,
-            "isRecommended": true,
-            "isNewRelease": true,
-            "releaseYear": "2025"
-          },
-          "playedAt": "2026-11-29T10:47:59.877Z"
-        },
-        {
-          "track": {
-            "id": "itunes_1629599007",
-            "title": "Bittersweet",
-            "artist": "Crush",
-            "album": "Bittersweet - Single",
-            "genre": "R&B/Soul",
-            "durationSec": 30,
-            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music112/v4/5d/79/ae/5d79aed6-d361-3a5c-2006-5cb43122855a/8809603542045_Cover.jpg/400x400bb.jpg",
-            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f2/8e/ae/f28eae34-ae01-d856-9af0-70e7ecaf0978/mzaf_16076068986444681687.plus.aac.p.m4a",
-            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f2/8e/ae/f28eae34-ae01-d856-9af0-70e7ecaf0978/mzaf_16076068986444681687.plus.aac.p.m4a",
-            "sourceProvider": "itunes_preview",
-            "externalUrl": "https://music.apple.com/id/album/bittersweet/1629599003?i=1629599007&uo=4",
-            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
-            "downloadAllowed": false,
-            "isPopular": true,
-            "isRecommended": true,
-            "isNewRelease": false,
-            "releaseYear": "2018"
-          },
-          "playedAt": "2026-11-29T10:47:29.466Z"
-        },
-        {
-          "track": {
-            "id": "itunes_1568808266",
-            "title": "Bittersweet (feat. LeeHi)",
-            "artist": "WONWOO & MINGYU",
-            "album": "Bittersweet (feat. LeeHi) - Single",
-            "genre": "K-Pop",
-            "durationSec": 30,
-            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/43/f1/3e/43f13eb9-c323-ca37-b43b-549f5d1e4a64/192641603914_Cover.jpg/400x400bb.jpg",
-            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/ab/cc/b2/abccb2f3-4f14-302e-4de7-71ea1c1e4a72/mzaf_17954009006442838242.plus.aac.p.m4a",
-            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/ab/cc/b2/abccb2f3-4f14-302e-4de7-71ea1c1e4a72/mzaf_17954009006442838242.plus.aac.p.m4a",
-            "sourceProvider": "itunes_preview",
-            "externalUrl": "https://music.apple.com/id/album/bittersweet-feat-leehi/1568808261?i=1568808266&uo=4",
-            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
-            "downloadAllowed": false,
-            "isPopular": true,
-            "isRecommended": true,
-            "isNewRelease": false,
-            "releaseYear": "2021"
-          },
-          "playedAt": "2026-11-29T10:46:29.119Z"
-        }
-      ],
+      "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T10:48:24.526Z"
+      "updatedAt": "2026-11-29T10:48:42.625Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BGSTdtgU-qgRpXCXbl3bTefdCKtqxUAEAvaBG3uj-oE6KYKQKKxTB161pB8_a72Qa73wYISvnI1lh66912DOdCQ",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgMzOTM9uUVdXOZeqk\nkmvgl0p6TnwQud2kEJFsioJbcp2hRANCAARkk3bYFPqoEaVwl25d203n3QirasVA\nBAL2gRt7o/qBOimCkCisUwdetaQfP2u9kGu98GCEr5yNZYeuvddgznQk\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BGJ8nmH6JYIJY19NZF7EZPRhe4ynK-ivSEesyOCQRX41voUjWtNlk_0tZjDcyjuJyjcwEsP9Lv9L5GdYIc5qcCA",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgKEJfQFd7JNE2dJ0T\nGXwZXLqIhhhVUGy7zWFRXSuKUiahRANCAARifJ5h+iWCCWNfTWRexGT0YXuMpyvo\nr0hHrMjgkEV+Nb6FI1rTZZP9LWYw3Mo7ico3MBLD/S7/S+RnWCHOanAg\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1387,5 +1298,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 913
+  "syncVersion": 915
 }
