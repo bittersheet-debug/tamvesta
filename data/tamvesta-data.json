@@ -392,8 +392,8 @@
       "role": "support",
       "jabatan": "Layanan Bantuan Akun & Keamanan Password",
       "isSupportHelpdesk": true,
-      "passwordHash": "pbkdf2v2$acf63313d090ab04da894b7876cf1fa108fcb884b036451610e4c30d39678dc10701b0b881b1886fd778c39fb517ecb9e3f9b91a6f85a87875799fbbb3b231e9",
-      "salt": "f19956eca43780dbf8ac6dc2fcab9c38",
+      "passwordHash": "pbkdf2v2$f19248ea4a76c7762c43274eca63610ef57095c290d2484c02c4291b99b33256622c8d0b8affe8cd0665cffc3d0f4e7e4bfd644a82bd9c5d551cfe161d9356a4",
+      "salt": "08400d06c1edca1951159582c8dbc1d2",
       "tokenVersion": 0,
       "mustChangePassword": true,
       "isActive": true,
@@ -405,8 +405,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T11:20:04.244Z",
-      "updatedAt": "2026-11-29T11:20:04.247Z"
+      "createdAt": "2026-11-29T11:32:55.691Z",
+      "updatedAt": "2026-11-29T11:32:55.693Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -414,8 +414,8 @@
       "name": "OSIS Perguruan Tamansiswa Batam",
       "role": "osis",
       "jabatan": "Pengurus OSIS Terverifikasi",
-      "passwordHash": "pbkdf2v2$9442b8429e21d02a12840364bdc8ee60a2dbcb5bbc208ea7c2865cc6b2b4617431cd1df321c36c6e995b9872237545ff64952e9cfb1fbcc3b784ffe036775a58",
-      "salt": "2f944eefaf8a3ac8ae1d2f6411e7465a",
+      "passwordHash": "pbkdf2v2$0b304d22bc295758e9ecd8e940b66d76acc6267eb1060a637e0cd3bb9c5cf80c05b82debcc5a955f94454b990b27f1c8306c0176820581a08fe3a1de43e3087b",
+      "salt": "65567fd87c16022a71d0a951e92a5c34",
       "tokenVersion": 0,
       "mustChangePassword": false,
       "isActive": true,
@@ -427,8 +427,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T11:20:04.318Z",
-      "updatedAt": "2026-11-29T11:20:04.318Z"
+      "createdAt": "2026-11-29T11:32:55.764Z",
+      "updatedAt": "2026-11-29T11:32:55.764Z"
     },
     {
       "id": "stu_1795839550817_nsfxm",
@@ -670,85 +670,29 @@
       "userId": "stu_1795839550817_nsfxm",
       "favoriteIds": [],
       "favoriteTracks": [],
-      "recentlyPlayed": [
-        {
-          "track": {
-            "id": "itunes_6812739550",
-            "title": "Biru & Abu-Abu (Instrumental)",
-            "artist": "Zizielfric",
-            "album": "Biru & Abu-Abu - Single",
-            "genre": "Hip-Hop/Rap",
-            "durationSec": 30,
-            "fullDurationSec": 185,
-            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a8/4b/bd/a84bbd64-1312-db76-29bf-e6df9035c98b/5064030099101_cover.jpg/400x400bb.jpg",
-            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e4/1f/20/e41f2027-53c0-c8f2-6d8b-d2ea51aecca0/mzaf_4068702778924902496.plus.aac.p.m4a",
-            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e4/1f/20/e41f2027-53c0-c8f2-6d8b-d2ea51aecca0/mzaf_4068702778924902496.plus.aac.p.m4a",
-            "sourceProvider": "itunes_preview",
-            "externalUrl": "https://music.apple.com/id/album/biru-abu-abu-instrumental/6812739547?i=6812739550&uo=4",
-            "licenseLabel": "Lagu Asli Resmi (Klip 30s + Apple Music)",
-            "downloadAllowed": false,
-            "isPopular": true,
-            "isRecommended": true,
-            "isNewRelease": true,
-            "releaseYear": "2026"
-          },
-          "playedAt": "2026-11-29T11:26:59.250Z"
-        },
-        {
-          "track": {
-            "id": "deezer_3013904391",
-            "title": "Do It Like That",
-            "artist": "YoogioOs",
-            "album": "Do It Like That (ft. Zizielfric)",
-            "genre": "World Music",
-            "durationSec": 30,
-            "fullDurationSec": 176,
-            "coverUrl": "https://cdn-images.dzcdn.net/images/cover/d87d433e11b8c77c0383086b5f052786/1000x1000-000000-80-0-0.jpg",
-            "audioUrl": "https://cdnt-preview.dzcdn.net/api/1/1/3/d/9/0/3d9964b30836fd3afdcf5a02ae000a8c.mp3?hdnea=exp=1795952382~acl=/api/1/1/3/d/9/0/3d9964b30836fd3afdcf5a02ae000a8c.mp3*~data=user_id=0,application_id=42~hmac=cee1a8a7011e5b5b510d6a90449377a487b2a41d4754550714777b7e228cde01",
-            "previewUrl": "https://cdnt-preview.dzcdn.net/api/1/1/3/d/9/0/3d9964b30836fd3afdcf5a02ae000a8c.mp3?hdnea=exp=1795952382~acl=/api/1/1/3/d/9/0/3d9964b30836fd3afdcf5a02ae000a8c.mp3*~data=user_id=0,application_id=42~hmac=cee1a8a7011e5b5b510d6a90449377a487b2a41d4754550714777b7e228cde01",
-            "sourceProvider": "deezer_preview",
-            "externalUrl": "https://www.deezer.com/track/3013904391",
-            "licenseLabel": "Lagu Asli Resmi (Klip 30s + Tautan Full)",
-            "downloadAllowed": false,
-            "isPopular": true,
-            "isRecommended": true,
-            "isNewRelease": true,
-            "releaseYear": "2026"
-          },
-          "playedAt": "2026-11-29T11:26:27.864Z"
-        },
-        {
-          "track": {
-            "id": "itunes_1770297656",
-            "title": "Do It Like That",
-            "artist": "YoogioOs & ZiziElfric",
-            "album": "Do It Like That (ft. Zizielfric) - Single",
-            "genre": "Dance",
-            "durationSec": 30,
-            "fullDurationSec": 175,
-            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/99/da/ad/99daad0d-4d9e-5575-8c0d-af95d197399b/723277854328.jpg/400x400bb.jpg",
-            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7b/6b/65/7b6b6540-7fdd-ad8d-c7b7-a77df9b060bc/mzaf_2118706329308905669.plus.aac.p.m4a",
-            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7b/6b/65/7b6b6540-7fdd-ad8d-c7b7-a77df9b060bc/mzaf_2118706329308905669.plus.aac.p.m4a",
-            "sourceProvider": "itunes_preview",
-            "externalUrl": "https://music.apple.com/id/album/do-it-like-that/1770297654?i=1770297656&uo=4",
-            "licenseLabel": "Lagu Asli Resmi (Klip 30s + Apple Music)",
-            "downloadAllowed": false,
-            "isPopular": true,
-            "isRecommended": true,
-            "isNewRelease": false,
-            "releaseYear": "2024"
-          },
-          "playedAt": "2026-11-29T11:25:55.271Z"
-        }
-      ],
+      "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T11:26:59.250Z"
+      "updatedAt": "2026-11-29T11:34:36.929Z"
     }
   ],
-  "pushSubscriptions": [],
+  "pushSubscriptions": [
+    {
+      "id": "push_1795952080840_yomt",
+      "userId": "stu_1795839550817_nsfxm",
+      "role": "siswa",
+      "endpoint": "https://wns2-pn1p.notify.windows.com/w/?token=BQYAAACra%2bgVHr6dqgVFflcwaWTrNRCVicEcDzMM2qXqU%2b3fZj7RMMo40W3J16HOK1eVezixjnDvthWhE1tAGitj8drP3Te1m%2fMFHELaMZciHOCYKf%2bbxo1oZ%2bajZE2m8dSMvtxH9eBcy1R1pSqVK51IANbQE0eaoQ%2fynbvLxuJTRD4v3HPeqP3o1wO1cBNSJEQVOcp%2b5UbQjaGFr2zV%2bw%2fdO1%2bgbDW6mayQ3JmYpkN02krFMfWtMLAcBO5spiLN58IvhcX1Dxu0X2cAatRIcRs2W%2bnR6NrBQfkcLYZ%2bd1pretNAZm5mI6SoiYR9wf3MslK8%2bXMgLPWSd%2b0UNpJpHC5AEpg4",
+      "keys": {
+        "p256dh": "BJVzTtnD1y0MDTZTglBgRJUm4i0p0J93_Mt_NnsoVaWYLdCqhN82iCbFEjI7Vkyp7bg-FA41ZNutRlts7uPZ1Ns",
+        "auth": "0ibbjlSY_I55wOq7EItHdg"
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+      "createdAt": "2026-11-29T11:34:40.840Z",
+      "updatedAt": "2026-11-29T11:34:40.840Z"
+    }
+  ],
   "vapidKeys": {
-    "publicKey": "BAQqX9T9BKxrpw4mw16cSRfEIuZQz0GSp9vO60DDQECaEX_QLtRteNN9yRfmtMBecDHn_PxI9fq1AFpk8xnNFBk",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgJnkdi1ceLlrZF/oG\nCeisa0rqnVL+IlO7CWQP9CSvZFGhRANCAAQEKl/U/QSsa6cOJsNenEkXxCLmUM9B\nkqfbzutAw0BAmhF/0C7UbXjTfckX5rTAXnAx5/z8SPX6tQBaZPMZzRQZ\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BCjRsTOTnd3KLi6c3MTo9a4uJ7ttU8csSNOKM2JizXQlkcSQEcaw952CNmynf4CPSgTWOJvNnxwgPXqrh4znSLU",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgKMzV+PdxtwkjB3Ly\nOHJecsFt+Krmm1cxJBMW8zcH3bqhRANCAAQo0bEzk53dyi4unNzE6PWuLie7bVPH\nLEjTijNiYs10JZHEkBHGsPedgjZsp3+Aj0oE1jibzZ8cID16q4eM50i1\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1403,5 +1347,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1271
+  "syncVersion": 1276
 }
