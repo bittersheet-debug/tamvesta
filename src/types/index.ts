@@ -438,7 +438,9 @@ export interface PostMusicAttachment {
   coverUrl?: string;
   audioUrl: string;
   startSec?: number;
+  endSec?: number;
   clipDurationSec?: number;
+  trackDurationSec?: number;
   sourceProvider?: string;
   licenseLabel?: string;
 }

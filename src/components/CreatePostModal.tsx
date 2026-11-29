@@ -69,6 +69,8 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
   const [loadingSongs, setLoadingSongs] = useState(false);
   const [selectedSong, setSelectedSong] = useState<PostMusicAttachment | null>(null);
   const [previewPlayingTrackId, setPreviewPlayingTrackId] = useState<string | null>(null);
+  const [isTrimPreviewPlaying, setIsTrimPreviewPlaying] = useState(false);
+  const [trimPreviewPos, setTrimPreviewPos] = useState(0);
   const previewAudioRef = useRef<HTMLAudioElement | null>(null);
 
   const [isPreviewMode, setIsPreviewMode] = useState(false);
@@ -83,6 +85,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
     if (!isOpen) {
       previewAudioRef.current?.pause();
       setPreviewPlayingTrackId(null);
+      setIsTrimPreviewPlaying(false);
     }
   }, [isOpen]);
 
@@ -112,6 +115,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
       previewAudioRef.current = null;
     }
     setPreviewPlayingTrackId(null);
+    setIsTrimPreviewPlaying(false);
   };
 
   const toggleSongPreview = (track: MusicTrack) => {
@@ -125,6 +129,61 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
     setPreviewPlayingTrackId(track.id);
     audio.onended = () => setPreviewPlayingTrackId(null);
     audio.play().catch(() => setPreviewPlayingTrackId(null));
+  };
+
+  const toggleTrimPreview = () => {
+    if (!selectedSong?.audioUrl) return;
+    if (isTrimPreviewPlaying) {
+      stopPreviewAudio();
+      return;
+    }
+    stopPreviewAudio();
+    const startSec = Math.max(0, Number(selectedSong.startSec || 0));
+    const totalDur = Math.max(30, Number(selectedSong.trackDurationSec || selectedSong.clipDurationSec || 180));
+    const clipDur = Math.max(Math.min(30, totalDur), Number(selectedSong.clipDurationSec || 30));
+    const endSec = Math.min(totalDur, startSec + clipDur);
+
+    const audio = new Audio(selectedSong.audioUrl);
+    const applyStartSeek = () => {
+      try {
+        if (startSec > 0 && Number.isFinite(audio.duration) && startSec < audio.duration) {
+          audio.currentTime = startSec;
+        }
+      } catch {}
+    };
+    if (audio.readyState >= 1) {
+      applyStartSeek();
+    } else if (startSec > 0) {
+      audio.addEventListener('loadedmetadata', applyStartSeek, { once: true });
+    }
+    audio.addEventListener('timeupdate', () => {
+      setTrimPreviewPos(audio.currentTime || startSec);
+      if (audio.currentTime >= endSec) {
+        stopPreviewAudio();
+      }
+    });
+    audio.onended = () => stopPreviewAudio();
+    previewAudioRef.current = audio;
+    setTrimPreviewPos(startSec);
+    setIsTrimPreviewPlaying(true);
+    audio.play().catch(() => setIsTrimPreviewPlaying(false));
+  };
+
+  const updateSelectedSongTrim = (nextStart: number, nextClipDur: number) => {
+    if (!selectedSong) return;
+    const totalDur = Math.max(30, Math.floor(selectedSong.trackDurationSec || selectedSong.clipDurationSec || 180));
+    const minDur = Math.min(30, totalDur);
+    const clampedDur = Math.max(minDur, Math.min(totalDur, Math.floor(nextClipDur)));
+    const maxStart = Math.max(0, totalDur - clampedDur);
+    const clampedStart = Math.max(0, Math.min(maxStart, Math.floor(nextStart)));
+    stopPreviewAudio();
+    setSelectedSong({
+      ...selectedSong,
+      trackDurationSec: totalDur,
+      startSec: clampedStart,
+      clipDurationSec: clampedDur,
+      endSec: clampedStart + clampedDur,
+    });
   };
 
   const formatMmSs = (sec?: number) => {
@@ -560,6 +619,9 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                               <button
                                 type="button"
                                 onClick={() => {
+                                  const totalDur = Math.max(30, Math.round(track.durationSec || 180));
+                                  const defaultClip = Math.min(30, totalDur);
+                                  stopPreviewAudio();
                                   setSelectedSong({
                                     trackId: track.id,
                                     title: track.title,
@@ -568,7 +630,9 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                                     coverUrl: track.coverUrl,
                                     audioUrl: track.audioUrl || track.previewUrl || '',
                                     startSec: 0,
-                                    clipDurationSec: track.durationSec || 180,
+                                    clipDurationSec: defaultClip,
+                                    endSec: defaultClip,
+                                    trackDurationSec: totalDur,
                                     sourceProvider: track.sourceProvider,
                                     licenseLabel: track.licenseLabel,
                                   });
@@ -590,47 +654,114 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                 </div>
               )}
 
-              {/* Selected Song Card + Clip Start Picker */}
-              {selectedSong && (
-                <div className="p-3 rounded-2xl bg-violet-50 border border-violet-200 space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <Music className="w-4 h-4 text-violet-600 shrink-0" />
-                      <div className="min-w-0">
-                        <p className="text-xs font-black text-violet-950 truncate">
-                          {selectedSong.title} — {selectedSong.artist}
-                        </p>
-                        <p className="text-[10px] text-violet-700">
-                          Mulai pada {formatMmSs(selectedSong.startSec || 0)} • Durasi lagu {formatMmSs(selectedSong.clipDurationSec || 180)}
-                        </p>
+              {/* Selected Song Card + Audio Cutter (>= 30s) */}
+              {selectedSong && (() => {
+                const totalDur = Math.max(30, Math.floor(selectedSong.trackDurationSec || selectedSong.clipDurationSec || 180));
+                const minClip = Math.min(30, totalDur);
+                const clipDur = Math.max(minClip, Math.min(totalDur, Math.floor(selectedSong.clipDurationSec || minClip)));
+                const startSec = Math.max(0, Math.min(Math.max(0, totalDur - clipDur), Math.floor(selectedSong.startSec || 0)));
+                const endSec = startSec + clipDur;
+                const presets = [30, 45, 60, 90].filter((d) => d < totalDur);
+
+                return (
+                  <div className="p-3.5 rounded-2xl bg-violet-50 border border-violet-200 space-y-2.5">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <button
+                          type="button"
+                          onClick={toggleTrimPreview}
+                          className="w-8 h-8 rounded-xl bg-violet-600 hover:bg-violet-700 text-white flex items-center justify-center shrink-0 shadow-xs transition"
+                          title={isTrimPreviewPlaying ? 'Hentikan potongan' : 'Dengarkan bagian yang dipotong'}
+                        >
+                          {isTrimPreviewPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
+                        </button>
+                        <div className="min-w-0">
+                          <p className="text-xs font-black text-violet-950 truncate">
+                            {selectedSong.title} — {selectedSong.artist}
+                          </p>
+                          <p className="text-[10px] text-violet-700 font-semibold">
+                            Potongan: {formatMmSs(startSec)} – {formatMmSs(endSec)} ({formatMmSs(clipDur)}) dari total {formatMmSs(totalDur)}
+                            {isTrimPreviewPlaying ? ` • Memutar ${formatMmSs(trimPreviewPos)}` : ''}
+                          </p>
+                        </div>
                       </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          stopPreviewAudio();
+                          setSelectedSong(null);
+                        }}
+                        className="text-xs font-bold text-rose-600 hover:underline shrink-0"
+                      >
+                        Hapus Lagu
+                      </button>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedSong(null)}
-                      className="text-xs font-bold text-rose-600 hover:underline shrink-0"
-                    >
-                      Hapus Lagu
-                    </button>
+
+                    {/* Durasi Potongan Presets (Minimal 30 detik) */}
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="text-[10px] font-bold text-violet-900 mr-1">Durasi Potongan (min. 30s):</span>
+                      {presets.map((sec) => (
+                        <button
+                          key={sec}
+                          type="button"
+                          onClick={() => updateSelectedSongTrim(startSec, sec)}
+                          className={`px-2 py-0.5 rounded-lg text-[10px] font-black border transition ${
+                            clipDur === sec
+                              ? 'bg-violet-600 text-white border-violet-600'
+                              : 'bg-white text-violet-700 border-violet-200 hover:bg-violet-100'
+                          }`}
+                        >
+                          {sec}s
+                        </button>
+                      ))}
+                      <button
+                        type="button"
+                        onClick={() => updateSelectedSongTrim(0, totalDur)}
+                        className={`px-2 py-0.5 rounded-lg text-[10px] font-black border transition ${
+                          clipDur >= totalDur
+                            ? 'bg-violet-600 text-white border-violet-600'
+                            : 'bg-white text-violet-700 border-violet-200 hover:bg-violet-100'
+                        }`}
+                      >
+                        Penuh ({formatMmSs(totalDur)})
+                      </button>
+                    </div>
+
+                    {/* Slider Titik Mulai Potongan */}
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] font-bold text-violet-800 shrink-0 w-20">Bagian Mulai:</span>
+                      <input
+                        type="range"
+                        min={0}
+                        max={Math.max(0, totalDur - clipDur)}
+                        value={startSec}
+                        disabled={totalDur <= clipDur}
+                        onChange={(e) => updateSelectedSongTrim(Number(e.target.value), clipDur)}
+                        className="flex-1 accent-violet-600 disabled:opacity-50"
+                      />
+                      <span className="text-[10px] font-mono font-bold text-violet-900 w-10 text-right">
+                        {formatMmSs(startSec)}
+                      </span>
+                    </div>
+
+                    {/* Slider Panjang Potongan (30s s.d. Durasi Penuh) */}
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] font-bold text-violet-800 shrink-0 w-20">Panjang Klip:</span>
+                      <input
+                        type="range"
+                        min={minClip}
+                        max={totalDur}
+                        value={clipDur}
+                        onChange={(e) => updateSelectedSongTrim(startSec, Number(e.target.value))}
+                        className="flex-1 accent-indigo-600"
+                      />
+                      <span className="text-[10px] font-mono font-bold text-indigo-900 w-10 text-right">
+                        {formatMmSs(clipDur)}
+                      </span>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-bold text-violet-800 shrink-0">Bagian Awal:</span>
-                    <input
-                      type="range"
-                      min={0}
-                      max={Math.max(10, Math.floor((selectedSong.clipDurationSec || 180) - 5))}
-                      value={selectedSong.startSec || 0}
-                      onChange={(e) =>
-                        setSelectedSong({ ...selectedSong, startSec: Number(e.target.value) })
-                      }
-                      className="flex-1 accent-violet-600"
-                    />
-                    <span className="text-[10px] font-mono font-bold text-violet-900">
-                      {formatMmSs(selectedSong.startSec || 0)}
-                    </span>
-                  </div>
-                </div>
-              )}
+                );
+              })()}
 
               {/* Location & Privacy Controls */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -785,9 +916,14 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
               </div>
 
               {selectedSong && (
-                <div className="px-3 py-1.5 rounded-xl bg-violet-50 border border-violet-200 text-violet-800 text-xs font-bold flex items-center gap-2">
-                  <Music className="w-3.5 h-3.5" />
-                  <span>{selectedSong.title} — {selectedSong.artist}</span>
+                <div className="px-3 py-1.5 rounded-xl bg-violet-50 border border-violet-200 text-violet-800 text-xs font-bold flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <Music className="w-3.5 h-3.5 shrink-0" />
+                    <span className="truncate">{selectedSong.title} — {selectedSong.artist}</span>
+                  </div>
+                  <span className="text-[10px] font-mono shrink-0">
+                    {formatMmSs(selectedSong.startSec || 0)}–{formatMmSs(selectedSong.endSec || (selectedSong.startSec || 0) + (selectedSong.clipDurationSec || 30))}
+                  </span>
                 </div>
               )}
 

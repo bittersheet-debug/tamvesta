@@ -153,20 +153,37 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
     }
     postAudioRef.current?.pause();
     const audio = new Audio(post.music.audioUrl);
-    const startSec = Number(post.music.startSec || 0);
-    if (startSec > 0) {
-      audio.addEventListener(
-        'loadedmetadata',
-        () => {
-          try {
-            if (Number.isFinite(audio.duration) && startSec < audio.duration) {
-              audio.currentTime = startSec;
-            }
-          } catch {}
-        },
-        { once: true }
-      );
+    const startSec = Math.max(0, Number(post.music.startSec || 0));
+    const clipDur = Number(post.music.clipDurationSec || 0);
+    const computedEnd = post.music.endSec && post.music.endSec > startSec
+      ? Number(post.music.endSec)
+      : (clipDur > 0 ? startSec + clipDur : 0);
+    const totalDur = Number(post.music.trackDurationSec || 0);
+    const hasTrimStop = computedEnd > startSec && (totalDur <= 0 || computedEnd < totalDur - 0.5);
+
+    const applyStartSeek = () => {
+      try {
+        if (startSec > 0 && Number.isFinite(audio.duration) && startSec < audio.duration) {
+          audio.currentTime = startSec;
+        }
+      } catch {}
+    };
+
+    if (audio.readyState >= 1) {
+      applyStartSeek();
+    } else if (startSec > 0) {
+      audio.addEventListener('loadedmetadata', applyStartSeek, { once: true });
     }
+
+    if (hasTrimStop) {
+      audio.addEventListener('timeupdate', () => {
+        if (audio.currentTime >= computedEnd) {
+          audio.pause();
+          setPlayingPostMusicId(null);
+        }
+      });
+    }
+
     postAudioRef.current = audio;
     setPlayingPostMusicId(post.id);
     audio.onended = () => setPlayingPostMusicId(null);
@@ -1472,9 +1489,16 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
                         </p>
                         <p className="text-[10px] text-violet-700 truncate">
                           {post.music.artist}
-                          {post.music.clipDurationSec
-                            ? ` • ${Math.floor(post.music.clipDurationSec / 60)}:${String(Math.floor(post.music.clipDurationSec % 60)).padStart(2, '0')}`
-                            : ''}
+                          {(() => {
+                            const start = Math.max(0, Math.floor(post.music.startSec || 0));
+                            const clip = Math.floor(post.music.clipDurationSec || 0);
+                            const end = post.music.endSec ? Math.floor(post.music.endSec) : (clip > 0 ? start + clip : 0);
+                            const fmt = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+                            if (clip > 0 && end > start) {
+                              return ` • Potongan ${fmt(start)}–${fmt(end)} (${fmt(end - start)})`;
+                            }
+                            return '';
+                          })()}
                           {post.music.licenseLabel ? ` • ${post.music.licenseLabel}` : ''}
                         </p>
                       </div>
