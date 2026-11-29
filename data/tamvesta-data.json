@@ -756,7 +756,7 @@
       "text": "Hallo min",
       "mediaType": "text",
       "reactions": {},
-      "isRead": false,
+      "isRead": true,
       "createdAt": "2026-11-29T08:18:10.741Z"
     }
   ],
@@ -1056,5 +1056,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 733
+  "syncVersion": 736
 }
