@@ -670,9 +670,33 @@
       "userId": "stu_1795839550817_nsfxm",
       "favoriteIds": [],
       "favoriteTracks": [],
-      "recentlyPlayed": [],
+      "recentlyPlayed": [
+        {
+          "track": {
+            "id": "yt_EVLF6KF-6Zg",
+            "title": "Sayang 2 | HUT Karanganyar 109 | Andaikan sayangku saiki",
+            "artist": "LANJUTAN VIRAL ALA DRACIN! Diandra Ayu",
+            "album": "YouTube Music",
+            "genre": "Trending Indonesia",
+            "durationSec": 328,
+            "fullDurationSec": 328,
+            "coverUrl": "https://i.ytimg.com/vi/EVLF6KF-6Zg/hqdefault.jpg",
+            "audioUrl": "https://www.youtube.com/watch?v=EVLF6KF-6Zg",
+            "sourceProvider": "youtube_music",
+            "youtubeVideoId": "EVLF6KF-6Zg",
+            "externalUrl": "https://music.youtube.com/watch?v=EVLF6KF-6Zg",
+            "licenseLabel": "YouTube Music Resmi (Full)",
+            "downloadAllowed": false,
+            "isPopular": true,
+            "isRecommended": true,
+            "isNewRelease": true,
+            "releaseYear": "2026"
+          },
+          "playedAt": "2026-11-29T13:44:56.059Z"
+        }
+      ],
       "playlists": [],
-      "updatedAt": "2026-11-29T13:43:31.507Z"
+      "updatedAt": "2026-11-29T13:44:56.059Z"
     }
   ],
   "pushSubscriptions": [
@@ -1347,5 +1371,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1354
+  "syncVersion": 1358
 }
