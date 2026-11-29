@@ -392,8 +392,8 @@
       "role": "support",
       "jabatan": "Layanan Bantuan Akun & Keamanan Password",
       "isSupportHelpdesk": true,
-      "passwordHash": "pbkdf2v2$ee1666d7acf3a2ec96f3927fcb3bedbdc2c3d11f66a454f900a03432a68fd2731470e7b88e0b5bba751a67407febf8ab4a862a342327d8c8653df599f581ed28",
-      "salt": "6450604474e560b054d474f584cfcf4f",
+      "passwordHash": "pbkdf2v2$acf63313d090ab04da894b7876cf1fa108fcb884b036451610e4c30d39678dc10701b0b881b1886fd778c39fb517ecb9e3f9b91a6f85a87875799fbbb3b231e9",
+      "salt": "f19956eca43780dbf8ac6dc2fcab9c38",
       "tokenVersion": 0,
       "mustChangePassword": true,
       "isActive": true,
@@ -405,8 +405,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T11:20:04.228Z",
-      "updatedAt": "2026-11-29T11:20:04.230Z"
+      "createdAt": "2026-11-29T11:20:04.244Z",
+      "updatedAt": "2026-11-29T11:20:04.247Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -414,8 +414,8 @@
       "name": "OSIS Perguruan Tamansiswa Batam",
       "role": "osis",
       "jabatan": "Pengurus OSIS Terverifikasi",
-      "passwordHash": "pbkdf2v2$e219ea06b17a11dea1872a6b5e9ab4e62e435b98d1ff856ff240fb3c572de94d3c728d5ed5034e6bcf5031e09f1f93499e9d3f7b18d89235d24dce388602c32b",
-      "salt": "66e06268dd29199fc1c0124db7c2f883",
+      "passwordHash": "pbkdf2v2$9442b8429e21d02a12840364bdc8ee60a2dbcb5bbc208ea7c2865cc6b2b4617431cd1df321c36c6e995b9872237545ff64952e9cfb1fbcc3b784ffe036775a58",
+      "salt": "2f944eefaf8a3ac8ae1d2f6411e7465a",
       "tokenVersion": 0,
       "mustChangePassword": false,
       "isActive": true,
@@ -427,8 +427,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T11:20:04.301Z",
-      "updatedAt": "2026-11-29T11:20:04.301Z"
+      "createdAt": "2026-11-29T11:20:04.318Z",
+      "updatedAt": "2026-11-29T11:20:04.318Z"
     },
     {
       "id": "stu_1795839550817_nsfxm",
@@ -670,62 +670,15 @@
       "userId": "stu_1795839550817_nsfxm",
       "favoriteIds": [],
       "favoriteTracks": [],
-      "recentlyPlayed": [
-        {
-          "track": {
-            "id": "deezer_4292259652",
-            "title": "Biru & Abu-Abu",
-            "artist": "Zizielfric",
-            "album": "Biru & Abu-Abu",
-            "genre": "World Music",
-            "durationSec": 30,
-            "fullDurationSec": 182,
-            "coverUrl": "https://cdn-images.dzcdn.net/images/cover/727c4ae95d25bc389839c47de42a5a27/1000x1000-000000-80-0-0.jpg",
-            "audioUrl": "https://cdnt-preview.dzcdn.net/api/1/1/e/7/d/0/e7d695d28c94a7ae887de6400dd8aa42.mp3?hdnea=exp=1795952382~acl=/api/1/1/e/7/d/0/e7d695d28c94a7ae887de6400dd8aa42.mp3*~data=user_id=0,application_id=42~hmac=7cba1bc0d5986d7446a0c0918a193df9b21178a76431b5e44db5f4da3dfc4578",
-            "previewUrl": "https://cdnt-preview.dzcdn.net/api/1/1/e/7/d/0/e7d695d28c94a7ae887de6400dd8aa42.mp3?hdnea=exp=1795952382~acl=/api/1/1/e/7/d/0/e7d695d28c94a7ae887de6400dd8aa42.mp3*~data=user_id=0,application_id=42~hmac=7cba1bc0d5986d7446a0c0918a193df9b21178a76431b5e44db5f4da3dfc4578",
-            "sourceProvider": "deezer_preview",
-            "externalUrl": "https://www.deezer.com/track/4292259652",
-            "licenseLabel": "Lagu Asli Resmi (Klip 30s + Tautan Full)",
-            "downloadAllowed": false,
-            "isPopular": true,
-            "isRecommended": true,
-            "isNewRelease": true,
-            "releaseYear": "2026"
-          },
-          "playedAt": "2026-11-29T11:25:23.967Z"
-        },
-        {
-          "track": {
-            "id": "deezer_2947622481",
-            "title": "Better Than You",
-            "artist": "Zizielfric",
-            "album": "Better Than You",
-            "genre": "World Music",
-            "durationSec": 30,
-            "fullDurationSec": 165,
-            "coverUrl": "https://cdn-images.dzcdn.net/images/cover/d48d9cb9eceae6c9ff1c6f34c4270905/1000x1000-000000-80-0-0.jpg",
-            "audioUrl": "https://cdnt-preview.dzcdn.net/api/1/1/1/c/2/0/1c2bf64b1b7762574b58700371851d90.mp3?hdnea=exp=1795952382~acl=/api/1/1/1/c/2/0/1c2bf64b1b7762574b58700371851d90.mp3*~data=user_id=0,application_id=42~hmac=a64b1657b8efc7cb2f11391dfb1b3b5a2ff4d65d40af549ebc1892d1402af94b",
-            "previewUrl": "https://cdnt-preview.dzcdn.net/api/1/1/1/c/2/0/1c2bf64b1b7762574b58700371851d90.mp3?hdnea=exp=1795952382~acl=/api/1/1/1/c/2/0/1c2bf64b1b7762574b58700371851d90.mp3*~data=user_id=0,application_id=42~hmac=a64b1657b8efc7cb2f11391dfb1b3b5a2ff4d65d40af549ebc1892d1402af94b",
-            "sourceProvider": "deezer_preview",
-            "externalUrl": "https://www.deezer.com/track/2947622481",
-            "licenseLabel": "Lagu Asli Resmi (Klip 30s + Tautan Full)",
-            "downloadAllowed": false,
-            "isPopular": true,
-            "isRecommended": true,
-            "isNewRelease": true,
-            "releaseYear": "2026"
-          },
-          "playedAt": "2026-11-29T11:24:53.653Z"
-        }
-      ],
+      "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T11:25:23.967Z"
+      "updatedAt": "2026-11-29T11:25:38.376Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BA8HvKBV2EXQFF8KP-H7_SnX9o-pCXIE8LE5J9RE9U_i-dNoNwAUMVnGdLTDXGZ2JBMW9lS-Y2PgFYt3yO3Svtg",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg7o3VczNBOmtAqUmh\nBRRixfaWmHl9vsOuedf9HsHy49uhRANCAAQPB7ygVdhF0BRfCj/h+/0p1/aPqQly\nBPCxOSfURPVP4vnTaDcAFDFZxnS0w1xmdiQTFvZUvmNj4BWLd8jt0r7Y\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BAQqX9T9BKxrpw4mw16cSRfEIuZQz0GSp9vO60DDQECaEX_QLtRteNN9yRfmtMBecDHn_PxI9fq1AFpk8xnNFBk",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgJnkdi1ceLlrZF/oG\nCeisa0rqnVL+IlO7CWQP9CSvZFGhRANCAAQEKl/U/QSsa6cOJsNenEkXxCLmUM9B\nkqfbzutAw0BAmhF/0C7UbXjTfckX5rTAXnAx5/z8SPX6tQBaZPMZzRQZ\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1380,5 +1333,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1240
+  "syncVersion": 1242
 }
