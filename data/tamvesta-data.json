@@ -638,6 +638,28 @@
       "recentlyPlayed": [
         {
           "track": {
+            "id": "itunes_6808302008",
+            "title": "Up Up Up",
+            "artist": "SEEN",
+            "album": "Up Up Up - Single",
+            "genre": "Pop",
+            "durationSec": 30,
+            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/da/d3/3b/dad33b24-29f7-f277-b80f-7bd7d511f274/26UM1IM12113.rgb.jpg/400x400bb.jpg",
+            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/45/01/ed/4501ed8d-7414-736f-2e17-13684fea3c1e/mzaf_17536246745828896182.plus.aac.p.m4a",
+            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/45/01/ed/4501ed8d-7414-736f-2e17-13684fea3c1e/mzaf_17536246745828896182.plus.aac.p.m4a",
+            "sourceProvider": "itunes_preview",
+            "externalUrl": "https://music.apple.com/id/album/up-up-up/6808302005?i=6808302008&uo=4",
+            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
+            "downloadAllowed": false,
+            "isPopular": true,
+            "isRecommended": true,
+            "isNewRelease": true,
+            "releaseYear": "2026"
+          },
+          "playedAt": "2026-11-29T10:51:10.381Z"
+        },
+        {
+          "track": {
             "id": "itunes_1811928792",
             "title": "Kasih Aba Aba",
             "artist": "Naykilla, Tenxi & Jemsii",
@@ -724,7 +746,7 @@
         }
       ],
       "playlists": [],
-      "updatedAt": "2026-11-29T10:49:55.377Z"
+      "updatedAt": "2026-11-29T10:51:10.381Z"
     }
   ],
   "pushSubscriptions": [],
@@ -1385,5 +1407,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 962
+  "syncVersion": 975
 }
