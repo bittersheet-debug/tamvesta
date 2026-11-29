@@ -670,9 +670,32 @@
       "userId": "stu_1795839550817_nsfxm",
       "favoriteIds": [],
       "favoriteTracks": [],
-      "recentlyPlayed": [],
+      "recentlyPlayed": [
+        {
+          "track": {
+            "id": "audius_OZR0Jg",
+            "title": "Nadin Amizah - Ah",
+            "artist": "Nadin",
+            "album": "Full Release",
+            "genre": "Folk",
+            "durationSec": 232,
+            "fullDurationSec": 232,
+            "coverUrl": "https://audius-figment-1-validator-19.figment.io/content/01JZEFJ8W1H2FG114QPCCM81AP/480x480.jpg",
+            "audioUrl": "https://api.audius.co/v1/tracks/OZR0Jg/stream?app_name=TAMVESTA",
+            "sourceProvider": "audius_full",
+            "externalUrl": "https://audius.co/NadinAmizah/nadin-amizah-ah",
+            "licenseLabel": "Full Song Resmi",
+            "downloadAllowed": false,
+            "isPopular": true,
+            "isRecommended": true,
+            "isNewRelease": true,
+            "releaseYear": "2025"
+          },
+          "playedAt": "2026-11-29T11:39:44.142Z"
+        }
+      ],
       "playlists": [],
-      "updatedAt": "2026-11-29T11:39:42.938Z"
+      "updatedAt": "2026-11-29T11:39:44.142Z"
     }
   ],
   "pushSubscriptions": [],
@@ -1333,5 +1356,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1301
+  "syncVersion": 1303
 }
