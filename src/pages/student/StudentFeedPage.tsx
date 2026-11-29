@@ -1518,15 +1518,13 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
                       </button>
                     </div>
                     {playingPostMusicId === post.id && post.music.youtubeVideoId && (
-                      <div className="bg-black border-t border-violet-200/60">
-                        <iframe
-                          src={`https://www.youtube.com/embed/${encodeURIComponent(post.music.youtubeVideoId)}?autoplay=1&playsinline=1&rel=0&start=${Math.max(0, Math.floor(post.music.startSec || 0))}${post.music.endSec && post.music.endSec > (post.music.startSec || 0) ? `&end=${Math.floor(post.music.endSec)}` : (post.music.clipDurationSec ? `&end=${Math.floor((post.music.startSec || 0) + post.music.clipDurationSec)}` : '')}`}
-                          className="w-full h-44 sm:h-52"
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                          allowFullScreen
-                          title={post.music.title}
-                        />
-                      </div>
+                      <iframe
+                        aria-hidden="true"
+                        src={`https://www.youtube.com/embed/${encodeURIComponent(post.music.youtubeVideoId)}?autoplay=1&playsinline=1&rel=0&start=${Math.max(0, Math.floor(post.music.startSec || 0))}${post.music.endSec && post.music.endSec > (post.music.startSec || 0) ? `&end=${Math.floor(post.music.endSec)}` : (post.music.clipDurationSec ? `&end=${Math.floor((post.music.startSec || 0) + post.music.clipDurationSec)}` : '')}`}
+                        className="fixed bottom-0 right-0 w-[200px] h-[200px] opacity-[0.001] pointer-events-none -z-50"
+                        allow="autoplay; encrypted-media"
+                        title={post.music.title}
+                      />
                     )}
                   </div>
                 )}

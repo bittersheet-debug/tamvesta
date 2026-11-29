@@ -5,7 +5,7 @@ import {
   useAudioOutputDevices,
   type DetectedAudioDevice,
 } from '../lib/audioDeviceService.ts';
-import { getOfflineAudioBlob } from '../lib/offlineMusicStorage.ts';
+import { getOfflineAudioBlob, isTrackSavedOffline } from '../lib/offlineMusicStorage.ts';
 import { isAppOnline } from '../lib/onlineStatus.ts';
 import { useAuth } from './AuthContext.tsx';
 import type { MusicPlaylist, MusicTrack, MusicUserLibrary } from '../types/index.ts';
@@ -95,7 +95,6 @@ export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
   const [shuffle, setShuffle] = useState(false);
   const [repeatMode, setRepeatMode] = useState<RepeatMode>('off');
   const [library, setLibrary] = useState<MusicUserLibrary | null>(null);
-  const [ytMinimized, setYtMinimized] = useState(false);
   const [playbackError, setPlaybackError] = useState<string | null>(null);
 
   const currentTrackRef = useRef<MusicTrack | null>(null);
@@ -269,13 +268,12 @@ export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
   }, [currentTrack?.youtubeVideoId, isPlaying]);
 
   const playTrack = useCallback(
-    async (track: MusicTrack, list?: MusicTrack[]) => {
+    (track: MusicTrack, list?: MusicTrack[]) => {
       const audio = audioRef.current;
       setPlaybackError(null);
 
-      // Check local IndexedDB offline cache first so downloaded songs always play even offline
-      const offlineBlob = await getOfflineAudioBlob(track.id);
-      if (!offlineBlob && !isAppOnline()) {
+      const hasOfflineCopy = isTrackSavedOffline(track.id);
+      if (!hasOfflineCopy && !isAppOnline()) {
         setPlaybackError(
           `Sedang offline. "${track.title}" belum tersimpan offline — buka tab Offline untuk memutar lagu yang sudah diunduh.`
         );
@@ -288,7 +286,6 @@ export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
         setQueue((prev) => [track, ...prev]);
       }
 
-      // Clean up any previous local blob URL
       if (activeBlobUrlRef.current) {
         try {
           URL.revokeObjectURL(activeBlobUrlRef.current);
@@ -296,21 +293,24 @@ export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
         activeBlobUrlRef.current = null;
       }
 
-      if (offlineBlob && audio) {
-        try {
-          ytPlayerRef.current?.pauseVideo?.();
-        } catch {}
-        const localUrl = URL.createObjectURL(offlineBlob);
-        activeBlobUrlRef.current = localUrl;
-        const offlineTrack: MusicTrack = { ...track, youtubeVideoId: undefined };
-        setCurrentTrack(offlineTrack);
-        setCurrentTime(0);
-        setDuration(track.durationSec || 0);
-        audio.src = localUrl;
-        if (selectedDeviceId && selectedDeviceId !== 'default') {
-          applyAudioOutputSink(audio, selectedDeviceId).catch(() => {});
-        }
-        audio.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+      if (hasOfflineCopy && audio) {
+        getOfflineAudioBlob(track.id).then((offlineBlob) => {
+          if (!offlineBlob) return;
+          try {
+            ytPlayerRef.current?.pauseVideo?.();
+          } catch {}
+          const localUrl = URL.createObjectURL(offlineBlob);
+          activeBlobUrlRef.current = localUrl;
+          const offlineTrack: MusicTrack = { ...track, youtubeVideoId: undefined };
+          setCurrentTrack(offlineTrack);
+          setCurrentTime(0);
+          setDuration(track.durationSec || 0);
+          audio.src = localUrl;
+          if (selectedDeviceId && selectedDeviceId !== 'default') {
+            applyAudioOutputSink(audio, selectedDeviceId).catch(() => {});
+          }
+          audio.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+        });
         return;
       }
 
@@ -497,8 +497,6 @@ export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
     [refreshLibrary]
   );
 
-  const hasYoutubeActive = Boolean(currentTrack?.youtubeVideoId);
-
   return (
     <MusicPlayerContext.Provider
       value={{
@@ -540,26 +538,11 @@ export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
       }}
     >
       {children}
-      {/* Docked official YouTube IFrame host (required visible per YouTube Player guidelines & mobile WebView audio continuity) */}
+      {/* Audio-only hidden in-viewport YouTube IFrame engine (zero video overlay shown on UI) */}
       <div
-        className={`fixed right-2.5 sm:right-5 z-30 transition-all duration-200 rounded-2xl overflow-hidden shadow-2xl border border-violet-500/40 bg-black ${
-          hasYoutubeActive
-            ? ytMinimized
-              ? 'bottom-[138px] w-28 h-16 opacity-95'
-              : 'bottom-[138px] w-44 sm:w-56 h-26 sm:h-32 opacity-100'
-            : 'pointer-events-none opacity-0 w-1 h-1 -left-full bottom-0'
-        }`}
+        aria-hidden="true"
+        className="fixed bottom-0 right-0 w-[200px] h-[200px] opacity-[0.001] pointer-events-none overflow-hidden -z-50"
       >
-        {hasYoutubeActive && (
-          <button
-            type="button"
-            onClick={() => setYtMinimized((m) => !m)}
-            className="absolute top-1 right-1 z-10 px-1.5 py-0.5 rounded-md bg-black/75 text-white text-[9px] font-bold hover:bg-violet-600 transition"
-            title={ytMinimized ? 'Perbesar player YouTube' : 'Perkecil player YouTube'}
-          >
-            {ytMinimized ? 'Perbesar' : 'Perkecil'}
-          </button>
-        )}
         <div ref={ytContainerRef} className="w-full h-full" />
       </div>
     </MusicPlayerContext.Provider>

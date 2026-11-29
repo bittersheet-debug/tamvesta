@@ -119,12 +119,12 @@ async function fetchYouTubeMusicTracks(query: string, genre: string): Promise<Mu
     const effectiveQuery = query
       ? query
       : gLower === 'indonesia'
-        ? 'lagu pop indonesia terbaru'
+        ? 'lagu pop indonesia official audio'
         : gLower === 'religi'
-          ? 'maher zain sholawat religi terbaru'
+          ? 'maher zain sholawat official audio'
           : gLower === 'k-pop'
-            ? 'kpop official music video'
-            : `${genre} music`;
+            ? 'kpop official audio'
+            : `${genre} music official audio`;
 
     const searchUrl = `https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoCategoryId=10&videoEmbeddable=true&maxResults=18&q=${encodeURIComponent(effectiveQuery)}&key=${encodeURIComponent(apiKey)}`;
     const searchRes = await fetch(searchUrl, { signal: AbortSignal.timeout(5500) });
@@ -142,12 +142,24 @@ async function fetchYouTubeMusicTracks(query: string, genre: string): Promise<Mu
     if (!videosRes.ok) return tracks;
 
     const videosJson = (await videosRes.json()) as { items?: any[] };
+    const scored: { track: MusicTrack; score: number }[] = [];
     for (const item of videosJson.items || []) {
       const mapped = mapYouTubeVideoItem(item, genre && gLower !== 'semua' ? genre : 'YouTube Music', true);
       if (mapped && !tracks.some((t) => t.id === mapped.id)) {
-        tracks.push(mapped);
+        const rawTitle = String(item?.snippet?.title || '').toLowerCase();
+        const rawChan = String(item?.snippet?.channelTitle || '').toLowerCase();
+        let score = 0;
+        if (rawChan.endsWith('topic') || rawTitle.includes('official audio') || rawTitle.includes('(audio)') || rawTitle.includes('lyric')) {
+          score += 5;
+        }
+        if (rawTitle.includes('music video') || rawTitle.includes('official video')) {
+          score -= 1;
+        }
+        scored.push({ track: mapped, score });
       }
     }
+    scored.sort((a, b) => b.score - a.score);
+    for (const s of scored) tracks.push(s.track);
   } catch {
     // Graceful network/quota fallback to Audius
   }

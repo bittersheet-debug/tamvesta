@@ -786,26 +786,26 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                 );
               })()}
 
-              {/* Official YouTube Preview IFrame (when previewing YouTube Music in picker or trimmer) */}
+              {/* Audio-only preview bar + invisible YouTube audio iframe */}
               {previewYoutubeEmbed && (
-                <div className="rounded-2xl overflow-hidden border border-violet-300 bg-black shadow-md space-y-0">
-                  <div className="px-3 py-1.5 bg-slate-900 text-white text-[10px] font-bold flex items-center justify-between">
-                    <span>Preview YouTube Music ({formatMmSs(previewYoutubeEmbed.start || 0)}{previewYoutubeEmbed.end ? ` – ${formatMmSs(previewYoutubeEmbed.end)}` : ''})</span>
-                    <button
-                      type="button"
-                      onClick={stopPreviewAudio}
-                      className="text-rose-300 hover:text-white font-black"
-                    >
-                      Tutup Player
-                    </button>
-                  </div>
+                <div className="rounded-xl bg-slate-900 text-white px-3 py-2 text-[11px] font-bold flex items-center justify-between">
+                  <span className="flex items-center gap-1.5 truncate">
+                    <Music className="w-3.5 h-3.5 text-violet-300 animate-pulse shrink-0" />
+                    <span>Memutar audio musik ({formatMmSs(previewYoutubeEmbed.start || 0)}{previewYoutubeEmbed.end ? ` – ${formatMmSs(previewYoutubeEmbed.end)}` : ''})</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={stopPreviewAudio}
+                    className="text-rose-300 hover:text-white font-black shrink-0 ml-2"
+                  >
+                    Stop Audio
+                  </button>
                   <iframe
                     key={previewYoutubeEmbed.key}
                     src={`https://www.youtube.com/embed/${encodeURIComponent(previewYoutubeEmbed.videoId)}?autoplay=1&playsinline=1&rel=0&start=${Math.floor(previewYoutubeEmbed.start || 0)}${previewYoutubeEmbed.end ? `&end=${Math.floor(previewYoutubeEmbed.end)}` : ''}`}
-                    className="w-full h-44 sm:h-48"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    title="YouTube Music Preview"
+                    className="fixed bottom-0 right-0 w-[200px] h-[200px] opacity-[0.001] pointer-events-none -z-50"
+                    allow="autoplay; encrypted-media"
+                    title="Audio Preview"
                   />
                 </div>
               )}
