@@ -392,21 +392,21 @@
       "role": "support",
       "jabatan": "Layanan Bantuan Akun & Keamanan Password",
       "isSupportHelpdesk": true,
-      "passwordHash": "pbkdf2v2$2a217bfe3d9923aa2d71863685ed4514681cc884c16543f8cdb3fb2677bff46daebf3f745fc79c5bf4539483c6b3aee7af9141583c0a84f63af9f555acd96577",
-      "salt": "e3a7b2ee27b65f1de544dca6ace3585d",
+      "passwordHash": "pbkdf2v2$101eef2d277c812ed906fb11f03eda771eef3c9dda5f1dcc13f921aafa85fecf8682d31e43200812f9d7b8e4b992a39d96387b0beeed09b309f4ff9f5c4d5e8b",
+      "salt": "c08996141cb9c9cb2a402186dc56eb48",
       "tokenVersion": 0,
       "mustChangePassword": true,
       "isActive": true,
       "isVerified": true,
-      "badgeType": "developer",
+      "badgeType": "dt",
       "badges": [
         "dt"
       ],
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T14:18:24.610Z",
-      "updatedAt": "2026-11-29T14:50:48.322Z"
+      "createdAt": "2026-11-29T14:52:39.048Z",
+      "updatedAt": "2026-11-29T14:52:39.050Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -414,8 +414,8 @@
       "name": "OSIS Perguruan Tamansiswa Batam",
       "role": "osis",
       "jabatan": "Pengurus OSIS Terverifikasi",
-      "passwordHash": "pbkdf2v2$d34533cf7996fc463873d4d31df5c6b331e8f3316dd0b95399e4330eaf08bcb9f30cd584a277cfec5879e1e4c5f21684e67083056b841c12fdc7747d4c6bda6e",
-      "salt": "b1801c8a3952e4f13f49719c7253f95d",
+      "passwordHash": "pbkdf2v2$85c21647808cc0e6044d257e820303dfd1d032c54c4b0060d2e6ceb8ba82e16a5b90131b6317848712cca26fddc363eb1daf4548c8f21c903ba217ee944c4e23",
+      "salt": "c63111249e5aa3df786153c842583f98",
       "tokenVersion": 0,
       "mustChangePassword": false,
       "isActive": true,
@@ -427,8 +427,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T14:18:24.684Z",
-      "updatedAt": "2026-11-29T14:50:48.393Z"
+      "createdAt": "2026-11-29T14:52:39.122Z",
+      "updatedAt": "2026-11-29T14:52:39.122Z"
     },
     {
       "id": "stu_1795839550817_nsfxm",
@@ -577,20 +577,20 @@
   "attendanceScanLogs": [],
   "passwordResetRequests": [
     {
-      "id": "pr_1795962986750",
-      "ticketNumber": "TKT-953183",
-      "userId": "stu_1795962096990_fow9t",
-      "username": "cipaistrigojo",
-      "name": "Nur Kamila Assyfa",
+      "id": "pr_1795842055353",
+      "ticketNumber": "TKT-302331",
+      "userId": "stu_1795839550817_nsfxm",
+      "username": "kimel",
+      "name": "Alvaro Pratama Herlen",
       "kelas": "Kelas 8",
       "role": "siswa",
       "reason": "Pengajuan ganti sandi berkala",
       "status": "approved",
-      "newPasswordHash": "pbkdf2v2$ea485226cde5538c21e7c1496c67e34b460c18c24d0da4d4b9c4db4a4770cc92ac87e273c756239c52ecec467d64d3efab2fa22027e0ae6424bc4c6cd7fa93bb",
-      "newSalt": "bc85f5e32d40595b507a831173f399e7",
-      "createdAt": "2026-11-29T14:36:26.750Z",
+      "newPasswordHash": "pbkdf2v2$e7e613e2cec9fe62062f973c63b9efbfc38b05511d00e5d987904e2ce680cf263720b03a8bca9fe26498a9aa8ffbb8d8fa5fefc56699f666507228e6f6f78830",
+      "newSalt": "347f7a5b2ca2854c6dde822c6c71f6dd",
+      "createdAt": "2026-11-28T05:00:55.353Z",
       "adminNote": "Telah Disetujui",
-      "processedAt": "2026-11-29T14:44:57.659Z",
+      "processedAt": "2026-11-28T05:01:03.854Z",
       "processedBy": "Administrator Tamansiswa Batam"
     },
     {
@@ -611,20 +611,20 @@
       "processedBy": "Administrator Tamansiswa Batam"
     },
     {
-      "id": "pr_1795842055353",
-      "ticketNumber": "TKT-302331",
-      "userId": "stu_1795839550817_nsfxm",
-      "username": "kimel",
-      "name": "Alvaro Pratama Herlen",
+      "id": "pr_1795962986750",
+      "ticketNumber": "TKT-953183",
+      "userId": "stu_1795962096990_fow9t",
+      "username": "cipaistrigojo",
+      "name": "Nur Kamila Assyfa",
       "kelas": "Kelas 8",
       "role": "siswa",
       "reason": "Pengajuan ganti sandi berkala",
       "status": "approved",
-      "newPasswordHash": "pbkdf2v2$e7e613e2cec9fe62062f973c63b9efbfc38b05511d00e5d987904e2ce680cf263720b03a8bca9fe26498a9aa8ffbb8d8fa5fefc56699f666507228e6f6f78830",
-      "newSalt": "347f7a5b2ca2854c6dde822c6c71f6dd",
-      "createdAt": "2026-11-28T05:00:55.353Z",
+      "newPasswordHash": "pbkdf2v2$ea485226cde5538c21e7c1496c67e34b460c18c24d0da4d4b9c4db4a4770cc92ac87e273c756239c52ecec467d64d3efab2fa22027e0ae6424bc4c6cd7fa93bb",
+      "newSalt": "bc85f5e32d40595b507a831173f399e7",
+      "createdAt": "2026-11-29T14:36:26.750Z",
       "adminNote": "Telah Disetujui",
-      "processedAt": "2026-11-28T05:01:03.854Z",
+      "processedAt": "2026-11-29T14:44:57.659Z",
       "processedBy": "Administrator Tamansiswa Batam"
     },
     {
@@ -770,34 +770,18 @@
   "highlights": [],
   "musicLibraries": [
     {
-      "userId": "user_admin_tamansiswa",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-11-29T14:18:36.407Z"
-    },
-    {
-      "userId": "stu_1795962096990_fow9t",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-11-29T14:35:57.391Z"
-    },
-    {
       "userId": "stu_1795839550817_nsfxm",
       "favoriteIds": [],
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T15:00:41.988Z"
+      "updatedAt": "2026-11-29T15:00:57.884Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BDCMY_rt2z_zwWncMOdmyMk4nMZk7AMXUZaBMv5UZY-T_tKibTk4Mv5-lRIC4u26Ovh1Y5QTExg2Pvss_qa1Wp4",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgEMRIq0twORq8arBe\nYkfdk7hXYw5kk/y++J0F8SVTjIOhRANCAAQwjGP67ds/88Fp3DDnZsjJOJzGZOwD\nF1GWgTL+VGWPk/7Som05ODL+fpUSAuLtujr4dWOUExMYNj77LP6mtVqe\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BNXMxdVIbWa0xDllRLrKEAILxZ-WZ8l1191sWnB5DjoxdxbPqVdkZgCgsd01mndvMQu3SKoAvakfmbBZvDHPjeI",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgHFHV+Y0A104sKD8O\niVvVVf6p6LWamclhRTQ/Qqd6WUShRANCAATVzMXVSG1mtMQ5ZUS6yhACC8WflmfJ\nddfdbFpweQ46MXcWz6lXZGYAoLHdNZp3bzELt0iqAL2pH5mwWbwxz43i\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1761,5 +1745,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 2066
+  "syncVersion": 2068
 }
