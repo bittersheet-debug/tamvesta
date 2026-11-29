@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T14:18:24.606Z",
+      "createdAt": "2026-11-29T14:18:24.581Z",
       "updatedAt": "2026-11-29T14:21:22.862Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T14:18:24.679Z",
+      "createdAt": "2026-11-29T14:18:24.664Z",
       "updatedAt": "2026-11-29T14:21:22.934Z"
     },
     {
@@ -507,8 +507,6 @@
       "role": "siswa",
       "gender": "Laki-laki",
       "kelas": "Kelas 8",
-      "phone": "082392112016",
-      "email": "kiaratania122@gmail.com",
       "passwordHash": "pbkdf2v2$c2b591350d8d813d130b13b5e6c5b188d5a52507b62e798d22fa2ac1d86b2bb06fd5f94b04abf62250f705b4e9c634da50a9579e0133b9b49248b12c5ae59029",
       "salt": "5ec1507380947f76dbfebf2c9f986bc0",
       "tokenVersion": 0,
@@ -530,9 +528,8 @@
       "isDemo": false,
       "isVerified": true,
       "badgeType": "blue",
-      "following": [
-        "stu_1795839550817_nsfxm"
-      ]
+      "phone": "082392112016",
+      "email": "kiaratania122@gmail.com"
     },
     {
       "id": "stu_1795962096990_fow9t",
@@ -787,7 +784,7 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T14:18:28.945Z"
+      "updatedAt": "2026-11-29T14:18:45.379Z"
     },
     {
       "userId": "stu_1795961996155_xzv7x",
@@ -795,13 +792,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T14:22:06.173Z"
+      "updatedAt": "2026-11-29T14:22:01.596Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BMlRuhe4rMXKhoaSourFsyaIkq9PWkbrJY0MlIL_RjvE7uaqjaYL7fR7icYUx1a89s8zMBKzXa08HgZt8x3YNow",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgW0kRet3Mtw/lwY1J\nhiusTpkRgF5fXmjPpnQSzkkZi4uhRANCAATJUboXuKzFyoaGkqLqxbMmiJKvT1pG\n6yWNDJSC/0Y7xO7mqo2mC+30e4nGFMdWvPbPMzASs12tPB4GbfMd2DaM\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BPo39uAaWnX81OxmAVEXFUN0QyBjm3VGfHGAR05S1Vsa-0i7a7SsPopJJO313Ht_mjznE8Kdx5hJbs7DbDzpqmM",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgVdnXxF9abSi/lH5I\nHeLY3YoTc24kGeDYgRCWLEiD7cehRANCAAT6N/bgGlp1/NTsZgFRFxVDdEMgY5t1\nRnxxgEdOUtVbGvtIu2u0rD6KSSTt9dx7f5o85xPCnceYSW7Ow2w86apj\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1141,46 +1138,6 @@
   "gameRooms": [],
   "refreshSignals": [
     {
-      "id": "sig_1795962099748_are3",
-      "userId": "user_admin_tamansiswa",
-      "userName": "Administrator Tamansiswa Batam",
-      "userUsername": "TAMANSISWA",
-      "userKelas": "-",
-      "timestamp": "2026-11-29T14:21:39.748Z",
-      "formattedTime": "14.21.39 WIB",
-      "status": "received"
-    },
-    {
-      "id": "sig_1795962097077_j0my",
-      "userId": "stu_1795962096990_fow9t",
-      "userName": "Nur Kamila Assyfa",
-      "userUsername": "cipaistrigojo",
-      "userKelas": "Kelas 8",
-      "timestamp": "2026-11-29T14:21:37.076Z",
-      "formattedTime": "14.21.37 WIB",
-      "status": "received"
-    },
-    {
-      "id": "sig_1795962000747_90a8",
-      "userId": "user_admin_tamansiswa",
-      "userName": "Administrator Tamansiswa Batam",
-      "userUsername": "TAMANSISWA",
-      "userKelas": "-",
-      "timestamp": "2026-11-29T14:20:00.747Z",
-      "formattedTime": "14.20.00 WIB",
-      "status": "received"
-    },
-    {
-      "id": "sig_1795961996264_y9id",
-      "userId": "stu_1795961996155_xzv7x",
-      "userName": "Gresia Metta Bong Cioufung",
-      "userUsername": "netizenindo_pancasila",
-      "userKelas": "Kelas 8",
-      "timestamp": "2026-11-29T14:19:56.240Z",
-      "formattedTime": "14.19.56 WIB",
-      "status": "received"
-    },
-    {
       "id": "sig_1794044519462_c63l",
       "userKelas": "-",
       "timestamp": "2026-11-07T09:41:59.462Z",
@@ -1286,6 +1243,19 @@
   ],
   "schedules": [],
   "deviceSessions": [
+    {
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceName": "Android (Chrome)",
+      "userId": "stu_1795962096990_fow9t",
+      "username": "cipaistrigojo",
+      "userName": "Nur Kamila Assyfa",
+      "userRole": "siswa",
+      "id": "sess_1795962205086_5e7x",
+      "lastActive": "2026-11-29T14:23:25.086Z",
+      "createdAt": "2026-11-29T14:23:25.086Z"
+    },
     {
       "deviceType": "desktop",
       "os": "Windows",
@@ -1689,5 +1659,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1710
+  "syncVersion": 1718
 }
