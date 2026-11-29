@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T14:06:17.136Z",
+      "createdAt": "2026-11-29T14:06:14.364Z",
       "updatedAt": "2026-11-29T14:06:17.383Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T14:06:17.210Z",
+      "createdAt": "2026-11-29T14:06:14.438Z",
       "updatedAt": "2026-11-29T14:06:17.454Z"
     },
     {
@@ -724,16 +724,30 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T14:06:44.365Z"
+      "updatedAt": "2026-11-29T14:06:23.841Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BM_cS5p9Q3Z4Bwu5s1jWCKdzutmAlww8K9WyXM_QNPfdVpUcPFWUWOHwGwYJNwUoALeU178kJLB-5MGw5S80vAQ",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgBVLlbbrewGsKWW/b\nEhAGvq5h8yfD8JVaKftCMFbV0NahRANCAATP3EuafUN2eAcLubNY1ginc7rZgJcM\nPCvVslzP0DT33VaVHDxVlFjh8BsGCTcFKAC3lNe/JCSwfuTBsOUvNLwE\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BCECdP56zBNlkclvhnCnH-OvVIOVAvT-z6gsl_JqFl-o5ZQ1hPzSAITRHsY8kJYqX-WUaAblLzuB7yUrhDAvfyo",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgUBDrVrgYgyndu6ZB\nRBHoV1EAVd86W0nfZ2jZ4Bjhg4uhRANCAAQhAnT+eswTZZHJb4Zwpx/jr1SDlQL0\n/s+oLJfyahZfqOWUNYT80gCE0R7GPJCWKl/llGgG5S87ge8lK4QwL38q\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
+    {
+      "id": "notif_1795961227925_gmzq4",
+      "title": "Hallo",
+      "message": "Test",
+      "type": "announcement",
+      "isImportant": false,
+      "linkType": "announcement",
+      "targetRole": "siswa",
+      "actorId": "user_admin_tamansiswa",
+      "actorName": "Administrator Tamansiswa Batam",
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-11-29T14:07:07.925Z"
+    },
     {
       "id": "notif_1795940361831_pte5f",
       "title": "Pesan dari Alvaro Pratama Herlen",
@@ -984,6 +998,16 @@
   "tuMonthlyReports": [],
   "gameRooms": [],
   "refreshSignals": [
+    {
+      "id": "sig_1795961227956_545y",
+      "userId": "user_admin_tamansiswa",
+      "userName": "Administrator Tamansiswa Batam",
+      "userUsername": "TAMANSISWA",
+      "userKelas": "Notif ke siswa",
+      "timestamp": "2026-11-29T14:07:07.930Z",
+      "formattedTime": "14.07.07 WIB",
+      "status": "received"
+    },
     {
       "id": "sig_1794044519462_c63l",
       "userKelas": "-",
@@ -1449,5 +1473,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1612
+  "syncVersion": 1618
 }
