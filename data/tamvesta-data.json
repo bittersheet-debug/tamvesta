@@ -873,6 +873,19 @@
   "schedules": [],
   "deviceSessions": [
     {
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "deviceName": "Windows (Chrome)",
+      "userId": "stu_1795839550817_nsfxm",
+      "username": "kimel",
+      "userName": "Alvaro Pratama Herlen",
+      "userRole": "siswa",
+      "id": "sess_1795940434110_maez",
+      "lastActive": "2026-11-29T08:20:34.110Z",
+      "createdAt": "2026-11-29T08:20:34.110Z"
+    },
+    {
       "deviceType": "mobile",
       "os": "Android",
       "browser": "Chrome",
@@ -972,8 +985,8 @@
       "username": "TAMANSISWA",
       "userName": "Administrator Tamansiswa Batam",
       "userRole": "admin",
-      "id": "sess_1795940062440_mvky",
-      "lastActive": "2026-11-29T08:14:22.440Z",
+      "id": "sess_1795940121378_x29s",
+      "lastActive": "2026-11-29T08:15:21.378Z",
       "createdAt": "2026-11-29T08:14:22.440Z"
     },
     {
@@ -985,8 +998,8 @@
       "username": "TAMANSISWA",
       "userName": "Administrator Tamansiswa Batam",
       "userRole": "admin",
-      "id": "sess_1795940121378_x29s",
-      "lastActive": "2026-11-29T08:15:21.378Z",
+      "id": "sess_1795940062440_mvky",
+      "lastActive": "2026-11-29T08:14:22.440Z",
       "createdAt": "2026-11-29T08:14:22.440Z"
     }
   ],
@@ -1141,5 +1154,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 766
+  "syncVersion": 771
 }
