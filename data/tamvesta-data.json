@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T14:18:24.581Z",
+      "createdAt": "2026-11-29T14:18:24.606Z",
       "updatedAt": "2026-11-29T14:18:24.712Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T14:18:24.664Z",
+      "createdAt": "2026-11-29T14:18:24.679Z",
       "updatedAt": "2026-11-29T14:18:24.783Z"
     },
     {
@@ -499,6 +499,33 @@
       "tsidIssuedBy": "Administrasi TAMVESTA",
       "tsidVersion": 1,
       "tsidStatus": "active"
+    },
+    {
+      "id": "stu_1795961996155_xzv7x",
+      "username": "netizenindo_pancasila",
+      "name": "Gresia Metta Bong Cioufung",
+      "role": "siswa",
+      "gender": "Laki-laki",
+      "kelas": "Kelas 8",
+      "passwordHash": "pbkdf2v2$c2b591350d8d813d130b13b5e6c5b188d5a52507b62e798d22fa2ac1d86b2bb06fd5f94b04abf62250f705b4e9c634da50a9579e0133b9b49248b12c5ae59029",
+      "salt": "5ec1507380947f76dbfebf2c9f986bc0",
+      "tokenVersion": 0,
+      "mustChangePassword": false,
+      "isActive": true,
+      "registrationStatus": "approved",
+      "tsidNumber": "TSID-2026-921566",
+      "tsidIssuedAt": "2026-11-29T14:19:56.155Z",
+      "tsidIssuedBy": "Administrator Tamansiswa Batam",
+      "tsidStatus": "active",
+      "tsidVersion": 1,
+      "qrToken": "TAMVESTA:TSID:stu_1795961996155_xzv7x:TSID-2026-921566:v1:0b3e9a1e19efb2a0",
+      "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Gresia%20Metta%20Bong%20Cioufung&backgroundColor=0284c7",
+      "createdAt": "2026-11-29T14:19:56.155Z",
+      "updatedAt": "2026-11-29T14:19:56.155Z",
+      "isOfficial": true,
+      "isCustom": true,
+      "source": "admin",
+      "isDemo": false
     }
   ],
   "subjects": [],
@@ -724,16 +751,58 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T14:18:45.379Z"
+      "updatedAt": "2026-11-29T14:18:28.945Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BPo39uAaWnX81OxmAVEXFUN0QyBjm3VGfHGAR05S1Vsa-0i7a7SsPopJJO313Ht_mjznE8Kdx5hJbs7DbDzpqmM",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgVdnXxF9abSi/lH5I\nHeLY3YoTc24kGeDYgRCWLEiD7cehRANCAAT6N/bgGlp1/NTsZgFRFxVDdEMgY5t1\nRnxxgEdOUtVbGvtIu2u0rD6KSSTt9dx7f5o85xPCnceYSW7Ow2w86apj\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BMlRuhe4rMXKhoaSourFsyaIkq9PWkbrJY0MlIL_RjvE7uaqjaYL7fR7icYUx1a89s8zMBKzXa08HgZt8x3YNow",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgW0kRet3Mtw/lwY1J\nhiusTpkRgF5fXmjPpnQSzkkZi4uhRANCAATJUboXuKzFyoaGkqLqxbMmiJKvT1pG\n6yWNDJSC/0Y7xO7mqo2mC+30e4nGFMdWvPbPMzASs12tPB4GbfMd2DaM\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
+    {
+      "id": "notif_1795961996270_bas2g",
+      "title": "AKUN BARU DITAMBAHKAN",
+      "message": "Admin lain (Administrator Tamansiswa Batam) telah menambahkan akun baru ke sistem TAMVESTA: Gresia Metta Bong Cioufung (@netizenindo_pancasila • Role: Siswa).",
+      "type": "admin_account_event",
+      "isImportant": true,
+      "linkType": "students",
+      "linkId": "stu_1795961996155_xzv7x",
+      "targetRole": "admin",
+      "targetRoles": [
+        "admin"
+      ],
+      "excludeUserId": "user_admin_tamansiswa",
+      "excludeDeviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "dedupeKey": "admin_acct:created:stu_1795961996155_xzv7x:created_once",
+      "actorId": "user_admin_tamansiswa",
+      "actorName": "Administrator Tamansiswa Batam",
+      "statusLabel": "Status: Berhasil ditambahkan.",
+      "metadata": {
+        "action": "created",
+        "targetUserId": "stu_1795961996155_xzv7x",
+        "targetUsername": "netizenindo_pancasila",
+        "targetName": "Gresia Metta Bong Cioufung",
+        "targetRole": "siswa"
+      },
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-11-29T14:19:56.270Z"
+    },
+    {
+      "id": "notif_1795961996236_6z9w0",
+      "title": "🎓 Akun & TSID Digital Aktif",
+      "message": "Selamat datang Gresia Metta Bong Cioufung! Kartu Tanda Siswa Digital (TSID: TSID-2026-921566) Anda telah resmi diterbitkan.",
+      "type": "system",
+      "isImportant": false,
+      "linkType": "tsid",
+      "linkId": "stu_1795961996155_xzv7x",
+      "targetUserId": "stu_1795961996155_xzv7x",
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-11-29T14:19:56.236Z"
+    },
     {
       "id": "notif_1795961227925_gmzq4",
       "title": "Hallo",
@@ -985,6 +1054,16 @@
   "tuMonthlyReports": [],
   "gameRooms": [],
   "refreshSignals": [
+    {
+      "id": "sig_1795961996264_y9id",
+      "userId": "stu_1795961996155_xzv7x",
+      "userName": "Gresia Metta Bong Cioufung",
+      "userUsername": "netizenindo_pancasila",
+      "userKelas": "Kelas 8",
+      "timestamp": "2026-11-29T14:19:56.240Z",
+      "formattedTime": "14.19.56 WIB",
+      "status": "received"
+    },
     {
       "id": "sig_1794044519462_c63l",
       "userKelas": "-",
@@ -1284,6 +1363,16 @@
   ],
   "activityLogs": [
     {
+      "type": "account_created",
+      "title": "Pembuatan Akun Siswa & Penerbitan TSID",
+      "description": "Akun Siswa @netizenindo_pancasila (Gresia Metta Bong Cioufung - Kelas 8) & TSID TSID-2026-921566 berhasil diterbitkan oleh Administrator Tamansiswa Batam.",
+      "userId": "stu_1795961996155_xzv7x",
+      "userName": "Gresia Metta Bong Cioufung",
+      "userRole": "siswa",
+      "id": "log_1795961996232_27qu",
+      "timestamp": "2026-11-29T14:19:56.232Z"
+    },
+    {
       "type": "admin_action",
       "title": "Pembaruan / Penerbitan Ulang TSID",
       "description": "TSID TSID-2026-171324 (v4) untuk Alvaro Pratama Herlen (@kimel) diterbitkan ulang oleh Administrator Tamansiswa Batam. QR lama otomatis dicabut.",
@@ -1461,5 +1550,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1638
+  "syncVersion": 1654
 }
