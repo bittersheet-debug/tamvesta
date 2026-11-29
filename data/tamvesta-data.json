@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T10:10:38.737Z",
+      "createdAt": "2026-11-29T10:11:30.460Z",
       "updatedAt": "2026-11-29T10:23:30.572Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T10:10:38.810Z",
+      "createdAt": "2026-11-29T10:11:30.534Z",
       "updatedAt": "2026-11-29T10:23:30.644Z"
     },
     {
@@ -638,77 +638,113 @@
       "recentlyPlayed": [
         {
           "track": {
-            "id": "tamvesta_lofi_1",
-            "title": "Batam Morning Study",
-            "artist": "Nusa Lo-Fi Collective",
-            "album": "Fokus Belajar 2026",
-            "genre": "Lo-Fi",
-            "durationSec": 40,
-            "coverUrl": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&q=80",
-            "audioUrl": "/api/music/audio/tamvesta_lofi_1",
+            "id": "tamvesta_mars_1",
+            "title": "Harmoni Ki Hadjar (Acoustic Study)",
+            "artist": "Tamansiswa Ensemble",
+            "album": "Gema Tamansiswa Batam",
+            "genre": "Acoustic",
+            "durationSec": 36,
+            "coverUrl": "/assets/tamvesta_mascot.jpg",
+            "audioUrl": "/api/music/audio/tamvesta_mars_1",
             "sourceProvider": "tamvesta_licensed",
-            "licenseLabel": "Royalty-Free Academic License",
+            "licenseLabel": "Lisensi Edukasi Resmi TAMVESTA (CC0)",
             "downloadAllowed": true,
+            "isPopular": true,
+            "isRecommended": true,
+            "isNewRelease": false,
+            "releaseYear": "2026"
+          },
+          "playedAt": "2026-11-29T10:49:46.589Z"
+        },
+        {
+          "track": {
+            "id": "itunes_1846949429",
+            "title": "bittersweet",
+            "artist": "Madison Beer",
+            "album": "locket",
+            "genre": "Pop",
+            "durationSec": 30,
+            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/40/7f/ea/407feabc-a261-4dc3-dc57-50c7a0e72c0d/196873675152.jpg/400x400bb.jpg",
+            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6d/72/8d/6d728d0d-d210-642e-4b41-fa3d8df90826/mzaf_4379747510364543087.plus.aac.p.m4a",
+            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6d/72/8d/6d728d0d-d210-642e-4b41-fa3d8df90826/mzaf_4379747510364543087.plus.aac.p.m4a",
+            "sourceProvider": "itunes_preview",
+            "externalUrl": "https://music.apple.com/id/album/bittersweet/1846949115?i=1846949429&uo=4",
+            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
+            "downloadAllowed": false,
+            "isPopular": true,
+            "isRecommended": true,
+            "isNewRelease": true,
+            "releaseYear": "2025"
+          },
+          "playedAt": "2026-11-29T10:45:58.618Z"
+        },
+        {
+          "track": {
+            "id": "itunes_6797531438",
+            "title": "MMG  ( My Mine Gueh ) Remix",
+            "artist": "Pamong Fvnky",
+            "album": "MMG  ( My Mine Gueh ) Remix - Single",
+            "genre": "Pop",
+            "durationSec": 30,
+            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9e/83/2f/9e832f11-4874-ada5-7e93-38c0eb64f077/5064011118906_cover.jpg/400x400bb.jpg",
+            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ca/36/1a/ca361a08-e8ed-a116-a49a-9e37ee4e90b2/mzaf_3986631689322930102.plus.aac.p.m4a",
+            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ca/36/1a/ca361a08-e8ed-a116-a49a-9e37ee4e90b2/mzaf_3986631689322930102.plus.aac.p.m4a",
+            "sourceProvider": "itunes_preview",
+            "externalUrl": "https://music.apple.com/id/album/mmg-my-mine-gueh-remix/6797531435?i=6797531438&uo=4",
+            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
+            "downloadAllowed": false,
             "isPopular": true,
             "isRecommended": true,
             "isNewRelease": true,
             "releaseYear": "2026"
           },
-          "playedAt": "2026-11-29T10:49:40.152Z"
+          "playedAt": "2026-11-29T10:45:34.745Z"
         },
         {
           "track": {
-            "id": "itunes_1458318149",
-            "title": "Kill This Love",
-            "artist": "BLACKPINK",
-            "album": "KILL THIS LOVE - EP",
-            "genre": "K-Pop",
+            "id": "itunes_6781391180",
+            "title": "MMG (My Mine Gueh)",
+            "artist": "Naykilla",
+            "album": "MMG (My Mine Gueh) - Single",
+            "genre": "Pop",
             "durationSec": 30,
-            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/01/81/c0/0181c0eb-ae18-a303-a4d0-15ddcc3e92e4/eCover.jpg/400x400bb.jpg",
-            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2d/d3/09/2dd30920-9a52-f451-55cf-a1afb93bce56/mzaf_1716061757220142621.plus.aac.p.m4a",
-            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2d/d3/09/2dd30920-9a52-f451-55cf-a1afb93bce56/mzaf_1716061757220142621.plus.aac.p.m4a",
+            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f5/fb/b2/f5fbb244-5aae-f06b-39e1-ca0ff7422560/820233746380.jpg/400x400bb.jpg",
+            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c4/de/38/c4de3885-2634-ed06-3d2d-09cee66e3bc7/mzaf_798183689012272931.plus.aac.p.m4a",
+            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c4/de/38/c4de3885-2634-ed06-3d2d-09cee66e3bc7/mzaf_798183689012272931.plus.aac.p.m4a",
             "sourceProvider": "itunes_preview",
-            "externalUrl": "https://music.apple.com/id/album/kill-this-love/1458318020?i=1458318149&uo=4",
+            "externalUrl": "https://music.apple.com/id/album/mmg-my-mine-gueh/6781390906?i=6781391180&uo=4",
             "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
             "downloadAllowed": false,
             "isPopular": true,
             "isRecommended": true,
-            "isNewRelease": false,
-            "releaseYear": "2019"
+            "isNewRelease": true,
+            "releaseYear": "2026"
           },
-          "playedAt": "2026-11-29T10:49:26.187Z"
-        },
-        {
-          "track": {
-            "id": "itunes_1458318150",
-            "title": "Don't Know What To Do",
-            "artist": "BLACKPINK",
-            "album": "KILL THIS LOVE - EP",
-            "genre": "K-Pop",
-            "durationSec": 30,
-            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/01/81/c0/0181c0eb-ae18-a303-a4d0-15ddcc3e92e4/eCover.jpg/400x400bb.jpg",
-            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/31/1c/f3/311cf3bf-486c-3261-1b0d-be31179664b7/mzaf_17157469197238890366.plus.aac.p.m4a",
-            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/31/1c/f3/311cf3bf-486c-3261-1b0d-be31179664b7/mzaf_17157469197238890366.plus.aac.p.m4a",
-            "sourceProvider": "itunes_preview",
-            "externalUrl": "https://music.apple.com/id/album/dont-know-what-to-do/1458318020?i=1458318150&uo=4",
-            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
-            "downloadAllowed": false,
-            "isPopular": true,
-            "isRecommended": true,
-            "isNewRelease": false,
-            "releaseYear": "2019"
-          },
-          "playedAt": "2026-11-29T10:48:55.175Z"
+          "playedAt": "2026-11-29T10:45:13.149Z"
         }
       ],
       "playlists": [],
-      "updatedAt": "2026-11-29T10:49:40.152Z"
+      "updatedAt": "2026-11-29T10:49:46.589Z"
     }
   ],
-  "pushSubscriptions": [],
+  "pushSubscriptions": [
+    {
+      "id": "push_1795949083555_5d3s",
+      "userId": "stu_1795839550817_nsfxm",
+      "role": "siswa",
+      "endpoint": "https://wns2-pn1p.notify.windows.com/w/?token=BQYAAACra%2bgVHr6dqgVFflcwaWTrNRCVicEcDzMM2qXqU%2b3fZj7RMMo40W3J16HOK1eVezixjnDvthWhE1tAGitj8drP3Te1m%2fMFHELaMZciHOCYKf%2bbxo1oZ%2bajZE2m8dSMvtxH9eBcy1R1pSqVK51IANbQE0eaoQ%2fynbvLxuJTRD4v3HPeqP3o1wO1cBNSJEQVOcp%2b5UbQjaGFr2zV%2bw%2fdO1%2bgbDW6mayQ3JmYpkN02krFMfWtMLAcBO5spiLN58IvhcX1Dxu0X2cAatRIcRs2W%2bnR6NrBQfkcLYZ%2bd1pretNAZm5mI6SoiYR9wf3MslK8%2bXMgLPWSd%2b0UNpJpHC5AEpg4",
+      "keys": {
+        "p256dh": "BJVzTtnD1y0MDTZTglBgRJUm4i0p0J93_Mt_NnsoVaWYLdCqhN82iCbFEjI7Vkyp7bg-FA41ZNutRlts7uPZ1Ns",
+        "auth": "0ibbjlSY_I55wOq7EItHdg"
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+      "createdAt": "2026-11-29T10:44:43.555Z",
+      "updatedAt": "2026-11-29T10:44:43.555Z"
+    }
+  ],
   "vapidKeys": {
-    "publicKey": "BF_s0KFGcCzsrUVnWv6Wp2A0-_FaHZeUgxP3iJ1et61O3jHyS39Yp7i7FDikDDil8DnQNmBKMFv7hojo62SXvKI",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgLLOJCN8rFEMcwZNT\n9tbfat6X6ix+hd2g1gRSkEoiyKyhRANCAARf7NChRnAs7K1FZ1r+lqdgNPvxWh2X\nlIMT94idXretTt4x8kt/WKe4uxQ4pAw4pfA50DZgSjBb+4aI6Otkl7yi\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BKYqC5eDANRVk2K7AthWXHjoXid6oLKeaZyCUVyc1EXA3UI4YG21dFUz2rHSoOIJomRxZD_DH-_bvZJFaJFyoD8",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgDQ3IviZqAyGR0Jw0\n1d4Dr1Bs9ZkDWe+zkLUeJ1flctChRANCAASmKguXgwDUVZNiuwLYVlx46F4neqCy\nnmmcglFcnNRFwN1COGBttXRVM9qx0qDiCaJkcWQ/wx/v272SRWiRcqA/\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1363,5 +1399,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 940
+  "syncVersion": 944
 }
