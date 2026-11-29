@@ -392,21 +392,21 @@
       "role": "support",
       "jabatan": "Layanan Bantuan Akun & Keamanan Password",
       "isSupportHelpdesk": true,
-      "passwordHash": "pbkdf2v2$456fc656f52ff8340d31f27aaff994b79e94fda009f5de7828562b1cf176b8c04ae5d841d856fb393da831a312a3df222cbf460430d9aea2bc1f29f550568406",
-      "salt": "25c5eb732b63ce4eca96f0cd17a131e2",
+      "passwordHash": "pbkdf2v2$2a217bfe3d9923aa2d71863685ed4514681cc884c16543f8cdb3fb2677bff46daebf3f745fc79c5bf4539483c6b3aee7af9141583c0a84f63af9f555acd96577",
+      "salt": "e3a7b2ee27b65f1de544dca6ace3585d",
       "tokenVersion": 0,
       "mustChangePassword": true,
       "isActive": true,
       "isVerified": true,
-      "badgeType": "dt",
+      "badgeType": "developer",
       "badges": [
         "dt"
       ],
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T14:50:48.309Z",
-      "updatedAt": "2026-11-29T14:50:48.311Z"
+      "createdAt": "2026-11-29T14:50:48.319Z",
+      "updatedAt": "2026-11-29T14:50:48.322Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -414,8 +414,8 @@
       "name": "OSIS Perguruan Tamansiswa Batam",
       "role": "osis",
       "jabatan": "Pengurus OSIS Terverifikasi",
-      "passwordHash": "pbkdf2v2$caf19e57beccd5ab7fa9811a10542ad87be912c279aa35e29872e671a8862426decc9aa520c02b5a16303671e9cfa02ea8e229709c13da50606b8a559d02b1fc",
-      "salt": "d342404ce59bae0703d7efcffc1889b1",
+      "passwordHash": "pbkdf2v2$d34533cf7996fc463873d4d31df5c6b331e8f3316dd0b95399e4330eaf08bcb9f30cd584a277cfec5879e1e4c5f21684e67083056b841c12fdc7747d4c6bda6e",
+      "salt": "b1801c8a3952e4f13f49719c7253f95d",
       "tokenVersion": 0,
       "mustChangePassword": false,
       "isActive": true,
@@ -427,8 +427,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T14:50:48.383Z",
-      "updatedAt": "2026-11-29T14:50:48.383Z"
+      "createdAt": "2026-11-29T14:50:48.393Z",
+      "updatedAt": "2026-11-29T14:50:48.393Z"
     },
     {
       "id": "stu_1795839550817_nsfxm",
@@ -782,18 +782,26 @@
   "highlights": [],
   "musicLibraries": [
     {
+      "userId": "stu_1795839550817_nsfxm",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-11-29T14:51:07.875Z"
+    },
+    {
       "userId": "user_admin_tamansiswa",
       "favoriteIds": [],
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T14:51:27.455Z"
+      "updatedAt": "2026-11-29T14:51:32.433Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BL2aIuW__puIMa9tDCTP8TCjK7TnqB3jIZUG8l-pelGBJvSXUkiv6HfTxo8tiFZQmC5gr5SFlhxUjTxs1N1OBeU",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgZE+OGvqB3NGGp2A1\n0lWmOCITIxF/8lzwClVPDkMm6TWhRANCAAS9miLlv/6biDGvbQwkz/Ewoyu056gd\n4yGVBvJfqXpRgSb0l1JIr+h308aPLYhWUJguYK+UhZYcVI08bNTdTgXl\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BEt-njoIHIsUVvDAR04EyEddV4f81cdV7vF1P4I19UygKz6pvQJ0hVGqYmz9lC1rt9jPr-f3-OnH2eaXyopxNqE",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgvgm4k68xQpvnREwu\nVIf1Gil/qxRn+gIXLCavBQx72jShRANCAARLfp46CByLFFbwwEdOBMhHXVeH/NXH\nVe7xdT+CNfVMoCs+qb0CdIVRqmJs/ZQta7fYz6/n9/jpx9nml8qKcTah\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1334,8 +1342,8 @@
       "username": "TAMANSISWA",
       "userName": "Administrator Tamansiswa Batam",
       "userRole": "admin",
-      "id": "sess_1795963887278_uf59",
-      "lastActive": "2026-11-29T14:51:27.278Z",
+      "id": "sess_1795866901169_lq68",
+      "lastActive": "2026-11-28T11:55:01.168Z",
       "createdAt": "2026-11-28T11:55:01.168Z"
     },
     {
@@ -1493,6 +1501,19 @@
       "id": "sess_1795963565887_yxdq",
       "lastActive": "2026-11-29T14:46:05.887Z",
       "createdAt": "2026-11-28T04:55:58.416Z"
+    },
+    {
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceName": "Android (Chrome)",
+      "userId": "user_admin_tamansiswa",
+      "username": "TAMANSISWA",
+      "userName": "Administrator Tamansiswa Batam",
+      "userRole": "admin",
+      "id": "sess_1795963887278_uf59",
+      "lastActive": "2026-11-29T14:51:27.278Z",
+      "createdAt": "2026-11-28T11:55:01.168Z"
     }
   ],
   "schoolClasses": [
@@ -1729,5 +1750,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1997
+  "syncVersion": 2000
 }
