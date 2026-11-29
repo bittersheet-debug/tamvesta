@@ -638,6 +638,28 @@
       "recentlyPlayed": [
         {
           "track": {
+            "id": "itunes_1844464069",
+            "title": "bittersweet",
+            "artist": "Madison Beer",
+            "album": "bittersweet - Single",
+            "genre": "Pop",
+            "durationSec": 30,
+            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f2/66/29/f266291b-75c0-2521-c8f1-c81a97d4cdc7/196873663302.jpg/400x400bb.jpg",
+            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/91/23/be/9123be2a-506d-0470-97c9-b7e7524ad87c/mzaf_11621720843486479319.plus.aac.p.m4a",
+            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/91/23/be/9123be2a-506d-0470-97c9-b7e7524ad87c/mzaf_11621720843486479319.plus.aac.p.m4a",
+            "sourceProvider": "itunes_preview",
+            "externalUrl": "https://music.apple.com/id/album/bittersweet/1844464061?i=1844464069&uo=4",
+            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
+            "downloadAllowed": false,
+            "isPopular": true,
+            "isRecommended": true,
+            "isNewRelease": true,
+            "releaseYear": "2025"
+          },
+          "playedAt": "2026-11-29T10:47:59.877Z"
+        },
+        {
+          "track": {
             "id": "itunes_1629599007",
             "title": "Bittersweet",
             "artist": "Crush",
@@ -682,7 +704,7 @@
         }
       ],
       "playlists": [],
-      "updatedAt": "2026-11-29T10:47:29.467Z"
+      "updatedAt": "2026-11-29T10:47:59.877Z"
     }
   ],
   "pushSubscriptions": [],
@@ -1343,5 +1365,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 894
+  "syncVersion": 904
 }
