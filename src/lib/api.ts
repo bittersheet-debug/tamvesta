@@ -3189,8 +3189,11 @@ export const api = {
   // -------------------------------------------------------------
   // TAMVESTA MUSIC & PUSH NOTIFICATIONS
   // -------------------------------------------------------------
-  searchMusicCatalog: async (q = '', genre = ''): Promise<{ tracks: MusicTrack[]; spotifyConfigured: boolean }> => {
-    return await tryServerRequest<{ tracks: MusicTrack[]; spotifyConfigured: boolean }>(
+  searchMusicCatalog: async (
+    q = '',
+    genre = ''
+  ): Promise<{ tracks: MusicTrack[]; spotifyConfigured: boolean; youtubeConfigured?: boolean }> => {
+    return await tryServerRequest<{ tracks: MusicTrack[]; spotifyConfigured: boolean; youtubeConfigured?: boolean }>(
       `/api/music/catalog?q=${encodeURIComponent(q)}&genre=${encodeURIComponent(genre)}`
     );
   },

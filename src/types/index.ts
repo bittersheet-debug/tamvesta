@@ -400,7 +400,8 @@ export interface MusicTrack {
   coverUrl?: string;
   audioUrl: string;
   previewUrl?: string;
-  sourceProvider: 'audius_full' | 'deezer_preview' | 'itunes_preview' | 'spotify_preview' | 'custom_full' | 'tamvesta_licensed';
+  sourceProvider: 'youtube_music' | 'audius_full' | 'deezer_preview' | 'itunes_preview' | 'spotify_preview' | 'custom_full' | 'tamvesta_licensed';
+  youtubeVideoId?: string;
   spotifyTrackId?: string;
   externalUrl?: string;
   licenseLabel: string;
@@ -442,6 +443,7 @@ export interface PostMusicAttachment {
   endSec?: number;
   clipDurationSec?: number;
   trackDurationSec?: number;
+  youtubeVideoId?: string;
   sourceProvider?: string;
   licenseLabel?: string;
 }

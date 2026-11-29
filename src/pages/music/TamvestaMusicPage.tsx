@@ -81,6 +81,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
   const [selectedGenre, setSelectedGenre] = useState('Semua');
   const [catalog, setCatalog] = useState<MusicTrack[]>([]);
   const [spotifyConfigured, setSpotifyConfigured] = useState(false);
+  const [youtubeConfigured, setYoutubeConfigured] = useState(false);
   const [loadingCatalog, setLoadingCatalog] = useState(true);
 
   // Playlist UI State
@@ -101,6 +102,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
           if (!cancelled) {
             setCatalog(res.tracks || []);
             setSpotifyConfigured(Boolean(res.spotifyConfigured));
+            setYoutubeConfigured(Boolean(res.youtubeConfigured));
           }
         })
         .catch(() => {})
@@ -115,7 +117,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
   }, [searchQuery, selectedGenre]);
 
   const recommendedTracks = useMemo(
-    () => catalog.filter((t) => t.isRecommended || t.sourceProvider === 'audius_full' || t.sourceProvider === 'deezer_preview').slice(0, 16),
+    () => catalog.filter((t) => t.isRecommended || t.sourceProvider === 'youtube_music' || t.sourceProvider === 'audius_full').slice(0, 16),
     [catalog]
   );
   const popularTracks = useMemo(
@@ -297,7 +299,11 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
               <div className="flex items-center gap-2">
                 <h1 className="text-lg sm:text-xl font-black tracking-tight">TAMVESTA MUSIC</h1>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
-                  {spotifyConfigured ? 'Spotify + Full Song Resmi' : 'Full Song Streaming Resmi'}
+                  {youtubeConfigured
+                    ? 'YouTube Music Resmi (Full Song)'
+                    : spotifyConfigured
+                      ? 'Spotify + Full Song Resmi'
+                      : 'Full Song Streaming Resmi'}
                 </span>
               </div>
               <p className="text-xs text-slate-300">

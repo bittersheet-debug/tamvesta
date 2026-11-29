@@ -145,13 +145,17 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
   }, []);
 
   const togglePostMusic = (post: StudentPost) => {
-    if (!post.music?.audioUrl) return;
+    if (!post.music?.audioUrl && !post.music?.youtubeVideoId) return;
     if (playingPostMusicId === post.id) {
       postAudioRef.current?.pause();
       setPlayingPostMusicId(null);
       return;
     }
     postAudioRef.current?.pause();
+    if (post.music.youtubeVideoId) {
+      setPlayingPostMusicId(post.id);
+      return;
+    }
     const audio = new Audio(post.music.audioUrl);
     const startSec = Math.max(0, Number(post.music.startSec || 0));
     const clipDur = Number(post.music.clipDurationSec || 0);
@@ -1475,42 +1479,55 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
 
                 {/* Embedded Music Clip Banner */}
                 {post.music && (
-                  <div className="mx-4 mb-3 p-2.5 rounded-2xl bg-gradient-to-r from-violet-50 to-indigo-50 border border-violet-200/80 flex items-center justify-between gap-2.5">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <img
-                        src={post.music.coverUrl || '/assets/tamvesta_mascot.jpg'}
-                        alt={post.music.title}
-                        className="w-9 h-9 rounded-xl object-cover shrink-0 border border-violet-200"
-                      />
-                      <div className="min-w-0">
-                        <p className="text-xs font-black text-violet-950 truncate flex items-center gap-1">
-                          <Music className="w-3 h-3 text-violet-600 shrink-0" />
-                          <span className="truncate">{post.music.title}</span>
-                        </p>
-                        <p className="text-[10px] text-violet-700 truncate">
-                          {post.music.artist}
-                          {(() => {
-                            const start = Math.max(0, Math.floor(post.music.startSec || 0));
-                            const clip = Math.floor(post.music.clipDurationSec || 0);
-                            const end = post.music.endSec ? Math.floor(post.music.endSec) : (clip > 0 ? start + clip : 0);
-                            const fmt = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
-                            if (clip > 0 && end > start) {
-                              return ` • Potongan ${fmt(start)}–${fmt(end)} (${fmt(end - start)})`;
-                            }
-                            return '';
-                          })()}
-                          {post.music.licenseLabel ? ` • ${post.music.licenseLabel}` : ''}
-                        </p>
+                  <div className="mx-4 mb-3 rounded-2xl bg-gradient-to-r from-violet-50 to-indigo-50 border border-violet-200/80 overflow-hidden">
+                    <div className="p-2.5 flex items-center justify-between gap-2.5">
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <img
+                          src={post.music.coverUrl || '/assets/tamvesta_mascot.jpg'}
+                          alt={post.music.title}
+                          className="w-9 h-9 rounded-xl object-cover shrink-0 border border-violet-200"
+                        />
+                        <div className="min-w-0">
+                          <p className="text-xs font-black text-violet-950 truncate flex items-center gap-1">
+                            <Music className="w-3 h-3 text-violet-600 shrink-0" />
+                            <span className="truncate">{post.music.title}</span>
+                          </p>
+                          <p className="text-[10px] text-violet-700 truncate">
+                            {post.music.artist}
+                            {(() => {
+                              const start = Math.max(0, Math.floor(post.music.startSec || 0));
+                              const clip = Math.floor(post.music.clipDurationSec || 0);
+                              const end = post.music.endSec ? Math.floor(post.music.endSec) : (clip > 0 ? start + clip : 0);
+                              const fmt = (sec: number) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`;
+                              if (clip > 0 && end > start) {
+                                return ` • Potongan ${fmt(start)}–${fmt(end)} (${fmt(end - start)})`;
+                              }
+                              return '';
+                            })()}
+                            {post.music.licenseLabel ? ` • ${post.music.licenseLabel}` : ''}
+                          </p>
+                        </div>
                       </div>
+                      <button
+                        type="button"
+                        onClick={() => togglePostMusic(post)}
+                        className="px-3 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-[11px] font-black flex items-center gap-1 shrink-0 transition"
+                      >
+                        {playingPostMusicId === post.id ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                        <span>{playingPostMusicId === post.id ? 'Pause' : 'Putar'}</span>
+                      </button>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => togglePostMusic(post)}
-                      className="px-3 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-[11px] font-black flex items-center gap-1 shrink-0 transition"
-                    >
-                      {playingPostMusicId === post.id ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-                      <span>{playingPostMusicId === post.id ? 'Pause' : 'Putar'}</span>
-                    </button>
+                    {playingPostMusicId === post.id && post.music.youtubeVideoId && (
+                      <div className="bg-black border-t border-violet-200/60">
+                        <iframe
+                          src={`https://www.youtube.com/embed/${encodeURIComponent(post.music.youtubeVideoId)}?autoplay=1&playsinline=1&rel=0&start=${Math.max(0, Math.floor(post.music.startSec || 0))}${post.music.endSec && post.music.endSec > (post.music.startSec || 0) ? `&end=${Math.floor(post.music.endSec)}` : (post.music.clipDurationSec ? `&end=${Math.floor((post.music.startSec || 0) + post.music.clipDurationSec)}` : '')}`}
+                          className="w-full h-44 sm:h-52"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                          title={post.music.title}
+                        />
+                      </div>
+                    )}
                   </div>
                 )}
 

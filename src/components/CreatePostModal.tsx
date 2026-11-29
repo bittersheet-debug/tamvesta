@@ -69,6 +69,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
   const [loadingSongs, setLoadingSongs] = useState(false);
   const [selectedSong, setSelectedSong] = useState<PostMusicAttachment | null>(null);
   const [previewPlayingTrackId, setPreviewPlayingTrackId] = useState<string | null>(null);
+  const [previewYoutubeEmbed, setPreviewYoutubeEmbed] = useState<{ videoId: string; start?: number; end?: number; key: string } | null>(null);
   const [isTrimPreviewPlaying, setIsTrimPreviewPlaying] = useState(false);
   const [trimPreviewPos, setTrimPreviewPos] = useState(0);
   const previewAudioRef = useRef<HTMLAudioElement | null>(null);
@@ -115,6 +116,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
       previewAudioRef.current = null;
     }
     setPreviewPlayingTrackId(null);
+    setPreviewYoutubeEmbed(null);
     setIsTrimPreviewPlaying(false);
   };
 
@@ -124,6 +126,11 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
       return;
     }
     stopPreviewAudio();
+    if (track.youtubeVideoId) {
+      setPreviewPlayingTrackId(track.id);
+      setPreviewYoutubeEmbed({ videoId: track.youtubeVideoId, start: 0, key: `${track.id}_${Date.now()}` });
+      return;
+    }
     const audio = new Audio(track.audioUrl || track.previewUrl);
     previewAudioRef.current = audio;
     setPreviewPlayingTrackId(track.id);
@@ -142,6 +149,17 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
     const totalDur = Math.max(30, Number(selectedSong.trackDurationSec || selectedSong.clipDurationSec || 180));
     const clipDur = Math.max(Math.min(30, totalDur), Number(selectedSong.clipDurationSec || 30));
     const endSec = Math.min(totalDur, startSec + clipDur);
+
+    if (selectedSong.youtubeVideoId) {
+      setIsTrimPreviewPlaying(true);
+      setPreviewYoutubeEmbed({
+        videoId: selectedSong.youtubeVideoId,
+        start: Math.floor(startSec),
+        end: Math.floor(endSec),
+        key: `trim_${selectedSong.youtubeVideoId}_${Date.now()}`,
+      });
+      return;
+    }
 
     const audio = new Audio(selectedSong.audioUrl);
     const applyStartSeek = () => {
@@ -637,6 +655,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                                     clipDurationSec: defaultClip,
                                     endSec: defaultClip,
                                     trackDurationSec: totalDur,
+                                    youtubeVideoId: track.youtubeVideoId,
                                     sourceProvider: track.sourceProvider,
                                     licenseLabel: track.licenseLabel,
                                   });
@@ -766,6 +785,30 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                   </div>
                 );
               })()}
+
+              {/* Official YouTube Preview IFrame (when previewing YouTube Music in picker or trimmer) */}
+              {previewYoutubeEmbed && (
+                <div className="rounded-2xl overflow-hidden border border-violet-300 bg-black shadow-md space-y-0">
+                  <div className="px-3 py-1.5 bg-slate-900 text-white text-[10px] font-bold flex items-center justify-between">
+                    <span>Preview YouTube Music ({formatMmSs(previewYoutubeEmbed.start || 0)}{previewYoutubeEmbed.end ? ` – ${formatMmSs(previewYoutubeEmbed.end)}` : ''})</span>
+                    <button
+                      type="button"
+                      onClick={stopPreviewAudio}
+                      className="text-rose-300 hover:text-white font-black"
+                    >
+                      Tutup Player
+                    </button>
+                  </div>
+                  <iframe
+                    key={previewYoutubeEmbed.key}
+                    src={`https://www.youtube.com/embed/${encodeURIComponent(previewYoutubeEmbed.videoId)}?autoplay=1&playsinline=1&rel=0&start=${Math.floor(previewYoutubeEmbed.start || 0)}${previewYoutubeEmbed.end ? `&end=${Math.floor(previewYoutubeEmbed.end)}` : ''}`}
+                    className="w-full h-44 sm:h-48"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    title="YouTube Music Preview"
+                  />
+                </div>
+              )}
 
               {/* Location & Privacy Controls */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
