@@ -392,8 +392,8 @@
       "role": "support",
       "jabatan": "Layanan Bantuan Akun & Keamanan Password",
       "isSupportHelpdesk": true,
-      "passwordHash": "pbkdf2v2$0622cad5440833964baf2390df232c5ade9c512b79103f6ead55b2081c77637440607eaca7b0d4eada9557ad356a6142ffd6f6432e3931c4c091173a063ad021",
-      "salt": "b6b3581e178edb923d2ba79e6410727a",
+      "passwordHash": "pbkdf2v2$16ecd465bb93bbe1a9154198c8a68683a84538324f6c880eae02615593523143a5a3db72613627568595588353e76e33d161c3ae98151b28c835bc85f7d3a143",
+      "salt": "871afa1a4a6a5b1d41e2aaf295e3501c",
       "tokenVersion": 0,
       "mustChangePassword": true,
       "isActive": true,
@@ -405,8 +405,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T22:26:06.088Z",
-      "updatedAt": "2026-11-29T22:26:06.091Z"
+      "createdAt": "2026-11-29T22:26:11.767Z",
+      "updatedAt": "2026-11-29T22:26:11.770Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -414,8 +414,8 @@
       "name": "OSIS Perguruan Tamansiswa Batam",
       "role": "osis",
       "jabatan": "Pengurus OSIS Terverifikasi",
-      "passwordHash": "pbkdf2v2$110d38bf1b9b9325c91378c1afb6969b428290b02928ed15394e5aa6db5df7ef862db2ae124f0f5e69a7756e8505cc98cfc2b81c2d8d28b5d08f502bf36316e7",
-      "salt": "9f5346771132d841ba44fd9cfff2b35c",
+      "passwordHash": "pbkdf2v2$5ae8120e8e59075cc701853a057a16ee8d2dd1068fbb467bb87584f6463fcf89729432289d595f28e77bd1d17e9ea534832c5d2c50a5670b6e489e3aa652829e",
+      "salt": "990f3987cc089f9bdbf67d9bbdddfd4f",
       "tokenVersion": 0,
       "mustChangePassword": false,
       "isActive": true,
@@ -427,8 +427,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T22:26:06.162Z",
-      "updatedAt": "2026-11-29T22:26:06.162Z"
+      "createdAt": "2026-11-29T22:26:11.841Z",
+      "updatedAt": "2026-11-29T22:26:11.841Z"
     },
     {
       "id": "stu_1795839550817_nsfxm",
@@ -577,20 +577,20 @@
   "attendanceScanLogs": [],
   "passwordResetRequests": [
     {
-      "id": "pr_1795962986750",
-      "ticketNumber": "TKT-953183",
-      "userId": "stu_1795962096990_fow9t",
-      "username": "cipaistrigojo",
-      "name": "Nur Kamila Assyfa",
+      "id": "pr_1795962511642",
+      "ticketNumber": "TKT-688018",
+      "userId": "stu_1795961996155_xzv7x",
+      "username": "netizenindo_pancasila",
+      "name": "Gresia Metta Bong Cioufung",
       "kelas": "Kelas 8",
       "role": "siswa",
-      "reason": "Pengajuan ganti sandi berkala",
+      "reason": "Untuk mengamankan akun dari manusia yang ingin mengambil akunn saya",
       "status": "approved",
-      "newPasswordHash": "pbkdf2v2$ea485226cde5538c21e7c1496c67e34b460c18c24d0da4d4b9c4db4a4770cc92ac87e273c756239c52ecec467d64d3efab2fa22027e0ae6424bc4c6cd7fa93bb",
-      "newSalt": "bc85f5e32d40595b507a831173f399e7",
-      "createdAt": "2026-11-29T14:36:26.750Z",
+      "newPasswordHash": "pbkdf2v2$acb8b6ccd952ddfec42d4239a0adbea4b09ce0256f1e6dd39cdd85e83646e47af0385cad8d8a8e88acb7f4ae522e375ff8c41efdb05c2f6114e125fb78bf93d1",
+      "newSalt": "f71fd4c7bbeb115d28aea1f669616318",
+      "createdAt": "2026-11-29T14:28:31.642Z",
       "adminNote": "Telah Disetujui",
-      "processedAt": "2026-11-29T14:44:57.659Z",
+      "processedAt": "2026-11-29T14:45:14.101Z",
       "processedBy": "Administrator Tamansiswa Batam"
     },
     {
@@ -611,20 +611,20 @@
       "processedBy": "Administrator Tamansiswa Batam"
     },
     {
-      "id": "pr_1795962511642",
-      "ticketNumber": "TKT-688018",
-      "userId": "stu_1795961996155_xzv7x",
-      "username": "netizenindo_pancasila",
-      "name": "Gresia Metta Bong Cioufung",
+      "id": "pr_1795962986750",
+      "ticketNumber": "TKT-953183",
+      "userId": "stu_1795962096990_fow9t",
+      "username": "cipaistrigojo",
+      "name": "Nur Kamila Assyfa",
       "kelas": "Kelas 8",
       "role": "siswa",
-      "reason": "Untuk mengamankan akun dari manusia yang ingin mengambil akunn saya",
+      "reason": "Pengajuan ganti sandi berkala",
       "status": "approved",
-      "newPasswordHash": "pbkdf2v2$acb8b6ccd952ddfec42d4239a0adbea4b09ce0256f1e6dd39cdd85e83646e47af0385cad8d8a8e88acb7f4ae522e375ff8c41efdb05c2f6114e125fb78bf93d1",
-      "newSalt": "f71fd4c7bbeb115d28aea1f669616318",
-      "createdAt": "2026-11-29T14:28:31.642Z",
+      "newPasswordHash": "pbkdf2v2$ea485226cde5538c21e7c1496c67e34b460c18c24d0da4d4b9c4db4a4770cc92ac87e273c756239c52ecec467d64d3efab2fa22027e0ae6424bc4c6cd7fa93bb",
+      "newSalt": "bc85f5e32d40595b507a831173f399e7",
+      "createdAt": "2026-11-29T14:36:26.750Z",
       "adminNote": "Telah Disetujui",
-      "processedAt": "2026-11-29T14:45:14.101Z",
+      "processedAt": "2026-11-29T14:44:57.659Z",
       "processedBy": "Administrator Tamansiswa Batam"
     },
     {
@@ -773,39 +773,15 @@
       "userId": "stu_1795839550817_nsfxm",
       "favoriteIds": [],
       "favoriteTracks": [],
-      "recentlyPlayed": [
-        {
-          "track": {
-            "id": "yt_2RFN2BAiNTk",
-            "title": "Jeyma Monica (Official Live Music Video) Bak Serumpun Sumpah Janji Berdua",
-            "artist": "MIMPI MANIS",
-            "album": "YouTube Music",
-            "genre": "Trending Indonesia",
-            "durationSec": 405,
-            "fullDurationSec": 405,
-            "coverUrl": "https://i.ytimg.com/vi/2RFN2BAiNTk/hqdefault.jpg",
-            "audioUrl": "https://www.youtube.com/watch?v=2RFN2BAiNTk",
-            "sourceProvider": "youtube_music",
-            "youtubeVideoId": "2RFN2BAiNTk",
-            "externalUrl": "https://music.youtube.com/watch?v=2RFN2BAiNTk",
-            "licenseLabel": "YouTube Music Resmi (Full)",
-            "downloadAllowed": false,
-            "isPopular": true,
-            "isRecommended": true,
-            "isNewRelease": true,
-            "releaseYear": "2026"
-          },
-          "playedAt": "2026-11-29T22:26:40.391Z"
-        }
-      ],
+      "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T22:26:40.391Z"
+      "updatedAt": "2026-11-29T22:27:02.777Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BJLMoVPG9KJKFRd2P0yz0HZY-nfYx3uVSCEdiLf-wSZ7RPwFqTO-Q0QNDM7gRc2BTIdrHbc57NIpi_ItS9VgVls",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgi6WYbwfpUitocie8\nHTTjmZZlXjMjvtbhignStpTcgAGhRANCAASSzKFTxvSiShUXdj9Ms9B2WPp32Md7\nlUghHYi3/sEme0T8BakzvkNEDQzO4EXNgUyHax23OezSKYvyLUvVYFZb\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BDr4fQGB-mfXonuIxJSP6anQoDLbScsV2CuPPmvFbBm934ITB8nkhzVPcQIAwAJEelnHfgHCjsgEb0h2Jpl9bbI",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQggNLJEiYstu58jrCK\ngNTcMNmtwYr0oP0VZ0U+gIGyUKChRANCAAQ6+H0Bgfpn16J7iMSUj+mp0KAy20nL\nFdgrjz5rxWwZvd+CEwfJ5Ic1T3ECAMACRHpZx34Bwo7IBG9IdiaZfW2y\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1769,5 +1745,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 2127
+  "syncVersion": 2125
 }
