@@ -166,6 +166,9 @@ function mapAudiusTrack(item: any, markPopular = true): MusicTrack | null {
     item.artwork?.['150x150'] ||
     '/assets/tamvesta_mascot.jpg';
   const relDate = String(item.release_date || item.created_at || '');
+  const canDownload = Boolean(item.is_downloadable && !item.is_download_gated && (item.download?.url || streamUrl));
+  const dlUrl = canDownload ? String(item.download?.url || streamUrl) : undefined;
+  const origName = typeof item.orig_filename === 'string' ? item.orig_filename.trim() : '';
 
   return {
     id: `audius_${item.id}`,
@@ -179,8 +182,10 @@ function mapAudiusTrack(item: any, markPopular = true): MusicTrack | null {
     audioUrl: streamUrl,
     sourceProvider: 'audius_full',
     externalUrl: item.permalink ? `https://audius.co${item.permalink}` : undefined,
-    licenseLabel: 'Full Song Streaming Resmi',
-    downloadAllowed: false,
+    licenseLabel: canDownload ? 'Full Song Resmi • Gratis Unduh' : 'Full Song Streaming Resmi',
+    downloadAllowed: canDownload,
+    downloadUrl: dlUrl,
+    downloadFilename: origName || undefined,
     isPopular: Number(item.play_count || 0) >= 500 || markPopular,
     isRecommended: true,
     isNewRelease: relDate.startsWith('2025') || relDate.startsWith('2026'),
@@ -210,9 +215,18 @@ async function fetchAudiusCatalog(q: string, genre: string): Promise<MusicTrack[
 
   if (!q && (!gLower || gLower === 'semua')) {
     endpoints = [
-      'https://api.audius.co/v1/tracks/trending?app_name=TAMVESTA&limit=15&time=week',
+      'https://api.audius.co/v1/tracks/trending?app_name=TAMVESTA&limit=20&time=week',
       'https://api.audius.co/v1/tracks/search?app_name=TAMVESTA&limit=10&query=indonesia',
     ];
+  } else if (gLower === 'gratis unduh' || gLower === 'bebas unduh') {
+    endpoints = q
+      ? [`https://api.audius.co/v1/tracks/search?app_name=TAMVESTA&limit=40&query=${encodeURIComponent(q)}`]
+      : [
+          'https://api.audius.co/v1/tracks/trending?app_name=TAMVESTA&limit=40&time=week',
+          'https://api.audius.co/v1/tracks/search?app_name=TAMVESTA&limit=25&query=lofi',
+          'https://api.audius.co/v1/tracks/search?app_name=TAMVESTA&limit=25&query=remix',
+          'https://api.audius.co/v1/tracks/search?app_name=TAMVESTA&limit=25&query=pop',
+        ];
   } else if (!q && gLower) {
     if (gLower === 'indonesia') {
       endpoints = ['https://api.audius.co/v1/tracks/search?app_name=TAMVESTA&limit=12&query=indonesia'];
@@ -258,12 +272,17 @@ export async function searchLicensedMusicCatalog(params: {
   }
 
   const [ytRes, audiusRes] = await Promise.allSettled([
-    fetchYouTubeMusicTracks(q, genre),
+    genre.toLowerCase() === 'gratis unduh' || genre.toLowerCase() === 'bebas unduh'
+      ? Promise.resolve([] as MusicTrack[])
+      : fetchYouTubeMusicTracks(q, genre),
     fetchAudiusCatalog(q, genre),
   ]);
 
   const ytTracks = ytRes.status === 'fulfilled' ? ytRes.value : [];
-  const audiusTracks = audiusRes.status === 'fulfilled' ? audiusRes.value : [];
+  let audiusTracks = audiusRes.status === 'fulfilled' ? audiusRes.value : [];
+  if (genre.toLowerCase() === 'gratis unduh' || genre.toLowerCase() === 'bebas unduh') {
+    audiusTracks = audiusTracks.filter((t) => t.downloadAllowed);
+  }
 
   const combined: MusicTrack[] = [];
   const seenKeys = new Set<string>();

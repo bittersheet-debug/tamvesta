@@ -27,13 +27,25 @@ import {
   Check,
   X,
   ExternalLink,
+  WifiOff,
+  CheckCircle2,
+  Loader2,
 } from 'lucide-react';
 import { api } from '../../lib/api.ts';
 import { useMusicPlayer } from '../../context/MusicPlayerContext.tsx';
 import { useToast } from '../../context/ToastContext.tsx';
+import { useOnlineStatus } from '../../lib/onlineStatus.ts';
+import {
+  downloadAndSaveTrackOffline,
+  getOfflineAudioBlob,
+  getOfflineMusicList,
+  removeOfflineTrack,
+  triggerDeviceFileExport,
+  type OfflineMusicEntry,
+} from '../../lib/offlineMusicStorage.ts';
 import type { MusicPlaylist, MusicTrack } from '../../types/index.ts';
 
-type MusicSectionTab = 'home' | 'playlists' | 'favorites' | 'recent' | 'artists' | 'albums' | 'queue';
+type MusicSectionTab = 'home' | 'offline' | 'playlists' | 'favorites' | 'recent' | 'artists' | 'albums' | 'queue';
 
 function formatSec(sec: number): string {
   const s = Math.max(0, Math.floor(sec));
@@ -59,6 +71,8 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
     selectedDeviceId,
     supportsSinkId,
     deviceStatusMsg,
+    playbackError,
+    clearPlaybackError,
     playTrack,
     togglePlay,
     nextTrack,
@@ -76,13 +90,16 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
     refreshAudioDevices,
   } = useMusicPlayer();
 
-  const [section, setSection] = useState<MusicSectionTab>('home');
+  const isOnline = useOnlineStatus();
+  const [section, setSection] = useState<MusicSectionTab>(() => (isOnline ? 'home' : 'offline'));
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedGenre, setSelectedGenre] = useState('Semua');
   const [catalog, setCatalog] = useState<MusicTrack[]>([]);
   const [spotifyConfigured, setSpotifyConfigured] = useState(false);
   const [youtubeConfigured, setYoutubeConfigured] = useState(false);
   const [loadingCatalog, setLoadingCatalog] = useState(true);
+  const [offlineEntries, setOfflineEntries] = useState<OfflineMusicEntry[]>(() => getOfflineMusicList());
+  const [downloadingTrackId, setDownloadingTrackId] = useState<string | null>(null);
 
   // Playlist UI State
   const [showNewPlaylistForm, setShowNewPlaylistForm] = useState(false);
@@ -93,6 +110,10 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
   const [addToPlTrack, setAddToPlTrack] = useState<MusicTrack | null>(null);
 
   useEffect(() => {
+    if (!isOnline) {
+      setLoadingCatalog(false);
+      return;
+    }
     let cancelled = false;
     setLoadingCatalog(true);
     const timer = setTimeout(() => {
@@ -114,7 +135,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [searchQuery, selectedGenre]);
+  }, [searchQuery, selectedGenre, isOnline]);
 
   const recommendedTracks = useMemo(
     () => catalog.filter((t) => t.isRecommended || t.sourceProvider === 'youtube_music' || t.sourceProvider === 'audius_full').slice(0, 16),
@@ -159,21 +180,53 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
           ? Speaker
           : Volume2;
 
-  const handleDownloadTrack = (track: MusicTrack) => {
+  const offlineTrackIdSet = useMemo(() => new Set(offlineEntries.map((e) => e.track.id)), [offlineEntries]);
+  const totalOfflineMb = useMemo(
+    () => (offlineEntries.reduce((sum, e) => sum + (e.sizeBytes || 0), 0) / (1024 * 1024)).toFixed(1),
+    [offlineEntries]
+  );
+
+  const handleDownloadTrack = async (track: MusicTrack) => {
     if (!track.downloadAllowed) {
-      showError('Hanya Streaming', 'Lagu dari katalog eksternal hanya dapat diputar secara streaming penuh.');
+      showError(
+        'Hanya Streaming Online',
+        track.youtubeVideoId
+          ? 'Lagu YouTube Music hanya mendukung pemutaran streaming online sesuai kebijakan resmi YouTube. Gunakan tab filter "Gratis Unduh" untuk mengunduh & dengar offline.'
+          : 'Artis lagu ini hanya mengizinkan streaming online. Pilih lagu berlabel "Gratis Unduh" untuk disimpan offline.'
+      );
       return;
     }
-    const a = document.createElement('a');
-    a.href = track.audioUrl;
-    a.download = `${track.title.replace(/[^a-z0-9]/gi, '_')}.wav`;
-    a.click();
-    showSuccess('Mengunduh Audio Berlisensi', `Mengunduh "${track.title}" (${track.licenseLabel}).`);
+    if (!isOnline) {
+      showError('Butuh Internet', 'Sambungkan internet untuk mengunduh lagu baru ke penyimpanan offline.');
+      return;
+    }
+    try {
+      setDownloadingTrackId(track.id);
+      await downloadAndSaveTrackOffline(track);
+      setOfflineEntries(getOfflineMusicList());
+      showSuccess('Tersimpan Offline', `"${track.title}" berhasil diunduh ke aplikasi & bisa didengarkan tanpa internet di tab Offline.`);
+    } catch (err: any) {
+      showError('Gagal Mengunduh', err?.message || 'Tidak dapat mengunduh audio lagu ini.');
+    } finally {
+      setDownloadingTrackId(null);
+    }
+  };
+
+  const handleExportDeviceFile = async (entry: OfflineMusicEntry) => {
+    const blob = await getOfflineAudioBlob(entry.track.id);
+    if (!blob) {
+      showError('File Tidak Ditemukan', 'Silakan unduh ulang lagu ini.');
+      return;
+    }
+    triggerDeviceFileExport(entry.track, blob, entry.mimeType);
+    showSuccess('Menyimpan ke Perangkat', `Mengunduh "${entry.track.title}" ke folder Unduhan perangkat.`);
   };
 
   const renderTrackRow = (track: MusicTrack, listContext: MusicTrack[]) => {
     const active = currentTrack?.id === track.id;
     const isFav = library?.favoriteIds?.includes(track.id) ?? false;
+    const savedOffline = offlineTrackIdSet.has(track.id);
+    const isDownloading = downloadingTrackId === track.id;
     return (
       <div
         key={track.id}
@@ -212,11 +265,18 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
             <p className="text-[11px] text-slate-500 truncate">
               {track.artist} • {track.album} ({track.genre})
             </p>
-            <span className="inline-block mt-0.5 text-[9px] font-bold text-slate-400">
-              {track.licenseLabel} •{' '}
-              {track.fullDurationSec && track.fullDurationSec > track.durationSec + 5
-                ? `Durasi asli ${formatSec(track.fullDurationSec)} (Putar ${formatSec(track.durationSec)})`
-                : formatSec(track.durationSec)}
+            <span className="inline-flex items-center gap-1.5 mt-0.5 text-[9px] font-bold text-slate-400">
+              <span>
+                {track.licenseLabel} •{' '}
+                {track.fullDurationSec && track.fullDurationSec > track.durationSec + 5
+                  ? `Durasi asli ${formatSec(track.fullDurationSec)} (Putar ${formatSec(track.durationSec)})`
+                  : formatSec(track.durationSec)}
+              </span>
+              {savedOffline && (
+                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-black">
+                  <CheckCircle2 className="w-2.5 h-2.5" /> Offline
+                </span>
+              )}
             </span>
           </div>
         </div>
@@ -264,11 +324,22 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
           {track.downloadAllowed && (
             <button
               type="button"
+              disabled={isDownloading}
               onClick={() => handleDownloadTrack(track)}
-              className="p-2 rounded-xl hover:bg-emerald-50 text-emerald-700 transition"
-              title="Unduh Track Bebas Royalti"
+              className={`p-2 rounded-xl transition ${
+                savedOffline
+                  ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                  : 'hover:bg-emerald-50 text-emerald-700'
+              }`}
+              title={savedOffline ? 'Tersimpan Offline (Unduh ulang)' : 'Download & Dengarkan Offline'}
             >
-              <Download className="w-4 h-4" />
+              {isDownloading ? (
+                <Loader2 className="w-4 h-4 animate-spin" />
+              ) : savedOffline ? (
+                <CheckCircle2 className="w-4 h-4" />
+              ) : (
+                <Download className="w-4 h-4" />
+              )}
             </button>
           )}
         </div>
@@ -347,6 +418,32 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
         {deviceStatusMsg && (
           <div className="px-3 py-2 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-100 text-xs font-bold">
             {deviceStatusMsg}
+          </div>
+        )}
+
+        {!isOnline && (
+          <div className="px-3 py-2 rounded-xl bg-amber-500/20 border border-amber-400/40 text-amber-100 text-xs font-bold flex items-center justify-between gap-2">
+            <span className="flex items-center gap-1.5">
+              <WifiOff className="w-4 h-4 shrink-0" /> Mode Offline Aktif — Putar lagu yang sudah diunduh di tab Offline ({offlineEntries.length}).
+            </span>
+            {section !== 'offline' && (
+              <button
+                type="button"
+                onClick={() => setSection('offline')}
+                className="px-2.5 py-1 rounded-lg bg-white text-slate-900 text-[10px] font-black shrink-0"
+              >
+                Buka Offline
+              </button>
+            )}
+          </div>
+        )}
+
+        {playbackError && (
+          <div className="px-3 py-2 rounded-xl bg-rose-500/25 border border-rose-400/40 text-rose-100 text-xs font-bold flex items-center justify-between gap-2">
+            <span>{playbackError}</span>
+            <button type="button" onClick={clearPlaybackError} className="text-[10px] font-black underline shrink-0">
+              Tutup
+            </button>
           </div>
         )}
 
@@ -460,18 +557,22 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
           />
         </div>
         <div className="flex items-center gap-2 overflow-x-auto pb-1">
-          {['Semua', 'Indonesia', 'Pop', 'K-Pop', 'Rock', 'Hip-Hop', 'R&B', 'Jazz', 'Lo-Fi', 'Electronic', 'Acoustic', 'Religi'].map((g) => (
+          {['Semua', 'Gratis Unduh', 'Indonesia', 'Pop', 'K-Pop', 'Rock', 'Hip-Hop', 'R&B', 'Jazz', 'Lo-Fi', 'Electronic', 'Acoustic', 'Religi'].map((g) => (
             <button
               key={g}
               type="button"
               onClick={() => setSelectedGenre(g)}
               className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${
                 selectedGenre === g
-                  ? 'bg-violet-600 text-white shadow-sm'
-                  : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                  ? g === 'Gratis Unduh'
+                    ? 'bg-emerald-600 text-white shadow-sm'
+                    : 'bg-violet-600 text-white shadow-sm'
+                  : g === 'Gratis Unduh'
+                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'
+                    : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
               }`}
             >
-              {g}
+              {g === 'Gratis Unduh' ? '⬇ Gratis Unduh (Offline)' : g}
             </button>
           ))}
         </div>
@@ -481,6 +582,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
       <div className="flex items-center gap-1.5 overflow-x-auto pb-1">
         {[
           { id: 'home', label: 'Beranda & Rilis', icon: Sparkles },
+          { id: 'offline', label: `Offline (${offlineEntries.length})`, icon: WifiOff },
           { id: 'playlists', label: `Playlist (${library?.playlists?.length || 0})`, icon: ListMusic },
           { id: 'favorites', label: `Favorit (${library?.favoriteTracks?.length || 0})`, icon: Heart },
           { id: 'recent', label: 'Baru Diputar', icon: Clock },
@@ -508,6 +610,115 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
       </div>
 
       {/* Section Body */}
+      {section === 'offline' && (
+        <div className="space-y-4">
+          <div className="bg-white rounded-3xl p-4 sm:p-5 border border-emerald-200 shadow-xs flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h2 className="text-sm font-black text-slate-900 flex items-center gap-2">
+                <WifiOff className="w-4 h-4 text-emerald-600" /> Lagu Tersimpan Offline ({offlineEntries.length})
+              </h2>
+              <p className="text-[11px] text-slate-500 mt-0.5">
+                Total penyimpanan lokal: {totalOfflineMb} MB • Dapat diputar tanpa koneksi internet kapan saja.
+              </p>
+            </div>
+            {offlineEntries.length > 0 && (
+              <button
+                type="button"
+                onClick={() => playTrack(offlineEntries[0].track, offlineEntries.map((e) => e.track))}
+                className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black flex items-center gap-1.5"
+              >
+                <Play className="w-3.5 h-3.5" /> Putar Semua Offline
+              </button>
+            )}
+          </div>
+
+          {offlineEntries.length === 0 ? (
+            <div className="bg-white rounded-3xl p-8 border border-slate-200 text-center space-y-3">
+              <p className="text-xs font-bold text-slate-600">
+                Belum ada lagu yang diunduh untuk diputar offline.
+              </p>
+              <p className="text-[11px] text-slate-500 max-w-md mx-auto">
+                Klik tombol filter <strong>⬇ Gratis Unduh (Offline)</strong> lalu tekan ikon unduh pada lagu yang Anda suka untuk menyimpannya di sini (termasuk opsi ekspor file ke HP/laptop).
+              </p>
+              {isOnline && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedGenre('Gratis Unduh');
+                    setSection('home');
+                  }}
+                  className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black"
+                >
+                  Cari Lagu Gratis Unduh
+                </button>
+              )}
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+              {offlineEntries.map((entry) => {
+                const track = entry.track;
+                const active = currentTrack?.id === track.id;
+                const sizeMb = (entry.sizeBytes / (1024 * 1024)).toFixed(1);
+                return (
+                  <div
+                    key={track.id}
+                    className={`flex items-center justify-between gap-3 p-3 rounded-2xl border transition ${
+                      active ? 'bg-emerald-50 border-emerald-400 shadow-xs' : 'bg-white border-slate-200'
+                    }`}
+                  >
+                    <div
+                      onClick={() => playTrack(track, offlineEntries.map((e) => e.track))}
+                      className="flex items-center gap-3 min-w-0 flex-1 cursor-pointer"
+                    >
+                      <div className="w-11 h-11 rounded-xl bg-slate-900 flex items-center justify-center overflow-hidden shrink-0">
+                        <Music className="w-5 h-5 text-emerald-300" />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs sm:text-sm font-black text-slate-900 truncate">{track.title}</p>
+                        <p className="text-[11px] text-slate-500 truncate">{track.artist}</p>
+                        <p className="text-[10px] font-bold text-emerald-700">
+                          Tersimpan Offline • {sizeMb} MB • {formatSec(track.durationSec)}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-1 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => playTrack(track, offlineEntries.map((e) => e.track))}
+                        className="p-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700"
+                        title={active && isPlaying ? 'Sedang diputar' : 'Putar Offline'}
+                      >
+                        {active && isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => handleExportDeviceFile(entry)}
+                        className="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700"
+                        title="Simpan File Audio ke Perangkat"
+                      >
+                        <Download className="w-4 h-4" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          const updated = await removeOfflineTrack(track.id);
+                          setOfflineEntries(updated);
+                          showSuccess('Dihapus', `"${track.title}" dihapus dari penyimpanan offline.`);
+                        }}
+                        className="p-2 rounded-xl hover:bg-rose-50 text-rose-500"
+                        title="Hapus dari Offline"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
+
       {section === 'home' && (
         <div className="space-y-6">
           {loadingCatalog ? (

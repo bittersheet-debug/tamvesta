@@ -5,6 +5,8 @@ import {
   useAudioOutputDevices,
   type DetectedAudioDevice,
 } from '../lib/audioDeviceService.ts';
+import { getOfflineAudioBlob } from '../lib/offlineMusicStorage.ts';
+import { isAppOnline } from '../lib/onlineStatus.ts';
 import { useAuth } from './AuthContext.tsx';
 import type { MusicPlaylist, MusicTrack, MusicUserLibrary } from '../types/index.ts';
 
@@ -53,6 +55,8 @@ interface MusicPlayerContextValue {
   selectedDeviceId: string;
   supportsSinkId: boolean;
   deviceStatusMsg: string | null;
+  playbackError: string | null;
+  clearPlaybackError: () => void;
   playTrack: (track: MusicTrack, list?: MusicTrack[]) => void;
   togglePlay: () => void;
   pause: () => void;
@@ -80,6 +84,7 @@ export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
   const ytContainerRef = useRef<HTMLDivElement | null>(null);
   const ytPlayerRef = useRef<any>(null);
   const pendingYtVideoIdRef = useRef<string | null>(null);
+  const activeBlobUrlRef = useRef<string | null>(null);
 
   const [currentTrack, setCurrentTrack] = useState<MusicTrack | null>(null);
   const [queue, setQueue] = useState<MusicTrack[]>([]);
@@ -91,6 +96,7 @@ export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
   const [repeatMode, setRepeatMode] = useState<RepeatMode>('off');
   const [library, setLibrary] = useState<MusicUserLibrary | null>(null);
   const [ytMinimized, setYtMinimized] = useState(false);
+  const [playbackError, setPlaybackError] = useState<string | null>(null);
 
   const currentTrackRef = useRef<MusicTrack | null>(null);
   useEffect(() => {
@@ -177,6 +183,12 @@ export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
 
     return () => {
       audio.pause();
+      if (activeBlobUrlRef.current) {
+        try {
+          URL.revokeObjectURL(activeBlobUrlRef.current);
+        } catch {}
+        activeBlobUrlRef.current = null;
+      }
       audio.removeEventListener('timeupdate', onTime);
       audio.removeEventListener('loadedmetadata', onMeta);
       audio.removeEventListener('durationchange', onMeta);
@@ -257,12 +269,49 @@ export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
   }, [currentTrack?.youtubeVideoId, isPlaying]);
 
   const playTrack = useCallback(
-    (track: MusicTrack, list?: MusicTrack[]) => {
+    async (track: MusicTrack, list?: MusicTrack[]) => {
       const audio = audioRef.current;
+      setPlaybackError(null);
+
+      // Check local IndexedDB offline cache first so downloaded songs always play even offline
+      const offlineBlob = await getOfflineAudioBlob(track.id);
+      if (!offlineBlob && !isAppOnline()) {
+        setPlaybackError(
+          `Sedang offline. "${track.title}" belum tersimpan offline — buka tab Offline untuk memutar lagu yang sudah diunduh.`
+        );
+        return;
+      }
+
       if (Array.isArray(list) && list.length > 0) {
         setQueue(list);
       } else if (!queue.some((q) => q.id === track.id)) {
         setQueue((prev) => [track, ...prev]);
+      }
+
+      // Clean up any previous local blob URL
+      if (activeBlobUrlRef.current) {
+        try {
+          URL.revokeObjectURL(activeBlobUrlRef.current);
+        } catch {}
+        activeBlobUrlRef.current = null;
+      }
+
+      if (offlineBlob && audio) {
+        try {
+          ytPlayerRef.current?.pauseVideo?.();
+        } catch {}
+        const localUrl = URL.createObjectURL(offlineBlob);
+        activeBlobUrlRef.current = localUrl;
+        const offlineTrack: MusicTrack = { ...track, youtubeVideoId: undefined };
+        setCurrentTrack(offlineTrack);
+        setCurrentTime(0);
+        setDuration(track.durationSec || 0);
+        audio.src = localUrl;
+        if (selectedDeviceId && selectedDeviceId !== 'default') {
+          applyAudioOutputSink(audio, selectedDeviceId).catch(() => {});
+        }
+        audio.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
+        return;
       }
 
       setCurrentTrack(track);
@@ -288,7 +337,7 @@ export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
         audio.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
       }
 
-      if (user) {
+      if (user && isAppOnline()) {
         api.recordRecentlyPlayedMusic(track).then(setLibrary).catch(() => {});
       }
     },
@@ -467,6 +516,8 @@ export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
         selectedDeviceId,
         supportsSinkId,
         deviceStatusMsg: statusMessage,
+        playbackError,
+        clearPlaybackError: () => setPlaybackError(null),
         playTrack,
         togglePlay,
         pause,

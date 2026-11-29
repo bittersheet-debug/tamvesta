@@ -406,6 +406,8 @@ export interface MusicTrack {
   externalUrl?: string;
   licenseLabel: string;
   downloadAllowed: boolean;
+  downloadUrl?: string;
+  downloadFilename?: string;
   isPopular?: boolean;
   isNewRelease?: boolean;
   isRecommended?: boolean;
