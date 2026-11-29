@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T14:06:14.364Z",
+      "createdAt": "2026-11-29T14:05:44.244Z",
       "updatedAt": "2026-11-29T14:06:17.383Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T14:06:14.438Z",
+      "createdAt": "2026-11-29T14:05:44.309Z",
       "updatedAt": "2026-11-29T14:06:17.454Z"
     },
     {
@@ -717,20 +717,11 @@
   ],
   "stories": [],
   "highlights": [],
-  "musicLibraries": [
-    {
-      "userId": "user_admin_tamansiswa",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-11-29T14:06:23.841Z"
-    }
-  ],
+  "musicLibraries": [],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BCECdP56zBNlkclvhnCnH-OvVIOVAvT-z6gsl_JqFl-o5ZQ1hPzSAITRHsY8kJYqX-WUaAblLzuB7yUrhDAvfyo",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgUBDrVrgYgyndu6ZB\nRBHoV1EAVd86W0nfZ2jZ4Bjhg4uhRANCAAQhAnT+eswTZZHJb4Zwpx/jr1SDlQL0\n/s+oLJfyahZfqOWUNYT80gCE0R7GPJCWKl/llGgG5S87ge8lK4QwL38q\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BBECkp47nn4GpuI7zxjWxfL1sviWWqTnwtIoWJ1MbpOvkZFbP7e4tUL9cFchSoANgM6v604cmTUNLgzQA1FNLLs",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg2D2mG3fkWfd693KO\njxXuzY2Yv+FZIyAbfDbKMWvw6kmhRANCAAQRApKeO55+BqbiO88Y1sXy9bL4llqk\n58LSKFidTG6Tr5GRWz+3uLVC/XBXIUqADYDOr+tOHJk1DS4M0ANRTSy7\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -747,19 +738,6 @@
       "readBy": [],
       "deletedBy": [],
       "createdAt": "2026-11-29T14:07:07.925Z"
-    },
-    {
-      "id": "notif_1795940361831_pte5f",
-      "title": "Pesan dari Alvaro Pratama Herlen",
-      "message": "Ganteng ga min",
-      "type": "dm",
-      "isImportant": false,
-      "linkType": "dm",
-      "linkId": "stu_1795839550817_nsfxm",
-      "targetUserId": "user_admin_tamansiswa",
-      "readBy": [],
-      "deletedBy": [],
-      "createdAt": "2026-11-29T08:19:21.831Z"
     },
     {
       "id": "notif_1795940339563_z6bh3",
@@ -999,16 +977,6 @@
   "gameRooms": [],
   "refreshSignals": [
     {
-      "id": "sig_1795961227956_545y",
-      "userId": "user_admin_tamansiswa",
-      "userName": "Administrator Tamansiswa Batam",
-      "userUsername": "TAMANSISWA",
-      "userKelas": "Notif ke siswa",
-      "timestamp": "2026-11-29T14:07:07.930Z",
-      "formattedTime": "14.07.07 WIB",
-      "status": "received"
-    },
-    {
       "id": "sig_1794044519462_c63l",
       "userKelas": "-",
       "timestamp": "2026-11-07T09:41:59.462Z",
@@ -1162,8 +1130,8 @@
       "username": "TAMANSISWA",
       "userName": "Administrator Tamansiswa Batam",
       "userRole": "admin",
-      "id": "sess_1795866901169_lq68",
-      "lastActive": "2026-11-28T11:55:01.168Z",
+      "id": "sess_1795961143252_a7wp",
+      "lastActive": "2026-11-29T14:05:43.252Z",
       "createdAt": "2026-11-28T11:55:01.168Z"
     },
     {
@@ -1266,8 +1234,8 @@
       "username": "TAMANSISWA",
       "userName": "Administrator Tamansiswa Batam",
       "userRole": "admin",
-      "id": "sess_1795961143252_a7wp",
-      "lastActive": "2026-11-29T14:05:43.252Z",
+      "id": "sess_1795866901169_lq68",
+      "lastActive": "2026-11-28T11:55:01.168Z",
       "createdAt": "2026-11-28T11:55:01.168Z"
     }
   ],
@@ -1325,6 +1293,16 @@
       "userRole": "admin",
       "id": "log_1795961202151_rqdj",
       "timestamp": "2026-11-29T14:06:42.151Z"
+    },
+    {
+      "type": "admin_action",
+      "title": "Pembaruan / Penerbitan Ulang TSID",
+      "description": "TSID TSID-2026-171324 (v3) untuk Alvaro Pratama Herlen (@kimel) diterbitkan ulang oleh Administrator Tamansiswa Batam. QR lama otomatis dicabut.",
+      "userId": "user_admin_tamansiswa",
+      "userName": "Administrator Tamansiswa Batam",
+      "userRole": "admin",
+      "id": "log_1795961200922_bg28",
+      "timestamp": "2026-11-29T14:06:40.922Z"
     },
     {
       "type": "admin_action",
@@ -1464,7 +1442,8 @@
     "notif_1795842063854_shsjm",
     "notif_1795842055353_zhxzc",
     "notif_1794044519451_8fhlo",
-    "notif_1795842266598_2v5hg"
+    "notif_1795842266598_2v5hg",
+    "notif_1795940361831_pte5f"
   ],
   "deletedArticleIds": [],
   "deletedEventIds": [],
@@ -1473,5 +1452,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1618
+  "syncVersion": 1622
 }
