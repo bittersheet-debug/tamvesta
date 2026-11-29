@@ -665,7 +665,16 @@
   ],
   "stories": [],
   "highlights": [],
-  "musicLibraries": [],
+  "musicLibraries": [
+    {
+      "userId": "stu_1795839550817_nsfxm",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-11-29T10:53:03.300Z"
+    }
+  ],
   "pushSubscriptions": [],
   "vapidKeys": {
     "publicKey": "BCN3w8-PvShOYC8tOTTOhWzI4pbFFhVe9HUdkPC9eKj6e9vw2zYTn7OUEMjeXCGdGkGYYL2ASN1U2J2HSPRNf-E",
@@ -1334,5 +1343,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1006
+  "syncVersion": 1011
 }
