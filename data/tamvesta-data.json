@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T14:44:55.891Z",
+      "createdAt": "2026-11-29T14:36:04.910Z",
       "updatedAt": "2026-11-29T14:44:55.893Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T14:44:55.965Z",
+      "createdAt": "2026-11-29T14:36:04.985Z",
       "updatedAt": "2026-11-29T14:44:55.965Z"
     },
     {
@@ -588,18 +588,21 @@
   "attendanceScanLogs": [],
   "passwordResetRequests": [
     {
-      "id": "pr_1795962511642",
-      "ticketNumber": "TKT-688018",
-      "userId": "stu_1795961996155_xzv7x",
-      "username": "netizenindo_pancasila",
-      "name": "Gresia Metta Bong Cioufung",
+      "id": "pr_1795962986750",
+      "ticketNumber": "TKT-953183",
+      "userId": "stu_1795962096990_fow9t",
+      "username": "cipaistrigojo",
+      "name": "Nur Kamila Assyfa",
       "kelas": "Kelas 8",
       "role": "siswa",
-      "reason": "Untuk mengamankan akun dari manusia yang ingin mengambil akunn saya",
-      "status": "pending",
-      "newPasswordHash": "pbkdf2v2$acb8b6ccd952ddfec42d4239a0adbea4b09ce0256f1e6dd39cdd85e83646e47af0385cad8d8a8e88acb7f4ae522e375ff8c41efdb05c2f6114e125fb78bf93d1",
-      "newSalt": "f71fd4c7bbeb115d28aea1f669616318",
-      "createdAt": "2026-11-29T14:28:31.642Z"
+      "reason": "Pengajuan ganti sandi berkala",
+      "status": "approved",
+      "newPasswordHash": "pbkdf2v2$ea485226cde5538c21e7c1496c67e34b460c18c24d0da4d4b9c4db4a4770cc92ac87e273c756239c52ecec467d64d3efab2fa22027e0ae6424bc4c6cd7fa93bb",
+      "newSalt": "bc85f5e32d40595b507a831173f399e7",
+      "createdAt": "2026-11-29T14:36:26.750Z",
+      "adminNote": "Telah Disetujui",
+      "processedAt": "2026-11-29T14:44:57.659Z",
+      "processedBy": "Administrator Tamansiswa Batam"
     },
     {
       "id": "pr_1795842055353",
@@ -619,21 +622,18 @@
       "processedBy": "Administrator Tamansiswa Batam"
     },
     {
-      "id": "pr_1795962986750",
-      "ticketNumber": "TKT-953183",
-      "userId": "stu_1795962096990_fow9t",
-      "username": "cipaistrigojo",
-      "name": "Nur Kamila Assyfa",
+      "id": "pr_1795962511642",
+      "ticketNumber": "TKT-688018",
+      "userId": "stu_1795961996155_xzv7x",
+      "username": "netizenindo_pancasila",
+      "name": "Gresia Metta Bong Cioufung",
       "kelas": "Kelas 8",
       "role": "siswa",
-      "reason": "Pengajuan ganti sandi berkala",
-      "status": "approved",
-      "newPasswordHash": "pbkdf2v2$ea485226cde5538c21e7c1496c67e34b460c18c24d0da4d4b9c4db4a4770cc92ac87e273c756239c52ecec467d64d3efab2fa22027e0ae6424bc4c6cd7fa93bb",
-      "newSalt": "bc85f5e32d40595b507a831173f399e7",
-      "createdAt": "2026-11-29T14:36:26.750Z",
-      "adminNote": "Telah Disetujui",
-      "processedAt": "2026-11-29T14:44:57.659Z",
-      "processedBy": "Administrator Tamansiswa Batam"
+      "reason": "Untuk mengamankan akun dari manusia yang ingin mengambil akunn saya",
+      "status": "pending",
+      "newPasswordHash": "pbkdf2v2$acb8b6ccd952ddfec42d4239a0adbea4b09ce0256f1e6dd39cdd85e83646e47af0385cad8d8a8e88acb7f4ae522e375ff8c41efdb05c2f6114e125fb78bf93d1",
+      "newSalt": "f71fd4c7bbeb115d28aea1f669616318",
+      "createdAt": "2026-11-29T14:28:31.642Z"
     },
     {
       "id": "pr_1793377899590",
@@ -813,18 +813,26 @@
   "highlights": [],
   "musicLibraries": [
     {
+      "userId": "stu_1795962096990_fow9t",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-11-29T14:36:14.965Z"
+    },
+    {
       "userId": "user_admin_tamansiswa",
       "favoriteIds": [],
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T14:45:00.738Z"
+      "updatedAt": "2026-11-29T14:44:34.490Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BJoD8SNHyE8ay7bqLJ7gespeG3bc-huPdBrtqyXQQ_jrzlYa6CbgpUgJ7SS3Aqx_EgqdGZJ9it0tIIl5FRUvRYE",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg9lP9DEt2KjpVQ2gJ\nF0a7RjMD4CohgPyxSfNKbG8BDOGhRANCAASaA/EjR8hPGsu26iye4HrKXht23Pob\nj3Qa7asl0EP4685WGugm4KVICe0ktwKsfxIKnRmSfYrdLSCJeRUVL0WB\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BHTq78Cy5d-Gck9ROtKPvvi61YjcXQ4yPIbGtYoC2H6wgcNgRwAhJU9fUahBPmBPQIwGa_bB3i6UkJKjPSI0cYk",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgFTXqXiDI7/kXU5zV\n2yb3QRGgn68NHJ8M4FdZ7Y2mLLGhRANCAAR06u/AsuXfhnJPUTrSj774utWI3F0O\nMjyGxrWKAth+sIHDYEcAISVPX1GoQT5gT0CMBmv2wd4ulJCSoz0iNHGJ\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1200,13 +1208,13 @@
   "gameRooms": [],
   "refreshSignals": [
     {
-      "id": "sig_1795963497698_8wof",
-      "userId": "stu_1795962096990_fow9t",
-      "userName": "Nur Kamila Assyfa",
-      "userUsername": "cipaistrigojo",
+      "id": "sig_1795963508819_3647",
+      "userId": "user_admin_tamansiswa",
+      "userName": "Administrator Tamansiswa Batam",
+      "userUsername": "TAMANSISWA",
       "userKelas": "-",
-      "timestamp": "2026-11-29T14:44:57.670Z",
-      "formattedTime": "14.44.57 WIB",
+      "timestamp": "2026-11-29T14:45:08.789Z",
+      "formattedTime": "14.45.08 WIB",
       "status": "received"
     },
     {
@@ -1744,5 +1752,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1892
+  "syncVersion": 1901
 }
