@@ -638,6 +638,28 @@
       "recentlyPlayed": [
         {
           "track": {
+            "id": "itunes_1533366878",
+            "title": "Pretty Savage",
+            "artist": "BLACKPINK",
+            "album": "THE ALBUM",
+            "genre": "K-Pop",
+            "durationSec": 30,
+            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music115/v4/a4/b0/87/a4b08794-2b73-4a46-b346-4cfdcff685b3/BLACKPINK_Crown_0728.jpg/400x400bb.jpg",
+            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8c/bb/68/8cbb68cc-8fce-a98f-d600-735dbb3040f8/mzaf_7051899584980758213.plus.aac.p.m4a",
+            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8c/bb/68/8cbb68cc-8fce-a98f-d600-735dbb3040f8/mzaf_7051899584980758213.plus.aac.p.m4a",
+            "sourceProvider": "itunes_preview",
+            "externalUrl": "https://music.apple.com/id/album/pretty-savage/1533366575?i=1533366878&uo=4",
+            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
+            "downloadAllowed": false,
+            "isPopular": true,
+            "isRecommended": true,
+            "isNewRelease": false,
+            "releaseYear": "2020"
+          },
+          "playedAt": "2026-11-29T10:48:24.526Z"
+        },
+        {
+          "track": {
             "id": "itunes_1844464069",
             "title": "bittersweet",
             "artist": "Madison Beer",
@@ -704,7 +726,7 @@
         }
       ],
       "playlists": [],
-      "updatedAt": "2026-11-29T10:47:59.877Z"
+      "updatedAt": "2026-11-29T10:48:24.526Z"
     }
   ],
   "pushSubscriptions": [],
@@ -1365,5 +1387,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 904
+  "syncVersion": 913
 }
