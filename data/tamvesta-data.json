@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T10:11:30.379Z",
+      "createdAt": "2026-11-29T10:52:50.101Z",
       "updatedAt": "2026-11-29T10:52:50.103Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T10:11:30.435Z",
+      "createdAt": "2026-11-29T10:52:50.174Z",
       "updatedAt": "2026-11-29T10:52:50.174Z"
     },
     {
@@ -461,8 +461,8 @@
       "tsidNumber": "TSID-2026-171324",
       "tsidIssuedAt": "2026-11-28T04:19:10.817Z",
       "tsidIssuedBy": "Administrasi TAMVESTA",
-      "tsidStatus": "active",
-      "tsidVersion": 1
+      "tsidVersion": 1,
+      "tsidStatus": "active"
     },
     {
       "id": "stu_1795866977051_m9dt1",
@@ -492,8 +492,8 @@
       "tsidNumber": "TSID-2026-406994",
       "tsidIssuedAt": "2026-11-28T11:56:17.051Z",
       "tsidIssuedBy": "Administrasi TAMVESTA",
-      "tsidStatus": "active",
-      "tsidVersion": 1
+      "tsidVersion": 1,
+      "tsidStatus": "active"
     }
   ],
   "subjects": [],
@@ -670,15 +670,118 @@
       "userId": "stu_1795839550817_nsfxm",
       "favoriteIds": [],
       "favoriteTracks": [],
-      "recentlyPlayed": [],
+      "recentlyPlayed": [
+        {
+          "track": {
+            "id": "itunes_6812739548",
+            "title": "Biru & Abu-Abu",
+            "artist": "Zizielfric",
+            "album": "Biru & Abu-Abu - Single",
+            "genre": "Hip-Hop/Rap",
+            "durationSec": 30,
+            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a8/4b/bd/a84bbd64-1312-db76-29bf-e6df9035c98b/5064030099101_cover.jpg/400x400bb.jpg",
+            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/94/bd/a7/94bda77c-b871-c507-1de3-446d8303d7e1/mzaf_4186397074086471515.plus.aac.p.m4a",
+            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/94/bd/a7/94bda77c-b871-c507-1de3-446d8303d7e1/mzaf_4186397074086471515.plus.aac.p.m4a",
+            "sourceProvider": "itunes_preview",
+            "externalUrl": "https://music.apple.com/id/album/biru-abu-abu/6812739547?i=6812739548&uo=4",
+            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
+            "downloadAllowed": false,
+            "isPopular": true,
+            "isRecommended": true,
+            "isNewRelease": true,
+            "releaseYear": "2026"
+          },
+          "playedAt": "2026-11-29T10:56:27.063Z"
+        },
+        {
+          "track": {
+            "id": "itunes_1770297656",
+            "title": "Do It Like That",
+            "artist": "YoogioOs & ZiziElfric",
+            "album": "Do It Like That (ft. Zizielfric) - Single",
+            "genre": "Dance",
+            "durationSec": 30,
+            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/99/da/ad/99daad0d-4d9e-5575-8c0d-af95d197399b/723277854328.jpg/400x400bb.jpg",
+            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7b/6b/65/7b6b6540-7fdd-ad8d-c7b7-a77df9b060bc/mzaf_2118706329308905669.plus.aac.p.m4a",
+            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7b/6b/65/7b6b6540-7fdd-ad8d-c7b7-a77df9b060bc/mzaf_2118706329308905669.plus.aac.p.m4a",
+            "sourceProvider": "itunes_preview",
+            "externalUrl": "https://music.apple.com/id/album/do-it-like-that/1770297654?i=1770297656&uo=4",
+            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
+            "downloadAllowed": false,
+            "isPopular": true,
+            "isRecommended": true,
+            "isNewRelease": false,
+            "releaseYear": "2024"
+          },
+          "playedAt": "2026-11-29T10:55:54.882Z"
+        },
+        {
+          "track": {
+            "id": "itunes_1762882043",
+            "title": "Better Than You",
+            "artist": "Zizielfric",
+            "album": "Better Than You - Single",
+            "genre": "K-Pop",
+            "durationSec": 30,
+            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/3a/94/bc/3a94bcca-4051-0dca-495f-031dd91cf60a/cover.jpg/400x400bb.jpg",
+            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/34/f3/c0/34f3c0b1-cf3a-6b0c-041f-ff389b8ca637/mzaf_8665965818588061592.plus.aac.p.m4a",
+            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/34/f3/c0/34f3c0b1-cf3a-6b0c-041f-ff389b8ca637/mzaf_8665965818588061592.plus.aac.p.m4a",
+            "sourceProvider": "itunes_preview",
+            "externalUrl": "https://music.apple.com/id/album/better-than-you/1762881761?i=1762882043&uo=4",
+            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
+            "downloadAllowed": false,
+            "isPopular": true,
+            "isRecommended": true,
+            "isNewRelease": false,
+            "releaseYear": "2024"
+          },
+          "playedAt": "2026-11-29T10:55:21.450Z"
+        },
+        {
+          "track": {
+            "id": "itunes_6812739550",
+            "title": "Biru & Abu-Abu (Instrumental)",
+            "artist": "Zizielfric",
+            "album": "Biru & Abu-Abu - Single",
+            "genre": "Hip-Hop/Rap",
+            "durationSec": 30,
+            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a8/4b/bd/a84bbd64-1312-db76-29bf-e6df9035c98b/5064030099101_cover.jpg/400x400bb.jpg",
+            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e4/1f/20/e41f2027-53c0-c8f2-6d8b-d2ea51aecca0/mzaf_4068702778924902496.plus.aac.p.m4a",
+            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e4/1f/20/e41f2027-53c0-c8f2-6d8b-d2ea51aecca0/mzaf_4068702778924902496.plus.aac.p.m4a",
+            "sourceProvider": "itunes_preview",
+            "externalUrl": "https://music.apple.com/id/album/biru-abu-abu-instrumental/6812739547?i=6812739550&uo=4",
+            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
+            "downloadAllowed": false,
+            "isPopular": true,
+            "isRecommended": true,
+            "isNewRelease": true,
+            "releaseYear": "2026"
+          },
+          "playedAt": "2026-11-29T10:54:36.613Z"
+        }
+      ],
       "playlists": [],
-      "updatedAt": "2026-11-29T10:56:18.197Z"
+      "updatedAt": "2026-11-29T10:56:27.063Z"
     }
   ],
-  "pushSubscriptions": [],
+  "pushSubscriptions": [
+    {
+      "id": "push_1795949585691_ogeq",
+      "userId": "stu_1795839550817_nsfxm",
+      "role": "siswa",
+      "endpoint": "https://fcm.googleapis.com/fcm/send/dsViMiE-Jw8:APA91bEgbkNzOD327gWRpLxyQ1F1y7CL3fst65ZUKxumJUmfz66Hktw_DgIGtM_j8JVquXYSe3tLSkpbGB4iv42boonJoS1bb2DzhyRW2reiAQkdrq7jVqcV3Taub8XYheoijNX46VK9",
+      "keys": {
+        "p256dh": "BJ--3PRDcDVIhqF_KfGpxY-b5ywDvnD59o8K5a5tm2jVhK2EwKiCNyc0sWKYrKMqYK86WX9VMcanRJpbD9iC68s",
+        "auth": "hMfvOYRn7xSsJgZmlqtexQ"
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "createdAt": "2026-11-29T10:53:05.691Z",
+      "updatedAt": "2026-11-29T10:53:05.691Z"
+    }
+  ],
   "vapidKeys": {
-    "publicKey": "BIR4LhGgXu6jFhXqICFfIygRqRJHQOTtmIpcCNyb6107C-wjBC9CU8pCb0TpuTHrfoqUG1rarE2xY9tUwhzVvls",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgyIIuW44cSIuMO7NY\nUmE3M8PbKEH3AONr8o+6cDNYmEOhRANCAASEeC4RoF7uoxYV6iAhXyMoEakSR0Dk\n7ZiKXAjcm+tdOwvsIwQvQlPKQm9E6bkx636KlBta2qxNsWPbVMIc1b5b\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BCN3w8-PvShOYC8tOTTOhWzI4pbFFhVe9HUdkPC9eKj6e9vw2zYTn7OUEMjeXCGdGkGYYL2ASN1U2J2HSPRNf-E",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgyxk6hBE1OepVvllI\no6weLFH+95DimdDXcCvIYN6nA3ShRANCAAQjd8PPj70oTmAvLTk0zoVsyOKWxRYV\nXvR1HZDwvXio+nvb8Ns2E5+zlBDI3lwhnRpBmGC9gEjdVNidh0j0TX/h\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -932,6 +1035,16 @@
   "tuMonthlyReports": [],
   "gameRooms": [],
   "refreshSignals": [
+    {
+      "id": "sig_1795949573226_83zj",
+      "userId": "stu_1795839550817_nsfxm",
+      "userName": "Alvaro Pratama Herlen",
+      "userUsername": "kimel",
+      "userKelas": "Kelas 8",
+      "timestamp": "2026-11-29T10:52:53.198Z",
+      "formattedTime": "10.52.53 WIB",
+      "status": "received"
+    },
     {
       "id": "sig_1794044519462_c63l",
       "userKelas": "-",
@@ -1333,5 +1446,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1078
+  "syncVersion": 1087
 }
