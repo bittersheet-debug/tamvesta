@@ -583,7 +583,9 @@
         "targetName": "Alvaro Pratama Herlen",
         "targetRole": "siswa"
       },
-      "readBy": [],
+      "readBy": [
+        "user_admin_tamansiswa"
+      ],
       "deletedBy": [],
       "createdAt": "2026-11-28T11:55:34.742Z"
     },
@@ -757,19 +759,6 @@
   "schedules": [],
   "deviceSessions": [
     {
-      "deviceType": "desktop",
-      "os": "Windows",
-      "browser": "Chrome",
-      "deviceName": "Windows (Chrome)",
-      "userId": "user_admin_tamansiswa",
-      "username": "TAMANSISWA",
-      "userName": "Administrator Tamansiswa Batam",
-      "userRole": "admin",
-      "id": "sess_1795940062440_mvky",
-      "lastActive": "2026-11-29T08:14:22.440Z",
-      "createdAt": "2026-11-29T08:14:22.440Z"
-    },
-    {
       "deviceType": "mobile",
       "os": "Android",
       "browser": "Chrome",
@@ -859,6 +848,19 @@
       "id": "sess_1795867281540_pyuh",
       "lastActive": "2026-11-28T12:01:21.540Z",
       "createdAt": "2026-11-28T04:55:58.416Z"
+    },
+    {
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "deviceName": "Windows (Chrome)",
+      "userId": "user_admin_tamansiswa",
+      "username": "TAMANSISWA",
+      "userName": "Administrator Tamansiswa Batam",
+      "userRole": "admin",
+      "id": "sess_1795940062440_mvky",
+      "lastActive": "2026-11-29T08:14:22.440Z",
+      "createdAt": "2026-11-29T08:14:22.440Z"
     }
   ],
   "schoolClasses": [
@@ -1012,5 +1014,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 622
+  "syncVersion": 661
 }
