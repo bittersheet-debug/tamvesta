@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T11:15:58.278Z",
+      "createdAt": "2026-11-29T11:09:58.373Z",
       "updatedAt": "2026-11-29T11:15:58.280Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T11:15:58.334Z",
+      "createdAt": "2026-11-29T11:09:58.446Z",
       "updatedAt": "2026-11-29T11:15:58.334Z"
     },
     {
@@ -672,13 +672,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T11:17:42.805Z"
+      "updatedAt": "2026-11-29T11:10:04.239Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BC2cijNC6i0jZYlUuN5Xo3qQXRFKC9Xx2FSGbxdCFhxX6Xeup3KPlYn9OvySPUGOjVmSqc6AqKezUcGqIVQyWyU",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgif+aDtclVEAu+0BM\nFvqILS2Xb95ptuolPaDdPyFqPUuhRANCAAQtnIozQuotI2WJVLjeV6N6kF0RSgvV\n8dhUhm8XQhYcV+l3rqdyj5WJ/Tr8kj1Bjo1ZkqnOgKins1HBqiFUMlsl\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BEJEhVplErDJwaSKhzz4DPKdTk04DMMbwFPnO9mAWDIwh4a2iTE1oDoCaHNXHenmAw6Y3NCdeTTgX43ltt0MYzg",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgK/cZLcEpfZg+SKBI\nRSCC2OD7voWtlmIRRU13lg2n4pOhRANCAARCRIVaZRKwycGkioc8+AzynU5NOAzD\nG8BT5zvZgFgyMIeGtokxNaA6AmhzVx3p5gMOmNzQnXk04F+N5bbdDGM4\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -932,6 +932,16 @@
   "tuMonthlyReports": [],
   "gameRooms": [],
   "refreshSignals": [
+    {
+      "id": "sig_1795951090733_jcc6",
+      "userId": "stu_1795839550817_nsfxm",
+      "userName": "Alvaro Pratama Herlen",
+      "userUsername": "kimel",
+      "userKelas": "Kelas 8",
+      "timestamp": "2026-11-29T11:18:10.706Z",
+      "formattedTime": "11.18.10 WIB",
+      "status": "received"
+    },
     {
       "id": "sig_1794044519462_c63l",
       "userKelas": "-",
@@ -1333,5 +1343,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1167
+  "syncVersion": 1198
 }
