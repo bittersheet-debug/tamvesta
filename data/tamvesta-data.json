@@ -392,21 +392,21 @@
       "role": "support",
       "jabatan": "Layanan Bantuan Akun & Keamanan Password",
       "isSupportHelpdesk": true,
-      "passwordHash": "pbkdf2v2$988b196241cd8111d62b96e53ef43b2d33bcbe1eaa59f0c9be59e74dd953dbfc8f2041412f259342f61aa4b7f61cfc60f104da3d903908d850098f9f76fa3e22",
-      "salt": "fda464d697864827a5e9aa1286c81f99",
+      "passwordHash": "pbkdf2v2$90045d365c0fa8298cb8616dd1df715d657bd76ba5175532a81d1b8b888cb9e62d6e673531dfea4e487a27da90e46a3270113d310b1d85e524b7c045592dc41d",
+      "salt": "59b86fd1ec3dc2905e0dd4b5babf2a45",
       "tokenVersion": 0,
       "mustChangePassword": true,
       "isActive": true,
       "isVerified": true,
-      "badgeType": "developer",
+      "badgeType": "dt",
       "badges": [
         "dt"
       ],
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T14:05:44.244Z",
-      "updatedAt": "2026-11-29T14:06:17.383Z"
+      "createdAt": "2026-11-29T14:07:16.463Z",
+      "updatedAt": "2026-11-29T14:07:16.466Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -414,8 +414,8 @@
       "name": "OSIS Perguruan Tamansiswa Batam",
       "role": "osis",
       "jabatan": "Pengurus OSIS Terverifikasi",
-      "passwordHash": "pbkdf2v2$39cbd5bdda3c326a8d99f363d453a5235875744f9737353d9913fe16e7974b9e79f07654ca8d25f01b1928df14af20b0f173437bbd587d7937dac9b30d1ac04e",
-      "salt": "61120ec84db98f624b7af7574554d793",
+      "passwordHash": "pbkdf2v2$28ca03a06a833ebc19bbecde4fc2e39030f079b4981868c01a5005a42e07f66b25693ac84f2125e2d8d09e95b20908f8b55b3d85e3cc38039fc6b578e907df71",
+      "salt": "1346aae5b1dabb7a9370d97a6f52519b",
       "tokenVersion": 0,
       "mustChangePassword": false,
       "isActive": true,
@@ -427,8 +427,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T14:05:44.309Z",
-      "updatedAt": "2026-11-29T14:06:17.454Z"
+      "createdAt": "2026-11-29T14:07:16.520Z",
+      "updatedAt": "2026-11-29T14:07:16.520Z"
     },
     {
       "id": "stu_1795839550817_nsfxm",
@@ -724,13 +724,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T14:07:18.214Z"
+      "updatedAt": "2026-11-29T14:07:20.953Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BBECkp47nn4GpuI7zxjWxfL1sviWWqTnwtIoWJ1MbpOvkZFbP7e4tUL9cFchSoANgM6v604cmTUNLgzQA1FNLLs",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg2D2mG3fkWfd693KO\njxXuzY2Yv+FZIyAbfDbKMWvw6kmhRANCAAQRApKeO55+BqbiO88Y1sXy9bL4llqk\n58LSKFidTG6Tr5GRWz+3uLVC/XBXIUqADYDOr+tOHJk1DS4M0ANRTSy7\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BJk_WJvnyzGBsuClh2dB-pN9Gtxor_juvv7vDyS-VivjGqVW3wSfA6UnmZ1eRE1qvmUxF2XnuhrFtAGHh47K1hs",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgcwAa20CEWih9qfYb\ndvM8R6d+5mevl/Ki0CS37Ml/beGhRANCAASZP1ib58sxgbLgpYdnQfqTfRrcaK/4\n7r7+7w8kvlYr4xqlVt8EnwOlJ5mdXkRNar5lMRdl57oaxbQBh4eOytYb\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1139,8 +1139,8 @@
       "username": "TAMANSISWA",
       "userName": "Administrator Tamansiswa Batam",
       "userRole": "admin",
-      "id": "sess_1795961143252_a7wp",
-      "lastActive": "2026-11-29T14:05:43.252Z",
+      "id": "sess_1795866901169_lq68",
+      "lastActive": "2026-11-28T11:55:01.168Z",
       "createdAt": "2026-11-28T11:55:01.168Z"
     },
     {
@@ -1243,8 +1243,8 @@
       "username": "TAMANSISWA",
       "userName": "Administrator Tamansiswa Batam",
       "userRole": "admin",
-      "id": "sess_1795866901169_lq68",
-      "lastActive": "2026-11-28T11:55:01.168Z",
+      "id": "sess_1795961143252_a7wp",
+      "lastActive": "2026-11-29T14:05:43.252Z",
       "createdAt": "2026-11-28T11:55:01.168Z"
     }
   ],
