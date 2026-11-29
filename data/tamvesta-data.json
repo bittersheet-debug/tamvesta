@@ -780,7 +780,16 @@
   ],
   "stories": [],
   "highlights": [],
-  "musicLibraries": [],
+  "musicLibraries": [
+    {
+      "userId": "user_admin_tamansiswa",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-11-29T14:51:27.455Z"
+    }
+  ],
   "pushSubscriptions": [],
   "vapidKeys": {
     "publicKey": "BL2aIuW__puIMa9tDCTP8TCjK7TnqB3jIZUG8l-pelGBJvSXUkiv6HfTxo8tiFZQmC5gr5SFlhxUjTxs1N1OBeU",
@@ -1325,8 +1334,8 @@
       "username": "TAMANSISWA",
       "userName": "Administrator Tamansiswa Batam",
       "userRole": "admin",
-      "id": "sess_1795866901169_lq68",
-      "lastActive": "2026-11-28T11:55:01.168Z",
+      "id": "sess_1795963887278_uf59",
+      "lastActive": "2026-11-29T14:51:27.278Z",
       "createdAt": "2026-11-28T11:55:01.168Z"
     },
     {
@@ -1720,5 +1729,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1991
+  "syncVersion": 1997
 }
