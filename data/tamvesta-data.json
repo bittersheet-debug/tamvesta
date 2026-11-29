@@ -392,8 +392,8 @@
       "role": "support",
       "jabatan": "Layanan Bantuan Akun & Keamanan Password",
       "isSupportHelpdesk": true,
-      "passwordHash": "pbkdf2v2$6e1e97623e9d3332301c76fc3381719184966c9572f6a6573c9c5f7c777baed53ed07fdacc579b5b2ea0982520de7571c6a1e343340119d9a1e6997fe5950215",
-      "salt": "715a76aac7f061e58d3e0b32666bd034",
+      "passwordHash": "pbkdf2v2$ee1666d7acf3a2ec96f3927fcb3bedbdc2c3d11f66a454f900a03432a68fd2731470e7b88e0b5bba751a67407febf8ab4a862a342327d8c8653df599f581ed28",
+      "salt": "6450604474e560b054d474f584cfcf4f",
       "tokenVersion": 0,
       "mustChangePassword": true,
       "isActive": true,
@@ -405,8 +405,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T11:15:58.300Z",
-      "updatedAt": "2026-11-29T11:15:58.302Z"
+      "createdAt": "2026-11-29T11:20:04.228Z",
+      "updatedAt": "2026-11-29T11:20:04.230Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -414,8 +414,8 @@
       "name": "OSIS Perguruan Tamansiswa Batam",
       "role": "osis",
       "jabatan": "Pengurus OSIS Terverifikasi",
-      "passwordHash": "pbkdf2v2$736bdc616e0591c9b6e6e8c6316e5abcf7beae408c3299773c48ba2c3983a88c5d9740167e8ce4b82311f95ef3b8bca92db5edc4330fb7e5fdb74fa51d57a59f",
-      "salt": "9eeae8ff7dc06d906ca977a39c33471d",
+      "passwordHash": "pbkdf2v2$e219ea06b17a11dea1872a6b5e9ab4e62e435b98d1ff856ff240fb3c572de94d3c728d5ed5034e6bcf5031e09f1f93499e9d3f7b18d89235d24dce388602c32b",
+      "salt": "66e06268dd29199fc1c0124db7c2f883",
       "tokenVersion": 0,
       "mustChangePassword": false,
       "isActive": true,
@@ -427,8 +427,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T11:15:58.374Z",
-      "updatedAt": "2026-11-29T11:15:58.374Z"
+      "createdAt": "2026-11-29T11:20:04.301Z",
+      "updatedAt": "2026-11-29T11:20:04.301Z"
     },
     {
       "id": "stu_1795839550817_nsfxm",
@@ -670,15 +670,39 @@
       "userId": "stu_1795839550817_nsfxm",
       "favoriteIds": [],
       "favoriteTracks": [],
-      "recentlyPlayed": [],
+      "recentlyPlayed": [
+        {
+          "track": {
+            "id": "deezer_2947622481",
+            "title": "Better Than You",
+            "artist": "Zizielfric",
+            "album": "Better Than You",
+            "genre": "World Music",
+            "durationSec": 30,
+            "fullDurationSec": 165,
+            "coverUrl": "https://cdn-images.dzcdn.net/images/cover/d48d9cb9eceae6c9ff1c6f34c4270905/1000x1000-000000-80-0-0.jpg",
+            "audioUrl": "https://cdnt-preview.dzcdn.net/api/1/1/1/c/2/0/1c2bf64b1b7762574b58700371851d90.mp3?hdnea=exp=1795952382~acl=/api/1/1/1/c/2/0/1c2bf64b1b7762574b58700371851d90.mp3*~data=user_id=0,application_id=42~hmac=a64b1657b8efc7cb2f11391dfb1b3b5a2ff4d65d40af549ebc1892d1402af94b",
+            "previewUrl": "https://cdnt-preview.dzcdn.net/api/1/1/1/c/2/0/1c2bf64b1b7762574b58700371851d90.mp3?hdnea=exp=1795952382~acl=/api/1/1/1/c/2/0/1c2bf64b1b7762574b58700371851d90.mp3*~data=user_id=0,application_id=42~hmac=a64b1657b8efc7cb2f11391dfb1b3b5a2ff4d65d40af549ebc1892d1402af94b",
+            "sourceProvider": "deezer_preview",
+            "externalUrl": "https://www.deezer.com/track/2947622481",
+            "licenseLabel": "Lagu Asli Resmi (Klip 30s + Tautan Full)",
+            "downloadAllowed": false,
+            "isPopular": true,
+            "isRecommended": true,
+            "isNewRelease": true,
+            "releaseYear": "2026"
+          },
+          "playedAt": "2026-11-29T11:24:51.877Z"
+        }
+      ],
       "playlists": [],
-      "updatedAt": "2026-11-29T11:18:41.336Z"
+      "updatedAt": "2026-11-29T11:24:51.877Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BECm7NRby-xGW1wJQT_7NJgslYEtNKa9-4dRdvpyO62Kfh3InnoaQ5mmZ09Iqf5U5L1qiErIpDCxaCi9TuNJayY",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgfKFqLuDoIaYMgF1Z\nOhdhfCB/47N9GQysMZl8HUu8xg2hRANCAARApuzUW8vsRltcCUE/+zSYLJWBLTSm\nvfuHUXb6cjutin4dyJ56GkOZpmdPSKn+VOS9aohKyKQwsWgovU7jSWsm\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BA8HvKBV2EXQFF8KP-H7_SnX9o-pCXIE8LE5J9RE9U_i-dNoNwAUMVnGdLTDXGZ2JBMW9lS-Y2PgFYt3yO3Svtg",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg7o3VczNBOmtAqUmh\nBRRixfaWmHl9vsOuedf9HsHy49uhRANCAAQPB7ygVdhF0BRfCj/h+/0p1/aPqQly\nBPCxOSfURPVP4vnTaDcAFDFZxnS0w1xmdiQTFvZUvmNj4BWLd8jt0r7Y\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1333,5 +1357,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1204
+  "syncVersion": 1228
 }
