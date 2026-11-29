@@ -392,21 +392,21 @@
       "role": "support",
       "jabatan": "Layanan Bantuan Akun & Keamanan Password",
       "isSupportHelpdesk": true,
-      "passwordHash": "pbkdf2v2$96ffcfcfbe00ddcbbb3ec7c9c171142609f8b1141be9e3df6f6136b0c418d6b9b332f19c12b89933d49dde55bc43d23266de854be259891fce9bd706301f862f",
-      "salt": "32b1013a270e0bf1e558cb8a53c7db8f",
+      "passwordHash": "pbkdf2v2$1605ebb32786b3728ec2e4fd14685fc54595db11cc5928332ad037efed8d25b049ba502f9db5b12f57d38278f1ebda95ea3d372894d3a47c6b2cefcb3002595d",
+      "salt": "48eecf86b419ea4960679dd09f2479ff",
       "tokenVersion": 0,
       "mustChangePassword": true,
       "isActive": true,
       "isVerified": true,
-      "badgeType": "developer",
+      "badgeType": "dt",
       "badges": [
         "dt"
       ],
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T10:11:30.458Z",
-      "updatedAt": "2026-11-29T10:23:30.355Z"
+      "createdAt": "2026-11-29T10:23:30.462Z",
+      "updatedAt": "2026-11-29T10:23:30.464Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -414,8 +414,8 @@
       "name": "OSIS Perguruan Tamansiswa Batam",
       "role": "osis",
       "jabatan": "Pengurus OSIS Terverifikasi",
-      "passwordHash": "pbkdf2v2$c244431d4b7455f204e0d9a211cad37118d407ff502d87a6c2ded563d1db12856c3f63340dae06cdcde94b8279aa2d69d92293819fe7586753e99c936d4736dd",
-      "salt": "e95ab7889d0082d29e45f20049139d65",
+      "passwordHash": "pbkdf2v2$cc7695d891d813237db87ec72ecb7350b3d43e3bce8734ecbcb950d39bc0473be3cf3dddc3f5cc4e436cfcc73df99f9d213d5ddc773c57344218b0d5c1c1354b",
+      "salt": "85e9749b4d358fbc16bc495c953ed33b",
       "tokenVersion": 0,
       "mustChangePassword": false,
       "isActive": true,
@@ -427,8 +427,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T10:11:30.533Z",
-      "updatedAt": "2026-11-29T10:23:30.415Z"
+      "createdAt": "2026-11-29T10:23:30.536Z",
+      "updatedAt": "2026-11-29T10:23:30.536Z"
     },
     {
       "id": "stu_1795839550817_nsfxm",
@@ -635,15 +635,60 @@
       "userId": "stu_1795839550817_nsfxm",
       "favoriteIds": [],
       "favoriteTracks": [],
-      "recentlyPlayed": [],
+      "recentlyPlayed": [
+        {
+          "track": {
+            "id": "itunes_1886088514",
+            "title": "Bittersweet",
+            "artist": "Baby DONT Cry",
+            "album": "The 1st Mini Album [AFTER CRY] - EP",
+            "genre": "K-Pop",
+            "durationSec": 30,
+            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2b/7c/4d/2b7c4d63-68ed-76a6-e50c-a591a04d1d4c/cover_KM0024400_1.jpg/400x400bb.jpg",
+            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/04/0c/33/040c3370-46fc-c944-46c5-5adc38989cbb/mzaf_10753517332863757953.plus.aac.p.m4a",
+            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/04/0c/33/040c3370-46fc-c944-46c5-5adc38989cbb/mzaf_10753517332863757953.plus.aac.p.m4a",
+            "sourceProvider": "itunes_preview",
+            "externalUrl": "https://music.apple.com/id/album/bittersweet/1886088507?i=1886088514&uo=4",
+            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
+            "downloadAllowed": false,
+            "isPopular": true,
+            "isRecommended": true,
+            "isNewRelease": true,
+            "releaseYear": "2026"
+          },
+          "playedAt": "2026-11-29T10:46:59.190Z"
+        },
+        {
+          "track": {
+            "id": "itunes_6781391180",
+            "title": "MMG (My Mine Gueh)",
+            "artist": "Naykilla",
+            "album": "MMG (My Mine Gueh) - Single",
+            "genre": "Pop",
+            "durationSec": 30,
+            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f5/fb/b2/f5fbb244-5aae-f06b-39e1-ca0ff7422560/820233746380.jpg/400x400bb.jpg",
+            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c4/de/38/c4de3885-2634-ed06-3d2d-09cee66e3bc7/mzaf_798183689012272931.plus.aac.p.m4a",
+            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c4/de/38/c4de3885-2634-ed06-3d2d-09cee66e3bc7/mzaf_798183689012272931.plus.aac.p.m4a",
+            "sourceProvider": "itunes_preview",
+            "externalUrl": "https://music.apple.com/id/album/mmg-my-mine-gueh/6781390906?i=6781391180&uo=4",
+            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
+            "downloadAllowed": false,
+            "isPopular": true,
+            "isRecommended": true,
+            "isNewRelease": true,
+            "releaseYear": "2026"
+          },
+          "playedAt": "2026-11-29T10:45:13.388Z"
+        }
+      ],
       "playlists": [],
-      "updatedAt": "2026-11-29T10:46:47.443Z"
+      "updatedAt": "2026-11-29T10:46:59.190Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BKqms0wk8u2_CHGyH7QztFkcoFIQbyWCr9JFIAlSmju8zSVZ0TahfFfjm1q3sWUEvjZAwB_atwN_pG5acD4HKXw",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgFnkZhEZqH9ZhW0oj\n//nwk9Usl6G5B32ya9l1AroMk6WhRANCAASqprNMJPLtvwhxsh+0M7RZHKBSEG8l\ngq/SRSAJUpo7vM0lWdE2oXxX45tat7FlBL42QMAf2rcDf6RuWnA+Byl8\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BNJmg4RvtM14tLaKOjz2zwRgV3e_bbgi978mjDIycFmbPidTynXvghIh8iHHAwuAMoEqGh6Eon53kR5RBSh7_H8",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgOV1EEMJu6aAAJ0Q4\nt8HhdqpflTjwsAALCF58cA3PjxihRANCAATSZoOEb7TNeLS2ijo89s8EYFd3v224\nIve/JowyMnBZmz4nU8p174ISIfIhxwMLgDKBKhoehKJ+d5EeUQUoe/x/\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1298,5 +1343,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 881
+  "syncVersion": 884
 }
