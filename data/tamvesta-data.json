@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T10:23:30.462Z",
+      "createdAt": "2026-11-29T10:16:30.379Z",
       "updatedAt": "2026-11-29T10:23:30.464Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T10:23:30.536Z",
+      "createdAt": "2026-11-29T10:16:30.436Z",
       "updatedAt": "2026-11-29T10:23:30.536Z"
     },
     {
@@ -635,60 +635,15 @@
       "userId": "stu_1795839550817_nsfxm",
       "favoriteIds": [],
       "favoriteTracks": [],
-      "recentlyPlayed": [
-        {
-          "track": {
-            "id": "itunes_1886088514",
-            "title": "Bittersweet",
-            "artist": "Baby DONT Cry",
-            "album": "The 1st Mini Album [AFTER CRY] - EP",
-            "genre": "K-Pop",
-            "durationSec": 30,
-            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/2b/7c/4d/2b7c4d63-68ed-76a6-e50c-a591a04d1d4c/cover_KM0024400_1.jpg/400x400bb.jpg",
-            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/04/0c/33/040c3370-46fc-c944-46c5-5adc38989cbb/mzaf_10753517332863757953.plus.aac.p.m4a",
-            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/04/0c/33/040c3370-46fc-c944-46c5-5adc38989cbb/mzaf_10753517332863757953.plus.aac.p.m4a",
-            "sourceProvider": "itunes_preview",
-            "externalUrl": "https://music.apple.com/id/album/bittersweet/1886088507?i=1886088514&uo=4",
-            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
-            "downloadAllowed": false,
-            "isPopular": true,
-            "isRecommended": true,
-            "isNewRelease": true,
-            "releaseYear": "2026"
-          },
-          "playedAt": "2026-11-29T10:46:59.190Z"
-        },
-        {
-          "track": {
-            "id": "itunes_6781391180",
-            "title": "MMG (My Mine Gueh)",
-            "artist": "Naykilla",
-            "album": "MMG (My Mine Gueh) - Single",
-            "genre": "Pop",
-            "durationSec": 30,
-            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f5/fb/b2/f5fbb244-5aae-f06b-39e1-ca0ff7422560/820233746380.jpg/400x400bb.jpg",
-            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c4/de/38/c4de3885-2634-ed06-3d2d-09cee66e3bc7/mzaf_798183689012272931.plus.aac.p.m4a",
-            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c4/de/38/c4de3885-2634-ed06-3d2d-09cee66e3bc7/mzaf_798183689012272931.plus.aac.p.m4a",
-            "sourceProvider": "itunes_preview",
-            "externalUrl": "https://music.apple.com/id/album/mmg-my-mine-gueh/6781390906?i=6781391180&uo=4",
-            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
-            "downloadAllowed": false,
-            "isPopular": true,
-            "isRecommended": true,
-            "isNewRelease": true,
-            "releaseYear": "2026"
-          },
-          "playedAt": "2026-11-29T10:45:13.388Z"
-        }
-      ],
+      "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T10:46:59.190Z"
+      "updatedAt": "2026-11-29T10:47:08.651Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BNJmg4RvtM14tLaKOjz2zwRgV3e_bbgi978mjDIycFmbPidTynXvghIh8iHHAwuAMoEqGh6Eon53kR5RBSh7_H8",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgOV1EEMJu6aAAJ0Q4\nt8HhdqpflTjwsAALCF58cA3PjxihRANCAATSZoOEb7TNeLS2ijo89s8EYFd3v224\nIve/JowyMnBZmz4nU8p174ISIfIhxwMLgDKBKhoehKJ+d5EeUQUoe/x/\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BP5bGfyrzynrdFUZfOeBbGndIM_jCzcGykXn1AJlvQzswYWINJvOvjXdWwZ8Oxxa4ev6KJEg5NTf7z8XCDYWeqM",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgtBLK+BfoJXx3wSDL\ng3Vbqnq5E7tqkCu7C7EkmYM0PcOhRANCAAT+Wxn8q88p63RVGXzngWxp3SDP4ws3\nBspF59QCZb0M7MGFiDSbzr413VsGfDscWuHr+iiRIOTU3+8/Fwg2Fnqj\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1343,5 +1298,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 884
+  "syncVersion": 887
 }
