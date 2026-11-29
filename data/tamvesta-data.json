@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T13:49:51.846Z",
+      "createdAt": "2026-11-29T13:42:50.645Z",
       "updatedAt": "2026-11-29T14:01:21.449Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T13:49:51.920Z",
+      "createdAt": "2026-11-29T13:42:50.719Z",
       "updatedAt": "2026-11-29T14:01:21.503Z"
     },
     {
@@ -705,18 +705,64 @@
   "highlights": [],
   "musicLibraries": [
     {
+      "userId": "stu_1795839550817_nsfxm",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [
+        {
+          "track": {
+            "id": "yt_EVLF6KF-6Zg",
+            "title": "Sayang 2 | HUT Karanganyar 109 | Andaikan sayangku saiki",
+            "artist": "LANJUTAN VIRAL ALA DRACIN! Diandra Ayu",
+            "album": "YouTube Music",
+            "genre": "Trending Indonesia",
+            "durationSec": 328,
+            "fullDurationSec": 328,
+            "coverUrl": "https://i.ytimg.com/vi/EVLF6KF-6Zg/hqdefault.jpg",
+            "audioUrl": "https://www.youtube.com/watch?v=EVLF6KF-6Zg",
+            "sourceProvider": "youtube_music",
+            "youtubeVideoId": "EVLF6KF-6Zg",
+            "externalUrl": "https://music.youtube.com/watch?v=EVLF6KF-6Zg",
+            "licenseLabel": "YouTube Music Resmi (Full)",
+            "downloadAllowed": false,
+            "isPopular": true,
+            "isRecommended": true,
+            "isNewRelease": true,
+            "releaseYear": "2026"
+          },
+          "playedAt": "2026-11-29T13:44:56.059Z"
+        }
+      ],
+      "playlists": [],
+      "updatedAt": "2026-11-29T13:44:56.059Z"
+    },
+    {
       "userId": "user_admin_tamansiswa",
       "favoriteIds": [],
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T14:05:47.907Z"
+      "updatedAt": "2026-11-29T14:06:12.455Z"
     }
   ],
-  "pushSubscriptions": [],
+  "pushSubscriptions": [
+    {
+      "id": "push_1795959889364_dgxy",
+      "userId": "stu_1795839550817_nsfxm",
+      "role": "siswa",
+      "endpoint": "https://wns2-pn1p.notify.windows.com/w/?token=BQYAAACra%2bgVHr6dqgVFflcwaWTrNRCVicEcDzMM2qXqU%2b3fZj7RMMo40W3J16HOK1eVezixjnDvthWhE1tAGitj8drP3Te1m%2fMFHELaMZciHOCYKf%2bbxo1oZ%2bajZE2m8dSMvtxH9eBcy1R1pSqVK51IANbQE0eaoQ%2fynbvLxuJTRD4v3HPeqP3o1wO1cBNSJEQVOcp%2b5UbQjaGFr2zV%2bw%2fdO1%2bgbDW6mayQ3JmYpkN02krFMfWtMLAcBO5spiLN58IvhcX1Dxu0X2cAatRIcRs2W%2bnR6NrBQfkcLYZ%2bd1pretNAZm5mI6SoiYR9wf3MslK8%2bXMgLPWSd%2b0UNpJpHC5AEpg4",
+      "keys": {
+        "p256dh": "BJVzTtnD1y0MDTZTglBgRJUm4i0p0J93_Mt_NnsoVaWYLdCqhN82iCbFEjI7Vkyp7bg-FA41ZNutRlts7uPZ1Ns",
+        "auth": "0ibbjlSY_I55wOq7EItHdg"
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+      "createdAt": "2026-11-29T13:44:49.364Z",
+      "updatedAt": "2026-11-29T13:44:49.364Z"
+    }
+  ],
   "vapidKeys": {
-    "publicKey": "BJM4ZzugvObeVZC0wLJ14OTBbb2qUcexVDQUVz1HF9XqMqqRTOVkBKfEXCMIb4RvCxJ2HxHT9zYppr38c8yDPsM",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgqXhCEMvH+Ulxextd\nwbQLHXWspiAx/KduRS2EPiuA+bihRANCAASTOGc7oLzm3lWQtMCydeDkwW29qlHH\nsVQ0FFc9RxfV6jKqkUzlZASnxFwjCG+EbwsSdh8R0/c2Kaa9/HPMgz7D\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BOgVl_-zD9_2bJ4-Yl3_5ZsH7EoJBQKwI4KdQrsrs6RKQYEw0RSFpLu80GmSPgk1nSeFf55eqlrRyiLqQpPQv-8",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgtZd8kNYOZkhEsy6k\n/8/DROnEA6vhpQF+4GRUcmDW5zmhRANCAAToFZf/sw/f9myePmJd/+WbB+xKCQUC\nsCOCnUK7K7OkSkGBMNEUhaS7vNBpkj4JNZ0nhX+eXqpa0coi6kKT0L/v\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1385,5 +1431,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1574
+  "syncVersion": 1580
 }
