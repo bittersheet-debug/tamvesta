@@ -841,7 +841,7 @@
       "text": "Ganteng ga min",
       "mediaType": "text",
       "reactions": {},
-      "isRead": false,
+      "isRead": true,
       "createdAt": "2026-11-29T08:19:21.827Z"
     }
   ],
@@ -1141,5 +1141,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 765
+  "syncVersion": 766
 }
