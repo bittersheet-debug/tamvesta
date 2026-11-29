@@ -776,6 +776,14 @@
       "recentlyPlayed": [],
       "playlists": [],
       "updatedAt": "2026-11-29T22:39:56.106Z"
+    },
+    {
+      "userId": "stu_1795839550817_nsfxm",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-11-29T22:40:55.805Z"
     }
   ],
   "pushSubscriptions": [],
@@ -1758,5 +1766,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 2173
+  "syncVersion": 2175
 }
