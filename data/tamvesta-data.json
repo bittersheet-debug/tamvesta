@@ -392,8 +392,8 @@
       "role": "support",
       "jabatan": "Layanan Bantuan Akun & Keamanan Password",
       "isSupportHelpdesk": true,
-      "passwordHash": "pbkdf2v2$17d851135d7f4385fbbd01d5f3151a195c3a902cda050f9fa3486f52706a4e8b6572114c0bdb4d6529d6ddaa9e15cc5e1bf67ad7ebce3790009163982fec160e",
-      "salt": "23414b431c94c36a41f7e8ef086b7efc",
+      "passwordHash": "pbkdf2v2$96ffcfcfbe00ddcbbb3ec7c9c171142609f8b1141be9e3df6f6136b0c418d6b9b332f19c12b89933d49dde55bc43d23266de854be259891fce9bd706301f862f",
+      "salt": "32b1013a270e0bf1e558cb8a53c7db8f",
       "tokenVersion": 0,
       "mustChangePassword": true,
       "isActive": true,
@@ -405,8 +405,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T10:11:30.460Z",
-      "updatedAt": "2026-11-29T10:11:30.793Z"
+      "createdAt": "2026-11-29T10:23:30.353Z",
+      "updatedAt": "2026-11-29T10:23:30.355Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -414,8 +414,8 @@
       "name": "OSIS Perguruan Tamansiswa Batam",
       "role": "osis",
       "jabatan": "Pengurus OSIS Terverifikasi",
-      "passwordHash": "pbkdf2v2$43486b3cd516b51fde18002b1556b91daeb5f7c9570dd700d3dfb82874c06c8011da87a9ae939f0475b00e0f1f07f7547d5be67c059827d8fdd0ec7c62b25553",
-      "salt": "4b0ddd77152b44647f4939ffd8ac4b8d",
+      "passwordHash": "pbkdf2v2$c244431d4b7455f204e0d9a211cad37118d407ff502d87a6c2ded563d1db12856c3f63340dae06cdcde94b8279aa2d69d92293819fe7586753e99c936d4736dd",
+      "salt": "e95ab7889d0082d29e45f20049139d65",
       "tokenVersion": 0,
       "mustChangePassword": false,
       "isActive": true,
@@ -427,8 +427,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T10:11:30.534Z",
-      "updatedAt": "2026-11-29T10:11:30.847Z"
+      "createdAt": "2026-11-29T10:23:30.415Z",
+      "updatedAt": "2026-11-29T10:23:30.415Z"
     },
     {
       "id": "stu_1795839550817_nsfxm",
@@ -638,93 +638,35 @@
       "recentlyPlayed": [
         {
           "track": {
-            "id": "itunes_1846949429",
-            "title": "bittersweet",
-            "artist": "Madison Beer",
-            "album": "locket",
-            "genre": "Pop",
+            "id": "itunes_1568808266",
+            "title": "Bittersweet (feat. LeeHi)",
+            "artist": "WONWOO & MINGYU",
+            "album": "Bittersweet (feat. LeeHi) - Single",
+            "genre": "K-Pop",
             "durationSec": 30,
-            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/40/7f/ea/407feabc-a261-4dc3-dc57-50c7a0e72c0d/196873675152.jpg/400x400bb.jpg",
-            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6d/72/8d/6d728d0d-d210-642e-4b41-fa3d8df90826/mzaf_4379747510364543087.plus.aac.p.m4a",
-            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/6d/72/8d/6d728d0d-d210-642e-4b41-fa3d8df90826/mzaf_4379747510364543087.plus.aac.p.m4a",
+            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/43/f1/3e/43f13eb9-c323-ca37-b43b-549f5d1e4a64/192641603914_Cover.jpg/400x400bb.jpg",
+            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/ab/cc/b2/abccb2f3-4f14-302e-4de7-71ea1c1e4a72/mzaf_17954009006442838242.plus.aac.p.m4a",
+            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/ab/cc/b2/abccb2f3-4f14-302e-4de7-71ea1c1e4a72/mzaf_17954009006442838242.plus.aac.p.m4a",
             "sourceProvider": "itunes_preview",
-            "externalUrl": "https://music.apple.com/id/album/bittersweet/1846949115?i=1846949429&uo=4",
+            "externalUrl": "https://music.apple.com/id/album/bittersweet-feat-leehi/1568808261?i=1568808266&uo=4",
             "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
             "downloadAllowed": false,
             "isPopular": true,
             "isRecommended": true,
-            "isNewRelease": true,
-            "releaseYear": "2025"
+            "isNewRelease": false,
+            "releaseYear": "2021"
           },
-          "playedAt": "2026-11-29T10:45:58.618Z"
-        },
-        {
-          "track": {
-            "id": "itunes_6797531438",
-            "title": "MMG  ( My Mine Gueh ) Remix",
-            "artist": "Pamong Fvnky",
-            "album": "MMG  ( My Mine Gueh ) Remix - Single",
-            "genre": "Pop",
-            "durationSec": 30,
-            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/9e/83/2f/9e832f11-4874-ada5-7e93-38c0eb64f077/5064011118906_cover.jpg/400x400bb.jpg",
-            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ca/36/1a/ca361a08-e8ed-a116-a49a-9e37ee4e90b2/mzaf_3986631689322930102.plus.aac.p.m4a",
-            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ca/36/1a/ca361a08-e8ed-a116-a49a-9e37ee4e90b2/mzaf_3986631689322930102.plus.aac.p.m4a",
-            "sourceProvider": "itunes_preview",
-            "externalUrl": "https://music.apple.com/id/album/mmg-my-mine-gueh-remix/6797531435?i=6797531438&uo=4",
-            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
-            "downloadAllowed": false,
-            "isPopular": true,
-            "isRecommended": true,
-            "isNewRelease": true,
-            "releaseYear": "2026"
-          },
-          "playedAt": "2026-11-29T10:45:34.745Z"
-        },
-        {
-          "track": {
-            "id": "itunes_6781391180",
-            "title": "MMG (My Mine Gueh)",
-            "artist": "Naykilla",
-            "album": "MMG (My Mine Gueh) - Single",
-            "genre": "Pop",
-            "durationSec": 30,
-            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f5/fb/b2/f5fbb244-5aae-f06b-39e1-ca0ff7422560/820233746380.jpg/400x400bb.jpg",
-            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c4/de/38/c4de3885-2634-ed06-3d2d-09cee66e3bc7/mzaf_798183689012272931.plus.aac.p.m4a",
-            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c4/de/38/c4de3885-2634-ed06-3d2d-09cee66e3bc7/mzaf_798183689012272931.plus.aac.p.m4a",
-            "sourceProvider": "itunes_preview",
-            "externalUrl": "https://music.apple.com/id/album/mmg-my-mine-gueh/6781390906?i=6781391180&uo=4",
-            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
-            "downloadAllowed": false,
-            "isPopular": true,
-            "isRecommended": true,
-            "isNewRelease": true,
-            "releaseYear": "2026"
-          },
-          "playedAt": "2026-11-29T10:45:13.149Z"
+          "playedAt": "2026-11-29T10:46:29.119Z"
         }
       ],
       "playlists": [],
-      "updatedAt": "2026-11-29T10:45:58.618Z"
+      "updatedAt": "2026-11-29T10:46:29.119Z"
     }
   ],
-  "pushSubscriptions": [
-    {
-      "id": "push_1795949083555_5d3s",
-      "userId": "stu_1795839550817_nsfxm",
-      "role": "siswa",
-      "endpoint": "https://wns2-pn1p.notify.windows.com/w/?token=BQYAAACra%2bgVHr6dqgVFflcwaWTrNRCVicEcDzMM2qXqU%2b3fZj7RMMo40W3J16HOK1eVezixjnDvthWhE1tAGitj8drP3Te1m%2fMFHELaMZciHOCYKf%2bbxo1oZ%2bajZE2m8dSMvtxH9eBcy1R1pSqVK51IANbQE0eaoQ%2fynbvLxuJTRD4v3HPeqP3o1wO1cBNSJEQVOcp%2b5UbQjaGFr2zV%2bw%2fdO1%2bgbDW6mayQ3JmYpkN02krFMfWtMLAcBO5spiLN58IvhcX1Dxu0X2cAatRIcRs2W%2bnR6NrBQfkcLYZ%2bd1pretNAZm5mI6SoiYR9wf3MslK8%2bXMgLPWSd%2b0UNpJpHC5AEpg4",
-      "keys": {
-        "p256dh": "BJVzTtnD1y0MDTZTglBgRJUm4i0p0J93_Mt_NnsoVaWYLdCqhN82iCbFEjI7Vkyp7bg-FA41ZNutRlts7uPZ1Ns",
-        "auth": "0ibbjlSY_I55wOq7EItHdg"
-      },
-      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
-      "createdAt": "2026-11-29T10:44:43.555Z",
-      "updatedAt": "2026-11-29T10:44:43.555Z"
-    }
-  ],
+  "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BKYqC5eDANRVk2K7AthWXHjoXid6oLKeaZyCUVyc1EXA3UI4YG21dFUz2rHSoOIJomRxZD_DH-_bvZJFaJFyoD8",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgDQ3IviZqAyGR0Jw0\n1d4Dr1Bs9ZkDWe+zkLUeJ1flctChRANCAASmKguXgwDUVZNiuwLYVlx46F4neqCy\nnmmcglFcnNRFwN1COGBttXRVM9qx0qDiCaJkcWQ/wx/v272SRWiRcqA/\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BGSTdtgU-qgRpXCXbl3bTefdCKtqxUAEAvaBG3uj-oE6KYKQKKxTB161pB8_a72Qa73wYISvnI1lh66912DOdCQ",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgMzOTM9uUVdXOZeqk\nkmvgl0p6TnwQud2kEJFsioJbcp2hRANCAARkk3bYFPqoEaVwl25d203n3QirasVA\nBAL2gRt7o/qBOimCkCisUwdetaQfP2u9kGu98GCEr5yNZYeuvddgznQk\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1379,5 +1321,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 869
+  "syncVersion": 877
 }
