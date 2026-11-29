@@ -15,7 +15,10 @@
       "updatedAt": "2026-10-24T08:22:45.298Z",
       "tokenVersion": 0,
       "isVerified": true,
-      "badgeType": "blue"
+      "badgeType": "blue",
+      "badges": [
+        "blue"
+      ]
     },
     {
       "id": "user_staff_bambang_kepsek",
@@ -32,7 +35,10 @@
       "updatedAt": "2026-10-24T08:22:46.821Z",
       "tokenVersion": 0,
       "isVerified": true,
-      "badgeType": "blue"
+      "badgeType": "blue",
+      "badges": [
+        "blue"
+      ]
     },
     {
       "id": "user_staff_titus_yayasan",
@@ -49,7 +55,10 @@
       "updatedAt": "2026-10-24T08:22:46.837Z",
       "tokenVersion": 0,
       "isVerified": true,
-      "badgeType": "blue"
+      "badgeType": "blue",
+      "badges": [
+        "blue"
+      ]
     },
     {
       "id": "user_staff_margaretha_h",
@@ -66,7 +75,10 @@
       "updatedAt": "2026-10-24T08:22:46.854Z",
       "tokenVersion": 0,
       "isVerified": true,
-      "badgeType": "blue"
+      "badgeType": "blue",
+      "badges": [
+        "blue"
+      ]
     },
     {
       "id": "user_staff_bambang_operator",
@@ -83,7 +95,10 @@
       "updatedAt": "2026-10-24T08:22:46.865Z",
       "tokenVersion": 0,
       "isVerified": true,
-      "badgeType": "blue"
+      "badgeType": "blue",
+      "badges": [
+        "blue"
+      ]
     },
     {
       "id": "user_staff_haliza_tu",
@@ -100,7 +115,10 @@
       "updatedAt": "2026-10-24T08:22:46.882Z",
       "tokenVersion": 0,
       "isVerified": true,
-      "badgeType": "blue"
+      "badgeType": "blue",
+      "badges": [
+        "blue"
+      ]
     },
     {
       "id": "user_staff_maidarlis",
@@ -117,7 +135,10 @@
       "updatedAt": "2026-10-24T08:22:46.899Z",
       "isVerified": true,
       "badgeType": "blue",
-      "tokenVersion": 0
+      "tokenVersion": 0,
+      "badges": [
+        "blue"
+      ]
     },
     {
       "id": "user_staff_fatimah",
@@ -134,7 +155,10 @@
       "updatedAt": "2026-10-24T08:22:46.915Z",
       "isVerified": true,
       "badgeType": "blue",
-      "tokenVersion": 0
+      "tokenVersion": 0,
+      "badges": [
+        "blue"
+      ]
     },
     {
       "id": "user_staff_endang_daryanti",
@@ -151,7 +175,10 @@
       "updatedAt": "2026-10-24T08:22:46.927Z",
       "isVerified": true,
       "badgeType": "blue",
-      "tokenVersion": 0
+      "tokenVersion": 0,
+      "badges": [
+        "blue"
+      ]
     },
     {
       "id": "user_staff_kristina_manurung",
@@ -168,7 +195,10 @@
       "updatedAt": "2026-10-24T08:22:46.946Z",
       "isVerified": true,
       "badgeType": "blue",
-      "tokenVersion": 0
+      "tokenVersion": 0,
+      "badges": [
+        "blue"
+      ]
     },
     {
       "id": "user_staff_nia_damayanti",
@@ -185,7 +215,10 @@
       "updatedAt": "2026-10-24T08:22:46.969Z",
       "isVerified": true,
       "badgeType": "blue",
-      "tokenVersion": 0
+      "tokenVersion": 0,
+      "badges": [
+        "blue"
+      ]
     },
     {
       "id": "user_staff_nelly_silitonga",
@@ -202,7 +235,10 @@
       "updatedAt": "2026-10-24T08:22:46.986Z",
       "isVerified": true,
       "badgeType": "blue",
-      "tokenVersion": 0
+      "tokenVersion": 0,
+      "badges": [
+        "blue"
+      ]
     },
     {
       "id": "user_staff_dina_nurziana",
@@ -219,7 +255,10 @@
       "updatedAt": "2026-10-24T08:22:47.002Z",
       "isVerified": true,
       "badgeType": "blue",
-      "tokenVersion": 0
+      "tokenVersion": 0,
+      "badges": [
+        "blue"
+      ]
     },
     {
       "id": "user_staff_nur_aini",
@@ -236,7 +275,10 @@
       "updatedAt": "2026-10-24T08:22:47.019Z",
       "isVerified": true,
       "badgeType": "blue",
-      "tokenVersion": 0
+      "tokenVersion": 0,
+      "badges": [
+        "blue"
+      ]
     },
     {
       "id": "user_staff_siska_permatasari",
@@ -253,7 +295,10 @@
       "updatedAt": "2026-10-24T08:22:47.029Z",
       "isVerified": true,
       "badgeType": "blue",
-      "tokenVersion": 0
+      "tokenVersion": 0,
+      "badges": [
+        "blue"
+      ]
     },
     {
       "id": "user_staff_risky",
@@ -270,7 +315,10 @@
       "updatedAt": "2026-10-24T08:22:47.047Z",
       "isVerified": true,
       "badgeType": "blue",
-      "tokenVersion": 0
+      "tokenVersion": 0,
+      "badges": [
+        "blue"
+      ]
     },
     {
       "id": "user_staff_masni",
@@ -287,7 +335,10 @@
       "updatedAt": "2026-10-24T08:22:47.066Z",
       "isVerified": true,
       "badgeType": "blue",
-      "tokenVersion": 0
+      "tokenVersion": 0,
+      "badges": [
+        "blue"
+      ]
     },
     {
       "id": "user_staff_angga_satpam",
@@ -304,7 +355,10 @@
       "updatedAt": "2026-10-24T08:22:47.082Z",
       "tokenVersion": 0,
       "isVerified": true,
-      "badgeType": "blue"
+      "badgeType": "blue",
+      "badges": [
+        "blue"
+      ]
     },
     {
       "id": "user_support_tamvesta",
@@ -325,7 +379,56 @@
       "qrToken": "TAMVESTA:STUDENT:user_support_tamvesta:dev_token",
       "createdAt": "2026-10-26T03:05:51.546Z",
       "updatedAt": "2026-10-26T03:05:51.566Z",
-      "tokenVersion": 0
+      "tokenVersion": 0,
+      "badges": [
+        "developer",
+        "dt"
+      ]
+    },
+    {
+      "id": "user_support_helpdesk",
+      "username": "support",
+      "name": "Support Bantuan Akun TAMVESTA",
+      "role": "support",
+      "jabatan": "Layanan Bantuan Akun & Keamanan Password",
+      "isSupportHelpdesk": true,
+      "passwordHash": "pbkdf2v2$17d851135d7f4385fbbd01d5f3151a195c3a902cda050f9fa3486f52706a4e8b6572114c0bdb4d6529d6ddaa9e15cc5e1bf67ad7ebce3790009163982fec160e",
+      "salt": "23414b431c94c36a41f7e8ef086b7efc",
+      "tokenVersion": 0,
+      "mustChangePassword": true,
+      "isActive": true,
+      "isVerified": true,
+      "badgeType": "developer",
+      "badges": [
+        "dt"
+      ],
+      "avatarUrl": "/assets/tamvesta_mascot.jpg",
+      "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
+      "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
+      "createdAt": "2026-11-29T10:11:30.791Z",
+      "updatedAt": "2026-11-29T10:11:30.793Z"
+    },
+    {
+      "id": "user_osis_tamansiswa",
+      "username": "osistamsisbatam",
+      "name": "OSIS Perguruan Tamansiswa Batam",
+      "role": "osis",
+      "jabatan": "Pengurus OSIS Terverifikasi",
+      "passwordHash": "pbkdf2v2$43486b3cd516b51fde18002b1556b91daeb5f7c9570dd700d3dfb82874c06c8011da87a9ae939f0475b00e0f1f07f7547d5be67c059827d8fdd0ec7c62b25553",
+      "salt": "4b0ddd77152b44647f4939ffd8ac4b8d",
+      "tokenVersion": 0,
+      "mustChangePassword": false,
+      "isActive": true,
+      "isVerified": true,
+      "badgeType": "blue",
+      "badges": [
+        "blue"
+      ],
+      "avatarUrl": "/assets/tamvesta_mascot.jpg",
+      "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
+      "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
+      "createdAt": "2026-11-29T10:11:30.847Z",
+      "updatedAt": "2026-11-29T10:11:30.847Z"
     },
     {
       "id": "stu_1795839550817_nsfxm",
@@ -354,7 +457,12 @@
       "tokenVersion": 1,
       "following": [
         "stu_1795866977051_m9dt1"
-      ]
+      ],
+      "tsidNumber": "TSID-2026-171324",
+      "tsidIssuedAt": "2026-11-28T04:19:10.817Z",
+      "tsidIssuedBy": "Administrasi TAMVESTA",
+      "tsidVersion": 1,
+      "tsidStatus": "active"
     },
     {
       "id": "stu_1795866977051_m9dt1",
@@ -380,7 +488,12 @@
       "isVerified": true,
       "badgeType": "blue",
       "phone": "082172376541",
-      "email": "lendnew33@gmail.com"
+      "email": "lendnew33@gmail.com",
+      "tsidNumber": "TSID-2026-406994",
+      "tsidIssuedAt": "2026-11-28T11:56:17.051Z",
+      "tsidIssuedBy": "Administrasi TAMVESTA",
+      "tsidVersion": 1,
+      "tsidStatus": "active"
     }
   ],
   "subjects": [],
@@ -404,6 +517,7 @@
   "quizParticipants": [],
   "attendanceEvents": [],
   "attendanceRecords": [],
+  "attendanceScanLogs": [],
   "passwordResetRequests": [
     {
       "id": "pr_1795842055353",
@@ -459,6 +573,7 @@
       "adminNote": "Telah Disetujui"
     }
   ],
+  "passwordChangeLogs": [],
   "posts": [
     {
       "id": "post_1795867238560_hkn7m",
@@ -514,6 +629,22 @@
     }
   ],
   "stories": [],
+  "highlights": [],
+  "musicLibraries": [
+    {
+      "userId": "stu_1795839550817_nsfxm",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-11-29T10:44:40.532Z"
+    }
+  ],
+  "pushSubscriptions": [],
+  "vapidKeys": {
+    "publicKey": "BO8Cv6HLoomPI6AUIJkw__CjJPymKwYxOFeus_e8DjwIbOcb29N1Klq-OLzSQkN0CQsnC-O3q8vCOATFOOveN6I",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgIp2Y8/Es98izeYeW\n1Qy0WoyOBgEMqWVhF1DaSVXYuHChRANCAATvAr+hy6KJjyOgFCCZMP/woyT8pisG\nMThXrrP3vA48CGznG9vTdSpavji80kJDdAkLJwvjt6vLwjgExTjr3jei\n-----END PRIVATE KEY-----\n"
+  },
   "notes": [],
   "notifications": [
     {
@@ -1167,5 +1298,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 820
+  "syncVersion": 833
 }
