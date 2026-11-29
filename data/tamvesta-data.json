@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T13:43:30.313Z",
+      "createdAt": "2026-11-29T13:43:30.233Z",
       "updatedAt": "2026-11-29T13:43:30.316Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T13:43:30.387Z",
+      "createdAt": "2026-11-29T13:43:30.292Z",
       "updatedAt": "2026-11-29T13:43:30.387Z"
     },
     {
@@ -672,13 +672,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T13:49:41.108Z"
+      "updatedAt": "2026-11-29T13:47:52.893Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BFQDDutakV-WmNuEdK1rHyYD0CIEC_lBmin-OfSM0t_6OW2EtTuSw8k-Z8Rw1jC6_cBrXEy8LzE2fewcGYhfFeo",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgm3U6BFv65VRujGhF\n9ZSBfRE+w6p309rNXmNRUz7sgHGhRANCAARUAw7rWpFflpjbhHStax8mA9AiBAv5\nQZop/jn0jNLf+jlthLU7ksPJPmfEcNYwuv3Aa1xMvC8xNn3sHBmIXxXq\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BFWtk7idw8XcaF3YjfgL8FjLn53Cg1tyISOKSevcVL7NviGIbmLy2veoyFbaKboFjcElQuzjyhbjjjoeNdEAzok",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg/jLgHgCUVnHI9j4V\nKBzHZMO2hNLN2UbQpmMO3rcHgDmhRANCAARVrZO4ncPF3Ghd2I34C/BYy5+dwoNb\nciEjiknr3FS+zb4hiG5i8tr3qMhW2im6BY3BJULs48oW4446HjXRAM6J\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1333,5 +1333,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1417
+  "syncVersion": 1422
 }
