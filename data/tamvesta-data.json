@@ -675,7 +675,21 @@
       "updatedAt": "2026-11-29T10:53:03.300Z"
     }
   ],
-  "pushSubscriptions": [],
+  "pushSubscriptions": [
+    {
+      "id": "push_1795949585691_ogeq",
+      "userId": "stu_1795839550817_nsfxm",
+      "role": "siswa",
+      "endpoint": "https://fcm.googleapis.com/fcm/send/dsViMiE-Jw8:APA91bEgbkNzOD327gWRpLxyQ1F1y7CL3fst65ZUKxumJUmfz66Hktw_DgIGtM_j8JVquXYSe3tLSkpbGB4iv42boonJoS1bb2DzhyRW2reiAQkdrq7jVqcV3Taub8XYheoijNX46VK9",
+      "keys": {
+        "p256dh": "BJ--3PRDcDVIhqF_KfGpxY-b5ywDvnD59o8K5a5tm2jVhK2EwKiCNyc0sWKYrKMqYK86WX9VMcanRJpbD9iC68s",
+        "auth": "hMfvOYRn7xSsJgZmlqtexQ"
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "createdAt": "2026-11-29T10:53:05.691Z",
+      "updatedAt": "2026-11-29T10:53:05.691Z"
+    }
+  ],
   "vapidKeys": {
     "publicKey": "BCN3w8-PvShOYC8tOTTOhWzI4pbFFhVe9HUdkPC9eKj6e9vw2zYTn7OUEMjeXCGdGkGYYL2ASN1U2J2HSPRNf-E",
     "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgyxk6hBE1OepVvllI\no6weLFH+95DimdDXcCvIYN6nA3ShRANCAAQjd8PPj70oTmAvLTk0zoVsyOKWxRYV\nXvR1HZDwvXio+nvb8Ns2E5+zlBDI3lwhnRpBmGC9gEjdVNidh0j0TX/h\n-----END PRIVATE KEY-----\n"
@@ -1343,5 +1357,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1011
+  "syncVersion": 1014
 }
