@@ -1055,6 +1055,16 @@
   "gameRooms": [],
   "refreshSignals": [
     {
+      "id": "sig_1795962000747_90a8",
+      "userId": "user_admin_tamansiswa",
+      "userName": "Administrator Tamansiswa Batam",
+      "userUsername": "TAMANSISWA",
+      "userKelas": "-",
+      "timestamp": "2026-11-29T14:20:00.747Z",
+      "formattedTime": "14.20.00 WIB",
+      "status": "received"
+    },
+    {
       "id": "sig_1795961996264_y9id",
       "userId": "stu_1795961996155_xzv7x",
       "userName": "Gresia Metta Bong Cioufung",
@@ -1550,5 +1560,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1654
+  "syncVersion": 1657
 }
