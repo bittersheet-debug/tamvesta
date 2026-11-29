@@ -120,11 +120,18 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
       return;
     }
     stopPreviewAudio();
-    const audio = new Audio(track.previewUrl || track.audioUrl);
+    const audio = new Audio(track.audioUrl || track.previewUrl);
     previewAudioRef.current = audio;
     setPreviewPlayingTrackId(track.id);
     audio.onended = () => setPreviewPlayingTrackId(null);
     audio.play().catch(() => setPreviewPlayingTrackId(null));
+  };
+
+  const formatMmSs = (sec?: number) => {
+    const s = Math.max(0, Math.floor(sec || 0));
+    const m = Math.floor(s / 60);
+    const rem = s % 60;
+    return `${m}:${String(rem).padStart(2, '0')}`;
   };
 
   const handleResetMedia = () => {
@@ -537,7 +544,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                               <div className="min-w-0">
                                 <p className="text-xs font-bold text-slate-900 truncate">{track.title}</p>
                                 <p className="text-[10px] text-slate-500 truncate">
-                                  {track.artist} • {track.licenseLabel}
+                                  {track.artist} • {formatMmSs(track.durationSec)} • {track.licenseLabel}
                                 </p>
                               </div>
                             </div>
@@ -546,7 +553,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                                 type="button"
                                 onClick={() => toggleSongPreview(track)}
                                 className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700"
-                                title={isPlaying ? 'Pause preview' : 'Putar preview'}
+                                title={isPlaying ? 'Pause' : 'Putar Lagu'}
                               >
                                 {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
                               </button>
@@ -559,9 +566,9 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                                     artist: track.artist,
                                     album: track.album,
                                     coverUrl: track.coverUrl,
-                                    audioUrl: track.previewUrl || track.audioUrl,
+                                    audioUrl: track.audioUrl || track.previewUrl || '',
                                     startSec: 0,
-                                    clipDurationSec: Math.min(30, track.durationSec || 30),
+                                    clipDurationSec: track.durationSec || 180,
                                     sourceProvider: track.sourceProvider,
                                     licenseLabel: track.licenseLabel,
                                   });
@@ -594,7 +601,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                           {selectedSong.title} — {selectedSong.artist}
                         </p>
                         <p className="text-[10px] text-violet-700">
-                          Mulai pada detik ke-{selectedSong.startSec || 0} (Preview {selectedSong.clipDurationSec || 30}s)
+                          Mulai pada {formatMmSs(selectedSong.startSec || 0)} • Durasi lagu {formatMmSs(selectedSong.clipDurationSec || 180)}
                         </p>
                       </div>
                     </div>
@@ -611,7 +618,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                     <input
                       type="range"
                       min={0}
-                      max={20}
+                      max={Math.max(10, Math.floor((selectedSong.clipDurationSec || 180) - 5))}
                       value={selectedSong.startSec || 0}
                       onChange={(e) =>
                         setSelectedSong({ ...selectedSong, startSec: Number(e.target.value) })
@@ -619,7 +626,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                       className="flex-1 accent-violet-600"
                     />
                     <span className="text-[10px] font-mono font-bold text-violet-900">
-                      {selectedSong.startSec || 0}s
+                      {formatMmSs(selectedSong.startSec || 0)}
                     </span>
                   </div>
                 </div>

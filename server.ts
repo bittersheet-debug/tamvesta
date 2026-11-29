@@ -3070,10 +3070,27 @@ app.get('/api/music/audio/:id', (req, res) => {
   if (!wav) {
     return res.status(404).json({ error: 'Track audio tidak ditemukan.' });
   }
+  const total = wav.length;
   res.setHeader('Content-Type', 'audio/wav');
-  res.setHeader('Content-Length', String(wav.length));
   res.setHeader('Accept-Ranges', 'bytes');
   res.setHeader('Cache-Control', 'public, max-age=86400');
+
+  const range = req.headers.range;
+  if (range) {
+    const match = /^bytes=(\d+)-(\d*)$/.exec(String(range).trim());
+    if (match) {
+      const start = Math.min(total - 1, Math.max(0, parseInt(match[1], 10)));
+      const requestedEnd = match[2] ? parseInt(match[2], 10) : Math.min(total - 1, start + 1024 * 1024 - 1);
+      const end = Math.min(total - 1, Math.max(start, requestedEnd));
+      const chunk = wav.subarray(start, end + 1);
+      res.status(206);
+      res.setHeader('Content-Range', `bytes ${start}-${end}/${total}`);
+      res.setHeader('Content-Length', String(chunk.length));
+      return res.send(chunk);
+    }
+  }
+
+  res.setHeader('Content-Length', String(total));
   return res.send(wav);
 });
 

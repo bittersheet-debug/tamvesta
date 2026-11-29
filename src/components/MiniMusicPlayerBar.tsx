@@ -89,7 +89,7 @@ export const MiniMusicPlayerBar: React.FC<{ onOpenMusicPage?: () => void }> = ({
         <input
           type="range"
           min={0}
-          max={Math.max(1, Math.floor(duration || currentTrack.durationSec || 30))}
+          max={Math.max(1, Math.floor(duration || currentTrack.durationSec || 180))}
           value={Math.floor(currentTime)}
           onChange={(e) => seekTo(Number(e.target.value))}
           className="w-full h-1 accent-violet-400 cursor-pointer"

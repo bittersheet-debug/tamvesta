@@ -158,7 +158,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
 
   const handleDownloadTrack = (track: MusicTrack) => {
     if (!track.downloadAllowed) {
-      showError('Hanya Streaming', 'Lagu preview berlisensi resmi hanya dapat diputar secara streaming.');
+      showError('Hanya Streaming', 'Lagu dari katalog eksternal hanya dapat diputar secara streaming penuh.');
       return;
     }
     const a = document.createElement('a');
@@ -399,12 +399,12 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
                 <input
                   type="range"
                   min={0}
-                  max={Math.max(1, Math.floor(duration || currentTrack.durationSec || 30))}
+                  max={Math.max(1, Math.floor(duration || currentTrack.durationSec || 0))}
                   value={Math.floor(currentTime)}
                   onChange={(e) => seekTo(Number(e.target.value))}
                   className="flex-1 h-1.5 accent-violet-400 cursor-pointer"
                 />
-                <span>{formatSec(duration || currentTrack.durationSec || 30)}</span>
+                <span>{formatSec(duration || currentTrack.durationSec || 0)}</span>
               </div>
             </div>
 

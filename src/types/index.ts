@@ -399,7 +399,7 @@ export interface MusicTrack {
   coverUrl?: string;
   audioUrl: string;
   previewUrl?: string;
-  sourceProvider: 'tamvesta_licensed' | 'itunes_preview' | 'spotify_preview';
+  sourceProvider: 'tamvesta_licensed' | 'audius_full' | 'itunes_preview' | 'spotify_preview' | 'custom_full';
   spotifyTrackId?: string;
   externalUrl?: string;
   licenseLabel: string;

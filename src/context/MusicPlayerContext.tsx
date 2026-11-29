@@ -105,12 +105,17 @@ export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
     audioRef.current = audio;
 
     const onTime = () => setCurrentTime(audio.currentTime || 0);
-    const onMeta = () => setDuration(audio.duration || 0);
+    const onMeta = () => {
+      if (Number.isFinite(audio.duration) && audio.duration > 0) {
+        setDuration(audio.duration);
+      }
+    };
     const onPlay = () => setIsPlaying(true);
     const onPause = () => setIsPlaying(false);
 
     audio.addEventListener('timeupdate', onTime);
     audio.addEventListener('loadedmetadata', onMeta);
+    audio.addEventListener('durationchange', onMeta);
     audio.addEventListener('play', onPlay);
     audio.addEventListener('pause', onPause);
 
@@ -118,6 +123,7 @@ export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
       audio.pause();
       audio.removeEventListener('timeupdate', onTime);
       audio.removeEventListener('loadedmetadata', onMeta);
+      audio.removeEventListener('durationchange', onMeta);
       audio.removeEventListener('play', onPlay);
       audio.removeEventListener('pause', onPause);
     };
@@ -135,10 +141,10 @@ export const MusicPlayerProvider: React.FC<{ children: React.ReactNode }> = ({ c
 
       setCurrentTrack(track);
       setCurrentTime(0);
-      setDuration(track.durationSec || 30);
+      setDuration(track.durationSec || 0);
 
-      const src = track.previewUrl || track.audioUrl;
-      if (audio.src !== src) {
+      const src = track.audioUrl || track.previewUrl || '';
+      if (src && audio.src !== src) {
         audio.src = src;
       }
       if (selectedDeviceId && selectedDeviceId !== 'default') {

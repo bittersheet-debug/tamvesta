@@ -153,8 +153,19 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
     }
     postAudioRef.current?.pause();
     const audio = new Audio(post.music.audioUrl);
-    if (post.music.startSec && post.music.startSec > 0) {
-      audio.currentTime = post.music.startSec;
+    const startSec = Number(post.music.startSec || 0);
+    if (startSec > 0) {
+      audio.addEventListener(
+        'loadedmetadata',
+        () => {
+          try {
+            if (Number.isFinite(audio.duration) && startSec < audio.duration) {
+              audio.currentTime = startSec;
+            }
+          } catch {}
+        },
+        { once: true }
+      );
     }
     postAudioRef.current = audio;
     setPlayingPostMusicId(post.id);
@@ -1461,6 +1472,9 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
                         </p>
                         <p className="text-[10px] text-violet-700 truncate">
                           {post.music.artist}
+                          {post.music.clipDurationSec
+                            ? ` • ${Math.floor(post.music.clipDurationSec / 60)}:${String(Math.floor(post.music.clipDurationSec % 60)).padStart(2, '0')}`
+                            : ''}
                           {post.music.licenseLabel ? ` • ${post.music.licenseLabel}` : ''}
                         </p>
                       </div>
