@@ -673,6 +673,29 @@
       "recentlyPlayed": [
         {
           "track": {
+            "id": "deezer_4292259652",
+            "title": "Biru & Abu-Abu",
+            "artist": "Zizielfric",
+            "album": "Biru & Abu-Abu",
+            "genre": "World Music",
+            "durationSec": 30,
+            "fullDurationSec": 182,
+            "coverUrl": "https://cdn-images.dzcdn.net/images/cover/727c4ae95d25bc389839c47de42a5a27/1000x1000-000000-80-0-0.jpg",
+            "audioUrl": "https://cdnt-preview.dzcdn.net/api/1/1/e/7/d/0/e7d695d28c94a7ae887de6400dd8aa42.mp3?hdnea=exp=1795952382~acl=/api/1/1/e/7/d/0/e7d695d28c94a7ae887de6400dd8aa42.mp3*~data=user_id=0,application_id=42~hmac=7cba1bc0d5986d7446a0c0918a193df9b21178a76431b5e44db5f4da3dfc4578",
+            "previewUrl": "https://cdnt-preview.dzcdn.net/api/1/1/e/7/d/0/e7d695d28c94a7ae887de6400dd8aa42.mp3?hdnea=exp=1795952382~acl=/api/1/1/e/7/d/0/e7d695d28c94a7ae887de6400dd8aa42.mp3*~data=user_id=0,application_id=42~hmac=7cba1bc0d5986d7446a0c0918a193df9b21178a76431b5e44db5f4da3dfc4578",
+            "sourceProvider": "deezer_preview",
+            "externalUrl": "https://www.deezer.com/track/4292259652",
+            "licenseLabel": "Lagu Asli Resmi (Klip 30s + Tautan Full)",
+            "downloadAllowed": false,
+            "isPopular": true,
+            "isRecommended": true,
+            "isNewRelease": true,
+            "releaseYear": "2026"
+          },
+          "playedAt": "2026-11-29T11:25:23.967Z"
+        },
+        {
+          "track": {
             "id": "deezer_2947622481",
             "title": "Better Than You",
             "artist": "Zizielfric",
@@ -696,7 +719,7 @@
         }
       ],
       "playlists": [],
-      "updatedAt": "2026-11-29T11:24:53.653Z"
+      "updatedAt": "2026-11-29T11:25:23.967Z"
     }
   ],
   "pushSubscriptions": [],
@@ -1357,5 +1380,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1230
+  "syncVersion": 1240
 }
