@@ -670,9 +670,33 @@
       "userId": "stu_1795839550817_nsfxm",
       "favoriteIds": [],
       "favoriteTracks": [],
-      "recentlyPlayed": [],
+      "recentlyPlayed": [
+        {
+          "track": {
+            "id": "yt_IRkrHgIal90",
+            "title": "GORESAN LUKA (Live Dangdut Lembayung Music)",
+            "artist": "Shinta Gisul",
+            "album": "YouTube Music",
+            "genre": "Trending Indonesia",
+            "durationSec": 477,
+            "fullDurationSec": 477,
+            "coverUrl": "https://i.ytimg.com/vi/IRkrHgIal90/hqdefault.jpg",
+            "audioUrl": "https://www.youtube.com/watch?v=IRkrHgIal90",
+            "sourceProvider": "youtube_music",
+            "youtubeVideoId": "IRkrHgIal90",
+            "externalUrl": "https://music.youtube.com/watch?v=IRkrHgIal90",
+            "licenseLabel": "YouTube Music Resmi (Full)",
+            "downloadAllowed": false,
+            "isPopular": true,
+            "isRecommended": true,
+            "isNewRelease": true,
+            "releaseYear": "2026"
+          },
+          "playedAt": "2026-11-29T13:32:03.376Z"
+        }
+      ],
       "playlists": [],
-      "updatedAt": "2026-11-29T13:29:30.794Z"
+      "updatedAt": "2026-11-29T13:32:03.376Z"
     }
   ],
   "pushSubscriptions": [
@@ -1347,5 +1371,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1332
+  "syncVersion": 1337
 }
