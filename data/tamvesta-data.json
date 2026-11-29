@@ -392,8 +392,8 @@
       "role": "support",
       "jabatan": "Layanan Bantuan Akun & Keamanan Password",
       "isSupportHelpdesk": true,
-      "passwordHash": "pbkdf2v2$ee2567191a7e5b7e91df2e041c9469a433a1ab0ffc2944937f648ff6854ab6c47ef23dbb5051be9bf823154afc5812f78e4c04412c9eab05be6bf1e291129297",
-      "salt": "ba050d50142a887e9ae59af4766cac3f",
+      "passwordHash": "pbkdf2v2$8f0d766575b01d9b9502ce5c8b8882ed8be4fec38e4cdf33764250ce67cae217739f7cbcb7ae0dede5a90c8be5835954bc9ff0be98f85d39b842c6688ab97741",
+      "salt": "f4aeca2e8f6785a93051b5e683c05044",
       "tokenVersion": 0,
       "mustChangePassword": true,
       "isActive": true,
@@ -405,8 +405,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T13:42:50.645Z",
-      "updatedAt": "2026-11-29T14:00:32.969Z"
+      "createdAt": "2026-11-29T14:01:21.447Z",
+      "updatedAt": "2026-11-29T14:01:21.449Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -414,8 +414,8 @@
       "name": "OSIS Perguruan Tamansiswa Batam",
       "role": "osis",
       "jabatan": "Pengurus OSIS Terverifikasi",
-      "passwordHash": "pbkdf2v2$7ad38c75cb7430d992a3cc02ae8489661fb45df4120c88c9376f1046bad616cc9a349ec92f419126009d508f403b5046cfeb99737d11d44b3300db56c4a563fd",
-      "salt": "e3f915e06227f3f9cc01cb74749b0cde",
+      "passwordHash": "pbkdf2v2$5608e8b06c16f7fc9f21cf8cf5eaebd80ea923d583970ed7d379212fae54bc10d475e639e9f050d705032f077ddbe87d957f49e1f8035be839f07f3eaa6b3cde",
+      "salt": "202b7efcc67772512fedf1f8eba1b2fb",
       "tokenVersion": 0,
       "mustChangePassword": false,
       "isActive": true,
@@ -427,8 +427,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T13:42:50.719Z",
-      "updatedAt": "2026-11-29T14:00:33.040Z"
+      "createdAt": "2026-11-29T14:01:21.503Z",
+      "updatedAt": "2026-11-29T14:01:21.503Z"
     },
     {
       "id": "stu_1795839550817_nsfxm",
@@ -708,53 +708,15 @@
       "userId": "stu_1795839550817_nsfxm",
       "favoriteIds": [],
       "favoriteTracks": [],
-      "recentlyPlayed": [
-        {
-          "track": {
-            "id": "yt_EVLF6KF-6Zg",
-            "title": "Sayang 2 | HUT Karanganyar 109 | Andaikan sayangku saiki",
-            "artist": "LANJUTAN VIRAL ALA DRACIN! Diandra Ayu",
-            "album": "YouTube Music",
-            "genre": "Trending Indonesia",
-            "durationSec": 328,
-            "fullDurationSec": 328,
-            "coverUrl": "https://i.ytimg.com/vi/EVLF6KF-6Zg/hqdefault.jpg",
-            "audioUrl": "https://www.youtube.com/watch?v=EVLF6KF-6Zg",
-            "sourceProvider": "youtube_music",
-            "youtubeVideoId": "EVLF6KF-6Zg",
-            "externalUrl": "https://music.youtube.com/watch?v=EVLF6KF-6Zg",
-            "licenseLabel": "YouTube Music Resmi (Full)",
-            "downloadAllowed": false,
-            "isPopular": true,
-            "isRecommended": true,
-            "isNewRelease": true,
-            "releaseYear": "2026"
-          },
-          "playedAt": "2026-11-29T13:44:56.059Z"
-        }
-      ],
+      "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T13:44:56.059Z"
+      "updatedAt": "2026-11-29T14:04:24.332Z"
     }
   ],
-  "pushSubscriptions": [
-    {
-      "id": "push_1795959889364_dgxy",
-      "userId": "stu_1795839550817_nsfxm",
-      "role": "siswa",
-      "endpoint": "https://wns2-pn1p.notify.windows.com/w/?token=BQYAAACra%2bgVHr6dqgVFflcwaWTrNRCVicEcDzMM2qXqU%2b3fZj7RMMo40W3J16HOK1eVezixjnDvthWhE1tAGitj8drP3Te1m%2fMFHELaMZciHOCYKf%2bbxo1oZ%2bajZE2m8dSMvtxH9eBcy1R1pSqVK51IANbQE0eaoQ%2fynbvLxuJTRD4v3HPeqP3o1wO1cBNSJEQVOcp%2b5UbQjaGFr2zV%2bw%2fdO1%2bgbDW6mayQ3JmYpkN02krFMfWtMLAcBO5spiLN58IvhcX1Dxu0X2cAatRIcRs2W%2bnR6NrBQfkcLYZ%2bd1pretNAZm5mI6SoiYR9wf3MslK8%2bXMgLPWSd%2b0UNpJpHC5AEpg4",
-      "keys": {
-        "p256dh": "BJVzTtnD1y0MDTZTglBgRJUm4i0p0J93_Mt_NnsoVaWYLdCqhN82iCbFEjI7Vkyp7bg-FA41ZNutRlts7uPZ1Ns",
-        "auth": "0ibbjlSY_I55wOq7EItHdg"
-      },
-      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
-      "createdAt": "2026-11-29T13:44:49.364Z",
-      "updatedAt": "2026-11-29T13:44:49.364Z"
-    }
-  ],
+  "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BOgVl_-zD9_2bJ4-Yl3_5ZsH7EoJBQKwI4KdQrsrs6RKQYEw0RSFpLu80GmSPgk1nSeFf55eqlrRyiLqQpPQv-8",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgtZd8kNYOZkhEsy6k\n/8/DROnEA6vhpQF+4GRUcmDW5zmhRANCAAToFZf/sw/f9myePmJd/+WbB+xKCQUC\nsCOCnUK7K7OkSkGBMNEUhaS7vNBpkj4JNZ0nhX+eXqpa0coi6kKT0L/v\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BBG5MQCBgVvOIUUwZH84ho7bfuJSLw9GgIXC7AhqKFbA1kqtxtsz_ViGA2tZ7zaibc8zXxFjq9IcTqhKksGFpeQ",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgpdZU4VR2HHS4Ftag\nplj48kqslbERszS/zoa+nJFqXvihRANCAAQRuTEAgYFbziFFMGR/OIaO237iUi8P\nRoCFwuwIaihWwNZKrcbbM/1YhgNrWe82om3PM18RY6vSHE6oSpLBhaXk\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1410,5 +1372,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1553
+  "syncVersion": 1555
 }
