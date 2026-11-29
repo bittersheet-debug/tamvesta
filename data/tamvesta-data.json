@@ -392,8 +392,8 @@
       "role": "support",
       "jabatan": "Layanan Bantuan Akun & Keamanan Password",
       "isSupportHelpdesk": true,
-      "passwordHash": "pbkdf2v2$0622cad5440833964baf2390df232c5ade9c512b79103f6ead55b2081c77637440607eaca7b0d4eada9557ad356a6142ffd6f6432e3931c4c091173a063ad021",
-      "salt": "b6b3581e178edb923d2ba79e6410727a",
+      "passwordHash": "pbkdf2v2$16ecd465bb93bbe1a9154198c8a68683a84538324f6c880eae02615593523143a5a3db72613627568595588353e76e33d161c3ae98151b28c835bc85f7d3a143",
+      "salt": "871afa1a4a6a5b1d41e2aaf295e3501c",
       "tokenVersion": 0,
       "mustChangePassword": true,
       "isActive": true,
@@ -406,7 +406,7 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
       "createdAt": "2026-11-29T22:26:06.088Z",
-      "updatedAt": "2026-11-29T22:26:06.091Z"
+      "updatedAt": "2026-11-29T22:26:11.770Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -414,8 +414,8 @@
       "name": "OSIS Perguruan Tamansiswa Batam",
       "role": "osis",
       "jabatan": "Pengurus OSIS Terverifikasi",
-      "passwordHash": "pbkdf2v2$110d38bf1b9b9325c91378c1afb6969b428290b02928ed15394e5aa6db5df7ef862db2ae124f0f5e69a7756e8505cc98cfc2b81c2d8d28b5d08f502bf36316e7",
-      "salt": "9f5346771132d841ba44fd9cfff2b35c",
+      "passwordHash": "pbkdf2v2$5ae8120e8e59075cc701853a057a16ee8d2dd1068fbb467bb87584f6463fcf89729432289d595f28e77bd1d17e9ea534832c5d2c50a5670b6e489e3aa652829e",
+      "salt": "990f3987cc089f9bdbf67d9bbdddfd4f",
       "tokenVersion": 0,
       "mustChangePassword": false,
       "isActive": true,
@@ -428,7 +428,7 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "createdAt": "2026-11-29T22:26:06.162Z",
-      "updatedAt": "2026-11-29T22:26:06.162Z"
+      "updatedAt": "2026-11-29T22:26:11.841Z"
     },
     {
       "id": "stu_1795839550817_nsfxm",
@@ -1346,8 +1346,8 @@
       "username": "TAMANSISWA",
       "userName": "Administrator Tamansiswa Batam",
       "userRole": "admin",
-      "id": "sess_1795963887278_uf59",
-      "lastActive": "2026-11-29T14:51:27.278Z",
+      "id": "sess_1795991321738_ez8d",
+      "lastActive": "2026-11-29T22:28:41.738Z",
       "createdAt": "2026-11-28T11:55:01.168Z"
     },
     {
@@ -1769,5 +1769,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 2130
+  "syncVersion": 2144
 }
