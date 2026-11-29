@@ -392,8 +392,8 @@
       "role": "support",
       "jabatan": "Layanan Bantuan Akun & Keamanan Password",
       "isSupportHelpdesk": true,
-      "passwordHash": "pbkdf2v2$6abc35746afa53da57cb17c0638e20754c7290f973f6f692bab7dce843a49c823b4b5f6a1e5c7a04aea52ca1a7e0a041f219c5bdb45d5c0d0f5b2fe889257fdc",
-      "salt": "2ef1374366d9c40dfeef772644c2ff18",
+      "passwordHash": "pbkdf2v2$706ec942777982a33ef3945947736e25a19188b04b3672d2ecbfb6c3acbc1eb1c794ab55ad1550f08c5e2063ab9a03149117eb133d47c0039f158b4e4ba3a32f",
+      "salt": "db4ad99b2a294a984946101e3b70f55b",
       "tokenVersion": 0,
       "mustChangePassword": true,
       "isActive": true,
@@ -405,8 +405,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T14:18:24.581Z",
-      "updatedAt": "2026-11-29T14:21:22.862Z"
+      "createdAt": "2026-11-29T14:21:22.876Z",
+      "updatedAt": "2026-11-29T14:21:22.878Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -414,8 +414,8 @@
       "name": "OSIS Perguruan Tamansiswa Batam",
       "role": "osis",
       "jabatan": "Pengurus OSIS Terverifikasi",
-      "passwordHash": "pbkdf2v2$41a855b96d82819a0ed3ecf648ed38b35b0e2ee1ae057c8ab72e0633bf0b36c586037c0535622a0f586446958c81f8232036412ce399c9bc9cc51aaa3191816b",
-      "salt": "9aa4822221376ca04cf9c51ce8552125",
+      "passwordHash": "pbkdf2v2$645b6c94eb290ff8f4dbb30530a7e9d1fa5012e06ce41e7085166eebe3541d179288173bc8636b70bffffc817d9f423d73ffed30c1a17bc3207c58941a5ca293",
+      "salt": "cbc01fd4976b9168c60400c7c580ace1",
       "tokenVersion": 0,
       "mustChangePassword": false,
       "isActive": true,
@@ -427,8 +427,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T14:18:24.664Z",
-      "updatedAt": "2026-11-29T14:21:22.934Z"
+      "createdAt": "2026-11-29T14:21:22.949Z",
+      "updatedAt": "2026-11-29T14:21:22.949Z"
     },
     {
       "id": "stu_1795839550817_nsfxm",
@@ -779,34 +779,18 @@
   "highlights": [],
   "musicLibraries": [
     {
-      "userId": "user_admin_tamansiswa",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-11-29T14:18:45.379Z"
-    },
-    {
       "userId": "stu_1795961996155_xzv7x",
       "favoriteIds": [],
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T14:22:01.596Z"
-    },
-    {
-      "userId": "stu_1795962096990_fow9t",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-11-29T14:23:29.303Z"
+      "updatedAt": "2026-11-29T14:24:05.274Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BPo39uAaWnX81OxmAVEXFUN0QyBjm3VGfHGAR05S1Vsa-0i7a7SsPopJJO313Ht_mjznE8Kdx5hJbs7DbDzpqmM",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgVdnXxF9abSi/lH5I\nHeLY3YoTc24kGeDYgRCWLEiD7cehRANCAAT6N/bgGlp1/NTsZgFRFxVDdEMgY5t1\nRnxxgEdOUtVbGvtIu2u0rD6KSSTt9dx7f5o85xPCnceYSW7Ow2w86apj\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BJ9omRxqBMjvce5ZuzBKmXgBdrCmmXL2KSr55RvhPuoBQ7XnF3zX4D3evo2HTTQH1GflrcocLMWjFUeVUU0uYlc",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgqPx05v/JBrs8x+cr\nmYjBXBuMQme+vSqBXVHgv5XQFp6hRANCAASfaJkcagTI73HuWbswSpl4AXawpply\n9ikq+eUb4T7qAUO15xd81+A93r6Nh000B9Rn5a3KHCzFoxVHlVFNLmJX\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1252,19 +1236,6 @@
   "schedules": [],
   "deviceSessions": [
     {
-      "deviceType": "mobile",
-      "os": "Android",
-      "browser": "Chrome",
-      "deviceName": "Android (Chrome)",
-      "userId": "stu_1795962096990_fow9t",
-      "username": "cipaistrigojo",
-      "userName": "Nur Kamila Assyfa",
-      "userRole": "siswa",
-      "id": "sess_1795962205086_5e7x",
-      "lastActive": "2026-11-29T14:23:25.086Z",
-      "createdAt": "2026-11-29T14:23:25.086Z"
-    },
-    {
       "deviceType": "desktop",
       "os": "Windows",
       "browser": "Edge",
@@ -1432,6 +1403,19 @@
       "id": "sess_1795962121654_0b71",
       "lastActive": "2026-11-29T14:22:01.653Z",
       "createdAt": "2026-11-29T14:22:01.653Z"
+    },
+    {
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceName": "Android (Chrome)",
+      "userId": "stu_1795962096990_fow9t",
+      "username": "cipaistrigojo",
+      "userName": "Nur Kamila Assyfa",
+      "userRole": "siswa",
+      "id": "sess_1795962205086_5e7x",
+      "lastActive": "2026-11-29T14:23:25.086Z",
+      "createdAt": "2026-11-29T14:23:25.086Z"
     }
   ],
   "schoolClasses": [
@@ -1667,5 +1651,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1720
+  "syncVersion": 1723
 }
