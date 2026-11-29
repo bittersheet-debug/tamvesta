@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T14:50:48.281Z",
+      "createdAt": "2026-11-29T14:44:56.271Z",
       "updatedAt": "2026-11-29T14:50:48.322Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T14:50:48.355Z",
+      "createdAt": "2026-11-29T14:44:56.344Z",
       "updatedAt": "2026-11-29T14:50:48.393Z"
     },
     {
@@ -567,19 +567,7 @@
   ],
   "subjects": [],
   "books": [],
-  "announcements": [
-    {
-      "title": "hello",
-      "content": "welcome to mobile tamvesta",
-      "category": "Penting",
-      "authorName": "Administrator Tamansiswa Batam",
-      "authorRole": "Admin Sekolah",
-      "isPublished": true,
-      "id": "ann_1795842137086",
-      "createdAt": "2026-11-28T05:02:17.086Z",
-      "updatedAt": "2026-11-28T05:02:17.086Z"
-    }
-  ],
+  "announcements": [],
   "quizzes": [],
   "quizAttempts": [],
   "quizViolations": [],
@@ -787,13 +775,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T14:52:44.444Z"
+      "updatedAt": "2026-11-29T14:45:37.091Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BHeV0WDxYEAETeRYQJkSBbxFU_qtm-sAwtMfKM7QG19MwT6ujsWX5phHyUjohPbtiMTZYu3lhS-mmK-TOPA-qKw",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg7M7RhxWE7KQvZoUn\nlHvNXSwnnmVBglz3BVMeqL5p0GehRANCAAR3ldFg8WBABE3kWECZEgW8RVP6rZvr\nAMLTHyjO0BtfTME+ro7Fl+aYR8lI6IT27YjE2WLt5YUvppivkzjwPqis\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BIVNm2mwOJi16CKa60iZew4lYjpiG-AbnIdrEZaS-cgpIHY8za7hm7uaCsj2Cgh9mXevPTWgBk3MJOOsox13mxE",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgR/t2/ze4msU9YZzs\nIk2ak83OnHE5a/GAD6d33Qwk6tGhRANCAASFTZtpsDiYtegimutImXsOJWI6Yhvg\nG5yHaxGWkvnIKSB2PM2u4Zu7mgrI9goIfZl3rz01oAZNzCTjrKMdd5sR\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1718,7 +1706,9 @@
     "quiz_1793438743437"
   ],
   "deletedSubjectIds": [],
-  "deletedAnnouncementIds": [],
+  "deletedAnnouncementIds": [
+    "ann_1795842137086"
+  ],
   "deletedScheduleIds": [],
   "deletedClassIds": [
     "class_7b",
@@ -1742,5 +1732,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 2003
+  "syncVersion": 2026
 }
