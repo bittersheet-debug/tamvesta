@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T14:36:04.847Z",
+      "createdAt": "2026-11-29T14:36:04.910Z",
       "updatedAt": "2026-11-29T14:36:04.913Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T14:36:04.920Z",
+      "createdAt": "2026-11-29T14:36:04.985Z",
       "updatedAt": "2026-11-29T14:36:04.985Z"
     },
     {
@@ -814,13 +814,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T14:36:15.314Z"
+      "updatedAt": "2026-11-29T14:36:14.965Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BF0dlQG-Lxr8tNyM1TNiFXrQBZVmQmyCqm29mG7jJAbkLnbuS541AhDOAcCFM3YqoENkNMHrC3eUbgS35XijihU",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgTEjQmFnj9zK1PGWO\niSI0FW1KVfTeYVXL7agzICCJpaOhRANCAARdHZUBvi8a/LTcjNUzYhV60AWVZkJs\ngqptvZhu4yQG5C527kueNQIQzgHAhTN2KqBDZDTB6wt3lG4Et+V4o4oV\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BHTq78Cy5d-Gck9ROtKPvvi61YjcXQ4yPIbGtYoC2H6wgcNgRwAhJU9fUahBPmBPQIwGa_bB3i6UkJKjPSI0cYk",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgFTXqXiDI7/kXU5zV\n2yb3QRGgn68NHJ8M4FdZ7Y2mLLGhRANCAAR06u/AsuXfhnJPUTrSj774utWI3F0O\nMjyGxrWKAth+sIHDYEcAISVPX1GoQT5gT0CMBmv2wd4ulJCSoz0iNHGJ\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1718,5 +1718,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1873
+  "syncVersion": 1876
 }
