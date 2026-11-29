@@ -297,7 +297,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
               <div className="flex items-center gap-2">
                 <h1 className="text-lg sm:text-xl font-black tracking-tight">TAMVESTA MUSIC</h1>
                 <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
-                  {spotifyConfigured ? 'Spotify + Katalog Berlisensi' : 'Streaming Resmi Berlisensi'}
+                  {spotifyConfigured ? 'Spotify + Full Song Resmi' : 'Full Song Streaming Resmi'}
                 </span>
               </div>
               <p className="text-xs text-slate-300">
