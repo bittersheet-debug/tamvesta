@@ -675,7 +675,21 @@
       "updatedAt": "2026-11-29T13:43:31.507Z"
     }
   ],
-  "pushSubscriptions": [],
+  "pushSubscriptions": [
+    {
+      "id": "push_1795959889364_dgxy",
+      "userId": "stu_1795839550817_nsfxm",
+      "role": "siswa",
+      "endpoint": "https://wns2-pn1p.notify.windows.com/w/?token=BQYAAACra%2bgVHr6dqgVFflcwaWTrNRCVicEcDzMM2qXqU%2b3fZj7RMMo40W3J16HOK1eVezixjnDvthWhE1tAGitj8drP3Te1m%2fMFHELaMZciHOCYKf%2bbxo1oZ%2bajZE2m8dSMvtxH9eBcy1R1pSqVK51IANbQE0eaoQ%2fynbvLxuJTRD4v3HPeqP3o1wO1cBNSJEQVOcp%2b5UbQjaGFr2zV%2bw%2fdO1%2bgbDW6mayQ3JmYpkN02krFMfWtMLAcBO5spiLN58IvhcX1Dxu0X2cAatRIcRs2W%2bnR6NrBQfkcLYZ%2bd1pretNAZm5mI6SoiYR9wf3MslK8%2bXMgLPWSd%2b0UNpJpHC5AEpg4",
+      "keys": {
+        "p256dh": "BJVzTtnD1y0MDTZTglBgRJUm4i0p0J93_Mt_NnsoVaWYLdCqhN82iCbFEjI7Vkyp7bg-FA41ZNutRlts7uPZ1Ns",
+        "auth": "0ibbjlSY_I55wOq7EItHdg"
+      },
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+      "createdAt": "2026-11-29T13:44:49.364Z",
+      "updatedAt": "2026-11-29T13:44:49.364Z"
+    }
+  ],
   "vapidKeys": {
     "publicKey": "BOgVl_-zD9_2bJ4-Yl3_5ZsH7EoJBQKwI4KdQrsrs6RKQYEw0RSFpLu80GmSPgk1nSeFf55eqlrRyiLqQpPQv-8",
     "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgtZd8kNYOZkhEsy6k\n/8/DROnEA6vhpQF+4GRUcmDW5zmhRANCAAToFZf/sw/f9myePmJd/+WbB+xKCQUC\nsCOCnUK7K7OkSkGBMNEUhaS7vNBpkj4JNZ0nhX+eXqpa0coi6kKT0L/v\n-----END PRIVATE KEY-----\n"
@@ -1333,5 +1347,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1341
+  "syncVersion": 1354
 }
