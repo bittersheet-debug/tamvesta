@@ -528,6 +528,33 @@
       "isDemo": false,
       "isVerified": true,
       "badgeType": "blue"
+    },
+    {
+      "id": "stu_1795962096990_fow9t",
+      "username": "cipaistrigojo",
+      "name": "Nur Kamila Assyfa",
+      "role": "siswa",
+      "gender": "Perempuan",
+      "kelas": "Kelas 8",
+      "passwordHash": "pbkdf2v2$ce96a847f5513a289298d4a7e0da49c10822bddfc593d1e2459eb703586960ec532243a55c6e13c110e328327a08573b92dca4fbb1dc5d6716c2024bb86eda05",
+      "salt": "3c61b083c1c30b9dbdfe97d1f5a6482d",
+      "tokenVersion": 0,
+      "mustChangePassword": false,
+      "isActive": true,
+      "registrationStatus": "approved",
+      "tsidNumber": "TSID-2026-511229",
+      "tsidIssuedAt": "2026-11-29T14:21:36.990Z",
+      "tsidIssuedBy": "Administrator Tamansiswa Batam",
+      "tsidStatus": "active",
+      "tsidVersion": 1,
+      "qrToken": "TAMVESTA:TSID:stu_1795962096990_fow9t:TSID-2026-511229:v1:fe30dd08825c3c9e",
+      "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Nur%20Kamila%20Assyfa&backgroundColor=0284c7",
+      "createdAt": "2026-11-29T14:21:36.990Z",
+      "updatedAt": "2026-11-29T14:21:36.990Z",
+      "isOfficial": true,
+      "isCustom": true,
+      "source": "admin",
+      "isDemo": false
     }
   ],
   "subjects": [],
@@ -763,6 +790,48 @@
   },
   "notes": [],
   "notifications": [
+    {
+      "id": "notif_1795962097081_50t36",
+      "title": "AKUN BARU DITAMBAHKAN",
+      "message": "Admin lain (Administrator Tamansiswa Batam) telah menambahkan akun baru ke sistem TAMVESTA: Nur Kamila Assyfa (@cipaistrigojo • Role: Siswa).",
+      "type": "admin_account_event",
+      "isImportant": true,
+      "linkType": "students",
+      "linkId": "stu_1795962096990_fow9t",
+      "targetRole": "admin",
+      "targetRoles": [
+        "admin"
+      ],
+      "excludeUserId": "user_admin_tamansiswa",
+      "excludeDeviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "dedupeKey": "admin_acct:created:stu_1795962096990_fow9t:created_once",
+      "actorId": "user_admin_tamansiswa",
+      "actorName": "Administrator Tamansiswa Batam",
+      "statusLabel": "Status: Berhasil ditambahkan.",
+      "metadata": {
+        "action": "created",
+        "targetUserId": "stu_1795962096990_fow9t",
+        "targetUsername": "cipaistrigojo",
+        "targetName": "Nur Kamila Assyfa",
+        "targetRole": "siswa"
+      },
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-11-29T14:21:37.081Z"
+    },
+    {
+      "id": "notif_1795962097072_xtr8b",
+      "title": "🎓 Akun & TSID Digital Aktif",
+      "message": "Selamat datang Nur Kamila Assyfa! Kartu Tanda Siswa Digital (TSID: TSID-2026-511229) Anda telah resmi diterbitkan.",
+      "type": "system",
+      "isImportant": false,
+      "linkType": "tsid",
+      "linkId": "stu_1795962096990_fow9t",
+      "targetUserId": "stu_1795962096990_fow9t",
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-11-29T14:21:37.072Z"
+    },
     {
       "id": "notif_1795961996270_bas2g",
       "title": "AKUN BARU DITAMBAHKAN",
@@ -1056,6 +1125,16 @@
   "tuMonthlyReports": [],
   "gameRooms": [],
   "refreshSignals": [
+    {
+      "id": "sig_1795962097077_j0my",
+      "userId": "stu_1795962096990_fow9t",
+      "userName": "Nur Kamila Assyfa",
+      "userUsername": "cipaistrigojo",
+      "userKelas": "Kelas 8",
+      "timestamp": "2026-11-29T14:21:37.076Z",
+      "formattedTime": "14.21.37 WIB",
+      "status": "received"
+    },
     {
       "id": "sig_1795962000747_90a8",
       "userId": "user_admin_tamansiswa",
@@ -1377,6 +1456,16 @@
     {
       "type": "account_created",
       "title": "Pembuatan Akun Siswa & Penerbitan TSID",
+      "description": "Akun Siswa @cipaistrigojo (Nur Kamila Assyfa - Kelas 8) & TSID TSID-2026-511229 berhasil diterbitkan oleh Administrator Tamansiswa Batam.",
+      "userId": "stu_1795962096990_fow9t",
+      "userName": "Nur Kamila Assyfa",
+      "userRole": "siswa",
+      "id": "log_1795962097069_7ztl",
+      "timestamp": "2026-11-29T14:21:37.069Z"
+    },
+    {
+      "type": "account_created",
+      "title": "Pembuatan Akun Siswa & Penerbitan TSID",
       "description": "Akun Siswa @netizenindo_pancasila (Gresia Metta Bong Cioufung - Kelas 8) & TSID TSID-2026-921566 berhasil diterbitkan oleh Administrator Tamansiswa Batam.",
       "userId": "stu_1795961996155_xzv7x",
       "userName": "Gresia Metta Bong Cioufung",
@@ -1562,5 +1651,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1661
+  "syncVersion": 1677
 }
