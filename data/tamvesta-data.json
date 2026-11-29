@@ -773,9 +773,33 @@
       "userId": "stu_1795839550817_nsfxm",
       "favoriteIds": [],
       "favoriteTracks": [],
-      "recentlyPlayed": [],
+      "recentlyPlayed": [
+        {
+          "track": {
+            "id": "yt_2RFN2BAiNTk",
+            "title": "Jeyma Monica (Official Live Music Video) Bak Serumpun Sumpah Janji Berdua",
+            "artist": "MIMPI MANIS",
+            "album": "YouTube Music",
+            "genre": "Trending Indonesia",
+            "durationSec": 405,
+            "fullDurationSec": 405,
+            "coverUrl": "https://i.ytimg.com/vi/2RFN2BAiNTk/hqdefault.jpg",
+            "audioUrl": "https://www.youtube.com/watch?v=2RFN2BAiNTk",
+            "sourceProvider": "youtube_music",
+            "youtubeVideoId": "2RFN2BAiNTk",
+            "externalUrl": "https://music.youtube.com/watch?v=2RFN2BAiNTk",
+            "licenseLabel": "YouTube Music Resmi (Full)",
+            "downloadAllowed": false,
+            "isPopular": true,
+            "isRecommended": true,
+            "isNewRelease": true,
+            "releaseYear": "2026"
+          },
+          "playedAt": "2026-11-29T22:26:40.391Z"
+        }
+      ],
       "playlists": [],
-      "updatedAt": "2026-11-29T22:26:07.454Z"
+      "updatedAt": "2026-11-29T22:26:40.391Z"
     }
   ],
   "pushSubscriptions": [],
@@ -1745,5 +1769,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 2079
+  "syncVersion": 2091
 }
