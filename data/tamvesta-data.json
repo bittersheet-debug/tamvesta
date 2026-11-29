@@ -673,6 +673,28 @@
       "recentlyPlayed": [
         {
           "track": {
+            "id": "itunes_6812739548",
+            "title": "Biru & Abu-Abu",
+            "artist": "Zizielfric",
+            "album": "Biru & Abu-Abu - Single",
+            "genre": "Hip-Hop/Rap",
+            "durationSec": 30,
+            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a8/4b/bd/a84bbd64-1312-db76-29bf-e6df9035c98b/5064030099101_cover.jpg/400x400bb.jpg",
+            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/94/bd/a7/94bda77c-b871-c507-1de3-446d8303d7e1/mzaf_4186397074086471515.plus.aac.p.m4a",
+            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/94/bd/a7/94bda77c-b871-c507-1de3-446d8303d7e1/mzaf_4186397074086471515.plus.aac.p.m4a",
+            "sourceProvider": "itunes_preview",
+            "externalUrl": "https://music.apple.com/id/album/biru-abu-abu/6812739547?i=6812739548&uo=4",
+            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
+            "downloadAllowed": false,
+            "isPopular": true,
+            "isRecommended": true,
+            "isNewRelease": true,
+            "releaseYear": "2026"
+          },
+          "playedAt": "2026-11-29T10:55:17.179Z"
+        },
+        {
+          "track": {
             "id": "itunes_1770297656",
             "title": "Do It Like That",
             "artist": "YoogioOs & ZiziElfric",
@@ -714,32 +736,10 @@
             "releaseYear": "2026"
           },
           "playedAt": "2026-11-29T10:54:36.613Z"
-        },
-        {
-          "track": {
-            "id": "itunes_6812739548",
-            "title": "Biru & Abu-Abu",
-            "artist": "Zizielfric",
-            "album": "Biru & Abu-Abu - Single",
-            "genre": "Hip-Hop/Rap",
-            "durationSec": 30,
-            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/a8/4b/bd/a84bbd64-1312-db76-29bf-e6df9035c98b/5064030099101_cover.jpg/400x400bb.jpg",
-            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/94/bd/a7/94bda77c-b871-c507-1de3-446d8303d7e1/mzaf_4186397074086471515.plus.aac.p.m4a",
-            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/94/bd/a7/94bda77c-b871-c507-1de3-446d8303d7e1/mzaf_4186397074086471515.plus.aac.p.m4a",
-            "sourceProvider": "itunes_preview",
-            "externalUrl": "https://music.apple.com/id/album/biru-abu-abu/6812739547?i=6812739548&uo=4",
-            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
-            "downloadAllowed": false,
-            "isPopular": true,
-            "isRecommended": true,
-            "isNewRelease": true,
-            "releaseYear": "2026"
-          },
-          "playedAt": "2026-11-29T10:54:02.835Z"
         }
       ],
       "playlists": [],
-      "updatedAt": "2026-11-29T10:54:45.293Z"
+      "updatedAt": "2026-11-29T10:55:17.180Z"
     }
   ],
   "pushSubscriptions": [
@@ -1424,5 +1424,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1050
+  "syncVersion": 1061
 }
