@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T14:36:04.910Z",
+      "createdAt": "2026-11-29T14:36:04.847Z",
       "updatedAt": "2026-11-29T14:36:04.913Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T14:36:04.985Z",
+      "createdAt": "2026-11-29T14:36:04.920Z",
       "updatedAt": "2026-11-29T14:36:04.985Z"
     },
     {
@@ -586,6 +586,20 @@
   "attendanceRecords": [],
   "attendanceScanLogs": [],
   "passwordResetRequests": [
+    {
+      "id": "pr_1795962986750",
+      "ticketNumber": "TKT-953183",
+      "userId": "stu_1795962096990_fow9t",
+      "username": "cipaistrigojo",
+      "name": "Nur Kamila Assyfa",
+      "kelas": "Kelas 8",
+      "role": "siswa",
+      "reason": "Pengajuan ganti sandi berkala",
+      "status": "pending",
+      "newPasswordHash": "pbkdf2v2$ea485226cde5538c21e7c1496c67e34b460c18c24d0da4d4b9c4db4a4770cc92ac87e273c756239c52ecec467d64d3efab2fa22027e0ae6424bc4c6cd7fa93bb",
+      "newSalt": "bc85f5e32d40595b507a831173f399e7",
+      "createdAt": "2026-11-29T14:36:26.750Z"
+    },
     {
       "id": "pr_1795842055353",
       "ticketNumber": "TKT-302331",
@@ -800,16 +814,28 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T14:36:14.965Z"
+      "updatedAt": "2026-11-29T14:36:15.314Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BHTq78Cy5d-Gck9ROtKPvvi61YjcXQ4yPIbGtYoC2H6wgcNgRwAhJU9fUahBPmBPQIwGa_bB3i6UkJKjPSI0cYk",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgFTXqXiDI7/kXU5zV\n2yb3QRGgn68NHJ8M4FdZ7Y2mLLGhRANCAAR06u/AsuXfhnJPUTrSj774utWI3F0O\nMjyGxrWKAth+sIHDYEcAISVPX1GoQT5gT0CMBmv2wd4ulJCSoz0iNHGJ\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BF0dlQG-Lxr8tNyM1TNiFXrQBZVmQmyCqm29mG7jJAbkLnbuS541AhDOAcCFM3YqoENkNMHrC3eUbgS35XijihU",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgTEjQmFnj9zK1PGWO\niSI0FW1KVfTeYVXL7agzICCJpaOhRANCAARdHZUBvi8a/LTcjNUzYhV60AWVZkJs\ngqptvZhu4yQG5C527kueNQIQzgHAhTN2KqBDZDTB6wt3lG4Et+V4o4oV\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
+    {
+      "id": "notif_1795962986751_prv1o",
+      "title": "Pengajuan Ganti Sandi Baru",
+      "message": "Nur Kamila Assyfa (Kelas 8) mengajukan ganti sandi (Tiket: TKT-953183).",
+      "type": "security",
+      "isImportant": false,
+      "linkType": "none",
+      "targetRole": "admin",
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-11-29T14:36:26.751Z"
+    },
     {
       "id": "notif_1795962511643_3vqjy",
       "title": "Pengajuan Ganti Sandi Baru",
@@ -1692,5 +1718,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1860
+  "syncVersion": 1864
 }
