@@ -638,6 +638,26 @@
       "recentlyPlayed": [
         {
           "track": {
+            "id": "tamvesta_lofi_1",
+            "title": "Batam Morning Study",
+            "artist": "Nusa Lo-Fi Collective",
+            "album": "Fokus Belajar 2026",
+            "genre": "Lo-Fi",
+            "durationSec": 40,
+            "coverUrl": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&q=80",
+            "audioUrl": "/api/music/audio/tamvesta_lofi_1",
+            "sourceProvider": "tamvesta_licensed",
+            "licenseLabel": "Royalty-Free Academic License",
+            "downloadAllowed": true,
+            "isPopular": true,
+            "isRecommended": true,
+            "isNewRelease": true,
+            "releaseYear": "2026"
+          },
+          "playedAt": "2026-11-29T10:49:40.152Z"
+        },
+        {
+          "track": {
             "id": "itunes_1458318149",
             "title": "Kill This Love",
             "artist": "BLACKPINK",
@@ -682,7 +702,7 @@
         }
       ],
       "playlists": [],
-      "updatedAt": "2026-11-29T10:49:26.187Z"
+      "updatedAt": "2026-11-29T10:49:40.152Z"
     }
   ],
   "pushSubscriptions": [],
@@ -1343,5 +1363,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 933
+  "syncVersion": 940
 }
