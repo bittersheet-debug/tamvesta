@@ -392,8 +392,8 @@
       "role": "support",
       "jabatan": "Layanan Bantuan Akun & Keamanan Password",
       "isSupportHelpdesk": true,
-      "passwordHash": "pbkdf2v2$17eec2fb68d133635b8f1d7b6025907480b2d7e1f4ed3ae11c44d526ce692a9b45da974cbfc8af427fb1a35723700e195b493e1666833be7919e8fc71200a1d1",
-      "salt": "6cb9790cfc099a4ca9e6a06890ea90d7",
+      "passwordHash": "pbkdf2v2$7f568949c14d959a53385b960ea4a01698db509252ffb0c5a69e6b29a990a3da1028b305a5bc61c4efff5474ef9a8c7ce3821525a1b16e9dde9f67c974bf9169",
+      "salt": "325296c3f5aa29d075ff053560f88b32",
       "tokenVersion": 0,
       "mustChangePassword": true,
       "isActive": true,
@@ -405,8 +405,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T13:29:30.109Z",
-      "updatedAt": "2026-11-29T13:29:30.111Z"
+      "createdAt": "2026-11-29T13:42:50.645Z",
+      "updatedAt": "2026-11-29T13:42:50.647Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -414,8 +414,8 @@
       "name": "OSIS Perguruan Tamansiswa Batam",
       "role": "osis",
       "jabatan": "Pengurus OSIS Terverifikasi",
-      "passwordHash": "pbkdf2v2$97008c5d76d095d2213fbb46c83defa1de42cf24f14cf6b30a38b132a606e69502984035e5a3a41283af4fc159507f57a93d4d720f895772b14775894f2fdbd5",
-      "salt": "2afdf9ce332da66d29abc9da2276ba0f",
+      "passwordHash": "pbkdf2v2$4aa168c90c4046afdabd68bdb442bf8a45594b5a30b166cda60439ef0e80f3bd0593513946447bf10a55e4d816b611fb097ac98465f6e6ecc5eb6d0e6e8ee4ad",
+      "salt": "1540eddfc6c262191fc297df6951833a",
       "tokenVersion": 0,
       "mustChangePassword": false,
       "isActive": true,
@@ -427,8 +427,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T13:29:30.165Z",
-      "updatedAt": "2026-11-29T13:29:30.165Z"
+      "createdAt": "2026-11-29T13:42:50.719Z",
+      "updatedAt": "2026-11-29T13:42:50.719Z"
     },
     {
       "id": "stu_1795839550817_nsfxm",
@@ -670,53 +670,15 @@
       "userId": "stu_1795839550817_nsfxm",
       "favoriteIds": [],
       "favoriteTracks": [],
-      "recentlyPlayed": [
-        {
-          "track": {
-            "id": "yt_IRkrHgIal90",
-            "title": "GORESAN LUKA (Live Dangdut Lembayung Music)",
-            "artist": "Shinta Gisul",
-            "album": "YouTube Music",
-            "genre": "Trending Indonesia",
-            "durationSec": 477,
-            "fullDurationSec": 477,
-            "coverUrl": "https://i.ytimg.com/vi/IRkrHgIal90/hqdefault.jpg",
-            "audioUrl": "https://www.youtube.com/watch?v=IRkrHgIal90",
-            "sourceProvider": "youtube_music",
-            "youtubeVideoId": "IRkrHgIal90",
-            "externalUrl": "https://music.youtube.com/watch?v=IRkrHgIal90",
-            "licenseLabel": "YouTube Music Resmi (Full)",
-            "downloadAllowed": false,
-            "isPopular": true,
-            "isRecommended": true,
-            "isNewRelease": true,
-            "releaseYear": "2026"
-          },
-          "playedAt": "2026-11-29T13:32:03.376Z"
-        }
-      ],
+      "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T13:32:03.376Z"
+      "updatedAt": "2026-11-29T13:43:31.507Z"
     }
   ],
-  "pushSubscriptions": [
-    {
-      "id": "push_1795959113938_h7zm",
-      "userId": "stu_1795839550817_nsfxm",
-      "role": "siswa",
-      "endpoint": "https://wns2-pn1p.notify.windows.com/w/?token=BQYAAACra%2bgVHr6dqgVFflcwaWTrNRCVicEcDzMM2qXqU%2b3fZj7RMMo40W3J16HOK1eVezixjnDvthWhE1tAGitj8drP3Te1m%2fMFHELaMZciHOCYKf%2bbxo1oZ%2bajZE2m8dSMvtxH9eBcy1R1pSqVK51IANbQE0eaoQ%2fynbvLxuJTRD4v3HPeqP3o1wO1cBNSJEQVOcp%2b5UbQjaGFr2zV%2bw%2fdO1%2bgbDW6mayQ3JmYpkN02krFMfWtMLAcBO5spiLN58IvhcX1Dxu0X2cAatRIcRs2W%2bnR6NrBQfkcLYZ%2bd1pretNAZm5mI6SoiYR9wf3MslK8%2bXMgLPWSd%2b0UNpJpHC5AEpg4",
-      "keys": {
-        "p256dh": "BJVzTtnD1y0MDTZTglBgRJUm4i0p0J93_Mt_NnsoVaWYLdCqhN82iCbFEjI7Vkyp7bg-FA41ZNutRlts7uPZ1Ns",
-        "auth": "0ibbjlSY_I55wOq7EItHdg"
-      },
-      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
-      "createdAt": "2026-11-29T13:31:53.938Z",
-      "updatedAt": "2026-11-29T13:31:53.938Z"
-    }
-  ],
+  "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BNSY7sYLkAwrWIzXrsOfeAcCPbzJLpHilEicgC_nifvM1fuq1Mlzw1FdIbmqXAe3cS-eCgNxV7Vlst00uoYcPaw",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgm2iEBbUJyKqt9gCT\nzWG15otTYtOUiI1YJw+ROC/nuP2hRANCAATUmO7GC5AMK1iM167Dn3gHAj28yS6R\n4pRInIAv54n7zNX7qtTJc8NRXSG5qlwHt3EvngoDcVe1ZbLdNLqGHD2s\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BOgVl_-zD9_2bJ4-Yl3_5ZsH7EoJBQKwI4KdQrsrs6RKQYEw0RSFpLu80GmSPgk1nSeFf55eqlrRyiLqQpPQv-8",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgtZd8kNYOZkhEsy6k\n/8/DROnEA6vhpQF+4GRUcmDW5zmhRANCAAToFZf/sw/f9myePmJd/+WbB+xKCQUC\nsCOCnUK7K7OkSkGBMNEUhaS7vNBpkj4JNZ0nhX+eXqpa0coi6kKT0L/v\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1371,5 +1333,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1337
+  "syncVersion": 1341
 }
