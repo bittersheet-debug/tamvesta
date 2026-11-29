@@ -392,8 +392,8 @@
       "role": "support",
       "jabatan": "Layanan Bantuan Akun & Keamanan Password",
       "isSupportHelpdesk": true,
-      "passwordHash": "pbkdf2v2$0d86b2d636299f51dc71f5cec700d65d66db2dad5a04f1330070dba69337f079773aadfb8c73b2f757361263758a277179db37b3cf9cc7c35973a5c099ec9867",
-      "salt": "b3743ee229b08a663fe3959519491f29",
+      "passwordHash": "pbkdf2v2$0a069a42030d0cbd614386ac3bb590c48868b409c25e1cf147806b72531366b107562e85471c273d68c2b4a942a758b594e6ae506169faf7a0ab118061f58e06",
+      "salt": "bdadc7e9192b2201831097d183e4925a",
       "tokenVersion": 0,
       "mustChangePassword": true,
       "isActive": true,
@@ -405,8 +405,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T10:10:38.737Z",
-      "updatedAt": "2026-11-29T10:23:30.572Z"
+      "createdAt": "2026-11-29T10:52:50.101Z",
+      "updatedAt": "2026-11-29T10:52:50.103Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -414,8 +414,8 @@
       "name": "OSIS Perguruan Tamansiswa Batam",
       "role": "osis",
       "jabatan": "Pengurus OSIS Terverifikasi",
-      "passwordHash": "pbkdf2v2$23255d1a77ee8e54fa31305fa588fc52dd18339fd0fb5f27722f2067ee78ec1d55d90760e51963381e2341b941c60f22b6e9809218cca6b0c077cc383af7e19d",
-      "salt": "a7ed9249acff60e3ef12cdb2ec737ce6",
+      "passwordHash": "pbkdf2v2$295da03c93ff7016934ad4dc0ef79c973bdb7edc27cdcc4581d32673e161069a6b5f5f908c211dffebadcf5e104b50334f75e5195d3b07e57cf0baaf82a55682",
+      "salt": "8bbb8e47c5b96fcf02150d59faa34e18",
       "tokenVersion": 0,
       "mustChangePassword": false,
       "isActive": true,
@@ -427,8 +427,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T10:10:38.810Z",
-      "updatedAt": "2026-11-29T10:23:30.644Z"
+      "createdAt": "2026-11-29T10:52:50.174Z",
+      "updatedAt": "2026-11-29T10:52:50.174Z"
     },
     {
       "id": "stu_1795839550817_nsfxm",
@@ -665,195 +665,11 @@
   ],
   "stories": [],
   "highlights": [],
-  "musicLibraries": [
-    {
-      "userId": "stu_1795839550817_nsfxm",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [
-        {
-          "track": {
-            "id": "itunes_1879593796",
-            "title": "Prettiest Thing I’ve Ever Seen",
-            "artist": "LANY",
-            "album": "Soft 2",
-            "genre": "Pop",
-            "durationSec": 30,
-            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/87/c1/62/87c16211-2ca9-ae0c-f383-bd3ae78b6db4/00823375022114_Cover.jpg/400x400bb.jpg",
-            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/24/a1/ce/24a1cec1-5013-e233-802f-87279e936fab/mzaf_10046644892408684791.plus.aac.p.m4a",
-            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/24/a1/ce/24a1cec1-5013-e233-802f-87279e936fab/mzaf_10046644892408684791.plus.aac.p.m4a",
-            "sourceProvider": "itunes_preview",
-            "externalUrl": "https://music.apple.com/id/album/prettiest-thing-ive-ever-seen/1879593289?i=1879593796&uo=4",
-            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
-            "downloadAllowed": false,
-            "isPopular": true,
-            "isRecommended": true,
-            "isNewRelease": true,
-            "releaseYear": "2026"
-          },
-          "playedAt": "2026-11-29T10:52:17.170Z"
-        },
-        {
-          "track": {
-            "id": "itunes_1817609516",
-            "title": "I've Seen It",
-            "artist": "Olivia Dean",
-            "album": "The Art of Loving",
-            "genre": "Pop",
-            "durationSec": 30,
-            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/08/e2/21/08e22164-7c0b-1522-818f-e0e74f62dc49/25UMGIM69703.rgb.jpg/400x400bb.jpg",
-            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c9/6e/06/c96e06c5-6032-5ed3-2751-06d81037d7a7/mzaf_12345235615752231810.plus.aac.p.m4a",
-            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c9/6e/06/c96e06c5-6032-5ed3-2751-06d81037d7a7/mzaf_12345235615752231810.plus.aac.p.m4a",
-            "sourceProvider": "itunes_preview",
-            "externalUrl": "https://music.apple.com/id/album/ive-seen-it/1817609404?i=1817609516&uo=4",
-            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
-            "downloadAllowed": false,
-            "isPopular": true,
-            "isRecommended": true,
-            "isNewRelease": true,
-            "releaseYear": "2025"
-          },
-          "playedAt": "2026-11-29T10:51:46.760Z"
-        },
-        {
-          "track": {
-            "id": "itunes_6808301855",
-            "title": "Morning Boy",
-            "artist": "SEEN",
-            "album": "Morning Boy - Single",
-            "genre": "Pop",
-            "durationSec": 30,
-            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/94/b0/81/94b081be-4975-6139-3211-f91f49882f58/26UM1IM12073.rgb.jpg/400x400bb.jpg",
-            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e9/71/27/e9712714-945e-08ba-e257-8b94c4e6345e/mzaf_17999312944816894606.plus.aac.p.m4a",
-            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e9/71/27/e9712714-945e-08ba-e257-8b94c4e6345e/mzaf_17999312944816894606.plus.aac.p.m4a",
-            "sourceProvider": "itunes_preview",
-            "externalUrl": "https://music.apple.com/id/album/morning-boy/6808301672?i=6808301855&uo=4",
-            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
-            "downloadAllowed": false,
-            "isPopular": true,
-            "isRecommended": true,
-            "isNewRelease": true,
-            "releaseYear": "2026"
-          },
-          "playedAt": "2026-11-29T10:51:16.088Z"
-        },
-        {
-          "track": {
-            "id": "itunes_6808302008",
-            "title": "Up Up Up",
-            "artist": "SEEN",
-            "album": "Up Up Up - Single",
-            "genre": "Pop",
-            "durationSec": 30,
-            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/da/d3/3b/dad33b24-29f7-f277-b80f-7bd7d511f274/26UM1IM12113.rgb.jpg/400x400bb.jpg",
-            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/45/01/ed/4501ed8d-7414-736f-2e17-13684fea3c1e/mzaf_17536246745828896182.plus.aac.p.m4a",
-            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/45/01/ed/4501ed8d-7414-736f-2e17-13684fea3c1e/mzaf_17536246745828896182.plus.aac.p.m4a",
-            "sourceProvider": "itunes_preview",
-            "externalUrl": "https://music.apple.com/id/album/up-up-up/6808302005?i=6808302008&uo=4",
-            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
-            "downloadAllowed": false,
-            "isPopular": true,
-            "isRecommended": true,
-            "isNewRelease": true,
-            "releaseYear": "2026"
-          },
-          "playedAt": "2026-11-29T10:51:10.381Z"
-        },
-        {
-          "track": {
-            "id": "itunes_1811928792",
-            "title": "Kasih Aba Aba",
-            "artist": "Naykilla, Tenxi & Jemsii",
-            "album": "Kasih Aba Aba - Single",
-            "genre": "Hip-Hop/Rap",
-            "durationSec": 30,
-            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/f5/da/4a/f5da4afb-e81c-9bc5-580a-ca08d957e38f/199350528170.jpg/400x400bb.jpg",
-            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/31/4d/76/314d76e9-6d38-d9a3-ba1e-c51e2d6c8f64/mzaf_10826878627314927388.plus.aac.p.m4a",
-            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/31/4d/76/314d76e9-6d38-d9a3-ba1e-c51e2d6c8f64/mzaf_10826878627314927388.plus.aac.p.m4a",
-            "sourceProvider": "itunes_preview",
-            "externalUrl": "https://music.apple.com/id/album/kasih-aba-aba/1811928789?i=1811928792&uo=4",
-            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
-            "downloadAllowed": false,
-            "isPopular": true,
-            "isRecommended": true,
-            "isNewRelease": true,
-            "releaseYear": "2025"
-          },
-          "playedAt": "2026-11-29T10:49:55.377Z"
-        },
-        {
-          "track": {
-            "id": "tamvesta_lofi_1",
-            "title": "Batam Morning Study",
-            "artist": "Nusa Lo-Fi Collective",
-            "album": "Fokus Belajar 2026",
-            "genre": "Lo-Fi",
-            "durationSec": 40,
-            "coverUrl": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&q=80",
-            "audioUrl": "/api/music/audio/tamvesta_lofi_1",
-            "sourceProvider": "tamvesta_licensed",
-            "licenseLabel": "Royalty-Free Academic License",
-            "downloadAllowed": true,
-            "isPopular": true,
-            "isRecommended": true,
-            "isNewRelease": true,
-            "releaseYear": "2026"
-          },
-          "playedAt": "2026-11-29T10:49:40.152Z"
-        },
-        {
-          "track": {
-            "id": "itunes_1458318149",
-            "title": "Kill This Love",
-            "artist": "BLACKPINK",
-            "album": "KILL THIS LOVE - EP",
-            "genre": "K-Pop",
-            "durationSec": 30,
-            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/01/81/c0/0181c0eb-ae18-a303-a4d0-15ddcc3e92e4/eCover.jpg/400x400bb.jpg",
-            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2d/d3/09/2dd30920-9a52-f451-55cf-a1afb93bce56/mzaf_1716061757220142621.plus.aac.p.m4a",
-            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/2d/d3/09/2dd30920-9a52-f451-55cf-a1afb93bce56/mzaf_1716061757220142621.plus.aac.p.m4a",
-            "sourceProvider": "itunes_preview",
-            "externalUrl": "https://music.apple.com/id/album/kill-this-love/1458318020?i=1458318149&uo=4",
-            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
-            "downloadAllowed": false,
-            "isPopular": true,
-            "isRecommended": true,
-            "isNewRelease": false,
-            "releaseYear": "2019"
-          },
-          "playedAt": "2026-11-29T10:49:26.187Z"
-        },
-        {
-          "track": {
-            "id": "itunes_1458318150",
-            "title": "Don't Know What To Do",
-            "artist": "BLACKPINK",
-            "album": "KILL THIS LOVE - EP",
-            "genre": "K-Pop",
-            "durationSec": 30,
-            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/01/81/c0/0181c0eb-ae18-a303-a4d0-15ddcc3e92e4/eCover.jpg/400x400bb.jpg",
-            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/31/1c/f3/311cf3bf-486c-3261-1b0d-be31179664b7/mzaf_17157469197238890366.plus.aac.p.m4a",
-            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/31/1c/f3/311cf3bf-486c-3261-1b0d-be31179664b7/mzaf_17157469197238890366.plus.aac.p.m4a",
-            "sourceProvider": "itunes_preview",
-            "externalUrl": "https://music.apple.com/id/album/dont-know-what-to-do/1458318020?i=1458318150&uo=4",
-            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
-            "downloadAllowed": false,
-            "isPopular": true,
-            "isRecommended": true,
-            "isNewRelease": false,
-            "releaseYear": "2019"
-          },
-          "playedAt": "2026-11-29T10:48:55.175Z"
-        }
-      ],
-      "playlists": [],
-      "updatedAt": "2026-11-29T10:52:17.170Z"
-    }
-  ],
+  "musicLibraries": [],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BF_s0KFGcCzsrUVnWv6Wp2A0-_FaHZeUgxP3iJ1et61O3jHyS39Yp7i7FDikDDil8DnQNmBKMFv7hojo62SXvKI",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgLLOJCN8rFEMcwZNT\n9tbfat6X6ix+hd2g1gRSkEoiyKyhRANCAARf7NChRnAs7K1FZ1r+lqdgNPvxWh2X\nlIMT94idXretTt4x8kt/WKe4uxQ4pAw4pfA50DZgSjBb+4aI6Otkl7yi\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BCN3w8-PvShOYC8tOTTOhWzI4pbFFhVe9HUdkPC9eKj6e9vw2zYTn7OUEMjeXCGdGkGYYL2ASN1U2J2HSPRNf-E",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgyxk6hBE1OepVvllI\no6weLFH+95DimdDXcCvIYN6nA3ShRANCAAQjd8PPj70oTmAvLTk0zoVsyOKWxRYV\nXvR1HZDwvXio+nvb8Ns2E5+zlBDI3lwhnRpBmGC9gEjdVNidh0j0TX/h\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1107,6 +923,16 @@
   "tuMonthlyReports": [],
   "gameRooms": [],
   "refreshSignals": [
+    {
+      "id": "sig_1795949573226_83zj",
+      "userId": "stu_1795839550817_nsfxm",
+      "userName": "Alvaro Pratama Herlen",
+      "userUsername": "kimel",
+      "userKelas": "Kelas 8",
+      "timestamp": "2026-11-29T10:52:53.198Z",
+      "formattedTime": "10.52.53 WIB",
+      "status": "received"
+    },
     {
       "id": "sig_1794044519462_c63l",
       "userKelas": "-",
@@ -1508,5 +1334,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1002
+  "syncVersion": 1006
 }
