@@ -455,9 +455,7 @@
       "email": "paro.pratama.herlenn@gmail.com",
       "passwordChanged": true,
       "tokenVersion": 1,
-      "following": [
-        "stu_1795866977051_m9dt1"
-      ],
+      "following": [],
       "tsidNumber": "TSID-2026-171324",
       "tsidIssuedAt": "2026-11-28T04:19:10.817Z",
       "tsidIssuedBy": "Administrasi TAMVESTA",
@@ -1385,5 +1383,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 948
+  "syncVersion": 961
 }
