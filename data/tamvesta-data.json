@@ -687,7 +687,7 @@
       },
       "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
       "createdAt": "2026-11-29T11:03:46.057Z",
-      "updatedAt": "2026-11-29T11:03:46.057Z"
+      "updatedAt": "2026-11-29T11:05:21.285Z"
     }
   ],
   "vapidKeys": {
@@ -1347,5 +1347,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1123
+  "syncVersion": 1147
 }
