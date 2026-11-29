@@ -670,9 +670,32 @@
       "userId": "stu_1795839550817_nsfxm",
       "favoriteIds": [],
       "favoriteTracks": [],
-      "recentlyPlayed": [],
+      "recentlyPlayed": [
+        {
+          "track": {
+            "id": "audius_bl5QX",
+            "title": "Tulus - Tukar Jiwa",
+            "artist": "Fandlas",
+            "album": "Full Release",
+            "genre": "Electronic",
+            "durationSec": 230,
+            "fullDurationSec": 230,
+            "coverUrl": "https://cn3.mainnet.audiusindex.org/content/QmQrkEFZzfvmAxVKFU7MgmpCYj7LFYgCLU7LmnMq1BJqEv/480x480.jpg",
+            "audioUrl": "https://api.audius.co/v1/tracks/bl5QX/stream?app_name=TAMVESTA",
+            "sourceProvider": "audius_full",
+            "externalUrl": "https://audius.co/fandlasocto18/tulus-tukar-jiwa",
+            "licenseLabel": "Full Song Resmi",
+            "downloadAllowed": false,
+            "isPopular": true,
+            "isRecommended": true,
+            "isNewRelease": false,
+            "releaseYear": "2022"
+          },
+          "playedAt": "2026-11-29T11:35:51.911Z"
+        }
+      ],
       "playlists": [],
-      "updatedAt": "2026-11-29T11:34:36.929Z"
+      "updatedAt": "2026-11-29T11:35:51.911Z"
     }
   ],
   "pushSubscriptions": [
@@ -1347,5 +1370,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1276
+  "syncVersion": 1299
 }
