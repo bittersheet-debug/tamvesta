@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T22:39:52.192Z",
+      "createdAt": "2026-11-29T22:39:52.155Z",
       "updatedAt": "2026-11-29T22:39:52.194Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T22:39:52.266Z",
+      "createdAt": "2026-11-29T22:39:52.231Z",
       "updatedAt": "2026-11-29T22:39:52.266Z"
     },
     {
@@ -775,13 +775,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T22:39:58.559Z"
+      "updatedAt": "2026-11-29T22:39:56.106Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BPQXQ0xAOnISSPxKKrP1RopcI3UabBgprDkner-SgAtQ3Hy6qXzB-EvljJPyB6x5xtjKW5lABffN_-_BzOf-1oE",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgIi0vmMWkbwkvEYo+\nytWD6mLXIMUE7XOBuViV9xdcDmWhRANCAAT0F0NMQDpyEkj8Siqz9UaKXCN1GmwY\nKaw5J3q/koALUNx8uql8wfhL5YyT8gesecbYyluZQAX3zf/vwczn/taB\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BP6vFjul1oeXCcC6ZS1fTahM5nqw-kw-2L8_9uAX3QjN3ETW-XHq_-ZnlGo4gmLgV4W1Zz42_HWgFUM7w1vHyeE",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgouOdKZj7RkIs6m4/\njkg2AJ++5phNUSX3RALcEskaO32hRANCAAT+rxY7pdaHlwnAumUtX02oTOZ6sPpM\nPti/P/bgF90IzdxE1vlx6v/mZ5RqOIJi4FeFtWc+Nvx1oBVDO8Nbx8nh\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1335,8 +1335,8 @@
       "username": "kimel",
       "userName": "Alvaro Pratama Herlen",
       "userRole": "siswa",
-      "id": "sess_1795849182226_z7xi",
-      "lastActive": "2026-11-28T06:59:42.226Z",
+      "id": "sess_1795992051103_aydd",
+      "lastActive": "2026-11-29T22:40:51.103Z",
       "createdAt": "2026-11-28T04:55:58.416Z"
     },
     {
@@ -1758,5 +1758,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 2159
+  "syncVersion": 2173
 }
