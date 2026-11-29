@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T10:23:30.376Z",
+      "createdAt": "2026-11-29T10:10:38.737Z",
       "updatedAt": "2026-11-29T10:23:30.572Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T10:23:30.433Z",
+      "createdAt": "2026-11-29T10:10:38.810Z",
       "updatedAt": "2026-11-29T10:23:30.644Z"
     },
     {
@@ -461,8 +461,8 @@
       "tsidNumber": "TSID-2026-171324",
       "tsidIssuedAt": "2026-11-28T04:19:10.817Z",
       "tsidIssuedBy": "Administrasi TAMVESTA",
-      "tsidStatus": "active",
-      "tsidVersion": 1
+      "tsidVersion": 1,
+      "tsidStatus": "active"
     },
     {
       "id": "stu_1795866977051_m9dt1",
@@ -492,8 +492,8 @@
       "tsidNumber": "TSID-2026-406994",
       "tsidIssuedAt": "2026-11-28T11:56:17.051Z",
       "tsidIssuedBy": "Administrasi TAMVESTA",
-      "tsidStatus": "active",
-      "tsidVersion": 1
+      "tsidVersion": 1,
+      "tsidStatus": "active"
     }
   ],
   "subjects": [],
@@ -637,13 +637,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T10:48:42.625Z"
+      "updatedAt": "2026-11-29T10:48:49.885Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BGJ8nmH6JYIJY19NZF7EZPRhe4ynK-ivSEesyOCQRX41voUjWtNlk_0tZjDcyjuJyjcwEsP9Lv9L5GdYIc5qcCA",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgKEJfQFd7JNE2dJ0T\nGXwZXLqIhhhVUGy7zWFRXSuKUiahRANCAARifJ5h+iWCCWNfTWRexGT0YXuMpyvo\nr0hHrMjgkEV+Nb6FI1rTZZP9LWYw3Mo7ico3MBLD/S7/S+RnWCHOanAg\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BF_s0KFGcCzsrUVnWv6Wp2A0-_FaHZeUgxP3iJ1et61O3jHyS39Yp7i7FDikDDil8DnQNmBKMFv7hojo62SXvKI",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgLLOJCN8rFEMcwZNT\n9tbfat6X6ix+hd2g1gRSkEoiyKyhRANCAARf7NChRnAs7K1FZ1r+lqdgNPvxWh2X\nlIMT94idXretTt4x8kt/WKe4uxQ4pAw4pfA50DZgSjBb+4aI6Otkl7yi\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1298,5 +1298,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 915
+  "syncVersion": 918
 }
