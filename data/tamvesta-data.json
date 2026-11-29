@@ -1124,8 +1124,8 @@
       "username": "TAMANSISWA",
       "userName": "Administrator Tamansiswa Batam",
       "userRole": "admin",
-      "id": "sess_1795866901169_lq68",
-      "lastActive": "2026-11-28T11:55:01.168Z",
+      "id": "sess_1795961143252_a7wp",
+      "lastActive": "2026-11-29T14:05:43.252Z",
       "createdAt": "2026-11-28T11:55:01.168Z"
     },
     {
@@ -1372,5 +1372,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1555
+  "syncVersion": 1572
 }
