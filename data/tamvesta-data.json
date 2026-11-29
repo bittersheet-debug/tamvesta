@@ -691,7 +691,7 @@
             "isNewRelease": false,
             "releaseYear": "2024"
           },
-          "playedAt": "2026-11-29T10:54:43.580Z"
+          "playedAt": "2026-11-29T10:54:45.293Z"
         },
         {
           "track": {
@@ -739,7 +739,7 @@
         }
       ],
       "playlists": [],
-      "updatedAt": "2026-11-29T10:54:43.580Z"
+      "updatedAt": "2026-11-29T10:54:45.293Z"
     }
   ],
   "pushSubscriptions": [
@@ -1424,5 +1424,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1048
+  "syncVersion": 1050
 }
