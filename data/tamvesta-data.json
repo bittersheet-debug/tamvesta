@@ -392,8 +392,8 @@
       "role": "support",
       "jabatan": "Layanan Bantuan Akun & Keamanan Password",
       "isSupportHelpdesk": true,
-      "passwordHash": "pbkdf2v2$f19248ea4a76c7762c43274eca63610ef57095c290d2484c02c4291b99b33256622c8d0b8affe8cd0665cffc3d0f4e7e4bfd644a82bd9c5d551cfe161d9356a4",
-      "salt": "08400d06c1edca1951159582c8dbc1d2",
+      "passwordHash": "pbkdf2v2$486f8c56546c7c82a214fc6bd1ace4bd6a3a74ff3a2f1404c1f55b6d4376242b7bac41481d4ce05597deb0554fda2f5c5cf0e558f25cbfccd5924d856131de9b",
+      "salt": "31444ad19dda72e61007c0fe17e353c3",
       "tokenVersion": 0,
       "mustChangePassword": true,
       "isActive": true,
@@ -405,8 +405,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T11:32:55.691Z",
-      "updatedAt": "2026-11-29T11:32:55.693Z"
+      "createdAt": "2026-11-29T11:34:42.090Z",
+      "updatedAt": "2026-11-29T11:34:42.093Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -414,8 +414,8 @@
       "name": "OSIS Perguruan Tamansiswa Batam",
       "role": "osis",
       "jabatan": "Pengurus OSIS Terverifikasi",
-      "passwordHash": "pbkdf2v2$0b304d22bc295758e9ecd8e940b66d76acc6267eb1060a637e0cd3bb9c5cf80c05b82debcc5a955f94454b990b27f1c8306c0176820581a08fe3a1de43e3087b",
-      "salt": "65567fd87c16022a71d0a951e92a5c34",
+      "passwordHash": "pbkdf2v2$434303708bba2ce45951deae50aaf3b5523e3b0027c81128a303165cbf225d27d14be75c620cf00c604d5ab726b972f2c719f2503a6729821660cfef280e7459",
+      "salt": "a4642074a3fc4dc8217284976749ed3d",
       "tokenVersion": 0,
       "mustChangePassword": false,
       "isActive": true,
@@ -427,8 +427,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T11:32:55.764Z",
-      "updatedAt": "2026-11-29T11:32:55.764Z"
+      "createdAt": "2026-11-29T11:34:42.165Z",
+      "updatedAt": "2026-11-29T11:34:42.165Z"
     },
     {
       "id": "stu_1795839550817_nsfxm",
@@ -670,52 +670,15 @@
       "userId": "stu_1795839550817_nsfxm",
       "favoriteIds": [],
       "favoriteTracks": [],
-      "recentlyPlayed": [
-        {
-          "track": {
-            "id": "audius_bl5QX",
-            "title": "Tulus - Tukar Jiwa",
-            "artist": "Fandlas",
-            "album": "Full Release",
-            "genre": "Electronic",
-            "durationSec": 230,
-            "fullDurationSec": 230,
-            "coverUrl": "https://cn3.mainnet.audiusindex.org/content/QmQrkEFZzfvmAxVKFU7MgmpCYj7LFYgCLU7LmnMq1BJqEv/480x480.jpg",
-            "audioUrl": "https://api.audius.co/v1/tracks/bl5QX/stream?app_name=TAMVESTA",
-            "sourceProvider": "audius_full",
-            "externalUrl": "https://audius.co/fandlasocto18/tulus-tukar-jiwa",
-            "licenseLabel": "Full Song Resmi",
-            "downloadAllowed": false,
-            "isPopular": true,
-            "isRecommended": true,
-            "isNewRelease": false,
-            "releaseYear": "2022"
-          },
-          "playedAt": "2026-11-29T11:35:51.911Z"
-        }
-      ],
+      "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T11:35:51.911Z"
+      "updatedAt": "2026-11-29T11:39:42.938Z"
     }
   ],
-  "pushSubscriptions": [
-    {
-      "id": "push_1795952080840_yomt",
-      "userId": "stu_1795839550817_nsfxm",
-      "role": "siswa",
-      "endpoint": "https://wns2-pn1p.notify.windows.com/w/?token=BQYAAACra%2bgVHr6dqgVFflcwaWTrNRCVicEcDzMM2qXqU%2b3fZj7RMMo40W3J16HOK1eVezixjnDvthWhE1tAGitj8drP3Te1m%2fMFHELaMZciHOCYKf%2bbxo1oZ%2bajZE2m8dSMvtxH9eBcy1R1pSqVK51IANbQE0eaoQ%2fynbvLxuJTRD4v3HPeqP3o1wO1cBNSJEQVOcp%2b5UbQjaGFr2zV%2bw%2fdO1%2bgbDW6mayQ3JmYpkN02krFMfWtMLAcBO5spiLN58IvhcX1Dxu0X2cAatRIcRs2W%2bnR6NrBQfkcLYZ%2bd1pretNAZm5mI6SoiYR9wf3MslK8%2bXMgLPWSd%2b0UNpJpHC5AEpg4",
-      "keys": {
-        "p256dh": "BJVzTtnD1y0MDTZTglBgRJUm4i0p0J93_Mt_NnsoVaWYLdCqhN82iCbFEjI7Vkyp7bg-FA41ZNutRlts7uPZ1Ns",
-        "auth": "0ibbjlSY_I55wOq7EItHdg"
-      },
-      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
-      "createdAt": "2026-11-29T11:34:40.840Z",
-      "updatedAt": "2026-11-29T11:34:40.840Z"
-    }
-  ],
+  "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BCjRsTOTnd3KLi6c3MTo9a4uJ7ttU8csSNOKM2JizXQlkcSQEcaw952CNmynf4CPSgTWOJvNnxwgPXqrh4znSLU",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgKMzV+PdxtwkjB3Ly\nOHJecsFt+Krmm1cxJBMW8zcH3bqhRANCAAQo0bEzk53dyi4unNzE6PWuLie7bVPH\nLEjTijNiYs10JZHEkBHGsPedgjZsp3+Aj0oE1jibzZ8cID16q4eM50i1\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BNe_db0GkJCoW_3XQ5U6w7i-GmvHXWqJafr6BuvFDaQ-sTlpERPaeYXh-DuuSQ0CcUMgblZoCNKESY7qOb2H0gA",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgu848D5osAUJKFfLr\nz8ltDkdDoR6z7gF1dMrVb/jCY9ahRANCAATXv3W9BpCQqFv910OVOsO4vhprx11q\niWn6+gbrxQ2kPrE5aRET2nmF4fg7rkkNAnFDIG5WaAjShEmO6jm9h9IA\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1370,5 +1333,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1299
+  "syncVersion": 1301
 }
