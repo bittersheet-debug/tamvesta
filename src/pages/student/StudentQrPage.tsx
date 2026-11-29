@@ -15,7 +15,9 @@ import QRCode from 'qrcode';
 import { Html5QrcodeScanner } from 'html5-qrcode';
 import { useAuth } from '../../context/AuthContext.tsx';
 import { UserProfileModal } from '../../components/UserProfileModal.tsx';
-import { VerifiedBadge } from '../../components/VerifiedBadge.tsx';
+import { UserBadges } from '../../components/VerifiedBadge.tsx';
+import { TsidCard } from '../../components/TsidCard.tsx';
+import { ensurePermissionForFeature } from '../../lib/permissionService.ts';
 
 export const StudentQrPage: React.FC = () => {
   const { user } = useAuth();
@@ -47,11 +49,17 @@ export const StudentQrPage: React.FC = () => {
     }
   }, [qrContent]);
 
-  // Setup html5-qrcode scanner when scanner tab is opened
+  // Setup html5-qrcode scanner when scanner tab is opened (Just-in-Time Camera permission)
   useEffect(() => {
     if (activeTab === 'scanner') {
       const scannerId = 'tamvesta-qr-reader';
-      const timer = setTimeout(() => {
+      let cancelled = false;
+      const timer = setTimeout(async () => {
+        const granted = await ensurePermissionForFeature('camera', 'Pindai QR Kartu Siswa');
+        if (cancelled || !granted) {
+          if (!granted) setScannerError('Izin kamera diperlukan untuk memindai QR Code.');
+          return;
+        }
         try {
           const scanner = new Html5QrcodeScanner(
             scannerId,
@@ -65,12 +73,9 @@ export const StudentQrPage: React.FC = () => {
 
           scanner.render(
             (decodedText) => {
-              // Parse scanned QR
               handleProcessScannedText(decodedText);
             },
-            (error) => {
-              // Normal continuous scan status, no need to alert
-            }
+            () => {}
           );
 
           scannerRef.current = scanner;
@@ -81,6 +86,7 @@ export const StudentQrPage: React.FC = () => {
       }, 200);
 
       return () => {
+        cancelled = true;
         clearTimeout(timer);
         if (scannerRef.current) {
           scannerRef.current.clear().catch(console.error);
@@ -95,8 +101,7 @@ export const StudentQrPage: React.FC = () => {
       username = text.replace('tamvesta://profile/', '').trim();
     } else if (text.startsWith('tamvesta://student/')) {
       username = text.replace('tamvesta://student/', '').trim();
-    } else if (text.startsWith('TAMVESTA:STUDENT:')) {
-      // Legacy QR token format: extract username or student id
+    } else if (text.startsWith('TAMVESTA:TSID:') || text.startsWith('TAMVESTA:STUDENT:')) {
       const parts = text.split(':');
       username = parts[2] || '';
     } else {
@@ -129,7 +134,7 @@ export const StudentQrPage: React.FC = () => {
           }`}
         >
           <QrCode className="w-4 h-4" />
-          <span>QR Siswa Saya</span>
+          <span>TSID & QR Saya</span>
         </button>
 
         <button
@@ -146,9 +151,15 @@ export const StudentQrPage: React.FC = () => {
       </div>
 
       {activeTab === 'my_qr' ? (
-        /* ---------------- MY QR STUDENT CARD ---------------- */
-        <div className="space-y-4">
-          <div className="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-xl relative overflow-hidden flex flex-col items-center text-center">
+        /* ---------------- OFFICIAL TSID + MY QR STUDENT CARD ---------------- */
+        <div className="space-y-6">
+          {user && (
+            <div className="bg-white rounded-3xl p-4 sm:p-6 border border-slate-200 shadow-xl">
+              <TsidCard student={user} />
+            </div>
+          )}
+
+          <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200 shadow-sm relative overflow-hidden flex flex-col items-center text-center">
             {/* Header Sekolah */}
             <div className="w-full pb-4 border-b border-slate-100 flex items-center justify-between text-left">
               <div className="flex items-center gap-2.5">
@@ -161,7 +172,7 @@ export const StudentQrPage: React.FC = () => {
                 </div>
                 <div>
                   <h3 className="font-black text-xs sm:text-sm text-slate-900">
-                    KARTU IDENTITAS DIGITAL
+                    TAUTAN PROFIL QR SOSIAL
                   </h3>
                   <p className="text-[10px] text-emerald-700 font-bold uppercase tracking-wider">
                     Perguruan Tamansiswa Batam
@@ -169,39 +180,17 @@ export const StudentQrPage: React.FC = () => {
                 </div>
               </div>
               <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200">
-                Resmi
+                Sosial
               </span>
             </div>
 
             {/* Student Info */}
-            <div className="my-5 flex flex-col items-center">
-              <div className="w-20 h-20 rounded-2xl overflow-hidden border-2 border-emerald-500/30 shadow-md mb-2 bg-slate-100">
-                <img
-                  src={
-                    user?.avatarUrl ||
-                    `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(
-                      user?.name || 'Siswa'
-                    )}&backgroundColor=0284c7`
-                  }
-                  alt={user?.name}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <h2 className="text-lg font-black text-slate-900 flex items-center justify-center gap-1.5 flex-wrap">
+            <div className="my-4 flex flex-col items-center">
+              <h2 className="text-base font-black text-slate-900 flex items-center justify-center gap-1.5 flex-wrap">
                 <span>{user?.name}</span>
-                {user?.isVerified && <VerifiedBadge size="md" />}
+                <UserBadges user={user} size="md" />
               </h2>
               <p className="text-xs text-slate-500 font-mono mt-0.5">@{user?.username}</p>
-              <div className="flex items-center gap-2 mt-1.5 text-xs text-slate-600 font-semibold">
-                <span className="px-2 py-0.5 bg-slate-100 rounded-md">
-                  Kelas: {user?.kelas || 'Tamansiswa'}
-                </span>
-                {user?.nisn && (
-                  <span className="px-2 py-0.5 bg-slate-100 rounded-md font-mono">
-                    NISN: {user.nisn}
-                  </span>
-                )}
-              </div>
             </div>
 
             {/* QR Code Graphic */}
@@ -209,33 +198,23 @@ export const StudentQrPage: React.FC = () => {
               {qrDataUrl ? (
                 <img
                   src={qrDataUrl}
-                  alt="Student QR Code"
-                  className="w-52 h-52 sm:w-60 sm:h-60 object-contain mx-auto"
+                  alt="Student Profile QR Code"
+                  className="w-40 h-40 object-contain mx-auto"
                 />
               ) : (
-                <div className="w-52 h-52 bg-slate-100 animate-pulse rounded-xl" />
+                <div className="w-40 h-40 bg-slate-100 animate-pulse rounded-xl" />
               )}
             </div>
 
-            <p className="text-[11px] text-slate-400 mt-4 max-w-xs leading-relaxed">
-              Tunjukkan QR Code ini kepada teman untuk saling mengikuti atau saat pemindaian absensi kegiatan sekolah.
-            </p>
-
-            {/* Safe Security Notice */}
-            <div className="w-full mt-4 p-2.5 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-center gap-2 text-[11px] text-slate-500">
-              <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
-              <span>QR Code ini terlindungi dan tidak mengandung data rahasia.</span>
+            <div className="flex justify-center mt-4">
+              <button
+                onClick={handleCopyQrLink}
+                className="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-2 transition"
+              >
+                {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+                <span>{copied ? 'Tautan QR Disalin!' : 'Salin Tautan Profil QR'}</span>
+              </button>
             </div>
-          </div>
-
-          <div className="flex justify-center">
-            <button
-              onClick={handleCopyQrLink}
-              className="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-2 transition"
-            >
-              {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
-              <span>{copied ? 'Tautan QR Disalin!' : 'Salin Tautan Profil QR'}</span>
-            </button>
           </div>
         </div>
       ) : (

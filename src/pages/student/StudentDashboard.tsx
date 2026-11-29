@@ -10,13 +10,15 @@ import { ProfilePage } from '../profile/ProfilePage.tsx';
 import { AnnouncementsPage } from './AnnouncementsPage.tsx';
 import { SubjectsPage } from './SubjectsPage.tsx';
 import { GamesPage } from '../games/GamesPage.tsx';
+import { TamvestaMusicPage } from '../music/TamvestaMusicPage.tsx';
+import { MiniMusicPlayerBar } from '../../components/MiniMusicPlayerBar.tsx';
 import { DirectMessagesPage } from '../dm/DirectMessagesPage.tsx';
 import { SchoolReportsPage } from '../reports/SchoolReportsPage.tsx';
 import { StudentContactModal } from '../../components/StudentContactModal.tsx';
 import { playQuizExitAlertSound } from '../../lib/audio.ts';
 import { useAuth } from '../../context/AuthContext.tsx';
 
-export type StudentViewTab = StudentNavTab | 'articles' | 'announcements' | 'subjects' | 'games' | 'dm' | 'reports';
+export type StudentViewTab = StudentNavTab | 'articles' | 'announcements' | 'subjects' | 'games' | 'music' | 'dm' | 'reports';
 
 export const StudentDashboard: React.FC = () => {
   const { user } = useAuth();
@@ -35,7 +37,7 @@ export const StudentDashboard: React.FC = () => {
   });
 
   const isNavTab = (tab: StudentViewTab): tab is StudentNavTab => {
-    return ['home', 'quiz', 'archive', 'games', 'qr', 'profile'].includes(tab as any);
+    return ['home', 'quiz', 'archive', 'games', 'music', 'qr', 'profile'].includes(tab as any);
   };
 
   React.useEffect(() => {
@@ -45,6 +47,10 @@ export const StudentDashboard: React.FC = () => {
         setActiveTab('home');
       } else if (tab === 'permainan' || tab === 'games') {
         setActiveTab('games');
+      } else if (tab === 'music' || tab === 'musik') {
+        setActiveTab('music');
+      } else if (tab === 'qr' || tab === 'tsid') {
+        setActiveTab('qr');
       } else if (tab === 'mapel') {
         setActiveTab('subjects');
       } else if (tab === 'pengumuman') {
@@ -103,6 +109,7 @@ export const StudentDashboard: React.FC = () => {
             onOpenProfile={() => setActiveTab('profile')}
             onOpenArticles={() => setActiveTab('articles')}
             onOpenGames={() => setActiveTab('games')}
+            onOpenMusic={() => setActiveTab('music')}
             onOpenDm={() => setActiveTab('dm')}
             onOpenReports={() => setActiveTab('reports')}
           />
@@ -118,6 +125,10 @@ export const StudentDashboard: React.FC = () => {
 
         {activeTab === 'games' && (
           <GamesPage onBack={() => setActiveTab('home')} />
+        )}
+
+        {activeTab === 'music' && (
+          <TamvestaMusicPage onBack={() => setActiveTab('home')} />
         )}
 
         {activeTab === 'articles' && (
@@ -152,11 +163,16 @@ export const StudentDashboard: React.FC = () => {
       {/* PERSISTENT BOTTOM NAVIGATION BAR (Home, Artikel, Quiz, Arsip, QR, Profil) */}
       {/* Disembunyikan saat bermain game atau membuka DM agar layar bersih, penuh dan kontrol input tidak tertutup */}
       {activeTab !== 'games' && activeTab !== 'dm' && (
-        <StudentBottomNav
-          activeTab={isNavTab(activeTab) ? activeTab : 'home'}
-          onTabChange={handleTabChange}
-          isQuizActive={isQuizActive}
-        />
+        <>
+          {activeTab !== 'music' && (
+            <MiniMusicPlayerBar onOpenMusicPage={() => setActiveTab('music')} />
+          )}
+          <StudentBottomNav
+            activeTab={isNavTab(activeTab) ? activeTab : 'home'}
+            onTabChange={handleTabChange}
+            isQuizActive={isQuizActive}
+          />
+        </>
       )}
     </div>
   );

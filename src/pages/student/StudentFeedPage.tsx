@@ -40,19 +40,28 @@ import {
   ShieldAlert,
   Shield,
   FileText,
+  Search,
+  ChevronLeft,
+  Music,
+  Play,
+  Pause,
+  MapPin,
+  Globe,
+  Users,
+  Lock,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.tsx';
 import { useToast } from '../../context/ToastContext.tsx';
 import { ConfirmDeleteModal } from '../../components/ConfirmDeleteModal.tsx';
 import { api } from '../../lib/api.ts';
-import type { StudentPost, PostComment, Story } from '../../types/index.ts';
+import type { StudentPost, PostComment, Story, User as TamvestaUser } from '../../types/index.ts';
 import { CreatePostModal } from '../../components/CreatePostModal.tsx';
 import { UserProfileModal } from '../../components/UserProfileModal.tsx';
 import { CreateStoryModal } from '../../components/CreateStoryModal.tsx';
 import { StoryViewerModal } from '../../components/StoryViewerModal.tsx';
 import { NotificationsModal } from '../../components/NotificationsModal.tsx';
 import { ImageLightboxModal } from '../../components/ImageLightboxModal.tsx';
-import { VerifiedBadge } from '../../components/VerifiedBadge.tsx';
+import { UserBadges, VerifiedBadge } from '../../components/VerifiedBadge.tsx';
 import { DeviceSessionsModal } from '../../components/DeviceSessionsModal.tsx';
 import { StudentScheduleModal } from '../../components/StudentScheduleModal.tsx';
 
@@ -65,6 +74,7 @@ interface StudentFeedPageProps {
   onOpenProfile?: () => void;
   onOpenArticles?: () => void;
   onOpenGames?: () => void;
+  onOpenMusic?: () => void;
   onOpenDm?: () => void;
   onOpenReports?: () => void;
 }
@@ -78,6 +88,7 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
   onOpenProfile,
   onOpenArticles,
   onOpenGames,
+  onOpenMusic,
   onOpenDm,
   onOpenReports,
 }) => {
@@ -93,6 +104,63 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
     user?.id === 'user_support_tamvesta';
   const [posts, setPosts] = useState<StudentPost[]>([]);
   const [stories, setStories] = useState<Story[]>([]);
+  const [accountSearchQuery, setAccountSearchQuery] = useState('');
+  const [accountSearchResults, setAccountSearchResults] = useState<Partial<TamvestaUser>[]>([]);
+  const [searchingAccounts, setSearchingAccounts] = useState(false);
+  const [carouselIndices, setCarouselIndices] = useState<Record<string, number>>({});
+  const [playingPostMusicId, setPlayingPostMusicId] = useState<string | null>(null);
+  const postAudioRef = React.useRef<HTMLAudioElement | null>(null);
+
+  useEffect(() => {
+    const q = accountSearchQuery.trim();
+    if (!q) {
+      setAccountSearchResults([]);
+      return;
+    }
+    let cancelled = false;
+    setSearchingAccounts(true);
+    const timer = setTimeout(() => {
+      api
+        .searchUsers(q, 12)
+        .then((res) => {
+          if (!cancelled) setAccountSearchResults(res || []);
+        })
+        .catch(() => {
+          if (!cancelled) setAccountSearchResults([]);
+        })
+        .finally(() => {
+          if (!cancelled) setSearchingAccounts(false);
+        });
+    }, 180);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [accountSearchQuery]);
+
+  useEffect(() => {
+    return () => {
+      postAudioRef.current?.pause();
+    };
+  }, []);
+
+  const togglePostMusic = (post: StudentPost) => {
+    if (!post.music?.audioUrl) return;
+    if (playingPostMusicId === post.id) {
+      postAudioRef.current?.pause();
+      setPlayingPostMusicId(null);
+      return;
+    }
+    postAudioRef.current?.pause();
+    const audio = new Audio(post.music.audioUrl);
+    if (post.music.startSec && post.music.startSec > 0) {
+      audio.currentTime = post.music.startSec;
+    }
+    postAudioRef.current = audio;
+    setPlayingPostMusicId(post.id);
+    audio.onended = () => setPlayingPostMusicId(null);
+    audio.play().catch(() => setPlayingPostMusicId(null));
+  };
   const [followingIds, setFollowingIds] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -742,7 +810,7 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
         )}
 
         {/* Quick Hub Navigation: Pengumuman, Mapel, Jadwal, Permainan, Artikel, DM, Laporan */}
-        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-7 gap-1.5 sm:gap-2 mt-4 pt-3 border-t border-white/10 text-white text-xs font-bold">
+        <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-1.5 sm:gap-2 mt-4 pt-3 border-t border-white/10 text-white text-xs font-bold">
           <button
             onClick={onOpenAnnouncements}
             className="flex items-center justify-center gap-1.5 py-2 px-1.5 bg-white/10 hover:bg-white/20 rounded-xl transition"
@@ -762,14 +830,21 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
             className="flex items-center justify-center gap-1.5 py-2 px-1.5 bg-white/10 hover:bg-white/20 rounded-xl transition"
           >
             <Calendar className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
-            <span className="truncate">Jadwal Pelajaran</span>
+            <span className="truncate">Jadwal</span>
           </button>
           <button
             onClick={onOpenGames}
             className="flex items-center justify-center gap-1.5 py-2 px-1.5 bg-purple-500/30 hover:bg-purple-500/40 text-purple-200 border border-purple-400/40 rounded-xl transition font-black shadow-sm"
           >
-            <Gamepad2 className="w-3.5 h-3.5 text-purple-300 shrink-0 animate-pulse" />
+            <Gamepad2 className="w-3.5 h-3.5 text-purple-300 shrink-0" />
             <span className="truncate">Permainan</span>
+          </button>
+          <button
+            onClick={onOpenMusic}
+            className="flex items-center justify-center gap-1.5 py-2 px-1.5 bg-violet-500/30 hover:bg-violet-500/40 text-violet-100 border border-violet-400/40 rounded-xl transition font-black shadow-sm"
+          >
+            <Music className="w-3.5 h-3.5 text-violet-200 shrink-0" />
+            <span className="truncate">TAMVESTA MUSIC</span>
           </button>
           <button
             onClick={onOpenArticles}
@@ -778,7 +853,7 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
             <BookOpen className="w-3.5 h-3.5 text-amber-300 shrink-0" />
             <span className="truncate">Artikel Guru</span>
           </button>
-          {/* DM / Pesan tepat di samping menu Artikel */}
+          {/* DM / Pesan */}
           <button
             onClick={onOpenDm}
             className="flex items-center justify-center gap-1.5 py-2 px-1.5 bg-emerald-500/30 hover:bg-emerald-500/40 text-emerald-200 border border-emerald-400/30 rounded-xl transition font-bold relative"
@@ -791,7 +866,7 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
               </span>
             )}
           </button>
-          {/* Laporan Sekolah & Lost and Found */}
+          {/* Laporan Sekolah */}
           <button
             onClick={onOpenReports}
             className="flex items-center justify-center gap-1.5 py-2 px-1.5 bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-400/30 rounded-xl transition font-bold"
@@ -839,7 +914,82 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
       </div>
 
       {/* ------------------------------------------------------------- */}
-      {/* 2. STORY BAR (24-Hour Expiration Stories) */}
+      {/* 1B. SEARCH ACCOUNT DI ATAS STORY (Real-Time) */}
+      {/* ------------------------------------------------------------- */}
+      <div className="bg-white rounded-3xl p-3 sm:p-4 border border-slate-200/90 shadow-xs space-y-2 relative">
+        <div className="relative">
+          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+          <input
+            type="text"
+            value={accountSearchQuery}
+            onChange={(e) => setAccountSearchQuery(e.target.value)}
+            placeholder="Cari akun berdasarkan nama lengkap, @username, atau Student ID (TSID)..."
+            className="w-full pl-10 pr-9 py-2.5 rounded-2xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-500 text-xs sm:text-sm font-medium text-slate-800"
+          />
+          {accountSearchQuery && (
+            <button
+              type="button"
+              onClick={() => {
+                setAccountSearchQuery('');
+                setAccountSearchResults([]);
+              }}
+              className="absolute right-3 top-2.5 p-0.5 rounded-full text-slate-400 hover:text-slate-700"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
+        </div>
+
+        {accountSearchQuery.trim() && (
+          <div className="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100 max-h-64 overflow-y-auto shadow-md">
+            {searchingAccounts ? (
+              <p className="p-3 text-xs text-slate-500 text-center">Mencari akun...</p>
+            ) : accountSearchResults.length === 0 ? (
+              <p className="p-3 text-xs text-slate-500 text-center">Akun tidak ditemukan.</p>
+            ) : (
+              accountSearchResults.map((acc) => (
+                <button
+                  key={acc.id || acc.username}
+                  type="button"
+                  onClick={() => {
+                    if (acc.username) {
+                      setSelectedProfileUsername(acc.username);
+                      setAccountSearchQuery('');
+                    }
+                  }}
+                  className="w-full flex items-center justify-between gap-3 p-2.5 hover:bg-emerald-50/70 transition text-left"
+                >
+                  <div className="flex items-center gap-2.5 min-w-0">
+                    <img
+                      src={
+                        acc.avatarUrl ||
+                        `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(acc.name || 'U')}&backgroundColor=0284c7`
+                      }
+                      alt={acc.name}
+                      className="w-9 h-9 rounded-full object-cover border border-slate-200 shrink-0"
+                    />
+                    <div className="min-w-0">
+                      <p className="text-xs font-black text-slate-900 flex items-center gap-1 truncate">
+                        <span className="truncate">{acc.name}</span>
+                        <UserBadges user={acc} size="xs" />
+                      </p>
+                      <p className="text-[11px] text-slate-500 truncate">
+                        @{acc.username}
+                        {acc.tsidNumber ? ` • ${acc.tsidNumber}` : ''}
+                        {acc.kelas ? ` • ${acc.kelas}` : ''}
+                      </p>
+                    </div>
+                  </div>
+                  <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                </button>
+              ))
+            )}
+          </div>
+        )}
+      </div>
+
+      {/* ------------------------------------------------------------- */}
+      {/* 2. STORY BAR (Dengan Indikator Hijau Untuk Story Aktif) */}
       {/* ------------------------------------------------------------- */}
       <div className="bg-white rounded-3xl p-3 sm:p-4 border border-slate-200/90 shadow-xs">
         <div className="flex items-center gap-3 overflow-x-auto pb-1 scrollbar-none">
@@ -854,7 +1004,11 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
                   setIsCreateStoryOpen(true);
                 }
               }}
-              className="relative w-15 h-15 rounded-full p-0.5 bg-gradient-to-tr from-amber-400 to-emerald-500"
+              className={`relative w-15 h-15 rounded-full p-0.5 ${
+                myStories.length > 0
+                  ? 'bg-gradient-to-tr from-emerald-500 via-green-500 to-teal-400 ring-2 ring-emerald-400/30'
+                  : 'bg-slate-200'
+              }`}
             >
               <div className="w-full h-full rounded-full overflow-hidden bg-white p-0.5">
                 <img
@@ -1107,14 +1261,17 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
                           className="font-bold text-sm sm:text-base text-slate-900 hover:text-emerald-700 transition flex items-center gap-1"
                         >
                           <span>{post.authorName}</span>
-                          {/* Lencana Centang Kuning Resmi Developer vs Centang Biru Siswa */}
-                          {post.authorIsDeveloper ||
-                          (post as any).authorBadgeType === 'developer' ||
-                          post.authorUsername?.toLowerCase() === 'tamvesta' ? (
-                            <VerifiedBadge size="xs" isDeveloper={true} />
-                          ) : (
-                            post.authorIsVerified && <VerifiedBadge size="xs" />
-                          )}
+                          <UserBadges
+                            badges={post.authorBadges}
+                            isVerified={post.authorIsVerified}
+                            isDeveloper={
+                              post.authorIsDeveloper ||
+                              (post as any).authorBadgeType === 'developer' ||
+                              post.authorUsername?.toLowerCase() === 'tamvesta'
+                            }
+                            badgeType={(post as any).authorBadgeType}
+                            size="xs"
+                          />
                         </button>
                         {post.authorIsDeveloper ||
                         (post as any).authorBadgeType === 'developer' ||
@@ -1134,10 +1291,27 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
                           )
                         )}
                       </div>
-                      <div className="text-xs text-slate-400 flex items-center gap-1.5">
+                      <div className="text-xs text-slate-400 flex items-center gap-1.5 flex-wrap">
                         <span>@{post.authorUsername}</span>
                         <span>•</span>
                         <span>{formatRelativeTime(post.createdAt)}</span>
+                        {post.location && (
+                          <>
+                            <span>•</span>
+                            <span className="inline-flex items-center gap-0.5 text-emerald-700 font-semibold">
+                              <MapPin className="w-3 h-3" /> {post.location}
+                            </span>
+                          </>
+                        )}
+                        {post.privacy && post.privacy !== 'public' && (
+                          <span
+                            className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-bold"
+                            title={`Privasi: ${post.privacy}`}
+                          >
+                            {post.privacy === 'followers' ? <Users className="w-2.5 h-2.5" /> : <Lock className="w-2.5 h-2.5" />}
+                            <span>{post.privacy === 'followers' ? 'Pengikut' : 'Kelas'}</span>
+                          </span>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -1271,30 +1445,129 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
                   )}
                 </div>
 
-                {/* Media (Photo or Video) */}
-                {post.mediaUrl && (
-                  <div className="bg-black/5 border-y border-slate-100 flex items-center justify-center max-h-[480px] overflow-hidden">
-                    {post.mediaType === 'video' ? (
-                      <video src={post.mediaUrl} controls className="w-full max-h-[480px] object-contain" />
-                    ) : (
-                      <div
-                        onClick={() => setLightboxImage({ url: post.mediaUrl!, title: `Foto oleh ${post.authorName}` })}
-                        className="relative group cursor-zoom-in w-full flex items-center justify-center"
-                        title="Klik untuk memperbesar foto"
-                      >
-                        <img
-                          src={post.mediaUrl}
-                          alt="Post media"
-                          className="w-full max-h-[480px] object-cover sm:object-contain group-hover:brightness-95 transition"
-                        />
-                        <div className="absolute bottom-2.5 right-2.5 px-2.5 py-1 bg-black/70 hover:bg-black/90 text-white rounded-xl text-[10px] font-bold flex items-center gap-1.5 opacity-90 sm:opacity-0 group-hover:opacity-100 transition shadow-lg backdrop-blur-xs">
-                          <Maximize2 className="w-3.5 h-3.5" />
-                          <span>Perbesar Foto</span>
-                        </div>
+                {/* Embedded Music Clip Banner */}
+                {post.music && (
+                  <div className="mx-4 mb-3 p-2.5 rounded-2xl bg-gradient-to-r from-violet-50 to-indigo-50 border border-violet-200/80 flex items-center justify-between gap-2.5">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <img
+                        src={post.music.coverUrl || '/assets/tamvesta_mascot.jpg'}
+                        alt={post.music.title}
+                        className="w-9 h-9 rounded-xl object-cover shrink-0 border border-violet-200"
+                      />
+                      <div className="min-w-0">
+                        <p className="text-xs font-black text-violet-950 truncate flex items-center gap-1">
+                          <Music className="w-3 h-3 text-violet-600 shrink-0" />
+                          <span className="truncate">{post.music.title}</span>
+                        </p>
+                        <p className="text-[10px] text-violet-700 truncate">
+                          {post.music.artist}
+                          {post.music.licenseLabel ? ` • ${post.music.licenseLabel}` : ''}
+                        </p>
                       </div>
-                    )}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => togglePostMusic(post)}
+                      className="px-3 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-[11px] font-black flex items-center gap-1 shrink-0 transition"
+                    >
+                      {playingPostMusicId === post.id ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                      <span>{playingPostMusicId === post.id ? 'Pause' : 'Putar'}</span>
+                    </button>
                   </div>
                 )}
+
+                {/* Media (Multi-Photo Carousel or Single Photo / Video) */}
+                {(() => {
+                  const mediaList =
+                    Array.isArray(post.mediaUrls) && post.mediaUrls.length > 0
+                      ? post.mediaUrls
+                      : post.mediaUrl && post.mediaType !== 'none'
+                        ? [{ type: post.mediaType, url: post.mediaUrl }]
+                        : [];
+                  if (mediaList.length === 0) return null;
+                  const activeIdx = Math.min(carouselIndices[post.id] || 0, mediaList.length - 1);
+                  const activeItem = mediaList[activeIdx];
+                  const hasCarousel = mediaList.length > 1;
+
+                  return (
+                    <div className="relative bg-black/5 border-y border-slate-100 flex items-center justify-center max-h-[500px] overflow-hidden select-none">
+                      {activeItem.type === 'video' ? (
+                        <video src={activeItem.url} controls className="w-full max-h-[480px] object-contain" />
+                      ) : (
+                        <div
+                          onClick={() => setLightboxImage({ url: activeItem.url, title: `Foto oleh ${post.authorName} (${activeIdx + 1}/${mediaList.length})` })}
+                          className="relative group cursor-zoom-in w-full flex items-center justify-center"
+                          title="Klik untuk memperbesar foto"
+                        >
+                          <img
+                            src={activeItem.url}
+                            alt={`Post media ${activeIdx + 1}`}
+                            className="w-full max-h-[480px] object-cover sm:object-contain group-hover:brightness-95 transition"
+                          />
+                          <div className="absolute bottom-2.5 right-2.5 px-2.5 py-1 bg-black/70 hover:bg-black/90 text-white rounded-xl text-[10px] font-bold flex items-center gap-1.5 opacity-90 sm:opacity-0 group-hover:opacity-100 transition shadow-lg backdrop-blur-xs">
+                            <Maximize2 className="w-3.5 h-3.5" />
+                            <span>Perbesar Foto</span>
+                          </div>
+                        </div>
+                      )}
+
+                      {hasCarousel && (
+                        <>
+                          {/* Indikator Slide e.g. 1/5 */}
+                          <span className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-slate-900/75 text-white text-[11px] font-black backdrop-blur-xs z-10">
+                            {activeIdx + 1}/{mediaList.length}
+                          </span>
+                          {/* Panah Kiri */}
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setCarouselIndices((prev) => ({
+                                ...prev,
+                                [post.id]: activeIdx > 0 ? activeIdx - 1 : mediaList.length - 1,
+                              }));
+                            }}
+                            className="absolute left-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center shadow z-10"
+                            title="Foto sebelumnya"
+                          >
+                            <ChevronLeft className="w-4 h-4" />
+                          </button>
+                          {/* Panah Kanan */}
+                          <button
+                            type="button"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setCarouselIndices((prev) => ({
+                                ...prev,
+                                [post.id]: activeIdx < mediaList.length - 1 ? activeIdx + 1 : 0,
+                              }));
+                            }}
+                            className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center shadow z-10"
+                            title="Foto berikutnya"
+                          >
+                            <ChevronRight className="w-4 h-4" />
+                          </button>
+                          {/* Indikator Dots */}
+                          <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 bg-black/40 px-2.5 py-1 rounded-full z-10">
+                            {mediaList.map((_, dIdx) => (
+                              <button
+                                key={dIdx}
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setCarouselIndices((prev) => ({ ...prev, [post.id]: dIdx }));
+                                }}
+                                className={`h-1.5 rounded-full transition-all ${
+                                  dIdx === activeIdx ? 'w-4 bg-white' : 'w-1.5 bg-white/50'
+                                }`}
+                              />
+                            ))}
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  );
+                })()}
 
                 {/* Action Bar (Like, Comment, Count) */}
                 <div className="p-3 sm:px-4 flex items-center justify-between border-t border-slate-100 text-xs">
@@ -1357,13 +1630,17 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
                                   className="font-bold text-[11px] text-slate-900 hover:text-emerald-700 flex items-center gap-1"
                                 >
                                   <span>{comment.authorName}</span>
-                                  {comment.authorUsername?.toLowerCase() === 'tamvesta' ||
-                                  (comment as any).authorIsDeveloper ||
-                                  (comment as any).authorBadgeType === 'developer' ? (
-                                    <VerifiedBadge size="xs" isDeveloper={true} />
-                                  ) : (comment as any).authorIsVerified ? (
-                                    <VerifiedBadge size="xs" />
-                                  ) : null}
+                                  <UserBadges
+                                    badges={comment.authorBadges}
+                                    isVerified={(comment as any).authorIsVerified}
+                                    isDeveloper={
+                                      comment.authorUsername?.toLowerCase() === 'tamvesta' ||
+                                      (comment as any).authorIsDeveloper ||
+                                      (comment as any).authorBadgeType === 'developer'
+                                    }
+                                    badgeType={(comment as any).authorBadgeType}
+                                    size="xs"
+                                  />
                                 </button>
                                 <span className="text-[10px] text-slate-400">
                                   {formatRelativeTime(comment.createdAt)}
@@ -1730,6 +2007,25 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
                   <div>
                     <span className="text-xs font-bold block">Permainan Edukasi</span>
                     <span className="text-[10px] text-slate-400 block">Who's the Spy & Mafia</span>
+                  </div>
+                </div>
+                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition" />
+              </button>
+
+              <button
+                onClick={() => {
+                  setIsSideMenuOpen(false);
+                  onOpenMusic?.();
+                }}
+                className="w-full flex items-center justify-between p-3 rounded-2xl hover:bg-violet-50/70 text-slate-700 hover:text-violet-800 transition group text-left border border-transparent hover:border-violet-100"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="p-2 bg-violet-100 text-violet-700 rounded-xl group-hover:scale-105 transition">
+                    <Music className="w-4 h-4" />
+                  </div>
+                  <div>
+                    <span className="text-xs font-bold block">TAMVESTA MUSIC</span>
+                    <span className="text-[10px] text-slate-400 block">Streaming musik & playlist</span>
                   </div>
                 </div>
                 <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition" />

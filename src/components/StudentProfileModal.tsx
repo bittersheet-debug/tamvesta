@@ -28,6 +28,8 @@ import type { PasswordResetRequest } from '../types/index.ts';
 import type { User } from '../types/index.ts';
 import { api, setStoredToken } from '../lib/api.ts';
 import { ensurePermissionForFeature } from '../lib/permissionService.ts';
+import { TsidCard } from './TsidCard.tsx';
+import { UserBadges } from './VerifiedBadge.tsx';
 import { useAuth } from '../context/AuthContext.tsx';
 import { useToast } from '../context/ToastContext.tsx';
 import { ImageLightboxModal } from './ImageLightboxModal.tsx';
@@ -436,7 +438,7 @@ export const StudentProfileModal: React.FC<Props> = ({ user: initialUser, isOpen
                 <div className="flex-1 space-y-1 w-full text-center sm:text-left">
                   <h3 className="font-black text-slate-900 text-base leading-tight flex items-center justify-center sm:justify-start gap-1.5 flex-wrap">
                     <span>{currentUser.name}</span>
-                    {currentUser.isVerified && <VerifiedBadge size="md" />}
+                    <UserBadges user={currentUser} size="md" />
                   </h3>
                   <div className="flex flex-wrap items-center justify-center sm:justify-start gap-1.5 text-xs text-slate-600">
                     <span className="font-mono bg-slate-100 px-2 py-0.5 rounded text-[11px] font-bold text-slate-700">
@@ -528,6 +530,11 @@ export const StudentProfileModal: React.FC<Props> = ({ user: initialUser, isOpen
                 <Printer className="w-4 h-4" />
                 Cetak Kartu
               </button>
+            </div>
+
+            {/* Official Two-Sided Digital TSID Card */}
+            <div className="pt-3 border-t border-slate-100">
+              <TsidCard student={currentUser} compact />
             </div>
 
             <button

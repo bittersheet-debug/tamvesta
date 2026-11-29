@@ -16,6 +16,7 @@ import {
   HelpCircle,
   UserCheck,
   Gamepad2,
+  Music,
   RefreshCw,
   MessageCircle,
 } from 'lucide-react';
@@ -23,7 +24,7 @@ import { useAuth } from '../context/AuthContext.tsx';
 import { api } from '../lib/api.ts';
 import { StudentProfileModal } from './StudentProfileModal.tsx';
 import { NotificationsModal } from './NotificationsModal.tsx';
-import { VerifiedBadge } from './VerifiedBadge.tsx';
+import { UserBadges } from './VerifiedBadge.tsx';
 import {
   isNotificationSupported,
   getNotificationPermission,
@@ -111,6 +112,7 @@ export const Navbar: React.FC<Props> = ({ currentTab = 'mapel', onNavigate }) =>
     admin: { label: 'ADMINISTRATOR', color: 'bg-rose-100 text-rose-800 border-rose-200' },
     guru: { label: 'GURU PENGAMPU', color: 'bg-indigo-100 text-indigo-800 border-indigo-200' },
     siswa: { label: 'SISWA', color: 'bg-emerald-100 text-emerald-800 border-emerald-200' },
+    osis: { label: 'PORTAL OSIS TERVERIFIKASI', color: 'bg-blue-100 text-blue-800 border-blue-200' },
     kepala_sekolah: { label: 'KEPALA SEKOLAH', color: 'bg-purple-100 text-purple-800 border-purple-200' },
     panitia: { label: 'PANITIA OSIS', color: 'bg-amber-100 text-amber-800 border-amber-200' },
     tata_usaha: { label: 'TATA USAHA', color: 'bg-teal-100 text-teal-800 border-teal-200' },
@@ -261,6 +263,18 @@ export const Navbar: React.FC<Props> = ({ currentTab = 'mapel', onNavigate }) =>
                 >
                   <Gamepad2 className="w-4 h-4" />
                   <span>Permainan</span>
+                </button>
+
+                <button
+                  onClick={() => handleNav('music')}
+                  className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition ${
+                    currentTab === 'music'
+                      ? 'bg-violet-600 text-white shadow-sm'
+                      : 'text-slate-600 hover:text-violet-700 hover:bg-violet-50'
+                  }`}
+                >
+                  <Music className="w-4 h-4" />
+                  <span>TAMVESTA MUSIC</span>
                 </button>
 
                 <button
@@ -447,7 +461,7 @@ export const Navbar: React.FC<Props> = ({ currentTab = 'mapel', onNavigate }) =>
             <div className="hidden md:flex flex-col items-end text-right">
               <span className="text-[11px] font-bold text-slate-800 truncate max-w-[150px] flex items-center justify-end gap-1">
                 <span className="truncate">{user.name}</span>
-                {user.isVerified && <VerifiedBadge size="xs" />}
+                <UserBadges user={user} size="xs" />
               </span>
               <span className={`text-[9px] font-extrabold px-2 py-0.5 rounded-full border ${badge.color}`}>
                 {badge.label}
@@ -486,7 +500,7 @@ export const Navbar: React.FC<Props> = ({ currentTab = 'mapel', onNavigate }) =>
             <div>
               <p className="font-bold text-xs text-slate-900 flex items-center gap-1">
                 <span>{user.name}</span>
-                {user.isVerified && <VerifiedBadge size="xs" />}
+                <UserBadges user={user} size="xs" />
               </p>
               <p className="text-[11px] text-slate-500 font-mono">@{user.username}</p>
             </div>
@@ -556,6 +570,16 @@ export const Navbar: React.FC<Props> = ({ currentTab = 'mapel', onNavigate }) =>
                 <Gamepad2 className="w-4 h-4" />
                 <span>4. Halaman Permainan (Spy & Mafia)</span>
               </button>
+
+              <button
+                onClick={() => handleNav('music')}
+                className={`w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-sm font-semibold ${
+                  currentTab === 'music' ? 'bg-emerald-600 text-white' : 'text-slate-700 hover:bg-slate-50'
+                }`}
+              >
+                <Music className="w-4 h-4" />
+                <span>5. TAMVESTA MUSIC</span>
+              </button>
             </>
           )}
 
@@ -617,6 +641,30 @@ export const Navbar: React.FC<Props> = ({ currentTab = 'mapel', onNavigate }) =>
               <Shield className="w-4 h-4" />
               <span>Dashboard Tata Usaha</span>
             </button>
+          )}
+
+          {userRole === 'osis' && (
+            <>
+              <button
+                onClick={() => handleNav('dashboard')}
+                className={`w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold ${
+                  currentTab === 'dashboard' ? 'bg-indigo-600 text-white' : 'text-slate-700 hover:bg-slate-50'
+                }`}
+              >
+                <Shield className="w-4 h-4" />
+                <span>Portal OSIS Tamansiswa</span>
+              </button>
+
+              <button
+                onClick={() => handleNav('scanner')}
+                className={`w-full flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-xs font-bold ${
+                  currentTab === 'scanner' ? 'bg-indigo-600 text-white' : 'text-slate-700 hover:bg-slate-50'
+                }`}
+              >
+                <ScanLine className="w-4 h-4" />
+                <span>Absensi Event (QR Scanner)</span>
+              </button>
+            </>
           )}
 
           <button

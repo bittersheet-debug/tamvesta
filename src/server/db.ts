@@ -4,6 +4,16 @@ import crypto from 'node:crypto';
 import type {
   User,
   UserRole,
+  UserBadgeCode,
+  StoryHighlight,
+  PostMediaItem,
+  PostMusicAttachment,
+  AttendanceScanLog,
+  PasswordAuditEntry,
+  MusicTrack,
+  MusicPlaylist,
+  MusicUserLibrary,
+  PushSubscriptionRecord,
   Subject,
   DigitalBook,
   Announcement,
@@ -43,6 +53,11 @@ import type {
   SchoolActivityLog,
   RealtimeEvent,
 } from '../types/index.ts';
+import {
+  generateVapidKeys,
+  sendWebPushNotification,
+  type VapidKeyPair,
+} from './webPush.ts';
 
 const DEFAULT_DATA_FILE = path.resolve(process.cwd(), 'data', 'tamvesta-data.json');
 const CUSTOM_DATA_DIR = process.env.TAMVESTA_DATA_DIR ? path.resolve(process.env.TAMVESTA_DATA_DIR) : null;
@@ -126,6 +141,12 @@ export interface DatabaseSchema {
   deviceSessions?: DeviceSession[];
   schoolClasses?: SchoolClass[];
   activityLogs?: SchoolActivityLog[];
+  attendanceScanLogs?: AttendanceScanLog[];
+  passwordChangeLogs?: PasswordAuditEntry[];
+  highlights?: StoryHighlight[];
+  musicLibraries?: MusicUserLibrary[];
+  pushSubscriptions?: PushSubscriptionRecord[];
+  vapidKeys?: VapidKeyPair;
 }
 
 export function hashPassword(password: string, salt?: string): { hash: string; salt: string } {
@@ -163,6 +184,51 @@ export function generateQrToken(userId: string, username: string): string {
   const secret = 'TAMVESTA-SECURE-SALT-2026';
   const tokenHash = crypto.createHmac('sha256', secret).update(`${userId}:${username}`).digest('hex').substring(0, 16);
   return `TAMVESTA:STUDENT:${userId}:${tokenHash}`;
+}
+
+export function generateTsidNumber(existingUsers: Pick<User, 'tsidNumber'>[]): string {
+  const used = new Set(
+    existingUsers
+      .map((u) => (u.tsidNumber || '').trim().toUpperCase())
+      .filter(Boolean)
+  );
+  const year = new Date().getFullYear();
+  for (let i = 0; i < 64; i++) {
+    const suffix = crypto.randomInt(100000, 999999);
+    const candidate = `TSID-${year}-${suffix}`;
+    if (!used.has(candidate)) {
+      return candidate;
+    }
+  }
+  return `TSID-${year}-${Date.now().toString().slice(-6)}`;
+}
+
+export function generateTsidQrToken(userId: string, username: string, tsidNumber: string, version: number = 1): string {
+  const secret = 'TAMVESTA-TSID-SECRET-2026';
+  const cleanUsername = (username || '').trim().toLowerCase().replace(/^@+/, '');
+  const sig = crypto
+    .createHmac('sha256', secret)
+    .update(`${userId}:${cleanUsername}:${tsidNumber}:v${version}`)
+    .digest('hex')
+    .substring(0, 16);
+  return `TAMVESTA:TSID:${userId}:${tsidNumber}:v${version}:${sig}`;
+}
+
+export function getEffectiveBadges(user?: Partial<User> | null): UserBadgeCode[] {
+  if (!user) return [];
+  const set = new Set<UserBadgeCode>();
+  if (Array.isArray(user.badges)) {
+    for (const b of user.badges) {
+      if (b === 'blue' || b === 'sa' || b === 'dt' || b === 'developer') set.add(b);
+    }
+  }
+  if (user.isVerified && !set.has('blue')) set.add('blue');
+  if (user.isDeveloper || user.badgeType === 'developer' || user.badgeType === 'yellow' || user.badgeType === 'gold') {
+    set.add('developer');
+  }
+  if (user.badgeType === 'sa') set.add('sa');
+  if (user.badgeType === 'dt') set.add('dt');
+  return Array.from(set);
 }
 
 export function generateRandomQuizToken(): string {
@@ -394,10 +460,58 @@ export function getInitialData(): DatabaseSchema {
     isVerified: true,
     isDeveloper: true,
     badgeType: 'developer',
+    badges: ['developer', 'dt'],
     followersCountDisplay: '1,1M',
     avatarUrl: '/assets/tamvesta_mascot.jpg',
     bio: 'Akun Resmi Developer & Layanan Dukungan Teknis TAMVESTA Perguruan Tamansiswa Batam.',
     qrToken: generateQrToken('user_support_tamvesta', 'Tamvesta'),
+    createdAt: now,
+    updatedAt: now,
+  };
+
+  // Akun Resmi Support Bantuan & Pergantian Password (wajib ganti password awal saat login pertama)
+  const helpdeskPass = hashPassword('TAMANSISWA1');
+  const supportHelpdeskUser: User = {
+    id: 'user_support_helpdesk',
+    username: 'support',
+    name: 'Support Bantuan Akun TAMVESTA',
+    role: 'support',
+    jabatan: 'Layanan Bantuan Akun & Keamanan Password',
+    isSupportHelpdesk: true,
+    passwordHash: helpdeskPass.hash,
+    salt: helpdeskPass.salt,
+    tokenVersion: 0,
+    mustChangePassword: true,
+    isActive: true,
+    isVerified: true,
+    badgeType: 'dt',
+    badges: ['dt'],
+    avatarUrl: '/assets/tamvesta_mascot.jpg',
+    bio: 'Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.',
+    qrToken: generateQrToken('user_support_helpdesk', 'support'),
+    createdAt: now,
+    updatedAt: now,
+  };
+
+  // Akun Resmi Portal OSIS Tamansiswa Batam
+  const osisPass = hashPassword('Salamdanbahagia');
+  const osisUser: User = {
+    id: 'user_osis_tamansiswa',
+    username: 'osistamsisbatam',
+    name: 'OSIS Perguruan Tamansiswa Batam',
+    role: 'osis',
+    jabatan: 'Pengurus OSIS Terverifikasi',
+    passwordHash: osisPass.hash,
+    salt: osisPass.salt,
+    tokenVersion: 0,
+    mustChangePassword: false,
+    isActive: true,
+    isVerified: true,
+    badgeType: 'blue',
+    badges: ['blue'],
+    avatarUrl: '/assets/tamvesta_mascot.jpg',
+    bio: 'Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.',
+    qrToken: generateQrToken('user_osis_tamansiswa', 'osistamsisbatam'),
     createdAt: now,
     updatedAt: now,
   };
@@ -425,11 +539,13 @@ export function getInitialData(): DatabaseSchema {
     };
   });
 
-  // 3. Akun Siswa Resmi SD & SMP Tamansiswa Batam
-  const studentUsers: User[] = OFFICIAL_STUDENT_LIST.map((student) => {
+  // 3. Akun Siswa Resmi SD & SMP Tamansiswa Batam (otomatis terbit TSID unik)
+  const studentUsers: User[] = [];
+  for (const student of OFFICIAL_STUDENT_LIST) {
     const pass = hashPassword(student.initialPassword);
     const id = `user_siswa_${student.username.replace(/[^a-zA-Z0-9_]/g, '_')}`;
-    return {
+    const tsidNumber = generateTsidNumber(studentUsers);
+    studentUsers.push({
       id,
       username: student.username,
       name: student.name,
@@ -441,15 +557,20 @@ export function getInitialData(): DatabaseSchema {
       tokenVersion: 0,
       mustChangePassword: false,
       isActive: true,
-      qrToken: generateQrToken(id, student.username),
+      tsidNumber,
+      tsidIssuedAt: now,
+      tsidIssuedBy: 'Administrasi TAMVESTA',
+      tsidStatus: 'active',
+      tsidVersion: 1,
+      qrToken: generateTsidQrToken(id, student.username, tsidNumber, 1),
       createdAt: now,
       updatedAt: now,
-    };
-  });
+    });
+  }
 
   return {
     syncVersion: 1,
-    users: [adminUser, supportUser, ...staffUsers, ...studentUsers],
+    users: [adminUser, supportUser, supportHelpdeskUser, osisUser, ...staffUsers, ...studentUsers],
     subjects: [],
     books: [],
     announcements: [],
@@ -457,9 +578,15 @@ export function getInitialData(): DatabaseSchema {
     quizAttempts: [],
     attendanceEvents: [],
     attendanceRecords: [],
+    attendanceScanLogs: [],
     passwordResetRequests: [],
+    passwordChangeLogs: [],
     posts: [],
     stories: [],
+    highlights: [],
+    musicLibraries: [],
+    pushSubscriptions: [],
+    vapidKeys: generateVapidKeys(),
     notes: [],
     notifications: [],
     articles: [],
@@ -808,6 +935,16 @@ class DatabaseManager {
               if (ghUser.isActive !== undefined) existing.isActive = ghUser.isActive;
               if (ghUser.isVerified !== undefined) existing.isVerified = ghUser.isVerified;
               if (ghUser.badgeType !== undefined) existing.badgeType = ghUser.badgeType;
+              if (ghUser.badges !== undefined) existing.badges = ghUser.badges;
+              if (ghUser.followersCountDisplay !== undefined) existing.followersCountDisplay = ghUser.followersCountDisplay;
+              if (ghUser.isSupportHelpdesk !== undefined) existing.isSupportHelpdesk = ghUser.isSupportHelpdesk;
+              if (ghUser.mustChangePassword !== undefined) existing.mustChangePassword = ghUser.mustChangePassword;
+              if (ghUser.tsidNumber !== undefined) existing.tsidNumber = ghUser.tsidNumber;
+              if (ghUser.tsidIssuedAt !== undefined) existing.tsidIssuedAt = ghUser.tsidIssuedAt;
+              if (ghUser.tsidIssuedBy !== undefined) existing.tsidIssuedBy = ghUser.tsidIssuedBy;
+              if (ghUser.tsidStatus !== undefined) existing.tsidStatus = ghUser.tsidStatus;
+              if (ghUser.tsidVersion !== undefined) existing.tsidVersion = ghUser.tsidVersion;
+              if (ghUser.qrToken) existing.qrToken = ghUser.qrToken;
               if (ghUser.isAlumni !== undefined) existing.isAlumni = ghUser.isAlumni;
               if (ghUser.phone !== undefined) existing.phone = ghUser.phone;
               if (ghUser.email !== undefined) existing.email = ghUser.email;
@@ -819,11 +956,16 @@ class DatabaseManager {
           }
         });
 
-        // Pastikan seluruh akun Guru & Staf (non-siswa) selalu berstatus centang biru permanen
+        // Pastikan seluruh akun Guru, OSIS & Staf (non-siswa) memiliki badge resmi yang konsisten
         this.data.users.forEach((u) => {
           if (u.role && u.role !== 'siswa') {
             u.isVerified = true;
-            u.badgeType = u.role === 'support' || (u as any).isDeveloper ? 'developer' : 'blue';
+            if (!Array.isArray(u.badges) || u.badges.length === 0) {
+              u.badges = u.isSupportHelpdesk ? ['dt'] : (u.role === 'support' || (u as any).isDeveloper ? ['developer', 'dt'] : ['blue']);
+            }
+            if (!u.badgeType) {
+              u.badgeType = u.isSupportHelpdesk ? 'dt' : (u.role === 'support' || (u as any).isDeveloper ? 'developer' : 'blue');
+            }
           }
         });
       }
@@ -1421,20 +1563,98 @@ class DatabaseManager {
               updatedAt: new Date().toISOString(),
             });
           } else {
-            supportExisting.name = 'Support TAMVESTA';
-            supportExisting.role = 'support';
-            supportExisting.jabatan = 'Developer Resmi TAMVESTA';
-            supportExisting.isVerified = true;
-            supportExisting.isDeveloper = true;
-            supportExisting.badgeType = 'developer';
-            supportExisting.followersCountDisplay = '1,1M';
-            if (!supportExisting.avatarUrl) supportExisting.avatarUrl = '/assets/tamvesta_mascot.jpg';
-            if (!supportExisting.passwordHash || !supportExisting.salt) {
-              const supportPass = hashPassword('TAMVESTATAMSIS');
-              supportExisting.passwordHash = supportPass.hash;
-              supportExisting.salt = supportPass.salt;
+              supportExisting.name = 'Support TAMVESTA';
+              supportExisting.role = 'support';
+              supportExisting.jabatan = 'Developer Resmi TAMVESTA';
+              supportExisting.isVerified = true;
+              supportExisting.isDeveloper = true;
+              supportExisting.badgeType = 'developer';
+              if (!Array.isArray(supportExisting.badges)) supportExisting.badges = ['developer', 'dt'];
+              supportExisting.followersCountDisplay = '1,1M';
+              if (!supportExisting.avatarUrl) supportExisting.avatarUrl = '/assets/tamvesta_mascot.jpg';
+              if (!supportExisting.passwordHash || !supportExisting.salt) {
+                const supportPass = hashPassword('TAMVESTATAMSIS');
+                supportExisting.passwordHash = supportPass.hash;
+                supportExisting.salt = supportPass.salt;
+              }
             }
-          }
+
+            // Pastikan akun Support Bantuan Akun & Pergantian Password (support / TAMANSISWA1) tersedia
+            const helpdeskExisting = parsed.users.find((u: User) => u.username.toLowerCase() === 'support');
+            if (!helpdeskExisting) {
+              const helpdeskPass = hashPassword('TAMANSISWA1');
+              parsed.users.push({
+                id: 'user_support_helpdesk',
+                username: 'support',
+                name: 'Support Bantuan Akun TAMVESTA',
+                role: 'support',
+                jabatan: 'Layanan Bantuan Akun & Keamanan Password',
+                isSupportHelpdesk: true,
+                passwordHash: helpdeskPass.hash,
+                salt: helpdeskPass.salt,
+                tokenVersion: 0,
+                mustChangePassword: true,
+                isActive: true,
+                isVerified: true,
+                badgeType: 'dt',
+                badges: ['dt'],
+                avatarUrl: '/assets/tamvesta_mascot.jpg',
+                bio: 'Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.',
+                qrToken: generateQrToken('user_support_helpdesk', 'support'),
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString(),
+              });
+            }
+
+            // Pastikan akun OSIS Perguruan Tamansiswa Batam (osistamsisbatam / Salamdanbahagia) tersedia
+            const osisExisting = parsed.users.find((u: User) => u.username.toLowerCase() === 'osistamsisbatam');
+            if (!osisExisting) {
+              const osisPass = hashPassword('Salamdanbahagia');
+              parsed.users.push({
+                id: 'user_osis_tamansiswa',
+                username: 'osistamsisbatam',
+                name: 'OSIS Perguruan Tamansiswa Batam',
+                role: 'osis',
+                jabatan: 'Pengurus OSIS Terverifikasi',
+                passwordHash: osisPass.hash,
+                salt: osisPass.salt,
+                tokenVersion: 0,
+                mustChangePassword: false,
+                isActive: true,
+                isVerified: true,
+                badgeType: 'blue',
+                badges: ['blue'],
+                avatarUrl: '/assets/tamvesta_mascot.jpg',
+                bio: 'Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.',
+                qrToken: generateQrToken('user_osis_tamansiswa', 'osistamsisbatam'),
+                createdAt: new Date().toISOString(),
+                updatedAt: new Date().toISOString(),
+              });
+            } else {
+              osisExisting.role = 'osis';
+              osisExisting.isVerified = true;
+              if (!Array.isArray(osisExisting.badges) || osisExisting.badges.length === 0) {
+                osisExisting.badges = ['blue'];
+              }
+            }
+
+            // Auto-terbitkan TSID bagi seluruh siswa lama yang belum memiliki TSID tanpa mengubah data lama
+            parsed.users.forEach((u: User) => {
+              if (u.role === 'siswa') {
+                if (!u.tsidNumber) {
+                  u.tsidNumber = generateTsidNumber(parsed.users);
+                  u.tsidIssuedAt = u.tsidIssuedAt || u.createdAt || new Date().toISOString();
+                  u.tsidIssuedBy = u.tsidIssuedBy || 'Administrasi TAMVESTA';
+                  u.tsidVersion = u.tsidVersion || 1;
+                  u.tsidStatus = u.isActive ? 'active' : 'inactive';
+                  u.qrToken = generateTsidQrToken(u.id, u.username, u.tsidNumber, u.tsidVersion);
+                } else if (!u.qrToken || !u.qrToken.startsWith('TAMVESTA:TSID:')) {
+                  u.tsidVersion = u.tsidVersion || 1;
+                  u.tsidStatus = u.tsidStatus || (u.isActive ? 'active' : 'inactive');
+                  u.qrToken = generateTsidQrToken(u.id, u.username, u.tsidNumber, u.tsidVersion);
+                }
+              }
+            });
         }
 
         // Bersihkan password plaintext dari riwayat tiket sandi lama yang sudah diproses
@@ -1487,9 +1707,15 @@ class DatabaseManager {
           quizParticipants: (parsed.quizParticipants || []).filter((p: any) => !parsedDeletedQuizSet.has((p.quizId || '').trim().toLowerCase()) && cleanQuizIdSet.has((p.quizId || '').trim().toLowerCase())),
           attendanceEvents: (parsed.attendanceEvents || []).filter((e: AttendanceEvent) => !delEvtSet.has(e.id)),
           attendanceRecords: parsed.attendanceRecords || [],
+          attendanceScanLogs: parsed.attendanceScanLogs || [],
           passwordResetRequests: parsed.passwordResetRequests || [],
+          passwordChangeLogs: parsed.passwordChangeLogs || [],
           posts: (parsed.posts || []).filter((p: any) => !p.id.startsWith('post_seed_') && !delPostSet.has(p.id)),
           stories: (parsed.stories || []).filter((s: any) => !s.id.startsWith('story_seed_') && !delStorySet.has(s.id)),
+          highlights: parsed.highlights || [],
+          musicLibraries: parsed.musicLibraries || [],
+          pushSubscriptions: parsed.pushSubscriptions || [],
+          vapidKeys: parsed.vapidKeys || generateVapidKeys(),
           notes: (parsed.notes || []).filter((n: PersonalNote) => !delNoteSet.has(n.id)),
           notifications: (parsed.notifications || []).filter((n: AppNotification) => !delNotifSet.has(n.id)),
           articles: (parsed.articles || []).filter((a: TeacherArticle) => !delArtSet.has(a.id)),
@@ -1906,6 +2132,7 @@ class DatabaseManager {
     phone?: string;
     email?: string;
     isActive?: boolean;
+    issuedBy?: string;
   }): { success: boolean; user?: User; error?: string } {
     const rawUsername = userData.username || '';
     const cleanUsername = rawUsername.trim().toLowerCase().replace(/^@+/, '');
@@ -1930,7 +2157,10 @@ class DatabaseManager {
     const now = new Date().toISOString();
     const id = `stu_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
     const pass = hashPassword(userData.password.trim());
-    const qrToken = generateQrToken(id, cleanUsername);
+    const tsidNumber = generateTsidNumber(this.data.users);
+    const tsidVersion = 1;
+    const qrToken = generateTsidQrToken(id, cleanUsername, tsidNumber, tsidVersion);
+    const isActiveFlag = userData.isActive !== undefined ? userData.isActive : true;
 
     // Hapus dari deletedUserIds jika username didaftarkan ulang secara eksplisit oleh Admin
     this.data.deletedUserIds = (this.data.deletedUserIds || []).filter(
@@ -1951,8 +2181,13 @@ class DatabaseManager {
       salt: pass.salt,
       tokenVersion: 0,
       mustChangePassword: false,
-      isActive: userData.isActive !== undefined ? userData.isActive : true,
+      isActive: isActiveFlag,
       registrationStatus: 'approved',
+      tsidNumber,
+      tsidIssuedAt: now,
+      tsidIssuedBy: userData.issuedBy || 'Admin Administrasi',
+      tsidStatus: isActiveFlag ? 'active' : 'inactive',
+      tsidVersion,
       qrToken,
       avatarUrl: `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(userData.name)}&backgroundColor=0284c7`,
       createdAt: now,
@@ -1967,12 +2202,22 @@ class DatabaseManager {
     this.save();
     this.addActivityLog({
       type: 'account_created',
-      title: 'Pembuatan Akun Siswa',
-      description: `Akun Siswa @${newUser.username} (${newUser.name} - ${newUser.kelas}) berhasil ditambahkan.`,
+      title: 'Pembuatan Akun Siswa & Penerbitan TSID',
+      description: `Akun Siswa @${newUser.username} (${newUser.name} - ${newUser.kelas}) & TSID ${tsidNumber} berhasil diterbitkan oleh ${userData.issuedBy || 'Admin Administrasi'}.`,
       userId: newUser.id,
       userName: newUser.name,
       userRole: newUser.role,
     });
+    try {
+      this.createNotification({
+        title: '🎓 Akun & TSID Digital Aktif',
+        message: `Selamat datang ${newUser.name}! Kartu Tanda Siswa Digital (TSID: ${tsidNumber}) Anda telah resmi diterbitkan.`,
+        type: 'system',
+        linkType: 'tsid',
+        linkId: newUser.id,
+        targetUserId: newUser.id,
+      });
+    } catch (_) {}
     return { success: true, user: newUser };
   }
 
@@ -2074,11 +2319,22 @@ class DatabaseManager {
     const user = this.findUserById(id);
     if (!user) return { success: false, error: 'Data pendaftar tidak ditemukan.' };
 
+    const now = new Date().toISOString();
     user.isActive = true;
     user.registrationStatus = 'approved';
-    user.approvedAt = new Date().toISOString();
+    user.approvedAt = now;
     user.approvedBy = approverName;
-    user.updatedAt = new Date().toISOString();
+    if (user.role === 'siswa') {
+      if (!user.tsidNumber) {
+        user.tsidNumber = generateTsidNumber(this.data.users);
+      }
+      user.tsidVersion = user.tsidVersion || 1;
+      user.tsidIssuedAt = user.tsidIssuedAt || now;
+      user.tsidIssuedBy = approverName;
+      user.tsidStatus = 'active';
+      user.qrToken = generateTsidQrToken(user.id, user.username, user.tsidNumber, user.tsidVersion);
+    }
+    user.updatedAt = now;
     this.save();
 
     try {
@@ -2207,6 +2463,7 @@ class DatabaseManager {
     email?: string;
     phone?: string;
     isActive?: boolean;
+    issuedBy?: string;
   }): { success: boolean; user?: User; error?: string } {
     const cleanUsername = (data.username || '').trim().toLowerCase().replace(/^@+/, '');
     if (!cleanUsername || cleanUsername.length < 3) {
@@ -2229,6 +2486,7 @@ class DatabaseManager {
         phone: data.phone,
         email: data.email,
         isActive: data.isActive,
+        issuedBy: data.issuedBy,
       });
     }
     const exists = this.data.users.find(
@@ -2243,6 +2501,7 @@ class DatabaseManager {
     this.data.deletedUserIds = (this.data.deletedUserIds || []).filter(
       (did) => did !== id && did.toLowerCase().replace(/^@+/, '') !== cleanUsername
     );
+    const defaultBadges: UserBadgeCode[] = role === 'support' ? ['dt'] : ['blue'];
     const newUser: User = {
       id,
       username: cleanUsername,
@@ -2254,10 +2513,12 @@ class DatabaseManager {
       passwordHash: pass.hash,
       salt: pass.salt,
       tokenVersion: 0,
-      mustChangePassword: false,
+      mustChangePassword: role === 'support',
+      isSupportHelpdesk: role === 'support',
       isActive: data.isActive !== undefined ? data.isActive : true,
       isVerified: true,
-      badgeType: role === 'support' ? 'developer' : 'blue',
+      badgeType: role === 'support' ? 'dt' : 'blue',
+      badges: defaultBadges,
       email: data.email?.trim() || undefined,
       phone: data.phone?.trim() || undefined,
       qrToken: generateQrToken(id, cleanUsername),
@@ -2310,14 +2571,43 @@ class DatabaseManager {
     return { success: true, user, isActive: user.isActive };
   }
 
-  public resetUserPassword(userId: string, newPassword: string): { success: boolean; error?: string } {
+  public recordPasswordAudit(entry: Omit<PasswordAuditEntry, 'id' | 'timestamp'>): PasswordAuditEntry {
+    if (!Array.isArray(this.data.passwordChangeLogs)) {
+      this.data.passwordChangeLogs = [];
+    }
+    const item: PasswordAuditEntry = {
+      ...entry,
+      id: `pwlog_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
+      timestamp: new Date().toISOString(),
+    };
+    this.data.passwordChangeLogs.unshift(item);
+    if (this.data.passwordChangeLogs.length > 300) {
+      this.data.passwordChangeLogs = this.data.passwordChangeLogs.slice(0, 300);
+    }
+    this.save();
+    return item;
+  }
+
+  public getPasswordChangeLogs(): PasswordAuditEntry[] {
+    return Array.isArray(this.data.passwordChangeLogs) ? this.data.passwordChangeLogs : [];
+  }
+
+  public resetUserPassword(
+    userId: string,
+    newPassword: string,
+    actor?: { id: string; name: string; role: UserRole },
+    note?: string
+  ): { success: boolean; error?: string } {
     const user = this.findUserById(userId);
     if (!user) return { success: false, error: 'Pengguna tidak ditemukan.' };
     if (user.username === 'TAMANSISWA') {
       return { success: false, error: 'Password Admin Utama TAMANSISWA dilindungi dan tidak dapat diubah.' };
     }
-    if (!newPassword || newPassword.trim().length < 3) {
-      return { success: false, error: 'Password baru minimal 3 karakter.' };
+    if (actor?.role === 'support' && user.role !== 'siswa') {
+      return { success: false, error: 'Akun Support hanya diizinkan melakukan reset password akun siswa.' };
+    }
+    if (!newPassword || newPassword.trim().length < 6) {
+      return { success: false, error: 'Password baru minimal 6 karakter demi keamanan akun.' };
     }
     const cleanPass = newPassword.trim();
     const hashed = hashPassword(cleanPass);
@@ -2329,6 +2619,54 @@ class DatabaseManager {
     (user as any).passwordChanged = true;
     user.mustChangePassword = false;
     user.updatedAt = new Date().toISOString();
+
+    const actorId = actor?.id || 'system_admin';
+    const actorName = actor?.name || 'Administrator TAMVESTA';
+    const actorRole: UserRole = actor?.role || 'admin';
+    const actionType: PasswordAuditEntry['action'] = actorRole === 'support' ? 'support_reset' : 'admin_reset';
+
+    this.recordPasswordAudit({
+      targetUserId: user.id,
+      targetUsername: user.username,
+      targetName: user.name,
+      targetRole: user.role,
+      actorId,
+      actorName,
+      actorRole,
+      action: actionType,
+      note: note || `Reset password oleh ${actorName}`,
+      securityNotified: true,
+    });
+
+    this.addActivityLog({
+      type: 'admin_action',
+      title: 'Reset Password Akun',
+      description: `Password untuk @${user.username} (${user.name}) diperbarui oleh ${actorName} (${actorRole}).`,
+      userId: actorId,
+      userName: actorName,
+      userRole: actorRole,
+    });
+
+    try {
+      this.createNotification({
+        title: '🔒 Pemberitahuan Keamanan Akun',
+        message: `Password akun @${user.username} Anda telah diperbarui oleh ${actorName}. Segera login kembali dan jaga kerahasiaan kata sandi Anda.`,
+        type: 'security',
+        isImportant: true,
+        linkType: 'none',
+        targetUserId: user.id,
+      });
+    } catch (_) {}
+
+    this.emitRealtimeEvent({
+      type: 'session_revoked',
+      entity: 'users',
+      action: 'status_changed',
+      entityId: user.id,
+      targetUserId: user.id,
+      payload: { reason: 'Password akun telah direset. Silakan login ulang.' },
+    });
+
     this.save();
     return { success: true };
   }
@@ -2342,11 +2680,16 @@ class DatabaseManager {
     if (!verifyPassword(oldPassword, user.passwordHash, user.salt)) {
       return { success: false, error: 'Password lama tidak sesuai.' };
     }
-    if (newPassword.trim().length < 6) {
+    const cleanNew = newPassword.trim();
+    if (cleanNew.length < 6) {
       return { success: false, error: 'Password baru minimal 6 karakter.' };
     }
+    if (cleanNew === oldPassword.trim() || cleanNew === 'TAMANSISWA1') {
+      return { success: false, error: 'Password baru tidak boleh sama dengan password lama atau password bawaan awal.' };
+    }
 
-    const hashed = hashPassword(newPassword.trim());
+    const wasInitialMandatory = Boolean(user.mustChangePassword);
+    const hashed = hashPassword(cleanNew);
     user.passwordHash = hashed.hash;
     user.salt = hashed.salt;
     delete (user as any).password;
@@ -2355,8 +2698,259 @@ class DatabaseManager {
     (user as any).passwordChanged = true;
     user.mustChangePassword = false;
     user.updatedAt = new Date().toISOString();
+
+    this.recordPasswordAudit({
+      targetUserId: user.id,
+      targetUsername: user.username,
+      targetName: user.name,
+      targetRole: user.role,
+      actorId: user.id,
+      actorName: user.name,
+      actorRole: user.role,
+      action: wasInitialMandatory ? 'initial_password_change' : 'user_password_change',
+      note: wasInitialMandatory ? 'Pergantian password awal wajib berhasil' : 'Pergantian password mandiri oleh pengguna',
+      securityNotified: true,
+    });
+
+    this.addActivityLog({
+      type: 'account_updated',
+      title: 'Perubahan Password Keamanan',
+      description: `Pengguna @${user.username} (${user.role}) memperbarui password keamanan akun.`,
+      userId: user.id,
+      userName: user.name,
+      userRole: user.role,
+    });
+
+    try {
+      this.createNotification({
+        title: '🔐 Password Berhasil Diperbarui',
+        message: `Kata sandi akun @${user.username} telah diubah. Jika Anda tidak merasa melakukan perubahan ini, segera hubungi Support atau Administrasi.`,
+        type: 'security',
+        isImportant: true,
+        linkType: 'none',
+        targetUserId: user.id,
+      });
+    } catch (_) {}
+
     this.save();
     return { success: true };
+  }
+
+  public verifyUserIdentityForSupport(params: {
+    query: string;
+    tsidNumber?: string;
+    kelas?: string;
+    emailOrPhone?: string;
+    actor: { id: string; name: string; role: UserRole };
+  }): { verified: boolean; user?: Partial<User>; matchedFields: string[]; message: string } {
+    const q = (params.query || '').trim().toLowerCase().replace(/^@+/, '');
+    const target = this.data.users.find(
+      (u) =>
+        u.username.toLowerCase() === q ||
+        u.id.toLowerCase() === q ||
+        (u.tsidNumber || '').toLowerCase() === q ||
+        u.name.toLowerCase() === q
+    );
+    if (!target) {
+      return { verified: false, matchedFields: [], message: 'Akun pengguna tidak ditemukan di database.' };
+    }
+    const matchedFields: string[] = [];
+    if (params.tsidNumber && target.tsidNumber && target.tsidNumber.toUpperCase() === params.tsidNumber.trim().toUpperCase()) {
+      matchedFields.push('Nomor TSID');
+    }
+    if (params.kelas && target.kelas && target.kelas.toLowerCase() === params.kelas.trim().toLowerCase()) {
+      matchedFields.push('Kelas');
+    }
+    if (params.emailOrPhone) {
+      const ep = params.emailOrPhone.trim().toLowerCase();
+      if ((target.email || '').toLowerCase() === ep || (target.phone || '').toLowerCase() === ep) {
+        matchedFields.push('Email / No. HP');
+      }
+    }
+
+    const verified = matchedFields.length >= 1;
+    this.recordPasswordAudit({
+      targetUserId: target.id,
+      targetUsername: target.username,
+      targetName: target.name,
+      targetRole: target.role,
+      actorId: params.actor.id,
+      actorName: params.actor.name,
+      actorRole: params.actor.role,
+      action: 'identity_verified',
+      note: verified ? `Verifikasi identitas valid (${matchedFields.join(', ')})` : 'Verifikasi identitas gagal (data tidak cocok)',
+      securityNotified: false,
+    });
+
+    const { passwordHash, salt, ...safeUser } = target;
+    return {
+      verified,
+      user: safeUser,
+      matchedFields,
+      message: verified
+        ? `Identitas ${target.name} (@${target.username}) TERVERIFIKASI melalui: ${matchedFields.join(', ')}.`
+        : 'Data verifikasi (TSID / Kelas / Kontak) tidak cocok dengan catatan database.',
+    };
+  }
+
+  public setUserBadges(
+    userId: string,
+    badges: UserBadgeCode[],
+    actor: { id: string; name: string; role: UserRole }
+  ): { success: boolean; user?: User; error?: string } {
+    const user = this.findUserById(userId);
+    if (!user) return { success: false, error: 'Pengguna tidak ditemukan.' };
+    const allowed: UserBadgeCode[] = ['blue', 'sa', 'dt', 'developer'];
+    const cleanBadges = Array.from(new Set((badges || []).filter((b): b is UserBadgeCode => allowed.includes(b))));
+
+    user.badges = cleanBadges;
+    user.isVerified = cleanBadges.includes('blue') || cleanBadges.length > 0;
+    user.isDeveloper = cleanBadges.includes('developer') || user.isDeveloper;
+    if (cleanBadges.includes('developer')) user.badgeType = 'developer';
+    else if (cleanBadges.includes('blue')) user.badgeType = 'blue';
+    else if (cleanBadges.includes('sa')) user.badgeType = 'sa';
+    else if (cleanBadges.includes('dt')) user.badgeType = 'dt';
+    else user.badgeType = undefined;
+    user.updatedAt = new Date().toISOString();
+
+    // Sync denormalized author fields across existing posts, comments & stories
+    this.data.posts.forEach((p) => {
+      if (p.authorId === user.id) {
+        p.authorIsVerified = user.isVerified;
+        p.authorIsDeveloper = user.isDeveloper;
+        p.authorBadgeType = user.badgeType;
+        p.authorBadges = [...cleanBadges];
+      }
+      p.comments?.forEach((c) => {
+        if (c.authorId === user.id) {
+          c.authorIsVerified = user.isVerified;
+          c.authorIsDeveloper = user.isDeveloper;
+          c.authorBadgeType = user.badgeType;
+          c.authorBadges = [...cleanBadges];
+        }
+      });
+    });
+    this.data.stories.forEach((s) => {
+      if (s.authorId === user.id) {
+        s.authorIsVerified = user.isVerified;
+        s.authorIsDeveloper = user.isDeveloper;
+        s.authorBadgeType = user.badgeType;
+        s.authorBadges = [...cleanBadges];
+      }
+    });
+
+    this.addActivityLog({
+      type: 'admin_action',
+      title: 'Pembaruan Badge Verifikasi Akun',
+      description: `Badge akun @${user.username} (${user.name}) diubah menjadi [${cleanBadges.join(', ') || 'Tidak ada'}] oleh ${actor.name}.`,
+      userId: actor.id,
+      userName: actor.name,
+      userRole: actor.role,
+    });
+    this.save();
+    return { success: true, user };
+  }
+
+  public setFollowersDisplay(
+    userId: string,
+    followersCountDisplay: string,
+    actor: { id: string; name: string; role: UserRole }
+  ): { success: boolean; user?: User; error?: string } {
+    const user = this.findUserById(userId);
+    if (!user) return { success: false, error: 'Akun tidak ditemukan.' };
+    const clean = (followersCountDisplay || '').trim();
+    user.followersCountDisplay = clean || undefined;
+    user.updatedAt = new Date().toISOString();
+
+    this.addActivityLog({
+      type: 'admin_action',
+      title: 'Pengaturan Tampilan Followers',
+      description: `Tampilan jumlah followers @${user.username} (${user.name}) diatur menjadi "${clean || 'Asli (Real-time)'}" oleh ${actor.name}.`,
+      userId: actor.id,
+      userName: actor.name,
+      userRole: actor.role,
+    });
+    this.save();
+    return { success: true, user };
+  }
+
+  public regenerateStudentTsid(
+    studentId: string,
+    actor: { id: string; name: string; role: UserRole }
+  ): { success: boolean; user?: User; error?: string } {
+    const user = this.findUserById(studentId);
+    if (!user || user.role !== 'siswa') {
+      return { success: false, error: 'Siswa tidak ditemukan.' };
+    }
+    const now = new Date().toISOString();
+    user.tsidVersion = (user.tsidVersion || 1) + 1;
+    if (!user.tsidNumber) {
+      user.tsidNumber = generateTsidNumber(this.data.users);
+    }
+    user.tsidIssuedAt = now;
+    user.tsidIssuedBy = actor.name;
+    user.tsidStatus = user.isActive ? 'active' : 'inactive';
+    user.qrToken = generateTsidQrToken(user.id, user.username, user.tsidNumber, user.tsidVersion);
+    user.updatedAt = now;
+
+    this.addActivityLog({
+      type: 'admin_action',
+      title: 'Pembaruan / Penerbitan Ulang TSID',
+      description: `TSID ${user.tsidNumber} (v${user.tsidVersion}) untuk ${user.name} (@${user.username}) diterbitkan ulang oleh ${actor.name}. QR lama otomatis dicabut.`,
+      userId: actor.id,
+      userName: actor.name,
+      userRole: actor.role,
+    });
+    this.save();
+    return { success: true, user };
+  }
+
+  public setTsidStatus(
+    studentId: string,
+    status: 'active' | 'revoked' | 'inactive',
+    actor: { id: string; name: string; role: UserRole }
+  ): { success: boolean; user?: User; error?: string } {
+    const user = this.findUserById(studentId);
+    if (!user || user.role !== 'siswa') {
+      return { success: false, error: 'Siswa tidak ditemukan.' };
+    }
+    user.tsidStatus = status;
+    user.updatedAt = new Date().toISOString();
+    this.addActivityLog({
+      type: 'admin_action',
+      title: 'Perubahan Status TSID',
+      description: `Status TSID ${user.tsidNumber || user.id} milik @${user.username} diubah menjadi ${status.toUpperCase()} oleh ${actor.name}.`,
+      userId: actor.id,
+      userName: actor.name,
+      userRole: actor.role,
+    });
+    this.save();
+    return { success: true, user };
+  }
+
+  public searchUsers(query: string, limit: number = 25): Partial<User>[] {
+    const q = (query || '').trim().toLowerCase().replace(/^@+/, '');
+    const users = this.getUsers();
+    const filtered = !q
+      ? users.filter((u) => u.role === 'siswa' || u.isVerified).slice(0, limit)
+      : users
+          .filter(
+            (u) =>
+              u.name.toLowerCase().includes(q) ||
+              u.username.toLowerCase().includes(q) ||
+              (u.tsidNumber || '').toLowerCase().includes(q) ||
+              u.id.toLowerCase().includes(q) ||
+              (u.kelas || '').toLowerCase().includes(q)
+          )
+          .slice(0, limit);
+
+    return filtered.map((u) => {
+      const { passwordHash, salt, initialPassword, password, ...safe } = u as any;
+      return {
+        ...safe,
+        badges: getEffectiveBadges(u),
+      };
+    });
   }
 
   // Username modification with 30-day constraint
@@ -2996,10 +3590,31 @@ class DatabaseManager {
   public createAttendanceEvent(eventData: Omit<AttendanceEvent, 'id' | 'createdAt'>): AttendanceEvent {
     const newEvent: AttendanceEvent = {
       ...eventData,
+      isOpen: eventData.isOpen !== undefined ? eventData.isOpen : true,
+      isActive: eventData.isActive !== undefined ? eventData.isActive : true,
+      status: eventData.isOpen === false ? 'DITUTUP' : 'DIBUKA',
       id: `event_${Date.now()}`,
       createdAt: new Date().toISOString(),
     };
     this.data.attendanceEvents.unshift(newEvent);
+    this.addActivityLog({
+      type: 'admin_action',
+      title: 'Pembuatan Kegiatan Absensi',
+      description: `Kegiatan "${newEvent.name}" (${newEvent.eventDate || 'Hari ini'}) dibuat oleh ${newEvent.createdBy || 'Petugas'}.`,
+      userId: newEvent.createdBy || 'system',
+      userName: newEvent.createdBy || 'Petugas',
+      userRole: newEvent.createdByRole || 'osis',
+    });
+    try {
+      this.createNotification({
+        title: `📅 Kegiatan Baru: ${newEvent.name}`,
+        message: `Kegiatan ${newEvent.name} telah dijadwalkan pada ${newEvent.eventDate || 'segera'} pukul ${newEvent.startTime || '-'}.`,
+        type: 'announcement',
+        linkType: 'events',
+        linkId: newEvent.id,
+        targetRoles: ['siswa', 'osis', 'admin', 'guru'],
+      });
+    } catch (_) {}
     this.save();
     return newEvent;
   }
@@ -3019,6 +3634,7 @@ class DatabaseManager {
     const event = this.findEventById(id);
     if (!event) return { success: false, error: 'Kegiatan tidak ditemukan.' };
     event.isOpen = !event.isOpen;
+    event.status = event.isOpen ? 'DIBUKA' : 'DITUTUP';
     this.save();
     return { success: true, isOpen: event.isOpen };
   }
@@ -3039,109 +3655,505 @@ class DatabaseManager {
     return this.data.attendanceRecords;
   }
 
+  public getAttendanceScanLogs(eventId?: string): AttendanceScanLog[] {
+    const logs = Array.isArray(this.data.attendanceScanLogs) ? this.data.attendanceScanLogs : [];
+    if (eventId) return logs.filter((l) => l.eventId === eventId);
+    return logs;
+  }
+
+  private recordScanLog(entry: Omit<AttendanceScanLog, 'id' | 'timestamp'>): AttendanceScanLog {
+    if (!Array.isArray(this.data.attendanceScanLogs)) {
+      this.data.attendanceScanLogs = [];
+    }
+    const log: AttendanceScanLog = {
+      ...entry,
+      id: `scanlog_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
+      timestamp: new Date().toISOString(),
+    };
+    this.data.attendanceScanLogs.unshift(log);
+    if (this.data.attendanceScanLogs.length > 500) {
+      this.data.attendanceScanLogs = this.data.attendanceScanLogs.slice(0, 500);
+    }
+    return log;
+  }
+
+  public getEventAttendanceReport(eventId: string): {
+    event?: AttendanceEvent;
+    records: AttendanceRecord[];
+    presentStudents: Partial<User>[];
+    absentStudents: Partial<User>[];
+    totalStudents: number;
+    presentCount: number;
+    absentCount: number;
+  } {
+    const event = this.findEventById(eventId);
+    const records = this.getAttendanceRecords(eventId);
+    const presentIds = new Set(records.map((r) => r.studentId));
+    const activeStudents = this.getAllStudents().filter((s) => s.isActive && !s.isAlumni);
+    const presentStudents = activeStudents
+      .filter((s) => presentIds.has(s.id))
+      .map((s) => ({
+        id: s.id,
+        name: s.name,
+        username: s.username,
+        kelas: s.kelas,
+        tsidNumber: s.tsidNumber,
+        avatarUrl: s.avatarUrl,
+      }));
+    const absentStudents = activeStudents
+      .filter((s) => !presentIds.has(s.id))
+      .map((s) => ({
+        id: s.id,
+        name: s.name,
+        username: s.username,
+        kelas: s.kelas,
+        tsidNumber: s.tsidNumber,
+        avatarUrl: s.avatarUrl,
+      }));
+    return {
+      event,
+      records,
+      presentStudents,
+      absentStudents,
+      totalStudents: activeStudents.length,
+      presentCount: records.length,
+      absentCount: absentStudents.length,
+    };
+  }
+
   public processQrScan(payload: {
     eventId: string;
     qrString: string;
     verifiedBy: string;
+    scannerId?: string;
+    scannerRole?: string;
+    isManualEntry?: boolean;
+    allowCorrection?: boolean;
+    correctionReason?: string;
   }): {
-    status: 'SUCCESS' | 'ALREADY_SCANNED' | 'INVALID_QR' | 'ACCOUNT_INACTIVE' | 'SESSION_CLOSED' | 'SERVER_ERROR';
+    status:
+      | 'SUCCESS'
+      | 'ALREADY_SCANNED'
+      | 'INVALID_QR'
+      | 'IDENTITY_MISMATCH'
+      | 'EXPIRED_QR'
+      | 'ACCOUNT_INACTIVE'
+      | 'SESSION_CLOSED'
+      | 'EVENT_ENDED'
+      | 'SERVER_ERROR';
+    reasonCode?: string;
     message: string;
+    qrValid?: boolean;
+    logId?: string;
+    canCorrect?: boolean;
     record?: AttendanceRecord;
-    student?: { id: string; name: string; username: string; kelas?: string };
-    event?: { id: string; name: string };
+    student?: { id: string; name: string; username: string; kelas?: string; tsidNumber?: string; avatarUrl?: string };
+    event?: { id: string; name: string; eventDate?: string; startTime?: string; endTime?: string };
     scanTime?: string;
   } {
+    const scannerId = payload.scannerId || 'scanner_system';
+    const scannerRole = payload.scannerRole || 'osis';
     const event = this.findEventById(payload.eventId);
+
     if (!event) {
+      const log = this.recordScanLog({
+        eventId: payload.eventId,
+        scannerId,
+        scannerName: payload.verifiedBy,
+        scannerRole,
+        qrValid: false,
+        resultStatus: 'SERVER_ERROR',
+        reason: 'Kegiatan tidak ditemukan',
+      });
+      this.save();
       return {
         status: 'SERVER_ERROR',
+        reasonCode: 'EVENT_NOT_FOUND',
+        qrValid: false,
+        logId: log.id,
         message: 'Kegiatan tidak ditemukan.',
       };
     }
 
-    if (!event.isOpen) {
+    if (!event.isOpen || event.isActive === false || event.status === 'SELESAI' || event.status === 'DITUTUP') {
+      const statusType = event.status === 'SELESAI' ? 'EVENT_ENDED' : 'SESSION_CLOSED';
+      const log = this.recordScanLog({
+        eventId: event.id,
+        eventName: event.name,
+        scannerId,
+        scannerName: payload.verifiedBy,
+        scannerRole,
+        qrValid: false,
+        resultStatus: statusType,
+        reason: 'Kegiatan sudah berakhir atau sesi absensi ditutup',
+      });
+      this.save();
       return {
-        status: 'SESSION_CLOSED',
-        message: `Sesi absensi untuk kegiatan "${event.name}" saat ini sedang DITUTUP.`,
-        event: { id: event.id, name: event.name },
+        status: statusType,
+        reasonCode: statusType,
+        qrValid: false,
+        logId: log.id,
+        message:
+          statusType === 'EVENT_ENDED'
+            ? `Kegiatan "${event.name}" sudah berakhir.`
+            : `Sesi absensi untuk kegiatan "${event.name}" saat ini sedang DITUTUP.`,
+        event: { id: event.id, name: event.name, eventDate: event.eventDate, startTime: event.startTime, endTime: event.endTime },
       };
     }
 
-    const parts = payload.qrString.trim().split(':');
-    let student: User | undefined;
-
-    if (parts.length >= 3 && parts[0] === 'TAMVESTA' && parts[1] === 'STUDENT') {
-      const studentId = parts[2];
-      student = this.findUserById(studentId);
-    } else {
-      student = this.findUserByUsername(payload.qrString.trim());
+    // Validasi window tanggal & jam berakhir jika tersedia (format YYYY-MM-DD & HH:mm)
+    if (event.eventDate && /^\d{4}-\d{2}-\d{2}$/.test(event.eventDate) && event.endTime && /^\d{2}:\d{2}/.test(event.endTime)) {
+      const wibNowStr = new Date().toLocaleString('sv-SE', { timeZone: 'Asia/Jakarta' }).replace(' ', 'T');
+      const endWindow = `${event.eventDate}T${event.endTime.slice(0, 5)}:59`;
+      if (wibNowStr > endWindow) {
+        const log = this.recordScanLog({
+          eventId: event.id,
+          eventName: event.name,
+          scannerId,
+          scannerName: payload.verifiedBy,
+          scannerRole,
+          qrValid: false,
+          resultStatus: 'EVENT_ENDED',
+          reason: `Waktu kegiatan berakhir pada ${event.endTime}`,
+        });
+        this.save();
+        return {
+          status: 'EVENT_ENDED',
+          reasonCode: 'EVENT_ENDED',
+          qrValid: false,
+          logId: log.id,
+          message: `Kegiatan sudah berakhir (batas waktu ${event.eventDate} ${event.endTime}).`,
+          event: { id: event.id, name: event.name, eventDate: event.eventDate, startTime: event.startTime, endTime: event.endTime },
+        };
+      }
     }
 
-    if (!student) {
+    const rawQr = (payload.qrString || '').trim();
+    if (!rawQr) {
       return {
         status: 'INVALID_QR',
-        message: 'QR Code tidak terdaftar dalam sistem Tamansiswa Batam.',
+        reasonCode: 'EMPTY_QR',
+        qrValid: false,
+        message: 'QR Code kosong / tidak terbaca.',
         event: { id: event.id, name: event.name },
       };
     }
 
-    if (!student.isActive) {
+    let student: User | undefined;
+    let qrValid = false;
+    let mismatchReason = '';
+    const parts = rawQr.split(':');
+
+    if (parts[0] === 'TAMVESTA' && parts[1] === 'TSID' && parts.length >= 6) {
+      // Format: TAMVESTA:TSID:<userId>:<tsidNumber>:v<version>:<sig16>
+      const [, , studentId, tsidNum, versionTag, sig16] = parts;
+      const versionNum = parseInt(versionTag.replace(/^v/i, ''), 10) || 1;
+      const candidate = this.findUserById(studentId);
+      if (!candidate) {
+        mismatchReason = 'QR Code tidak ditemukan dalam database siswa.';
+      } else if (candidate.role !== 'siswa') {
+        mismatchReason = 'Identitas tidak cocok: QR Code bukan milik akun siswa.';
+      } else if (candidate.tsidStatus === 'revoked') {
+        mismatchReason = 'QR Code tidak valid / TSID telah dicabut oleh Administrasi.';
+      } else if ((candidate.tsidNumber || '').toUpperCase() !== (tsidNum || '').toUpperCase()) {
+        mismatchReason = 'Identitas tidak cocok: Nomor TSID pada QR berbeda dengan data akun siswa.';
+      } else if ((candidate.tsidVersion || 1) !== versionNum) {
+        mismatchReason = 'QR Code tidak valid / versi kartu TSID lama telah diperbarui.';
+      } else {
+        const expected = generateTsidQrToken(candidate.id, candidate.username, candidate.tsidNumber || '', candidate.tsidVersion || 1);
+        const expectedSig = expected.split(':')[5];
+        if (sig16 === expectedSig || rawQr === candidate.qrToken) {
+          student = candidate;
+          qrValid = true;
+        } else {
+          mismatchReason = 'QR Code tidak valid: tanda tangan keamanan tidak cocok.';
+        }
+      }
+    } else if (parts[0] === 'TAMVESTA' && parts[1] === 'STUDENT' && parts.length >= 4) {
+      // Legacy format: TAMVESTA:STUDENT:<userId>:<sig16>
+      const [, , studentId, sig16] = parts;
+      const candidate = this.findUserById(studentId);
+      if (!candidate) {
+        mismatchReason = 'QR Code tidak ditemukan dalam sistem Tamansiswa Batam.';
+      } else if (candidate.role !== 'siswa') {
+        mismatchReason = 'Identitas tidak cocok: bukan akun siswa aktif.';
+      } else if (candidate.tsidStatus === 'revoked') {
+        mismatchReason = 'QR Code / TSID siswa telah dicabut.';
+      } else {
+        const expectedLegacy = generateQrToken(candidate.id, candidate.username);
+        const expectedSig = expectedLegacy.split(':')[3];
+        if (sig16 === expectedSig) {
+          student = candidate;
+          qrValid = true;
+        } else {
+          mismatchReason = 'QR Code tidak valid: token keamanan rusak atau palsu.';
+        }
+      }
+    } else if (payload.isManualEntry) {
+      // Manual input by officer using TSID number (TSID-YYYY-XXXXXX) or username
+      const cleanManual = rawQr.replace(/^@+/, '').toLowerCase();
+      const candidate = this.data.users.find(
+        (u) =>
+          u.role === 'siswa' &&
+          (u.username.toLowerCase() === cleanManual || (u.tsidNumber || '').toLowerCase() === cleanManual)
+      );
+      if (candidate) {
+        student = candidate;
+        qrValid = true;
+      } else {
+        mismatchReason = 'Data siswa (TSID / Username) tidak ditemukan.';
+      }
+    } else {
+      mismatchReason = 'QR Code tidak ditemukan / format QR bukan TSID resmi TAMVESTA.';
+    }
+
+    if (!student || !qrValid) {
+      const failStatus = mismatchReason.includes('Identitas tidak cocok')
+        ? 'IDENTITY_MISMATCH'
+        : mismatchReason.includes('versi') || mismatchReason.includes('dicabut')
+          ? 'EXPIRED_QR'
+          : 'INVALID_QR';
+      const log = this.recordScanLog({
+        eventId: event.id,
+        eventName: event.name,
+        scannerId,
+        scannerName: payload.verifiedBy,
+        scannerRole,
+        studentId: student?.id,
+        studentName: student?.name,
+        tsidNumber: student?.tsidNumber,
+        qrValid: false,
+        resultStatus: failStatus,
+        reason: mismatchReason || 'QR Code tidak valid',
+      });
+      this.save();
+      return {
+        status: failStatus,
+        reasonCode: failStatus,
+        qrValid: false,
+        logId: log.id,
+        message: mismatchReason || 'QR Code tidak ditemukan atau tidak valid.',
+        event: { id: event.id, name: event.name, eventDate: event.eventDate, startTime: event.startTime, endTime: event.endTime },
+      };
+    }
+
+    if (!student.isActive || student.tsidStatus === 'inactive') {
+      const log = this.recordScanLog({
+        eventId: event.id,
+        eventName: event.name,
+        scannerId,
+        scannerName: payload.verifiedBy,
+        scannerRole,
+        studentId: student.id,
+        studentName: student.name,
+        tsidNumber: student.tsidNumber,
+        qrValid: true,
+        resultStatus: 'ACCOUNT_INACTIVE',
+        reason: 'Akun atau TSID siswa dalam status NONAKTIF',
+      });
+      this.save();
       return {
         status: 'ACCOUNT_INACTIVE',
-        message: `Akun siswa @${student.username} (${student.name}) dalam status NONAKTIF. Hubungi Administrator.`,
-        student: { id: student.id, name: student.name, username: student.username, kelas: student.kelas },
-        event: { id: event.id, name: event.name },
+        reasonCode: 'ACCOUNT_INACTIVE',
+        qrValid: false,
+        logId: log.id,
+        message: `Akun/TSID siswa @${student.username} (${student.name}) berstatus NONAKTIF. Hubungi Administrasi.`,
+        student: {
+          id: student.id,
+          name: student.name,
+          username: student.username,
+          kelas: student.kelas,
+          tsidNumber: student.tsidNumber,
+          avatarUrl: student.avatarUrl,
+        },
+        event: { id: event.id, name: event.name, eventDate: event.eventDate, startTime: event.startTime, endTime: event.endTime },
       };
     }
 
-    const alreadyScanned = this.data.attendanceRecords.some(
+    const existingIdx = this.data.attendanceRecords.findIndex(
       (r) => r.eventId === event.id && r.studentId === student!.id
     );
 
-    if (alreadyScanned) {
+    if (existingIdx !== -1 && !payload.allowCorrection) {
+      const log = this.recordScanLog({
+        eventId: event.id,
+        eventName: event.name,
+        scannerId,
+        scannerName: payload.verifiedBy,
+        scannerRole,
+        studentId: student.id,
+        studentName: student.name,
+        tsidNumber: student.tsidNumber,
+        qrValid: true,
+        resultStatus: 'ALREADY_SCANNED',
+        reason: 'Siswa sudah melakukan absensi pada kegiatan ini',
+      });
+      this.save();
       return {
         status: 'ALREADY_SCANNED',
-        message: `Siswa ${student.name} (@${student.username}) SUDAH ABSEN sebelumnya pada kegiatan ini.`,
-        student: { id: student.id, name: student.name, username: student.username, kelas: student.kelas },
-        event: { id: event.id, name: event.name },
+        reasonCode: 'ALREADY_SCANNED',
+        qrValid: true,
+        canCorrect: ['admin', 'osis', 'panitia'].includes(scannerRole),
+        logId: log.id,
+        message: `Siswa ${student.name} (@${student.username}) sudah melakukan absensi pada kegiatan ini sebelumnya.`,
+        student: {
+          id: student.id,
+          name: student.name,
+          username: student.username,
+          kelas: student.kelas,
+          tsidNumber: student.tsidNumber,
+          avatarUrl: student.avatarUrl,
+        },
+        event: { id: event.id, name: event.name, eventDate: event.eventDate, startTime: event.startTime, endTime: event.endTime },
+        scanTime: this.data.attendanceRecords[existingIdx].verifiedAt,
       };
     }
 
-    const now = new Date().toISOString();
+    const now = new Date();
+    const nowIso = now.toISOString();
+    const jamWib = now.toLocaleTimeString('id-ID', {
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      timeZone: 'Asia/Jakarta',
+    });
+    const tglWib = now.toLocaleDateString('id-ID', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+      timeZone: 'Asia/Jakarta',
+    });
+
     const newRecord: AttendanceRecord = {
-      id: `rec_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
+      id: existingIdx !== -1 ? this.data.attendanceRecords[existingIdx].id : `rec_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
       eventId: event.id,
       eventName: event.name,
       studentId: student.id,
       studentName: student.name,
       username: student.username,
+      tsidNumber: student.tsidNumber,
       kelas: student.kelas,
-      verifiedAt: now,
+      verifiedAt: nowIso,
       verifiedBy: payload.verifiedBy,
-      status: 'TELAH MASUK',
+      scannerId,
+      scannerRole,
+      status: 'HADIR',
       verificationResult: 'BERHASIL',
+      correctedBy: existingIdx !== -1 ? payload.verifiedBy : undefined,
+      correctedReason: existingIdx !== -1 ? payload.correctionReason || 'Koreksi resmi petugas absensi' : undefined,
     };
 
-    this.data.attendanceRecords.unshift(newRecord);
+    if (existingIdx !== -1) {
+      this.data.attendanceRecords[existingIdx] = newRecord;
+    } else {
+      this.data.attendanceRecords.unshift(newRecord);
+    }
+
+    const successLog = this.recordScanLog({
+      eventId: event.id,
+      eventName: event.name,
+      scannerId,
+      scannerName: payload.verifiedBy,
+      scannerRole,
+      studentId: student.id,
+      studentName: student.name,
+      tsidNumber: student.tsidNumber,
+      qrValid: true,
+      resultStatus: 'SUCCESS',
+      isCorrection: existingIdx !== -1,
+      reason: existingIdx !== -1 ? 'Koreksi absensi dicatat petugas' : 'Validasi TSID QR berhasil & hadir dicatat',
+    });
+
+    this.addActivityLog({
+      type: 'admin_action',
+      title: existingIdx !== -1 ? 'Koreksi Absensi Event' : 'Absensi Event QR Berhasil',
+      description: `${student.name} (@${student.username} • ${student.tsidNumber || student.id}) tercatat HADIR pada "${event.name}" oleh ${payload.verifiedBy} (${scannerRole.toUpperCase()}).`,
+      userId: scannerId,
+      userName: payload.verifiedBy,
+      userRole: scannerRole,
+    });
+
+    try {
+      this.createNotification({
+        title: 'Absensi Berhasil!',
+        message: `Anda telah berhasil melakukan absensi pada kegiatan ${event.name}.\n\nStatus: HADIR\nWaktu: ${jamWib}\nTanggal: ${tglWib}`,
+        type: 'attendance',
+        isImportant: true,
+        linkType: 'events',
+        linkId: event.id,
+        targetUserId: student.id,
+        actorId: scannerId,
+        actorName: payload.verifiedBy,
+        statusLabel: 'Status: HADIR',
+        metadata: {
+          eventId: event.id,
+          eventName: event.name,
+          tsidNumber: student.tsidNumber,
+          scanTime: nowIso,
+          jamWib,
+          tglWib,
+        },
+      });
+    } catch (_) {}
+
     this.save();
 
     return {
       status: 'SUCCESS',
-      message: `Presensi Berhasil! Siswa ${student.name} (${student.kelas || 'Siswa'}) tercatat TELAH MASUK.`,
+      reasonCode: 'SUCCESS',
+      qrValid: true,
+      logId: successLog.id,
+      message: `ABSENSI BERHASIL! ${student.name} (${student.kelas || 'Siswa'}) tercatat HADIR pada ${event.name}.`,
       record: newRecord,
-      student: { id: student.id, name: student.name, username: student.username, kelas: student.kelas },
-      event: { id: event.id, name: event.name },
-      scanTime: now,
+      student: {
+        id: student.id,
+        name: student.name,
+        username: student.username,
+        kelas: student.kelas,
+        tsidNumber: student.tsidNumber,
+        avatarUrl: student.avatarUrl,
+      },
+      event: { id: event.id, name: event.name, eventDate: event.eventDate, startTime: event.startTime, endTime: event.endTime },
+      scanTime: nowIso,
     };
   }
 
   // -------------------------------------------------------------
   // POSTS & FEED SISWA (Hanya diisi oleh akun terdaftar)
   // -------------------------------------------------------------
-  getPosts(): StudentPost[] {
+  getPosts(viewerId?: string, viewerRole?: UserRole, viewerKelas?: string): StudentPost[] {
     if (!Array.isArray(this.data.posts)) this.data.posts = [];
+    const viewer = viewerId ? this.findUserById(viewerId) : undefined;
+    const isAdminOrStaff = viewerRole && viewerRole !== 'siswa';
+
     return [...this.data.posts]
       .filter((p) => !p.id.startsWith('post_seed_'))
+      .filter((p) => {
+        if (!viewerId || isAdminOrStaff || p.authorId === viewerId) return true;
+        const privacy = p.privacy || 'public';
+        if (privacy === 'public') return true;
+        if (privacy === 'followers') {
+          const following = viewer?.following || [];
+          return following.includes(p.authorId);
+        }
+        if (privacy === 'class') {
+          if (!viewerKelas || !p.authorKelas) return true;
+          return viewerKelas.toLowerCase() === p.authorKelas.toLowerCase();
+        }
+        return true;
+      })
+      .map((p) => {
+        const author = this.findUserById(p.authorId);
+        return {
+          ...p,
+          authorAvatar: author?.avatarUrl || p.authorAvatar,
+          authorIsVerified: author ? author.isVerified : p.authorIsVerified,
+          authorIsDeveloper: author ? author.isDeveloper : p.authorIsDeveloper,
+          authorBadgeType: author?.badgeType || p.authorBadgeType,
+          authorBadges: author ? getEffectiveBadges(author) : p.authorBadges,
+        };
+      })
       .sort((a, b) => {
         if (a.isPinned && !b.isPinned) return -1;
         if (!a.isPinned && b.isPinned) return 1;
@@ -3176,11 +4188,27 @@ class DatabaseManager {
     mediaType: 'photo' | 'video' | 'none';
     mediaUrl?: string;
     mediaName?: string;
+    mediaUrls?: PostMediaItem[];
+    location?: string;
+    privacy?: 'public' | 'followers' | 'class';
+    music?: PostMusicAttachment;
   }): StudentPost {
     const authorUser = this.findUserById(payload.authorId) || this.findUserByUsername(payload.authorUsername);
     const isDev = authorUser?.isDeveloper || authorUser?.role === 'support' || payload.authorUsername.toLowerCase() === 'tamvesta' || payload.authorId === 'user_support_tamvesta';
-    const isVer = payload.authorIsVerified !== undefined ? payload.authorIsVerified : (authorUser?.isVerified || isDev);
+    const badges = getEffectiveBadges(authorUser);
+    const isVer = payload.authorIsVerified !== undefined ? payload.authorIsVerified : (authorUser?.isVerified || isDev || badges.length > 0);
     const isPinnedPost = payload.isPinned !== undefined ? payload.isPinned : isDev;
+
+    const normalizedMediaUrls = Array.isArray(payload.mediaUrls) && payload.mediaUrls.length > 0
+      ? payload.mediaUrls.filter((m) => m && m.url)
+      : payload.mediaUrl && payload.mediaType !== 'none'
+        ? [{ type: payload.mediaType, url: payload.mediaUrl, name: payload.mediaName }]
+        : undefined;
+
+    const primaryMediaUrl = payload.mediaUrl || normalizedMediaUrls?.[0]?.url;
+    const primaryMediaType = payload.mediaType !== 'none'
+      ? payload.mediaType
+      : normalizedMediaUrls?.[0]?.type || 'none';
 
     const newPost: StudentPost = {
       id: `post_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
@@ -3192,12 +4220,18 @@ class DatabaseManager {
       authorIsVerified: isVer,
       authorIsAlumni: payload.authorIsAlumni !== undefined ? payload.authorIsAlumni : !!authorUser?.isAlumni,
       authorIsDeveloper: isDev,
-      authorBadgeType: isDev ? 'developer' : (isVer ? 'blue' : undefined),
+      authorBadgeType: authorUser?.badgeType || (isDev ? 'developer' : (isVer ? 'blue' : undefined)),
+      authorBadges: badges,
+      authorRole: authorUser?.role,
       isPinned: isPinnedPost,
       caption: payload.caption.trim(),
-      mediaType: payload.mediaType || 'none',
-      mediaUrl: payload.mediaUrl,
-      mediaName: payload.mediaName,
+      mediaType: primaryMediaType,
+      mediaUrl: primaryMediaUrl,
+      mediaName: payload.mediaName || normalizedMediaUrls?.[0]?.name,
+      mediaUrls: normalizedMediaUrls,
+      location: payload.location?.trim() || undefined,
+      privacy: payload.privacy || 'public',
+      music: payload.music,
       likes: [],
       comments: [],
       createdAt: new Date().toISOString(),
@@ -3293,6 +4327,7 @@ class DatabaseManager {
       post.comments = [];
     }
 
+    const commenter = this.findUserById(commentPayload.authorId);
     const newComment: PostComment = {
       id: `comment_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
       postId,
@@ -3300,6 +4335,10 @@ class DatabaseManager {
       authorName: commentPayload.authorName,
       authorUsername: commentPayload.authorUsername,
       authorAvatar: commentPayload.authorAvatar,
+      authorIsVerified: commenter?.isVerified,
+      authorIsDeveloper: commenter?.isDeveloper,
+      authorBadgeType: commenter?.badgeType,
+      authorBadges: commenter ? getEffectiveBadges(commenter) : undefined,
       content: commentPayload.content.trim(),
       replyToCommentId: commentPayload.replyToCommentId,
       replyToUsername: commentPayload.replyToUsername,
@@ -3391,9 +4430,11 @@ class DatabaseManager {
     posts: StudentPost[];
     followersCount: number;
     followingCount: number;
+    stories: Story[];
+    highlights: StoryHighlight[];
   } | null {
     const user = this.data.users.find(
-      (u) => u.id === target || u.username.toLowerCase() === target.toLowerCase()
+      (u) => u.id === target || u.username.toLowerCase() === target.toLowerCase() || (u.tsidNumber || '').toLowerCase() === target.toLowerCase()
     );
     if (!user) return null;
 
@@ -3404,30 +4445,71 @@ class DatabaseManager {
 
     const followingCount = Array.isArray(user.following) ? user.following.length : 0;
 
-    // User's posts
+    // User's posts enriched with effective badges
+    const badges = getEffectiveBadges(user);
     const posts = this.data.posts
       .filter((p) => p.authorId === user.id)
+      .map((p) => ({
+        ...p,
+        authorBadges: badges,
+        authorIsVerified: user.isVerified,
+        authorIsDeveloper: user.isDeveloper,
+        authorBadgeType: user.badgeType,
+      }))
       .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
 
-    const { passwordHash, salt, initialPassword, password, ...safeUser } = user;
+    const stories = this.getStories().filter((s) => s.authorId === user.id);
+    const highlights = this.getHighlightsForUser(user.id);
+
+    const { passwordHash, salt, initialPassword, password, ...safeUser } = user as any;
     return {
-      user: safeUser,
+      user: { ...safeUser, badges },
       posts,
       followersCount,
       followingCount,
+      stories,
+      highlights,
     };
   }
 
   // -------------------------------------------------------------
-  // STORIES (Tersimpan Permanen & Sinkronisasi Seluruh Perangkat)
+  // STORIES & SOROTAN / HIGHLIGHTS
   // -------------------------------------------------------------
-  getStories(): Story[] {
+  getStories(viewerId?: string, viewerRole?: UserRole, viewerKelas?: string): Story[] {
     if (!Array.isArray(this.data.stories)) {
       this.data.stories = [];
     }
+    const nowMs = Date.now();
+    const viewer = viewerId ? this.findUserById(viewerId) : undefined;
+    const isAdminOrStaff = viewerRole && viewerRole !== 'siswa';
 
     return [...this.data.stories]
       .filter((s) => !s.id.startsWith('story_seed_'))
+      .filter((s) => !s.expiresAt || new Date(s.expiresAt).getTime() > nowMs)
+      .filter((s) => {
+        if (!viewerId || isAdminOrStaff || s.authorId === viewerId) return true;
+        const privacy = s.privacy || 'public';
+        if (privacy === 'public') return true;
+        if (privacy === 'followers') {
+          return (viewer?.following || []).includes(s.authorId);
+        }
+        if (privacy === 'class') {
+          if (!viewerKelas || !s.authorKelas) return true;
+          return viewerKelas.toLowerCase() === s.authorKelas.toLowerCase();
+        }
+        return true;
+      })
+      .map((s) => {
+        const author = this.findUserById(s.authorId);
+        return {
+          ...s,
+          authorAvatar: author?.avatarUrl || s.authorAvatar,
+          authorIsVerified: author ? author.isVerified : s.authorIsVerified,
+          authorIsDeveloper: author ? author.isDeveloper : s.authorIsDeveloper,
+          authorBadgeType: author?.badgeType || s.authorBadgeType,
+          authorBadges: author ? getEffectiveBadges(author) : s.authorBadges,
+        };
+      })
       .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
   }
 
@@ -3442,27 +4524,37 @@ class DatabaseManager {
     mediaType: 'photo' | 'video';
     mediaUrl: string;
     caption?: string;
+    durationSeconds?: number;
+    durationHours?: number;
+    privacy?: 'public' | 'followers' | 'class';
   }): Story {
     if (!Array.isArray(this.data.stories)) {
       this.data.stories = [];
     }
 
+    const author = this.findUserById(storyData.authorId);
     const now = new Date();
-    // Kedaluwarsa otomatis setelah 24 jam sesuai ketentuan
-    const expiresAt = new Date(now.getTime() + 24 * 60 * 60 * 1000).toISOString();
+    const hours = Math.min(72, Math.max(1, Number(storyData.durationHours || 24)));
+    const expiresAt = new Date(now.getTime() + hours * 60 * 60 * 1000).toISOString();
 
     const newStory: Story = {
       id: `story_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
       authorId: storyData.authorId,
       authorName: storyData.authorName,
       authorUsername: storyData.authorUsername,
-      authorAvatar: storyData.authorAvatar,
+      authorAvatar: author?.avatarUrl || storyData.authorAvatar,
       authorKelas: storyData.authorKelas,
-      authorIsVerified: !!storyData.authorIsVerified,
+      authorIsVerified: !!(author?.isVerified ?? storyData.authorIsVerified),
+      authorIsDeveloper: !!author?.isDeveloper,
       authorIsAlumni: !!storyData.authorIsAlumni,
+      authorBadgeType: author?.badgeType,
+      authorBadges: getEffectiveBadges(author),
       mediaType: storyData.mediaType,
       mediaUrl: storyData.mediaUrl,
       caption: storyData.caption?.trim(),
+      durationSeconds: Math.min(30, Math.max(3, Number(storyData.durationSeconds || 8))),
+      durationHours: hours,
+      privacy: storyData.privacy || 'public',
       createdAt: now.toISOString(),
       expiresAt,
     };
@@ -3470,6 +4562,268 @@ class DatabaseManager {
     this.data.stories.unshift(newStory);
     this.save();
     return newStory;
+  }
+
+  getHighlightsForUser(userId: string): StoryHighlight[] {
+    if (!Array.isArray(this.data.highlights)) this.data.highlights = [];
+    return this.data.highlights
+      .filter((h) => h.userId === userId)
+      .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime());
+  }
+
+  saveHighlight(payload: {
+    id?: string;
+    userId: string;
+    title: string;
+    coverUrl?: string;
+    storyId?: string;
+    storyIds?: string[];
+  }): StoryHighlight {
+    if (!Array.isArray(this.data.highlights)) this.data.highlights = [];
+    const now = new Date().toISOString();
+    const allStories = this.data.stories || [];
+    let existing = payload.id ? this.data.highlights.find((h) => h.id === payload.id && h.userId === payload.userId) : undefined;
+
+    const mergedStoryIds = Array.from(
+      new Set([
+        ...(existing?.storyIds || []),
+        ...(payload.storyIds || []),
+        ...(payload.storyId ? [payload.storyId] : []),
+      ])
+    ).filter(Boolean);
+
+    const existingSnapshots = existing?.storiesSnapshot || [];
+    const snapMap = new Map(existingSnapshots.map((s) => [s.id, s]));
+    for (const sid of mergedStoryIds) {
+      const found = allStories.find((st) => st.id === sid);
+      if (found) {
+        snapMap.set(found.id, {
+          id: found.id,
+          mediaType: found.mediaType,
+          mediaUrl: found.mediaUrl,
+          caption: found.caption,
+          createdAt: found.createdAt,
+          durationSeconds: found.durationSeconds,
+        });
+      }
+    }
+    const snapshots = Array.from(snapMap.values());
+    const chosenCover = payload.coverUrl || existing?.coverUrl || snapshots[0]?.mediaUrl || '/assets/tamvesta_mascot.jpg';
+
+    if (existing) {
+      existing.title = payload.title.trim() || existing.title;
+      existing.coverUrl = chosenCover;
+      existing.storyIds = mergedStoryIds;
+      existing.storiesSnapshot = snapshots;
+      existing.updatedAt = now;
+    } else {
+      existing = {
+        id: `hl_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
+        userId: payload.userId,
+        title: payload.title.trim() || 'Sorotan',
+        coverUrl: chosenCover,
+        storyIds: mergedStoryIds,
+        storiesSnapshot: snapshots,
+        createdAt: now,
+        updatedAt: now,
+      };
+      this.data.highlights.unshift(existing);
+    }
+
+    this.save();
+    return existing;
+  }
+
+  deleteHighlight(highlightId: string, userId: string, isAdmin = false): boolean {
+    if (!Array.isArray(this.data.highlights)) return false;
+    const idx = this.data.highlights.findIndex((h) => h.id === highlightId);
+    if (idx === -1) return false;
+    if (!isAdmin && this.data.highlights[idx].userId !== userId) return false;
+    this.data.highlights.splice(idx, 1);
+    this.save();
+    return true;
+  }
+
+  // -------------------------------------------------------------
+  // TAMVESTA MUSIC LIBRARY (Favorites, Recently Played, Playlists)
+  // -------------------------------------------------------------
+  getMusicLibrary(userId: string): MusicUserLibrary {
+    if (!Array.isArray(this.data.musicLibraries)) this.data.musicLibraries = [];
+    let lib = this.data.musicLibraries.find((m) => m.userId === userId);
+    if (!lib) {
+      lib = {
+        userId,
+        favoriteIds: [],
+        favoriteTracks: [],
+        recentlyPlayed: [],
+        playlists: [],
+        updatedAt: new Date().toISOString(),
+      };
+      this.data.musicLibraries.push(lib);
+      this.save();
+    }
+    return lib;
+  }
+
+  toggleFavoriteMusic(userId: string, track: MusicTrack): MusicUserLibrary {
+    const lib = this.getMusicLibrary(userId);
+    const existsIdx = lib.favoriteIds.indexOf(track.id);
+    if (existsIdx >= 0) {
+      lib.favoriteIds.splice(existsIdx, 1);
+      lib.favoriteTracks = lib.favoriteTracks.filter((t) => t.id !== track.id);
+    } else {
+      lib.favoriteIds.unshift(track.id);
+      lib.favoriteTracks = [track, ...lib.favoriteTracks.filter((t) => t.id !== track.id)];
+    }
+    lib.updatedAt = new Date().toISOString();
+    this.save();
+    return lib;
+  }
+
+  recordRecentlyPlayedMusic(userId: string, track: MusicTrack): MusicUserLibrary {
+    const lib = this.getMusicLibrary(userId);
+    lib.recentlyPlayed = [
+      { track, playedAt: new Date().toISOString() },
+      ...lib.recentlyPlayed.filter((r) => r.track.id !== track.id),
+    ].slice(0, 30);
+    lib.updatedAt = new Date().toISOString();
+    this.save();
+    return lib;
+  }
+
+  saveMusicPlaylist(
+    userId: string,
+    payload: { id?: string; name: string; description?: string; coverUrl?: string; tracks?: MusicTrack[] }
+  ): MusicPlaylist {
+    const lib = this.getMusicLibrary(userId);
+    const now = new Date().toISOString();
+    let pl = payload.id ? lib.playlists.find((p) => p.id === payload.id) : undefined;
+    if (pl) {
+      pl.name = payload.name.trim() || pl.name;
+      if (payload.description !== undefined) pl.description = payload.description.trim();
+      if (payload.coverUrl !== undefined) pl.coverUrl = payload.coverUrl;
+      if (Array.isArray(payload.tracks)) pl.tracks = payload.tracks;
+      pl.updatedAt = now;
+    } else {
+      pl = {
+        id: `pl_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
+        ownerId: userId,
+        name: payload.name.trim() || 'Playlist Saya',
+        description: payload.description?.trim() || '',
+        coverUrl: payload.coverUrl || payload.tracks?.[0]?.coverUrl || '/assets/tamvesta_mascot.jpg',
+        tracks: Array.isArray(payload.tracks) ? payload.tracks : [],
+        createdAt: now,
+        updatedAt: now,
+      };
+      lib.playlists.unshift(pl);
+    }
+    lib.updatedAt = now;
+    this.save();
+    return pl;
+  }
+
+  deleteMusicPlaylist(userId: string, playlistId: string): boolean {
+    const lib = this.getMusicLibrary(userId);
+    const before = lib.playlists.length;
+    lib.playlists = lib.playlists.filter((p) => p.id !== playlistId);
+    if (lib.playlists.length !== before) {
+      lib.updatedAt = new Date().toISOString();
+      this.save();
+      return true;
+    }
+    return false;
+  }
+
+  // -------------------------------------------------------------
+  // NATIVE WEB PUSH SUBSCRIPTIONS & DELIVERY
+  // -------------------------------------------------------------
+  getVapidPublicKey(): string {
+    if (!this.data.vapidKeys || !this.data.vapidKeys.publicKey || !this.data.vapidKeys.privateKeyPem) {
+      this.data.vapidKeys = generateVapidKeys();
+      this.save();
+    }
+    return this.data.vapidKeys.publicKey;
+  }
+
+  savePushSubscription(sub: Omit<PushSubscriptionRecord, 'id' | 'createdAt' | 'updatedAt'>): PushSubscriptionRecord {
+    if (!Array.isArray(this.data.pushSubscriptions)) this.data.pushSubscriptions = [];
+    const now = new Date().toISOString();
+    const existing = this.data.pushSubscriptions.find((s) => s.endpoint === sub.endpoint && s.userId === sub.userId);
+    if (existing) {
+      existing.keys = sub.keys;
+      existing.role = sub.role;
+      existing.userAgent = sub.userAgent;
+      existing.updatedAt = now;
+      this.save();
+      return existing;
+    }
+    const created: PushSubscriptionRecord = {
+      id: `push_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
+      ...sub,
+      createdAt: now,
+      updatedAt: now,
+    };
+    this.data.pushSubscriptions.unshift(created);
+    if (this.data.pushSubscriptions.length > 500) {
+      this.data.pushSubscriptions = this.data.pushSubscriptions.slice(0, 500);
+    }
+    this.save();
+    return created;
+  }
+
+  removePushSubscription(endpoint: string, userId?: string): boolean {
+    if (!Array.isArray(this.data.pushSubscriptions)) return false;
+    const before = this.data.pushSubscriptions.length;
+    this.data.pushSubscriptions = this.data.pushSubscriptions.filter(
+      (s) => !(s.endpoint === endpoint && (!userId || s.userId === userId))
+    );
+    if (this.data.pushSubscriptions.length !== before) {
+      this.save();
+      return true;
+    }
+    return false;
+  }
+
+  public dispatchWebPushForNotification(notif: AppNotification) {
+    if (!Array.isArray(this.data.pushSubscriptions) || this.data.pushSubscriptions.length === 0) return;
+    if (!this.data.vapidKeys) {
+      this.data.vapidKeys = generateVapidKeys();
+    }
+    const matching = this.data.pushSubscriptions.filter((sub) => {
+      if (notif.excludeUserId && sub.userId === notif.excludeUserId) return false;
+      if (notif.targetUserId && sub.userId !== notif.targetUserId) return false;
+      if (notif.targetRoles && notif.targetRoles.length > 0 && !notif.targetRoles.includes(sub.role)) return false;
+      if (notif.targetRole && !notif.targetRoles && sub.role !== notif.targetRole) return false;
+      if (notif.targetClass) {
+        const u = this.findUserById(sub.userId);
+        if (u && u.role === 'siswa' && (u.kelas || '').toLowerCase() !== notif.targetClass.toLowerCase()) {
+          return false;
+        }
+      }
+      return true;
+    });
+
+    if (matching.length === 0) return;
+    const vapid = this.data.vapidKeys;
+    const payload = {
+      id: notif.id,
+      title: notif.title,
+      body: notif.message,
+      tag: notif.dedupeKey || notif.id,
+      linkType: notif.linkType,
+      linkId: notif.linkId,
+      type: notif.type,
+      createdAt: notif.createdAt,
+    };
+
+    Promise.allSettled(
+      matching.map(async (sub) => {
+        const res = await sendWebPushNotification(sub, vapid, payload);
+        if (res.gone) {
+          this.removePushSubscription(sub.endpoint, sub.userId);
+        }
+      })
+    ).catch(() => {});
   }
 
   deleteStory(storyId: string, userId: string, isAdmin = false): boolean {
@@ -3733,6 +5087,7 @@ class DatabaseManager {
 
     this.data.notifications.unshift(newNotif);
     this.save();
+    this.dispatchWebPushForNotification(newNotif);
     return newNotif;
   }
 
@@ -3752,6 +5107,7 @@ class DatabaseManager {
       admin: 'Admin',
       guru: 'Guru',
       siswa: 'Siswa',
+      osis: 'OSIS',
       tata_usaha: 'Tata Usaha',
       kepala_sekolah: 'Kepala Sekolah',
       satpam: 'Satpam',

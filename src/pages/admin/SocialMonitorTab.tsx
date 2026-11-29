@@ -182,6 +182,7 @@ export const SocialMonitorTab: React.FC<SocialMonitorTabProps> = ({
                         <div className="flex items-center gap-1 font-bold text-xs text-slate-900">
                           <span>{post.authorName}</span>
                           <VerifiedBadge
+                            badges={post.authorBadges}
                             type={post.authorBadgeType === 'green' || post.authorRole === 'guru' ? 'green' : 'blue'}
                             size="xs"
                           />

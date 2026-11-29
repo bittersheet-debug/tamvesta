@@ -302,9 +302,15 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
     }
   };
 
-  // Voice Note Recording
+  // Voice Note Recording (Just-in-Time Microphone permission)
   const startRecording = async () => {
     try {
+      const { ensurePermissionForFeature } = await import('../../lib/permissionService.ts');
+      const allowed = await ensurePermissionForFeature('microphone', 'Rekam Voice Note DM');
+      if (!allowed) {
+        showError('Izin Mikrofon', 'Izin mikrofon diperlukan untuk merekam Voice Note.');
+        return;
+      }
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       streamRef.current = stream;
       const mr = new MediaRecorder(stream);

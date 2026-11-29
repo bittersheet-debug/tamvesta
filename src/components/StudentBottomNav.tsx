@@ -1,7 +1,7 @@
 import React from 'react';
-import { Home, BookOpen, HelpCircle, Archive, QrCode, User, Lock, Gamepad2 } from 'lucide-react';
+import { Home, HelpCircle, Archive, QrCode, User, Lock, Gamepad2, Music } from 'lucide-react';
 
-export type StudentNavTab = 'home' | 'quiz' | 'archive' | 'games' | 'qr' | 'profile';
+export type StudentNavTab = 'home' | 'quiz' | 'archive' | 'games' | 'music' | 'qr' | 'profile';
 
 interface StudentBottomNavProps {
   activeTab: StudentNavTab;
@@ -34,6 +34,11 @@ export const StudentBottomNav: React.FC<StudentBottomNavProps> = ({
       id: 'games' as const,
       label: 'Game',
       icon: Gamepad2,
+    },
+    {
+      id: 'music' as const,
+      label: 'Musik',
+      icon: Music,
     },
     {
       id: 'qr' as const,

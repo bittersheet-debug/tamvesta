@@ -19,6 +19,11 @@ import {
   ShieldCheck,
   RefreshCw,
   ArrowLeft,
+  CreditCard,
+  Plus,
+  Layers,
+  Music,
+  Trash2,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.tsx';
 import { useToast } from '../../context/ToastContext.tsx';
@@ -27,9 +32,11 @@ import { ensurePermissionForFeature, openPermissionManager } from '../../lib/per
 import { PhotoCropModal } from '../../components/PhotoCropModal.tsx';
 import { PRESET_AVATARS } from '../../constants/presetAvatars.ts';
 import { Smile } from 'lucide-react';
-import { VerifiedBadge } from '../../components/VerifiedBadge.tsx';
+import { UserBadges, VerifiedBadge } from '../../components/VerifiedBadge.tsx';
 import { ImageLightboxModal } from '../../components/ImageLightboxModal.tsx';
-import type { StudentPost } from '../../types/index.ts';
+import { StoryViewerModal } from '../../components/StoryViewerModal.tsx';
+import { TsidCard } from '../../components/TsidCard.tsx';
+import type { Story, StoryHighlight, StudentPost } from '../../types/index.ts';
 
 interface ProfilePageProps {
   onBack?: () => void;
@@ -65,6 +72,16 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
 
   // User posts & stats
   const [myPosts, setMyPosts] = useState<StudentPost[]>([]);
+  const [myStories, setMyStories] = useState<Story[]>([]);
+  const [highlights, setHighlights] = useState<StoryHighlight[]>([]);
+  const [activeViewerStories, setActiveViewerStories] = useState<Story[] | null>(null);
+  const [profileTab, setProfileTab] = useState<'feed' | 'tsid' | 'settings'>('feed');
+  const [showHighlightModal, setShowHighlightModal] = useState(false);
+  const [editingHighlight, setEditingHighlight] = useState<StoryHighlight | null>(null);
+  const [highlightTitleInput, setHighlightTitleInput] = useState('');
+  const [highlightCoverInput, setHighlightCoverInput] = useState('');
+  const [highlightSelectedStoryIds, setHighlightSelectedStoryIds] = useState<string[]>([]);
+  const [savingHighlight, setSavingHighlight] = useState(false);
   const [followersCount, setFollowersCount] = useState(0);
   const [followingCount, setFollowingCount] = useState(0);
 
@@ -142,6 +159,8 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
       .then((res: any) => {
         if (res) {
           setMyPosts(res.posts || []);
+          setMyStories(res.stories || []);
+          setHighlights(res.highlights || []);
           setFollowersCount(res.followersCount || 0);
           setFollowingCount(res.followingCount || 0);
         }
@@ -331,35 +350,52 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
       {/* Main Profile Header Card */}
       <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-sm relative overflow-hidden space-y-5">
         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5">
-          {/* Avatar with Camera Overlay */}
+          {/* Avatar with Green Story Ring + Camera Overlay */}
           <div className="relative group shrink-0">
             <div
-              className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl overflow-hidden border-3 border-emerald-500/40 shadow-xl bg-slate-100 flex items-center justify-center cursor-zoom-in"
-              onClick={() =>
-                setLightboxImage(
-                  user.avatarUrl ||
-                    `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(
-                      user.name || 'User'
-                    )}&backgroundColor=0284c7`
-                )
-              }
-              title="Klik foto untuk memperbesar"
-            >
-              {updatingPhoto ? (
-                <div className="w-8 h-8 rounded-full border-2 border-emerald-600 border-t-transparent animate-spin" />
-              ) : (
-                <img
-                  src={
+              className={`w-28 h-28 sm:w-32 sm:h-32 rounded-3xl overflow-hidden shadow-xl bg-slate-100 flex items-center justify-center ${
+                myStories.length > 0
+                  ? 'p-1 bg-gradient-to-tr from-emerald-500 via-teal-400 to-green-500 cursor-pointer ring-2 ring-emerald-500/30'
+                  : 'border-3 border-emerald-500/40 cursor-zoom-in'
+              }`}
+              onClick={() => {
+                if (myStories.length > 0) {
+                  setActiveViewerStories(myStories);
+                } else {
+                  setLightboxImage(
                     user.avatarUrl ||
-                    `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(
-                      user.name || 'User'
-                    )}&backgroundColor=0284c7`
-                  }
-                  alt={user.name}
-                  className="w-full h-full object-cover group-hover:scale-105 transition"
-                />
-              )}
+                      `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(
+                        user.name || 'User'
+                      )}&backgroundColor=0284c7`
+                  );
+                }
+              }}
+              title={myStories.length > 0 ? 'Klik untuk melihat Story Anda' : 'Klik foto untuk memperbesar'}
+            >
+              <div className="w-full h-full rounded-[20px] overflow-hidden bg-white">
+                {updatingPhoto ? (
+                  <div className="w-full h-full flex items-center justify-center">
+                    <div className="w-8 h-8 rounded-full border-2 border-emerald-600 border-t-transparent animate-spin" />
+                  </div>
+                ) : (
+                  <img
+                    src={
+                      user.avatarUrl ||
+                      `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(
+                        user.name || 'User'
+                      )}&backgroundColor=0284c7`
+                    }
+                    alt={user.name}
+                    className="w-full h-full object-cover group-hover:scale-105 transition"
+                  />
+                )}
+              </div>
             </div>
+            {myStories.length > 0 && (
+              <span className="absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9px] font-black uppercase tracking-wider shadow">
+                Story Aktif
+              </span>
+            )}
 
             {/* Ganti Foto Profil Button */}
             <label
@@ -420,12 +456,11 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
               </div>
               <h1 className="text-xl sm:text-2xl font-black text-slate-900 mt-1 flex items-center justify-center sm:justify-start gap-2 flex-wrap">
                 <span>{user.name}</span>
-                {user.isVerified && (
-                  <VerifiedBadge
-                    size="lg"
-                    isDeveloper={user.username?.toLowerCase() === 'tamvesta' || user.isDeveloper || user.role === 'support'}
-                  />
-                )}
+                <UserBadges
+                  user={user}
+                  size="lg"
+                  isDeveloper={user.username?.toLowerCase() === 'tamvesta' || user.isDeveloper || user.role === 'support'}
+                />
               </h1>
               <p className="text-xs text-slate-500 font-mono">@{user.username}</p>
             </div>
@@ -541,9 +576,11 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
               </div>
               <div>
                 <span className="font-black text-slate-900">
-                  {user.username?.toLowerCase() === 'tamvesta' || user.isDeveloper || user.role === 'support'
-                    ? user.followersCountDisplay || '1,1 Juta'
-                    : followersCount}
+                  {user.followersCountDisplay
+                    ? user.followersCountDisplay
+                    : user.username?.toLowerCase() === 'tamvesta' || user.isDeveloper || user.role === 'support'
+                      ? '1,1M'
+                      : followersCount}
                 </span>{' '}
                 <span className="text-slate-500">Pengikut</span>
               </div>
@@ -552,11 +589,131 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
                 <span className="text-slate-500">Mengikuti</span>
               </div>
             </div>
+
+            {/* Sorotan / Highlights Instagram Shelf */}
+            <div className="pt-3 border-t border-slate-100 space-y-2">
+              <div className="flex items-center justify-between">
+                <span className="text-[11px] font-black uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                  <span>Sorotan Profil</span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEditingHighlight(null);
+                    setHighlightTitleInput('');
+                    setHighlightCoverInput(myStories[0]?.mediaUrl || user.avatarUrl || '');
+                    setHighlightSelectedStoryIds(myStories[0]?.id ? [myStories[0].id] : []);
+                    setShowHighlightModal(true);
+                  }}
+                  className="text-[11px] font-bold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1"
+                >
+                  <Plus className="w-3.5 h-3.5" /> Buat Sorotan
+                </button>
+              </div>
+              <div className="flex items-center gap-3 overflow-x-auto pb-1">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setEditingHighlight(null);
+                    setHighlightTitleInput('');
+                    setHighlightCoverInput(myStories[0]?.mediaUrl || user.avatarUrl || '');
+                    setHighlightSelectedStoryIds(myStories[0]?.id ? [myStories[0].id] : []);
+                    setShowHighlightModal(true);
+                  }}
+                  className="flex flex-col items-center gap-1 shrink-0"
+                >
+                  <div className="w-14 h-14 rounded-full border-2 border-dashed border-emerald-400 bg-emerald-50 flex items-center justify-center text-emerald-700 hover:bg-emerald-100 transition">
+                    <Plus className="w-5 h-5" />
+                  </div>
+                  <span className="text-[10px] font-bold text-slate-600">Baru</span>
+                </button>
+
+                {highlights.map((hl) => (
+                  <div key={hl.id} className="flex flex-col items-center gap-1 shrink-0 group relative">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const snaps: Story[] = (hl.storiesSnapshot || []).map((sn) => ({
+                          id: sn.id,
+                          authorId: user.id,
+                          authorName: user.name,
+                          authorUsername: user.username,
+                          authorAvatar: user.avatarUrl,
+                          authorIsVerified: user.isVerified,
+                          authorBadges: user.badges,
+                          mediaType: sn.mediaType,
+                          mediaUrl: sn.mediaUrl,
+                          caption: sn.caption,
+                          createdAt: sn.createdAt,
+                          durationSeconds: sn.durationSeconds,
+                        }));
+                        if (snaps.length > 0) setActiveViewerStories(snaps);
+                      }}
+                      className="w-14 h-14 rounded-full p-0.5 bg-gradient-to-tr from-emerald-500 to-amber-400"
+                    >
+                      <img
+                        src={hl.coverUrl || '/assets/tamvesta_mascot.jpg'}
+                        alt={hl.title}
+                        className="w-full h-full rounded-full object-cover border-2 border-white group-hover:scale-105 transition"
+                      />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setEditingHighlight(hl);
+                        setHighlightTitleInput(hl.title);
+                        setHighlightCoverInput(hl.coverUrl);
+                        setHighlightSelectedStoryIds(hl.storyIds || []);
+                        setShowHighlightModal(true);
+                      }}
+                      className="text-[10px] font-bold text-slate-700 max-w-[66px] truncate hover:text-emerald-700"
+                      title="Klik untuk ubah nama / cover Sorotan"
+                    >
+                      {hl.title}
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </div>
 
+      {/* Sub-Tabs Instagram Style: Feed | Kartu TSID | Info & Pengaturan Akun */}
+      <div className="bg-white rounded-2xl p-1.5 border border-slate-200 flex gap-1 shadow-xs">
+        {[
+          { id: 'feed', label: `Postingan (${myPosts.length})`, icon: Grid },
+          { id: 'tsid', label: 'Kartu TSID Digital', icon: CreditCard },
+          { id: 'settings', label: 'Info & Keamanan Akun', icon: UserIcon },
+        ].map((tab) => {
+          const Icon = tab.icon;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setProfileTab(tab.id as any)}
+              className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 transition ${
+                profileTab === tab.id
+                  ? 'bg-emerald-600 text-white shadow-sm'
+                  : 'text-slate-600 hover:bg-slate-50'
+              }`}
+            >
+              <Icon className="w-3.5 h-3.5" />
+              <span className="truncate">{tab.label}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {profileTab === 'tsid' && (
+        <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200/90 shadow-sm">
+          <TsidCard student={user} />
+        </div>
+      )}
+
       {/* Account Details & Settings Form */}
+      {profileTab === 'settings' && (
       <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm space-y-5">
         <h3 className="font-black text-sm uppercase tracking-wider text-slate-800 border-b border-slate-100 pb-3 flex items-center gap-2">
           <UserIcon className="w-4 h-4 text-emerald-600" />
@@ -938,8 +1095,10 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
           )}
         </div>
       </div>
+      )}
 
       {/* Grid Postingan Siswa Milik Sendiri */}
+      {profileTab === 'feed' && (
       <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm space-y-4">
         <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
           <Grid className="w-4 h-4 text-emerald-600" />
@@ -963,6 +1122,18 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
                   <div className="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-md bg-amber-500 text-slate-950 font-black text-[9px] shadow-sm flex items-center gap-1">
                     <span>📌</span>
                     <span>Disematkan</span>
+                  </div>
+                )}
+                {Array.isArray(post.mediaUrls) && post.mediaUrls.length > 1 && (
+                  <div className="absolute top-2 right-2 z-10 px-1.5 py-0.5 rounded-md bg-black/70 text-white font-bold text-[10px] flex items-center gap-1">
+                    <Layers className="w-3 h-3" />
+                    <span>{post.mediaUrls.length}</span>
+                  </div>
+                )}
+                {post.music && (
+                  <div className="absolute bottom-2 left-2 z-10 px-1.5 py-0.5 rounded-md bg-violet-600/85 text-white font-bold text-[9px] flex items-center gap-1">
+                    <Music className="w-2.5 h-2.5" />
+                    <span className="truncate max-w-[70px]">{post.music.title}</span>
                   </div>
                 )}
                 {post.mediaUrl ? (
@@ -998,6 +1169,133 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
           </div>
         )}
       </div>
+      )}
+
+      {/* Modal Kelola Sorotan / Highlights (Create / Rename / Edit Cover / Delete) */}
+      {showHighlightModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
+          <div className="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h3 className="font-black text-sm text-slate-900">
+                {editingHighlight ? 'Edit Sorotan Profil' : 'Buat Sorotan Baru'}
+              </h3>
+              <button type="button" onClick={() => setShowHighlightModal(false)} className="p-1.5 rounded-full hover:bg-slate-100">
+                <X className="w-4 h-4 text-slate-500" />
+              </button>
+            </div>
+            <div className="space-y-3">
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">Nama Sorotan</label>
+                <input
+                  type="text"
+                  value={highlightTitleInput}
+                  onChange={(e) => setHighlightTitleInput(e.target.value)}
+                  placeholder="Contoh: Prestasi, Lomba, OSIS"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs"
+                  maxLength={32}
+                />
+              </div>
+              <div>
+                <label className="block text-xs font-bold text-slate-700 mb-1">URL Cover Sorotan (atau pilih dari Story)</label>
+                <input
+                  type="text"
+                  value={highlightCoverInput}
+                  onChange={(e) => setHighlightCoverInput(e.target.value)}
+                  placeholder="Cover otomatis diambil dari Story pertama"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs"
+                />
+              </div>
+              {myStories.length > 0 && (
+                <div>
+                  <label className="block text-xs font-bold text-slate-700 mb-1.5">Pilih Story untuk Disimpan:</label>
+                  <div className="grid grid-cols-4 gap-2 max-h-40 overflow-y-auto">
+                    {myStories.map((st) => {
+                      const selected = highlightSelectedStoryIds.includes(st.id);
+                      return (
+                        <button
+                          key={st.id}
+                          type="button"
+                          onClick={() => {
+                            setHighlightSelectedStoryIds((prev) =>
+                              prev.includes(st.id) ? prev.filter((id) => id !== st.id) : [...prev, st.id]
+                            );
+                            if (!highlightCoverInput) setHighlightCoverInput(st.mediaUrl);
+                          }}
+                          className={`relative aspect-square rounded-xl overflow-hidden border-2 ${
+                            selected ? 'border-emerald-500 ring-2 ring-emerald-400/40' : 'border-slate-200'
+                          }`}
+                        >
+                          <img src={st.mediaUrl} alt="Story" className="w-full h-full object-cover" />
+                          {selected && (
+                            <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px]">
+                              <Check className="w-3 h-3" />
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+            </div>
+            <div className="flex items-center justify-between pt-2 border-t border-slate-100">
+              {editingHighlight ? (
+                <button
+                  type="button"
+                  onClick={async () => {
+                    await api.deleteHighlight(editingHighlight.id);
+                    setHighlights((prev) => prev.filter((h) => h.id !== editingHighlight.id));
+                    setShowHighlightModal(false);
+                    showSuccess('Sorotan Dihapus', 'Sorotan telah dihapus dari profil.');
+                  }}
+                  className="px-3 py-2 rounded-xl text-xs font-bold text-rose-600 hover:bg-rose-50 inline-flex items-center gap-1"
+                >
+                  <Trash2 className="w-3.5 h-3.5" /> Hapus
+                </button>
+              ) : (
+                <div />
+              )}
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setShowHighlightModal(false)}
+                  className="px-3.5 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100"
+                >
+                  Batal
+                </button>
+                <button
+                  type="button"
+                  disabled={savingHighlight || !highlightTitleInput.trim()}
+                  onClick={async () => {
+                    setSavingHighlight(true);
+                    try {
+                      const saved = await api.saveHighlight({
+                        id: editingHighlight?.id,
+                        title: highlightTitleInput.trim(),
+                        coverUrl: highlightCoverInput.trim() || undefined,
+                        storyIds: highlightSelectedStoryIds,
+                      });
+                      setHighlights((prev) => {
+                        const rest = prev.filter((h) => h.id !== saved.id);
+                        return [saved, ...rest];
+                      });
+                      setShowHighlightModal(false);
+                      showSuccess('Sorotan Disimpan', `Sorotan "${saved.title}" berhasil diperbarui.`);
+                    } catch (err: any) {
+                      showError('Gagal Menyimpan', err?.message || 'Gagal menyimpan Sorotan.');
+                    } finally {
+                      setSavingHighlight(false);
+                    }
+                  }}
+                  className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black disabled:opacity-50"
+                >
+                  {savingHighlight ? 'Menyimpan...' : 'Simpan Sorotan'}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Pembesar Foto Profil */}
       <ImageLightboxModal
@@ -1005,6 +1303,17 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
         title={`Foto Profil • ${user.name}`}
         onClose={() => setLightboxImage(null)}
       />
+
+      {/* Fullscreen Story / Sorotan Viewer */}
+      {activeViewerStories && (
+        <StoryViewerModal
+          isOpen={true}
+          stories={activeViewerStories}
+          initialIndex={0}
+          currentUserId={user.id}
+          onClose={() => setActiveViewerStories(null)}
+        />
+      )}
     </div>
   );
 };

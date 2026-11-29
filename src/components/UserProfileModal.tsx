@@ -15,12 +15,15 @@ import {
   ZoomIn,
   ShieldAlert,
   Pin,
+  Layers,
+  Music,
 } from 'lucide-react';
 import { api, offlineStore } from '../lib/api.ts';
 import { useToast } from '../context/ToastContext.tsx';
-import type { StudentPost, User } from '../types/index.ts';
+import type { Story, StoryHighlight, StudentPost, User } from '../types/index.ts';
 import { ImageLightboxModal } from './ImageLightboxModal.tsx';
-import { VerifiedBadge } from './VerifiedBadge.tsx';
+import { StoryViewerModal } from './StoryViewerModal.tsx';
+import { UserBadges } from './VerifiedBadge.tsx';
 
 interface UserProfileModalProps {
   isOpen: boolean;
@@ -42,6 +45,9 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
   const { showSuccess, showError } = useToast();
   const [profileUser, setProfileUser] = useState<Partial<User> | null>(null);
   const [posts, setPosts] = useState<StudentPost[]>([]);
+  const [userStories, setUserStories] = useState<Story[]>([]);
+  const [highlights, setHighlights] = useState<StoryHighlight[]>([]);
+  const [activeViewerStories, setActiveViewerStories] = useState<Story[] | null>(null);
   const [followersCount, setFollowersCount] = useState(0);
   const [followingCount, setFollowingCount] = useState(0);
   const [isFollowing, setIsFollowing] = useState(false);
@@ -59,9 +65,11 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
     profileUser?.username?.toLowerCase() === 'tamvesta' ||
     profileUser?.isDeveloper ||
     profileUser?.role === 'support';
-  const displayFollowers = isSupportOrDev
-    ? profileUser?.followersCountDisplay || '1,1 Juta'
-    : followersCount;
+  const displayFollowers = profileUser?.followersCountDisplay
+    ? profileUser.followersCountDisplay
+    : isSupportOrDev
+      ? '1,1M'
+      : followersCount;
   const canModerate =
     Boolean(currentUser &&
       (currentUser.role === 'admin' ||
@@ -76,9 +84,11 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
     setLoading(true);
     api
       .getUserProfile(username)
-      .then((res) => {
+      .then((res: any) => {
         setProfileUser(res.user);
         setPosts(res.posts || []);
+        setUserStories(res.stories || []);
+        setHighlights(res.highlights || []);
         setFollowersCount(res.followersCount || 0);
         setFollowingCount(res.followingCount || 0);
         setIsFollowing(res.isFollowing);
@@ -170,43 +180,53 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
             <>
               {/* Profile Bio Card */}
               <div className="flex flex-col sm:flex-row items-center sm:items-start gap-4">
-                {/* Large Profile Picture */}
-                <div
-                  className="w-24 h-24 rounded-3xl overflow-hidden border-2 border-emerald-500/30 shadow-md shrink-0 bg-slate-100 cursor-zoom-in relative group"
-                  onClick={() =>
-                    setLightboxImage(
-                      profileUser.avatarUrl ||
-                        `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(
-                          profileUser.name || 'User'
-                        )}&backgroundColor=0284c7`
-                    )
-                  }
-                  title="Klik untuk memperbesar foto profil"
-                >
-                  <img
-                    src={
-                      profileUser.avatarUrl ||
-                      `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(
-                        profileUser.name || 'User'
-                      )}&backgroundColor=0284c7`
-                    }
-                    alt={profileUser.name}
-                    className="w-full h-full object-cover group-hover:scale-105 transition"
-                  />
-                  <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
-                    <ZoomIn className="w-5 h-5 text-white" />
+                {/* Large Profile Picture with Green Active Story Ring */}
+                <div className="relative shrink-0">
+                  <div
+                    className={`w-24 h-24 rounded-3xl overflow-hidden shadow-md bg-slate-100 relative group ${
+                      userStories.length > 0
+                        ? 'p-1 bg-gradient-to-tr from-emerald-500 via-teal-400 to-green-500 cursor-pointer ring-2 ring-emerald-400/40'
+                        : 'border-2 border-emerald-500/30 cursor-zoom-in'
+                    }`}
+                    onClick={() => {
+                      if (userStories.length > 0) {
+                        setActiveViewerStories(userStories);
+                      } else {
+                        setLightboxImage(
+                          profileUser.avatarUrl ||
+                            `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(
+                              profileUser.name || 'User'
+                            )}&backgroundColor=0284c7`
+                        );
+                      }
+                    }}
+                    title={userStories.length > 0 ? 'Klik untuk membuka Story' : 'Klik untuk memperbesar foto profil'}
+                  >
+                    <div className="w-full h-full rounded-[20px] overflow-hidden bg-white">
+                      <img
+                        src={
+                          profileUser.avatarUrl ||
+                          `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(
+                            profileUser.name || 'User'
+                          )}&backgroundColor=0284c7`
+                        }
+                        alt={profileUser.name}
+                        className="w-full h-full object-cover group-hover:scale-105 transition"
+                      />
+                    </div>
                   </div>
+                  {userStories.length > 0 && (
+                    <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9px] font-black shadow">
+                      Story
+                    </span>
+                  )}
                 </div>
 
                 <div className="flex-1 text-center sm:text-left space-y-2">
                   <div>
                     <h2 className="text-lg font-black text-slate-900 leading-snug flex items-center justify-center sm:justify-start gap-1.5 flex-wrap">
                       <span>{profileUser.name}</span>
-                      {isSupportOrDev ? (
-                        <VerifiedBadge size="md" isDeveloper={true} />
-                      ) : (
-                        profileUser.isVerified && <VerifiedBadge size="md" />
-                      )}
+                      <UserBadges user={profileUser} size="md" isDeveloper={isSupportOrDev} />
                     </h2>
                     <p className="text-xs text-emerald-700 font-semibold flex items-center justify-center sm:justify-start gap-1.5 mt-0.5 flex-wrap">
                       <span>@{profileUser.username}</span>
@@ -311,6 +331,51 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                 </div>
               </div>
 
+              {/* Sorotan / Highlights */}
+              {highlights.length > 0 && (
+                <div className="pt-3 border-t border-slate-100 space-y-2">
+                  <p className="text-[11px] font-black uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-amber-500" />
+                    <span>Sorotan ({highlights.length})</span>
+                  </p>
+                  <div className="flex items-center gap-3 overflow-x-auto pb-1">
+                    {highlights.map((hl) => (
+                      <button
+                        key={hl.id}
+                        type="button"
+                        onClick={() => {
+                          const snaps = (hl.storiesSnapshot || []).map((sn) => ({
+                            id: sn.id,
+                            authorId: profileUser.id || '',
+                            authorName: profileUser.name || '',
+                            authorUsername: profileUser.username || '',
+                            authorAvatar: profileUser.avatarUrl,
+                            authorIsVerified: profileUser.isVerified,
+                            authorBadges: profileUser.badges,
+                            mediaType: sn.mediaType,
+                            mediaUrl: sn.mediaUrl,
+                            caption: sn.caption,
+                            createdAt: sn.createdAt,
+                            durationSeconds: sn.durationSeconds,
+                          }));
+                          if (snaps.length > 0) setActiveViewerStories(snaps);
+                        }}
+                        className="flex flex-col items-center gap-1 shrink-0 group"
+                      >
+                        <div className="w-14 h-14 rounded-full p-0.5 bg-gradient-to-tr from-emerald-500 to-amber-400">
+                          <img
+                            src={hl.coverUrl || '/assets/tamvesta_mascot.jpg'}
+                            alt={hl.title}
+                            className="w-full h-full rounded-full object-cover border-2 border-white group-hover:scale-105 transition"
+                          />
+                        </div>
+                        <span className="text-[10px] font-bold text-slate-700 max-w-[60px] truncate">{hl.title}</span>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+
               {/* User Posts Grid */}
               <div className="space-y-3 pt-3 border-t border-slate-100">
                 <div className="flex items-center gap-1.5 text-xs font-black uppercase text-slate-500">
@@ -330,11 +395,22 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                         onClick={() => onPostClick && onPostClick(post)}
                         className="group relative aspect-square bg-slate-100 rounded-2xl overflow-hidden border border-slate-200 cursor-pointer hover:shadow-md transition"
                       >
-                        {/* Pinned Badge (📌) */}
                         {post.isPinned && (
                           <div className="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-md bg-amber-500 text-slate-950 font-black text-[9px] shadow-sm flex items-center gap-1">
                             <span>📌</span>
                             <span>Disematkan</span>
+                          </div>
+                        )}
+                        {Array.isArray(post.mediaUrls) && post.mediaUrls.length > 1 && (
+                          <div className="absolute top-2 right-2 z-10 px-1.5 py-0.5 rounded-md bg-black/70 text-white font-bold text-[10px] flex items-center gap-1">
+                            <Layers className="w-3 h-3" />
+                            <span>{post.mediaUrls.length}</span>
+                          </div>
+                        )}
+                        {post.music && (
+                          <div className="absolute bottom-2 left-2 z-10 px-1.5 py-0.5 rounded-md bg-violet-600/85 text-white font-bold text-[9px] flex items-center gap-1">
+                            <Music className="w-2.5 h-2.5" />
+                            <span className="truncate max-w-[70px]">{post.music.title}</span>
                           </div>
                         )}
 
@@ -440,6 +516,17 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
         title={profileUser?.name ? `Foto Profil • ${profileUser.name}` : 'Foto Profil'}
         onClose={() => setLightboxImage(null)}
       />
+
+      {/* Fullscreen Story / Sorotan Viewer */}
+      {activeViewerStories && (
+        <StoryViewerModal
+          isOpen={true}
+          stories={activeViewerStories}
+          initialIndex={0}
+          currentUserId={currentUserId}
+          onClose={() => setActiveViewerStories(null)}
+        />
+      )}
     </div>
   );
 };

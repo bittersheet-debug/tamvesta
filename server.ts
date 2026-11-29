@@ -2,7 +2,8 @@ import express from 'express';
 import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { db, hashPassword, verifyPassword, generateRandomQuizToken, OFFICIAL_STAFF_LIST, OFFICIAL_STUDENT_LIST } from './src/server/db.ts';
+import { db, hashPassword, verifyPassword, generateRandomQuizToken, getEffectiveBadges, OFFICIAL_STAFF_LIST, OFFICIAL_STUDENT_LIST } from './src/server/db.ts';
+import { generateCuratedTrackWav, searchLicensedMusicCatalog } from './src/server/musicCatalog.ts';
 import type { RealtimeEvent } from './src/types/index.ts';
 import {
   createSessionToken,
@@ -58,7 +59,10 @@ app.use(express.urlencoded({ extended: true, limit: '50mb' }));
 function sanitizeUser(user: any) {
   if (!user) return null;
   const { passwordHash, salt, initialPassword, password, ...safeUser } = user;
-  return safeUser;
+  return {
+    ...safeUser,
+    badges: getEffectiveBadges(user),
+  };
 }
 
 function emitSyncUpdate(
@@ -495,12 +499,13 @@ app.post('/api/auth/login', async (req, res) => {
   }
 
   const token = createSessionToken(user.id, user.tokenVersion ?? 0);
+  const mustChange = Boolean(user.mustChangePassword);
   const sanitized = sanitizeUser(user);
-  if (sanitized) sanitized.mustChangePassword = false;
+  if (sanitized) sanitized.mustChangePassword = mustChange;
   return res.json({
     token,
     user: sanitized,
-    mustChangePassword: false,
+    mustChangePassword: mustChange,
   });
 });
 
@@ -516,11 +521,12 @@ app.get('/api/auth/me', authMiddleware, async (req: AuthenticatedRequest, res) =
   if (!freshUser.isActive) {
     return res.status(403).json({ error: 'Akun dinonaktifkan oleh Admin.', code: 'ACCOUNT_DISABLED' });
   }
+  const mustChange = Boolean(freshUser.mustChangePassword);
   const sanitized = sanitizeUser(freshUser);
-  if (sanitized) sanitized.mustChangePassword = false;
+  if (sanitized) sanitized.mustChangePassword = mustChange;
   return res.json({
     user: sanitized,
-    mustChangePassword: false,
+    mustChangePassword: mustChange,
     dbVersion: db.getSyncVersion(),
   });
 });
@@ -763,6 +769,7 @@ app.post('/api/admin/users', authMiddleware, requireRole(['admin']), async (req:
     email,
     phone,
     isActive,
+    issuedBy: req.user?.name || 'Admin Administrasi',
   });
 
   if (!result.success || !result.user) {
@@ -862,7 +869,17 @@ app.delete('/api/admin/users/:id', authMiddleware, requireRole(['admin']), async
 app.post('/api/admin/students', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
   await db.reloadFromGitHub(true).catch(() => {});
   const { name, username, password, gender, kelas, nisn, phone, email } = req.body;
-  const result = db.createStudent({ name, username, password, gender, kelas, nisn, phone, email });
+  const result = db.createStudent({
+    name,
+    username,
+    password,
+    gender,
+    kelas,
+    nisn,
+    phone,
+    email,
+    issuedBy: req.user?.name || 'Admin Administrasi',
+  });
 
   if (!result.success || !result.user) {
     const status = (result.error || '').includes('sudah') ? 409 : 400;
@@ -1033,8 +1050,13 @@ app.delete('/api/admin/students/:id', authMiddleware, requireRole(['admin']), as
 app.post('/api/admin/students/:id/reset-password', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
   await db.reloadFromGitHub(true).catch(() => {});
   const { id } = req.params;
-  const { newPassword } = req.body;
-  const result = db.resetUserPassword(id, newPassword);
+  const { newPassword, note } = req.body;
+  const result = db.resetUserPassword(
+    id,
+    newPassword,
+    { id: req.user!.id, name: req.user!.name, role: req.user!.role },
+    note
+  );
   if (!result.success) {
     return res.status(400).json({ error: result.error });
   }
@@ -1043,6 +1065,209 @@ app.post('/api/admin/students/:id/reset-password', authMiddleware, requireRole([
     await db.saveAsync();
   } catch (_) {}
   return res.json({ message: 'Password akun siswa berhasil direset. Siswa dapat langsung login menggunakan password baru.' });
+});
+
+// PATCH /api/admin/users/:id/badges (Kelola Centang Biru, Siswa Aktif S.A, Developer Tamvesta D.T)
+app.patch('/api/admin/users/:id/badges', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
+  await db.reloadFromGitHub(true).catch(() => {});
+  const { id } = req.params;
+  const { badges } = req.body;
+  if (!Array.isArray(badges)) {
+    return res.status(400).json({ error: 'Format badges wajib berupa array.' });
+  }
+  const result = db.setUserBadges(id, badges, {
+    id: req.user!.id,
+    name: req.user!.name,
+    role: req.user!.role,
+  });
+  if (!result.success || !result.user) {
+    return res.status(400).json({ error: result.error });
+  }
+  emitSyncUpdate('users', 'updated', id, req.deviceId);
+  try { await db.saveAsync(); } catch (_) {}
+  return res.json({ message: 'Badge verifikasi akun berhasil diperbarui.', user: sanitizeUser(result.user) });
+});
+
+// PATCH /api/admin/students/:id/followers-display (Pengaturan Tampilan Jumlah Followers)
+app.patch('/api/admin/students/:id/followers-display', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
+  await db.reloadFromGitHub(true).catch(() => {});
+  const { id } = req.params;
+  const { followersCountDisplay } = req.body;
+  const result = db.setFollowersDisplay(id, followersCountDisplay ?? '', {
+    id: req.user!.id,
+    name: req.user!.name,
+    role: req.user!.role,
+  });
+  if (!result.success || !result.user) {
+    return res.status(400).json({ error: result.error });
+  }
+  emitSyncUpdate('users', 'updated', id, req.deviceId);
+  try { await db.saveAsync(); } catch (_) {}
+  return res.json({ message: 'Tampilan jumlah followers berhasil diperbarui.', user: sanitizeUser(result.user) });
+});
+
+// POST /api/admin/students/:id/tsid/regenerate (Penerbitan ulang TSID & QR Token baru)
+app.post('/api/admin/students/:id/tsid/regenerate', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
+  await db.reloadFromGitHub(true).catch(() => {});
+  const { id } = req.params;
+  const result = db.regenerateStudentTsid(id, {
+    id: req.user!.id,
+    name: req.user!.name,
+    role: req.user!.role,
+  });
+  if (!result.success || !result.user) {
+    return res.status(400).json({ error: result.error });
+  }
+  emitSyncUpdate('users', 'updated', id, req.deviceId);
+  try { await db.saveAsync(); } catch (_) {}
+  return res.json({ message: `TSID ${result.user.tsidNumber} berhasil diterbitkan ulang.`, user: sanitizeUser(result.user) });
+});
+
+// PATCH /api/admin/students/:id/tsid/status (Aktif / Cabut / Nonaktifkan TSID)
+app.patch('/api/admin/students/:id/tsid/status', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
+  await db.reloadFromGitHub(true).catch(() => {});
+  const { id } = req.params;
+  const { status } = req.body;
+  if (!['active', 'revoked', 'inactive'].includes(status)) {
+    return res.status(400).json({ error: 'Status TSID tidak valid.' });
+  }
+  const result = db.setTsidStatus(id, status, {
+    id: req.user!.id,
+    name: req.user!.name,
+    role: req.user!.role,
+  });
+  if (!result.success || !result.user) {
+    return res.status(400).json({ error: result.error });
+  }
+  emitSyncUpdate('users', 'updated', id, req.deviceId);
+  try { await db.saveAsync(); } catch (_) {}
+  return res.json({ message: `Status TSID diperbarui ke ${status.toUpperCase()}.`, user: sanitizeUser(result.user) });
+});
+
+// GET /api/admin/analytics (Statistik Dashboard Administrasi & OSIS)
+app.get('/api/admin/analytics', authMiddleware, requireRole(['admin', 'kepala_sekolah', 'osis']), (_req, res) => {
+  const allUsers = db.getAllUsers();
+  const students = allUsers.filter((u) => u.role === 'siswa');
+  const activeAccounts = allUsers.filter((u) => u.isActive);
+  const inactiveAccounts = allUsers.filter((u) => !u.isActive);
+  const posts = db.getPosts();
+  const attendanceRecords = db.getAttendanceRecords();
+  const events = db.getAttendanceEvents();
+  const stories = db.getStories();
+  const totalRealFollowers = allUsers.reduce((acc, u) => acc + (Array.isArray(u.following) ? u.following.length : 0), 0);
+  const roleDistribution = allUsers.reduce<Record<string, number>>((acc, u) => {
+    acc[u.role] = (acc[u.role] || 0) + 1;
+    return acc;
+  }, {});
+
+  return res.json({
+    totalStudents: students.length,
+    activeAccounts: activeAccounts.length,
+    inactiveAccounts: inactiveAccounts.length,
+    totalUsers: allUsers.length,
+    totalFollowers: totalRealFollowers,
+    totalPosts: posts.length,
+    totalStories: stories.length,
+    totalAttendance: attendanceRecords.length,
+    totalEvents: events.length,
+    roleDistribution,
+    recentActivities: db.getActivityLogs().slice(0, 20),
+    usageStats: {
+      dailyLogins: activeAccounts.length,
+      tsidIssuedCount: students.filter((s) => Boolean(s.tsidNumber)).length,
+      verifiedCount: allUsers.filter((u) => u.isVerified || (u.badges && u.badges.length > 0)).length,
+    },
+  });
+});
+
+// -------------------------------------------------------------
+// 2C. SUPPORT BANTUAN AKUN & KEAMANAN PASSWORD
+// -------------------------------------------------------------
+app.get('/api/support/users', authMiddleware, requireRole(['support', 'admin']), (req, res) => {
+  const q = String(req.query.q || '').trim().toLowerCase();
+  const users = db.getAllUsers()
+    .filter((u) => !q || u.name.toLowerCase().includes(q) || u.username.toLowerCase().includes(q) || (u.tsidNumber || '').toLowerCase().includes(q))
+    .map(sanitizeUser);
+  return res.json(users);
+});
+
+app.post('/api/support/verify-identity', authMiddleware, requireRole(['support', 'admin']), async (req: AuthenticatedRequest, res) => {
+  const { query, tsidNumber, kelas, emailOrPhone } = req.body;
+  if (!query) {
+    return res.status(400).json({ error: 'Username / Nama / ID akun wajib diisi.' });
+  }
+  const result = db.verifyUserIdentityForSupport({
+    query,
+    tsidNumber,
+    kelas,
+    emailOrPhone,
+    actor: { id: req.user!.id, name: req.user!.name, role: req.user!.role },
+  });
+  try { await db.saveAsync(); } catch (_) {}
+  return res.json(result);
+});
+
+app.post('/api/support/reset-password', authMiddleware, requireRole(['support', 'admin']), async (req: AuthenticatedRequest, res) => {
+  await db.reloadFromGitHub(true).catch(() => {});
+  const { userId, newPassword, note } = req.body;
+  if (!userId || !newPassword) {
+    return res.status(400).json({ error: 'ID akun dan password baru wajib diisi.' });
+  }
+  const result = db.resetUserPassword(
+    userId,
+    newPassword,
+    { id: req.user!.id, name: req.user!.name, role: req.user!.role },
+    note
+  );
+  if (!result.success) {
+    return res.status(400).json({ error: result.error });
+  }
+  emitSyncUpdate('users', 'updated', userId, req.deviceId);
+  try { await db.saveAsync(); } catch (_) {}
+  return res.json({ message: 'Password berhasil direset dengan hashing aman dan notifikasi keamanan telah dikirim ke pengguna.' });
+});
+
+app.get('/api/support/password-logs', authMiddleware, requireRole(['support', 'admin']), (_req, res) => {
+  return res.json(db.getPasswordChangeLogs());
+});
+
+app.post('/api/support/security-alert', authMiddleware, requireRole(['support', 'admin']), async (req: AuthenticatedRequest, res) => {
+  const { targetUserId, title, message } = req.body;
+  if (!title || !message) {
+    return res.status(400).json({ error: 'Judul dan isi peringatan keamanan wajib diisi.' });
+  }
+  const notif = db.createNotification({
+    title,
+    message,
+    type: 'security',
+    isImportant: true,
+    linkType: 'none',
+    targetUserId: targetUserId || undefined,
+    actorId: req.user!.id,
+    actorName: req.user!.name,
+  });
+  emitSyncUpdate('notifications', 'created', notif.id, req.deviceId);
+  try { await db.saveAsync(); } catch (_) {}
+  return res.status(201).json({ success: true, notification: notif });
+});
+
+// GET /api/osis/students (Data Siswa Read-Only khusus OSIS & Petugas)
+app.get('/api/osis/students', authMiddleware, requireRole(['osis', 'admin', 'panitia', 'guru', 'kepala_sekolah']), (_req, res) => {
+  const students = db.getAllStudents().map((s) => ({
+    id: s.id,
+    name: s.name,
+    username: s.username,
+    kelas: s.kelas,
+    gender: s.gender,
+    isActive: s.isActive,
+    isAlumni: s.isAlumni,
+    tsidNumber: s.tsidNumber,
+    tsidStatus: s.tsidStatus,
+    avatarUrl: s.avatarUrl,
+    badges: getEffectiveBadges(s),
+    isVerified: s.isVerified,
+  }));
+  return res.json(students);
 });
 
 // -------------------------------------------------------------
@@ -1198,19 +1423,20 @@ app.get('/api/announcements', authMiddleware, async (req, res) => {
   return res.json(announcements);
 });
 
-// POST /api/announcements (Admin & Support Tamvesta)
-app.post('/api/announcements', authMiddleware, requireRole(['admin', 'support']), async (req: AuthenticatedRequest, res) => {
+// POST /api/announcements (Admin, OSIS & Support Tamvesta)
+app.post('/api/announcements', authMiddleware, requireRole(['admin', 'osis', 'support']), async (req: AuthenticatedRequest, res) => {
   const { title, content, category } = req.body;
   if (!title || !content) {
     return res.status(400).json({ error: 'Judul dan isi pengumuman wajib diisi.' });
   }
   const isDev = req.user?.role === 'support' || req.user?.isDeveloper || req.user?.username.toLowerCase() === 'tamvesta';
+  const isOsis = req.user?.role === 'osis';
   const newAnn = db.addAnnouncement({
     title,
     content,
-    category: category || (isDev ? 'Pembaruan Sistem' : 'Penting'),
-    authorName: req.user?.name || (isDev ? 'Support TAMVESTA' : 'Administrator Tamansiswa'),
-    authorRole: isDev ? 'Developer Resmi TAMVESTA' : (req.user?.role === 'admin' ? 'Admin Sekolah' : 'Pihak Sekolah'),
+    category: category || (isOsis ? 'Kegiatan' : isDev ? 'Pembaruan Sistem' : 'Penting'),
+    authorName: req.user?.name || (isOsis ? 'OSIS Tamansiswa Batam' : isDev ? 'Support TAMVESTA' : 'Administrator Tamansiswa'),
+    authorRole: isDev ? 'Developer Resmi TAMVESTA' : isOsis ? 'OSIS Tamansiswa Batam' : (req.user?.role === 'admin' ? 'Admin Sekolah' : 'Pihak Sekolah'),
     isPublished: true,
   });
   emitSyncUpdate('announcements', 'created', newAnn.id, req.deviceId);
@@ -1219,7 +1445,7 @@ app.post('/api/announcements', authMiddleware, requireRole(['admin', 'support'])
 });
 
 // PUT /api/announcements/:id
-app.put('/api/announcements/:id', authMiddleware, requireRole(['admin', 'support']), async (req: AuthenticatedRequest, res) => {
+app.put('/api/announcements/:id', authMiddleware, requireRole(['admin', 'osis', 'support']), async (req: AuthenticatedRequest, res) => {
   const { id } = req.params;
   const updated = db.updateAnnouncement(id, req.body);
   if (!updated) {
@@ -1231,7 +1457,7 @@ app.put('/api/announcements/:id', authMiddleware, requireRole(['admin', 'support
 });
 
 // DELETE /api/announcements/:id
-app.delete('/api/announcements/:id', authMiddleware, requireRole(['admin', 'support']), async (req: AuthenticatedRequest, res) => {
+app.delete('/api/announcements/:id', authMiddleware, requireRole(['admin', 'osis', 'support']), async (req: AuthenticatedRequest, res) => {
   const { id } = req.params;
   const ok = db.deleteAnnouncement(id);
   if (!ok) {
@@ -1622,8 +1848,8 @@ app.get('/api/attendance/events', authMiddleware, (req, res) => {
   return res.json(eventsWithCount);
 });
 
-// POST /api/attendance/events (Admin & Panitia)
-app.post('/api/attendance/events', authMiddleware, requireRole(['admin', 'panitia']), async (req: AuthenticatedRequest, res) => {
+// POST /api/attendance/events (Admin, OSIS & Panitia)
+app.post('/api/attendance/events', authMiddleware, requireRole(['admin', 'osis', 'panitia']), async (req: AuthenticatedRequest, res) => {
   const { name, category, description, location, eventDate, startTime, endTime } = req.body;
   if (!name || !eventDate) {
     return res.status(400).json({ error: 'Nama kegiatan dan tanggal kegiatan wajib diisi.' });
@@ -1631,14 +1857,16 @@ app.post('/api/attendance/events', authMiddleware, requireRole(['admin', 'paniti
 
   const newEvent = db.createAttendanceEvent({
     name,
-    category: category || 'Event Sekolah',
+    category: category || (req.user?.role === 'osis' ? 'Kegiatan OSIS' : 'Event Sekolah'),
     description: description || '',
     location: location || 'Tamansiswa Batam',
     eventDate,
     startTime: startTime || '08:00',
     endTime: endTime || '14:00',
     isOpen: true,
-    createdBy: req.user!.id,
+    isActive: true,
+    createdBy: req.user!.name || req.user!.id,
+    createdByRole: req.user!.role,
   });
 
   emitSyncUpdate('events', 'created', newEvent.id, req.deviceId);
@@ -1646,8 +1874,19 @@ app.post('/api/attendance/events', authMiddleware, requireRole(['admin', 'paniti
   return res.status(201).json(newEvent);
 });
 
+// PUT /api/attendance/events/:id (Admin, OSIS & Panitia)
+app.put('/api/attendance/events/:id', authMiddleware, requireRole(['admin', 'osis', 'panitia']), async (req: AuthenticatedRequest, res) => {
+  const updated = db.updateAttendanceEvent(req.params.id, req.body);
+  if (!updated) {
+    return res.status(404).json({ error: 'Kegiatan tidak ditemukan.' });
+  }
+  emitSyncUpdate('events', 'updated', updated.id, req.deviceId);
+  try { await db.saveAsync(); } catch (_) {}
+  return res.json(updated);
+});
+
 // PATCH /api/attendance/events/:id/toggle-session (Buka / Tutup Sesi)
-app.patch('/api/attendance/events/:id/toggle-session', authMiddleware, requireRole(['admin', 'panitia']), async (req: AuthenticatedRequest, res) => {
+app.patch('/api/attendance/events/:id/toggle-session', authMiddleware, requireRole(['admin', 'osis', 'panitia']), async (req: AuthenticatedRequest, res) => {
   const { id } = req.params;
   const result = db.toggleEventSession(id);
   if (!result.success) {
@@ -1662,7 +1901,7 @@ app.patch('/api/attendance/events/:id/toggle-session', authMiddleware, requireRo
 });
 
 // DELETE /api/attendance/events/:id
-app.delete('/api/attendance/events/:id', authMiddleware, requireRole(['admin', 'panitia']), async (req: AuthenticatedRequest, res) => {
+app.delete('/api/attendance/events/:id', authMiddleware, requireRole(['admin', 'osis', 'panitia']), async (req: AuthenticatedRequest, res) => {
   const { id } = req.params;
   const ok = db.deleteAttendanceEvent(id);
   if (!ok) {
@@ -1673,9 +1912,9 @@ app.delete('/api/attendance/events/:id', authMiddleware, requireRole(['admin', '
   return res.json({ message: 'Kegiatan berhasil dihapus permanen.' });
 });
 
-// POST /api/attendance/scan (Panitia Laptop Scan Webhook)
-app.post('/api/attendance/scan', authMiddleware, requireRole(['admin', 'panitia', 'guru']), (req: AuthenticatedRequest, res) => {
-  const { qrData, eventId } = req.body;
+// POST /api/attendance/scan (OSIS, Panitia, Admin, Guru QR Scanner Webhook)
+app.post('/api/attendance/scan', authMiddleware, requireRole(['admin', 'osis', 'panitia', 'guru']), async (req: AuthenticatedRequest, res) => {
+  const { qrData, eventId, isManualEntry, allowCorrection, correctionReason } = req.body;
   if (!qrData || !eventId) {
     return res.status(400).json({
       status: 'SERVER_ERROR',
@@ -1688,22 +1927,30 @@ app.post('/api/attendance/scan', authMiddleware, requireRole(['admin', 'panitia'
     qrString: qrData,
     eventId,
     verifiedBy: req.user!.name || req.user!.username,
+    scannerId: req.user!.id,
+    scannerRole: req.user!.role,
+    isManualEntry: Boolean(isManualEntry),
+    allowCorrection: Boolean(allowCorrection),
+    correctionReason: correctionReason ? String(correctionReason) : undefined,
   });
 
-  // Return appropriate HTTP status code based on verification
   if (scanResult.status === 'SUCCESS') {
+    emitSyncUpdate('events', 'updated', eventId, req.deviceId);
+    emitSyncUpdate('notifications', 'created', undefined, req.deviceId, {
+      targetUserId: scanResult.student?.id,
+    });
+    try { await db.saveAsync(); } catch (_) {}
     return res.status(200).json(scanResult);
-  } else if (scanResult.status === 'ALREADY_SCANNED') {
-    return res.status(200).json(scanResult);
-  } else if (scanResult.status === 'INVALID_QR') {
-    return res.status(200).json(scanResult);
-  } else if (scanResult.status === 'ACCOUNT_INACTIVE') {
-    return res.status(200).json(scanResult);
-  } else if (scanResult.status === 'SESSION_CLOSED') {
-    return res.status(200).json(scanResult);
-  } else {
-    return res.status(500).json(scanResult);
   }
+  try { await db.saveAsync(); } catch (_) {}
+  if (
+    ['ALREADY_SCANNED', 'INVALID_QR', 'IDENTITY_MISMATCH', 'EXPIRED_QR', 'ACCOUNT_INACTIVE', 'SESSION_CLOSED', 'EVENT_ENDED'].includes(
+      scanResult.status
+    )
+  ) {
+    return res.status(200).json(scanResult);
+  }
+  return res.status(500).json(scanResult);
 });
 
 // GET /api/attendance/records (List kehadiran per event)
@@ -1713,8 +1960,23 @@ app.get('/api/attendance/records', authMiddleware, (req, res) => {
   return res.json(records);
 });
 
+// GET /api/attendance/events/:eventId/report (Hadir vs Belum Hadir lengkap)
+app.get('/api/attendance/events/:eventId/report', authMiddleware, requireRole(['admin', 'osis', 'panitia', 'guru', 'kepala_sekolah']), (req, res) => {
+  const report = db.getEventAttendanceReport(req.params.eventId);
+  if (!report.event) {
+    return res.status(404).json({ error: 'Kegiatan tidak ditemukan.' });
+  }
+  return res.json(report);
+});
+
+// GET /api/attendance/scan-logs (Audit hasil pemindaian QR)
+app.get('/api/attendance/scan-logs', authMiddleware, requireRole(['admin', 'osis', 'panitia', 'guru']), (req, res) => {
+  const { eventId } = req.query;
+  return res.json(db.getAttendanceScanLogs(eventId as string | undefined));
+});
+
 // GET /api/attendance/export/:eventId (Unduh Laporan CSV)
-app.get('/api/attendance/export/:eventId', authMiddleware, requireRole(['admin', 'panitia', 'kepala_sekolah', 'guru']), (req, res) => {
+app.get('/api/attendance/export/:eventId', authMiddleware, requireRole(['admin', 'osis', 'panitia', 'kepala_sekolah', 'guru']), (req, res) => {
   const { eventId } = req.params;
   const event = db.findEventById(eventId);
   if (!event) {
@@ -1753,27 +2015,31 @@ app.get('/api/attendance/export/:eventId', authMiddleware, requireRole(['admin',
 // -------------------------------------------------------------
 
 // GET /api/posts - Ambil daftar postingan siswa
-app.get('/api/posts', optionalAuthMiddleware, async (req, res) => {
+app.get('/api/posts', optionalAuthMiddleware, async (req: AuthenticatedRequest, res) => {
   try {
     await db.reloadFromGitHub();
   } catch (_) {}
-  const posts = db.getPosts();
+  const posts = db.getPosts(req.user?.id, req.user?.role, req.user?.kelas);
   const enriched = posts.map(p => {
     const author = db.findUserById(p.authorId);
     return {
       ...p,
       authorIsVerified: author ? !!author.isVerified : !!(p as any).authorIsVerified,
+      authorIsDeveloper: author ? !!author.isDeveloper : !!(p as any).authorIsDeveloper,
+      authorBadgeType: author?.badgeType || (p as any).authorBadgeType,
+      authorBadges: author ? getEffectiveBadges(author) : (p as any).authorBadges,
       authorIsAlumni: author ? !!author.isAlumni : !!(p as any).authorIsAlumni,
     };
   });
   return res.json(enriched);
 });
 
-// POST /api/posts - Terbitkan postingan baru
+// POST /api/posts - Terbitkan postingan baru (mendukung multi-foto carousel, lokasi, privasi, lagu)
 app.post('/api/posts', authMiddleware, async (req: AuthenticatedRequest, res) => {
-  const { caption, mediaType, mediaUrl, mediaName, isPinned } = req.body;
+  const { caption, mediaType, mediaUrl, mediaName, mediaUrls, location, privacy, music, isPinned } = req.body;
+  const hasMultiMedia = Array.isArray(mediaUrls) && mediaUrls.length > 0;
 
-  if (!caption?.trim() && !mediaUrl) {
+  if (!caption?.trim() && !mediaUrl && !hasMultiMedia) {
     return res.status(400).json({ error: 'Keterangan caption atau media foto/video wajib diisi.' });
   }
 
@@ -1781,9 +2047,15 @@ app.post('/api/posts', authMiddleware, async (req: AuthenticatedRequest, res) =>
   if (mediaUrl && typeof mediaUrl === 'string' && mediaUrl.length > 35 * 1024 * 1024) {
     return res.status(400).json({ error: 'Ukuran file media terlalu besar. Maksimal 25MB.' });
   }
+  if (hasMultiMedia) {
+    const totalLen = mediaUrls.reduce((acc: number, item: any) => acc + (typeof item?.url === 'string' ? item.url.length : 0), 0);
+    if (totalLen > 45 * 1024 * 1024) {
+      return res.status(400).json({ error: 'Total ukuran multi-media melebihi batas (45MB).' });
+    }
+  }
 
   const validMediaType: 'photo' | 'video' | 'none' =
-    mediaType === 'photo' || mediaType === 'video' ? mediaType : 'none';
+    mediaType === 'photo' || mediaType === 'video' ? mediaType : (hasMultiMedia ? (mediaUrls[0]?.type === 'video' ? 'video' : 'photo') : 'none');
 
   const isDev =
     req.user!.role === 'support' ||
@@ -1804,6 +2076,10 @@ app.post('/api/posts', authMiddleware, async (req: AuthenticatedRequest, res) =>
     mediaType: validMediaType,
     mediaUrl: mediaUrl || undefined,
     mediaName: mediaName || undefined,
+    mediaUrls: hasMultiMedia ? mediaUrls : undefined,
+    location: location ? String(location).trim() : undefined,
+    privacy: ['public', 'followers', 'class'].includes(privacy) ? privacy : 'public',
+    music: music && music.audioUrl ? music : undefined,
   });
 
   emitSyncUpdate('posts', 'created', newPost.id, req.deviceId);
@@ -2038,6 +2314,14 @@ app.put('/api/users/profile', authMiddleware, async (req: AuthenticatedRequest, 
   });
 });
 
+// GET /api/users/search?q=... - Pencarian akun real-time (nama lengkap, username, Student ID)
+app.get('/api/users/search', authMiddleware, (req: AuthenticatedRequest, res) => {
+  const q = String(req.query.q || '').trim();
+  const limit = Math.min(40, Math.max(5, Number(req.query.limit || 20)));
+  const results = db.searchUsers(q, limit);
+  return res.json(results);
+});
+
 // GET /api/users/profile/:username - Profil publik & postingan siswa/guru
 app.get(['/api/users/profile/:username', '/api/users/:username/public-profile'], authMiddleware, (req: AuthenticatedRequest, res) => {
   const profileData = db.getUserProfileWithPosts(req.params.username);
@@ -2054,29 +2338,32 @@ app.get(['/api/users/profile/:username', '/api/users/:username/public-profile'],
 });
 
 // -------------------------------------------------------------
-// 8. STORIES ENDPOINTS (Permanent - Selamanya Tanpa Menghilang)
+// 8. STORIES & SOROTAN / HIGHLIGHTS ENDPOINTS
 // -------------------------------------------------------------
 
-// GET /api/stories - Ambil seluruh story (tersinkron antar perangkat selamanya)
-app.get('/api/stories', optionalAuthMiddleware, async (req, res) => {
+// GET /api/stories - Ambil seluruh story aktif dengan filter privasi
+app.get('/api/stories', optionalAuthMiddleware, async (req: AuthenticatedRequest, res) => {
   try {
     await db.reloadFromGitHub();
   } catch (_) {}
-  const stories = db.getStories();
+  const stories = db.getStories(req.user?.id, req.user?.role, req.user?.kelas);
   const enriched = stories.map((s) => {
     const author = db.findUserById(s.authorId);
     return {
       ...s,
       authorIsVerified: author ? !!author.isVerified : !!(s as any).authorIsVerified,
+      authorIsDeveloper: author ? !!author.isDeveloper : !!(s as any).authorIsDeveloper,
+      authorBadgeType: author?.badgeType || (s as any).authorBadgeType,
+      authorBadges: author ? getEffectiveBadges(author) : (s as any).authorBadges,
       authorIsAlumni: author ? !!author.isAlumni : !!(s as any).authorIsAlumni,
     };
   });
   return res.json(enriched);
 });
 
-// POST /api/stories - Buat story baru (tersimpan permanen ke cloud)
+// POST /api/stories - Buat story baru (durasi & privasi)
 app.post('/api/stories', authMiddleware, async (req: AuthenticatedRequest, res) => {
-  const { mediaUrl, mediaType, caption } = req.body;
+  const { mediaUrl, mediaType, caption, durationSeconds, durationHours, privacy } = req.body;
   if (!mediaUrl) {
     return res.status(400).json({ error: 'Media foto atau video untuk Story wajib diisi.' });
   }
@@ -2094,6 +2381,9 @@ app.post('/api/stories', authMiddleware, async (req: AuthenticatedRequest, res) 
     mediaType: mediaType === 'video' ? 'video' : 'photo',
     mediaUrl,
     caption,
+    durationSeconds: durationSeconds ? Number(durationSeconds) : undefined,
+    durationHours: durationHours ? Number(durationHours) : undefined,
+    privacy: ['public', 'followers', 'class'].includes(privacy) ? privacy : 'public',
   });
 
   emitSyncUpdate('stories', 'created', newStory.id, req.deviceId);
@@ -2102,6 +2392,39 @@ app.post('/api/stories', authMiddleware, async (req: AuthenticatedRequest, res) 
   } catch (_) {}
 
   return res.status(201).json(newStory);
+});
+
+// GET /api/highlights/user/:userId
+app.get('/api/highlights/user/:userId', authMiddleware, (req, res) => {
+  return res.json(db.getHighlightsForUser(req.params.userId));
+});
+
+// POST /api/highlights (Simpan atau perbarui Sorotan)
+app.post('/api/highlights', authMiddleware, async (req: AuthenticatedRequest, res) => {
+  const { id, title, coverUrl, storyId, storyIds } = req.body;
+  if (!title || !String(title).trim()) {
+    return res.status(400).json({ error: 'Nama Sorotan wajib diisi.' });
+  }
+  const saved = db.saveHighlight({
+    id,
+    userId: req.user!.id,
+    title: String(title),
+    coverUrl,
+    storyId,
+    storyIds,
+  });
+  emitSyncUpdate('highlights', 'updated', saved.id, req.deviceId);
+  try { await db.saveAsync(); } catch (_) {}
+  return res.status(201).json(saved);
+});
+
+// DELETE /api/highlights/:id
+app.delete('/api/highlights/:id', authMiddleware, async (req: AuthenticatedRequest, res) => {
+  const ok = db.deleteHighlight(req.params.id, req.user!.id, req.user!.role === 'admin');
+  if (!ok) return res.status(403).json({ error: 'Sorotan tidak ditemukan atau tidak memiliki akses.' });
+  emitSyncUpdate('highlights', 'deleted', req.params.id, req.deviceId);
+  try { await db.saveAsync(); } catch (_) {}
+  return res.json({ message: 'Sorotan berhasil dihapus.' });
 });
 
 // DELETE /api/stories/:id - Hapus story
@@ -2192,8 +2515,8 @@ app.delete('/api/notifications/:id', authMiddleware, async (req: AuthenticatedRe
   return res.json({ message: 'Notifikasi berhasil dihapus dari daftar Anda.' });
 });
 
-// POST /api/notifications (Admin, TU, Kepala Sekolah, Guru menerbitkan siaran notifikasi)
-app.post('/api/notifications', authMiddleware, requireRole(['admin', 'tata_usaha', 'kepala_sekolah', 'guru', 'support']), async (req: AuthenticatedRequest, res) => {
+// POST /api/notifications (Admin, OSIS, TU, Kepala Sekolah, Guru, Support menerbitkan siaran notifikasi)
+app.post('/api/notifications', authMiddleware, requireRole(['admin', 'osis', 'tata_usaha', 'kepala_sekolah', 'guru', 'support']), async (req: AuthenticatedRequest, res) => {
   try {
     const { title, message, type, isImportant, linkType, linkId, targetRole, targetClass, targetUserId } = req.body;
     if (!title || !message) {
@@ -2210,6 +2533,8 @@ app.post('/api/notifications', authMiddleware, requireRole(['admin', 'tata_usaha
       targetRole: targetRole === 'semua' || !targetRole ? undefined : targetRole,
       targetClass: targetClass === 'semua' || !targetClass ? undefined : targetClass,
       targetUserId,
+      actorId: req.user?.id,
+      actorName: req.user?.name,
     });
 
     try {
@@ -2231,7 +2556,7 @@ app.post('/api/notifications', authMiddleware, requireRole(['admin', 'tata_usaha
 
     return res.status(201).json({
       success: true,
-      message: 'Notifikasi berhasil diterbitkan dan masuk ke Pusat Kontrol!',
+      message: 'Notifikasi berhasil diterbitkan dan dikirim ke Pusat Kontrol & Push Native!',
       notification: newNotif,
     });
   } catch (err: any) {
@@ -2240,7 +2565,7 @@ app.post('/api/notifications', authMiddleware, requireRole(['admin', 'tata_usaha
 });
 
 // GET /api/admin/notifications (Daftar seluruh riwayat siaran notifikasi)
-app.get('/api/admin/notifications', authMiddleware, requireRole(['admin', 'tata_usaha', 'kepala_sekolah', 'guru', 'support']), async (req: AuthenticatedRequest, res) => {
+app.get('/api/admin/notifications', authMiddleware, requireRole(['admin', 'osis', 'tata_usaha', 'kepala_sekolah', 'guru', 'support']), async (req: AuthenticatedRequest, res) => {
   try {
     await db.reloadFromGitHub();
   } catch (_) {}
@@ -2250,8 +2575,8 @@ app.get('/api/admin/notifications', authMiddleware, requireRole(['admin', 'tata_
   return res.json(filtered);
 });
 
-// DELETE /api/admin/notifications/:id (Hapus siaran notifikasi oleh Admin/TU)
-app.delete('/api/admin/notifications/:id', authMiddleware, requireRole(['admin', 'tata_usaha', 'kepala_sekolah', 'guru', 'support']), async (req: AuthenticatedRequest, res) => {
+// DELETE /api/admin/notifications/:id (Hapus siaran notifikasi oleh Admin/TU/OSIS)
+app.delete('/api/admin/notifications/:id', authMiddleware, requireRole(['admin', 'osis', 'tata_usaha', 'kepala_sekolah', 'guru', 'support']), async (req: AuthenticatedRequest, res) => {
   const ok = db.deleteNotificationAdmin(req.params.id);
   if (!ok) return res.status(404).json({ error: 'Notifikasi tidak ditemukan.' });
   emitSyncUpdate('notifications', 'deleted', req.params.id, req.deviceId);
@@ -2732,9 +3057,125 @@ app.delete('/api/classes/:id', authMiddleware, requireRole(['admin']), async (re
 // -------------------------------------------------------------
 // RIWAYAT AKTIVITAS SEKOLAH (AUDIT LOGS)
 // -------------------------------------------------------------
-app.get('/api/admin/activity-logs', authMiddleware, requireRole(['admin', 'tata_usaha', 'kepala_sekolah']), (req, res) => {
+app.get('/api/admin/activity-logs', authMiddleware, requireRole(['admin', 'osis', 'support', 'tata_usaha', 'kepala_sekolah']), (req, res) => {
   const logs = db.getActivityLogs();
   return res.json({ logs });
+});
+
+// -------------------------------------------------------------
+// TAMVESTA MUSIC: KATALOG BERLISENSI, SPOTIFY / ITUNES PREVIEW & LIBRARY
+// -------------------------------------------------------------
+app.get('/api/music/audio/:id', (req, res) => {
+  const wav = generateCuratedTrackWav(req.params.id);
+  if (!wav) {
+    return res.status(404).json({ error: 'Track audio tidak ditemukan.' });
+  }
+  res.setHeader('Content-Type', 'audio/wav');
+  res.setHeader('Content-Length', String(wav.length));
+  res.setHeader('Accept-Ranges', 'bytes');
+  res.setHeader('Cache-Control', 'public, max-age=86400');
+  return res.send(wav);
+});
+
+app.get('/api/music/catalog', authMiddleware, async (req, res) => {
+  const query = String(req.query.q || '');
+  const genre = String(req.query.genre || '');
+  const result = await searchLicensedMusicCatalog({ query, genre });
+  return res.json(result);
+});
+
+app.get('/api/music/library', authMiddleware, (req: AuthenticatedRequest, res) => {
+  return res.json(db.getMusicLibrary(req.user!.id));
+});
+
+app.post('/api/music/favorites', authMiddleware, async (req: AuthenticatedRequest, res) => {
+  const { track } = req.body;
+  if (!track || !track.id) {
+    return res.status(400).json({ error: 'Data lagu tidak lengkap.' });
+  }
+  const lib = db.toggleFavoriteMusic(req.user!.id, track);
+  try { await db.saveAsync(); } catch (_) {}
+  return res.json(lib);
+});
+
+app.post('/api/music/history', authMiddleware, async (req: AuthenticatedRequest, res) => {
+  const { track } = req.body;
+  if (!track || !track.id) {
+    return res.status(400).json({ error: 'Data lagu tidak lengkap.' });
+  }
+  const lib = db.recordRecentlyPlayedMusic(req.user!.id, track);
+  try { await db.saveAsync(); } catch (_) {}
+  return res.json(lib);
+});
+
+app.post('/api/music/playlists', authMiddleware, async (req: AuthenticatedRequest, res) => {
+  const { id, name, description, coverUrl, tracks } = req.body;
+  if (!name || !String(name).trim()) {
+    return res.status(400).json({ error: 'Nama playlist wajib diisi.' });
+  }
+  const playlist = db.saveMusicPlaylist(req.user!.id, {
+    id,
+    name: String(name),
+    description,
+    coverUrl,
+    tracks,
+  });
+  try { await db.saveAsync(); } catch (_) {}
+  return res.status(201).json(playlist);
+});
+
+app.delete('/api/music/playlists/:id', authMiddleware, async (req: AuthenticatedRequest, res) => {
+  const ok = db.deleteMusicPlaylist(req.user!.id, req.params.id);
+  if (!ok) return res.status(404).json({ error: 'Playlist tidak ditemukan.' });
+  try { await db.saveAsync(); } catch (_) {}
+  return res.json({ message: 'Playlist berhasil dihapus.' });
+});
+
+// -------------------------------------------------------------
+// NATIVE PUSH NOTIFICATION SUBSCRIPTIONS (WEB PUSH / VAPID)
+// -------------------------------------------------------------
+app.get('/api/push/vapid-public-key', (_req, res) => {
+  return res.json({ publicKey: db.getVapidPublicKey() });
+});
+
+app.post('/api/push/subscribe', authMiddleware, async (req: AuthenticatedRequest, res) => {
+  const { subscription } = req.body;
+  if (!subscription?.endpoint || !subscription?.keys?.p256dh || !subscription?.keys?.auth) {
+    return res.status(400).json({ error: 'Objek Web Push subscription tidak valid.' });
+  }
+  const record = db.savePushSubscription({
+    userId: req.user!.id,
+    role: req.user!.role,
+    endpoint: subscription.endpoint,
+    keys: {
+      p256dh: subscription.keys.p256dh,
+      auth: subscription.keys.auth,
+    },
+    userAgent: req.headers['user-agent'],
+  });
+  try { await db.saveAsync(); } catch (_) {}
+  return res.status(201).json({ success: true, subscriptionId: record.id });
+});
+
+app.post('/api/push/unsubscribe', authMiddleware, async (req: AuthenticatedRequest, res) => {
+  const { endpoint } = req.body;
+  if (!endpoint) return res.status(400).json({ error: 'Endpoint wajib dikirimkan.' });
+  db.removePushSubscription(endpoint, req.user!.id);
+  try { await db.saveAsync(); } catch (_) {}
+  return res.json({ success: true });
+});
+
+app.post('/api/push/test', authMiddleware, async (req: AuthenticatedRequest, res) => {
+  const notif = db.createNotification({
+    title: '🔔 Tes Notifikasi Native TAMVESTA',
+    message: `Push Notification aktif untuk ${req.user!.name} (@${req.user!.username}). Notifikasi sistem berjalan normal.`,
+    type: 'system',
+    isImportant: true,
+    targetUserId: req.user!.id,
+  });
+  emitSyncUpdate('notifications', 'created', notif.id, req.deviceId);
+  try { await db.saveAsync(); } catch (_) {}
+  return res.json({ success: true, notification: notif });
 });
 
 // -------------------------------------------------------------

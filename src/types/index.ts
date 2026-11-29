@@ -1,4 +1,24 @@
-export type UserRole = 'admin' | 'guru' | 'siswa' | 'kepala_sekolah' | 'tata_usaha' | 'panitia' | 'support' | 'satpam';
+export type UserRole = 'admin' | 'guru' | 'siswa' | 'osis' | 'kepala_sekolah' | 'tata_usaha' | 'panitia' | 'support' | 'satpam';
+
+export type UserBadgeCode = 'blue' | 'sa' | 'dt' | 'developer';
+
+export interface StoryHighlight {
+  id: string;
+  userId: string;
+  title: string;
+  coverUrl: string;
+  storyIds: string[];
+  storiesSnapshot?: {
+    id: string;
+    mediaType: 'photo' | 'video';
+    mediaUrl: string;
+    caption?: string;
+    createdAt: string;
+    durationSeconds?: number;
+  }[];
+  createdAt: string;
+  updatedAt: string;
+}
 
 export interface User {
   id: string;
@@ -17,11 +37,19 @@ export interface User {
   isAlumni?: boolean; // Status Siswa: Siswa Aktif vs Alumni
   isVerified?: boolean; // Status Terverifikasi Resmi
   isDeveloper?: boolean; // Centang kuning resmi (Developer Resmi TAMVESTA)
-  badgeType?: 'blue' | 'yellow' | 'developer' | 'green' | 'gold'; // Tipe lencana akun (green untuk Guru)
-  followersCountDisplay?: string; // Tampilan pengikut kustom (misal: "1,1M")
+  isSupportHelpdesk?: boolean; // Akun Support Bantuan & Pergantian Password (wajib ganti sandi awal)
+  badgeType?: 'blue' | 'yellow' | 'developer' | 'green' | 'gold' | 'sa' | 'dt'; // Tipe lencana akun
+  badges?: UserBadgeCode[]; // Daftar lencana aktif (Centang Biru, Siswa Aktif S.A, Developer Tamvesta D.T)
+  followersCountDisplay?: string; // Tampilan pengikut kustom (misal: "1,1M" atau "1.1M")
   kelas?: string;
   classGrade?: string;
   classMajor?: string;
+  // TAMANSISWA STUDENT ID (TSID)
+  tsidNumber?: string;
+  tsidIssuedAt?: string;
+  tsidIssuedBy?: string;
+  tsidStatus?: 'active' | 'revoked' | 'inactive';
+  tsidVersion?: number;
   qrToken: string; // Secure unique identification token for attendance
   avatarUrl?: string;
   bio?: string;
@@ -42,6 +70,7 @@ export interface User {
   usernameChangeHistory?: { oldUsername: string; newUsername: string; changedAt: string }[];
   following?: string[]; // Daftar ID pengguna yang diikuti
   followers?: string[]; // Daftar ID pengikut
+  highlights?: StoryHighlight[];
   tokenVersion?: number; // Dinaikkan saat password berubah / akun dinonaktifkan / dihapus untuk cabut sesi lama
   createdAt: string;
   updatedAt: string;
@@ -271,10 +300,12 @@ export interface AttendanceEvent {
   eventDate?: string;
   startTime?: string;
   endTime?: string;
+  status?: 'DIBUKA' | 'DITUTUP' | 'BERLANGSUNG' | 'SELESAI';
   isOpen?: boolean;
   isActive?: boolean;
   createdAt?: string;
   createdBy?: string;
+  createdByRole?: string;
   timestamp?: string;
   type?: string;
   studentName?: string;
@@ -288,11 +319,16 @@ export interface AttendanceRecord {
   studentId: string;
   studentName: string;
   username: string;
+  tsidNumber?: string;
   kelas?: string;
   verifiedAt: string;
   verifiedBy: string;
-  status: 'TELAH MASUK' | 'Hadir' | 'Izin' | 'Sakit' | 'Alpa';
+  scannerId?: string;
+  scannerRole?: string;
+  status: 'TELAH MASUK' | 'HADIR' | 'Hadir' | 'Izin' | 'Sakit' | 'Alpa';
   verificationResult: 'BERHASIL';
+  correctedBy?: string;
+  correctedReason?: string;
   notes?: string;
 }
 
@@ -300,25 +336,146 @@ export type ScanVerificationStatus =
   | 'SUCCESS'
   | 'ALREADY_SCANNED'
   | 'INVALID_QR'
+  | 'IDENTITY_MISMATCH'
+  | 'EXPIRED_QR'
   | 'ACCOUNT_INACTIVE'
   | 'SESSION_CLOSED'
+  | 'EVENT_ENDED'
   | 'SERVER_ERROR';
+
+export interface AttendanceScanLog {
+  id: string;
+  eventId: string;
+  eventName?: string;
+  scannerId: string;
+  scannerName: string;
+  scannerRole: string;
+  studentId?: string;
+  studentName?: string;
+  tsidNumber?: string;
+  qrValid: boolean;
+  resultStatus: ScanVerificationStatus;
+  reason: string;
+  isCorrection?: boolean;
+  timestamp: string;
+}
 
 export interface ScanResultPayload {
   status: ScanVerificationStatus;
+  reasonCode?: string;
   message: string;
+  qrValid?: boolean;
+  logId?: string;
+  canCorrect?: boolean;
   record?: AttendanceRecord;
   student?: {
     id: string;
     name: string;
     username: string;
     kelas?: string;
+    tsidNumber?: string;
+    avatarUrl?: string;
   };
   event?: {
     id: string;
     name: string;
+    eventDate?: string;
+    startTime?: string;
+    endTime?: string;
   };
   scanTime?: string;
+}
+
+// -------------------------------------------------------------
+// TAMVESTA MUSIC & AUDIO
+// -------------------------------------------------------------
+export interface MusicTrack {
+  id: string;
+  title: string;
+  artist: string;
+  album: string;
+  genre: string;
+  durationSec: number;
+  coverUrl?: string;
+  audioUrl: string;
+  previewUrl?: string;
+  sourceProvider: 'tamvesta_licensed' | 'itunes_preview' | 'spotify_preview';
+  spotifyTrackId?: string;
+  externalUrl?: string;
+  licenseLabel: string;
+  downloadAllowed: boolean;
+  isPopular?: boolean;
+  isNewRelease?: boolean;
+  isRecommended?: boolean;
+  releaseYear?: string;
+}
+
+export interface MusicPlaylist {
+  id: string;
+  ownerId: string;
+  name: string;
+  description?: string;
+  coverUrl?: string;
+  tracks: MusicTrack[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface MusicUserLibrary {
+  userId: string;
+  favoriteIds: string[];
+  favoriteTracks: MusicTrack[];
+  recentlyPlayed: { track: MusicTrack; playedAt: string }[];
+  playlists: MusicPlaylist[];
+  updatedAt: string;
+}
+
+export interface PostMusicAttachment {
+  trackId: string;
+  title: string;
+  artist: string;
+  album?: string;
+  coverUrl?: string;
+  audioUrl: string;
+  startSec?: number;
+  clipDurationSec?: number;
+  sourceProvider?: string;
+  licenseLabel?: string;
+}
+
+export interface PostMediaItem {
+  type: 'photo' | 'video';
+  url: string;
+  name?: string;
+}
+
+export interface PasswordAuditEntry {
+  id: string;
+  targetUserId: string;
+  targetUsername: string;
+  targetName: string;
+  targetRole: UserRole;
+  actorId: string;
+  actorName: string;
+  actorRole: UserRole;
+  action: 'initial_password_change' | 'user_password_change' | 'support_reset' | 'admin_reset' | 'identity_verified';
+  note?: string;
+  securityNotified: boolean;
+  timestamp: string;
+}
+
+export interface PushSubscriptionRecord {
+  id: string;
+  userId: string;
+  role: UserRole;
+  endpoint: string;
+  keys: {
+    p256dh: string;
+    auth: string;
+  };
+  userAgent?: string;
+  createdAt: string;
+  updatedAt: string;
 }
 
 // -------------------------------------------------------------
@@ -333,7 +490,8 @@ export interface PostComment {
   authorAvatar?: string;
   authorIsVerified?: boolean;
   authorIsDeveloper?: boolean;
-  authorBadgeType?: 'blue' | 'yellow' | 'developer' | 'green' | 'gold';
+  authorBadgeType?: 'blue' | 'yellow' | 'developer' | 'green' | 'gold' | 'sa' | 'dt';
+  authorBadges?: UserBadgeCode[];
   content: string;
   createdAt: string;
   replyToCommentId?: string;
@@ -352,13 +510,18 @@ export interface StudentPost {
   authorIsVerified?: boolean;
   authorIsDeveloper?: boolean;
   authorIsAlumni?: boolean;
-  authorBadgeType?: 'blue' | 'yellow' | 'developer' | 'green' | 'gold';
+  authorBadgeType?: 'blue' | 'yellow' | 'developer' | 'green' | 'gold' | 'sa' | 'dt';
+  authorBadges?: UserBadgeCode[];
   authorRole?: string;
   isPinned?: boolean; // Pinned feed feature
   caption: string;
   mediaType: 'photo' | 'video' | 'none';
   mediaUrl?: string;
   mediaName?: string;
+  mediaUrls?: PostMediaItem[]; // Carousel multi-foto / video
+  location?: string;
+  privacy?: 'public' | 'followers' | 'class';
+  music?: PostMusicAttachment;
   likes: string[];
   comments: PostComment[];
   createdAt: string;
@@ -374,10 +537,14 @@ export interface Story {
   authorIsVerified?: boolean;
   authorIsDeveloper?: boolean;
   authorIsAlumni?: boolean;
-  authorBadgeType?: 'blue' | 'yellow' | 'developer' | 'green' | 'gold';
+  authorBadgeType?: 'blue' | 'yellow' | 'developer' | 'green' | 'gold' | 'sa' | 'dt';
+  authorBadges?: UserBadgeCode[];
   mediaType: 'photo' | 'video';
   mediaUrl: string;
   caption?: string;
+  durationSeconds?: number;
+  durationHours?: number;
+  privacy?: 'public' | 'followers' | 'class';
   createdAt: string;
   expiresAt?: string;
 }
@@ -503,11 +670,13 @@ export interface AppNotification {
     | 'app_report'
     | 'quiz'
     | 'quiz_violation'
+    | 'attendance'
+    | 'support'
     | 'security'
     | 'admin_account_event'
     | 'system';
   isImportant?: boolean;
-  linkType?: 'announcement' | 'subject' | 'quiz' | 'tuition' | 'article' | 'post' | 'dm' | 'reports' | 'students' | 'staff' | 'none';
+  linkType?: 'announcement' | 'subject' | 'quiz' | 'tuition' | 'article' | 'post' | 'dm' | 'reports' | 'students' | 'staff' | 'tsid' | 'events' | 'music' | 'none';
   linkId?: string;
   targetRole?: UserRole;
   targetRoles?: UserRole[];
@@ -837,6 +1006,11 @@ export interface RealtimeEvent {
     | 'devices'
     | 'dm'
     | 'activity_logs'
+    | 'highlights'
+    | 'music'
+    | 'push'
+    | 'attendance_logs'
+    | 'support'
     | 'system';
   action: 'created' | 'updated' | 'deleted' | 'status_changed' | 'notification';
   entityId?: string;

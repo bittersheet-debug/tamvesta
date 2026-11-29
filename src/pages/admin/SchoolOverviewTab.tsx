@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Users,
   GraduationCap,
@@ -16,7 +16,13 @@ import {
   CheckCircle2,
   Clock,
   BookOpen,
+  UserCheck,
+  UserX,
+  Heart,
+  QrCode,
+  FileText,
 } from 'lucide-react';
+import { api } from '../../lib/api.ts';
 import type {
   User,
   SchoolClass,
@@ -50,15 +56,40 @@ export const SchoolOverviewTab: React.FC<SchoolOverviewTabProps> = ({
   deviceSessions,
   onNavigateTab,
 }) => {
-  // Calculations
-  const totalStudents = students.length;
+  // Calculations & Real-Time Analytics State
+  const [analytics, setAnalytics] = useState<{
+    totalStudents: number;
+    activeAccounts: number;
+    inactiveAccounts: number;
+    totalUsers: number;
+    totalFollowers: number;
+    totalPosts: number;
+    totalStories: number;
+    totalAttendance: number;
+    totalEvents: number;
+    roleDistribution: Record<string, number>;
+    recentActivities: SchoolActivityLog[];
+    usageStats: { dailyLogins: number; tsidIssuedCount: number; verifiedCount: number };
+  } | null>(null);
+
+  useEffect(() => {
+    api.getAdminAnalytics().then(setAnalytics).catch(() => {});
+  }, [students.length, staffList.length]);
+
+  const totalStudents = analytics?.totalStudents ?? students.length;
+  const activeAccounts = analytics?.activeAccounts ?? [...students, ...staffList].filter((u) => u.isActive).length;
+  const inactiveAccounts = analytics?.inactiveAccounts ?? [...students, ...staffList].filter((u) => !u.isActive).length;
+  const totalUsers = analytics?.totalUsers ?? (students.length + staffList.length);
+  const totalFollowers = analytics?.totalFollowers ?? 0;
+  const totalPosts = analytics?.totalPosts ?? 0;
+  const totalAttendance = analytics?.totalAttendance ?? 0;
   const grade7Count = students.filter((s) => s.kelas?.includes('7')).length;
   const grade8Count = students.filter((s) => s.kelas?.includes('8')).length;
   const grade9Count = students.filter((s) => s.kelas?.includes('9')).length;
 
   const teachers = staffList.filter((s) => s.role === 'guru');
   const adminStaff = staffList.filter(
-    (s) => s.role === 'admin' || s.role === 'tata_usaha' || s.role === 'kepala_sekolah' || s.role === 'panitia'
+    (s) => s.role === 'admin' || s.role === 'tata_usaha' || s.role === 'kepala_sekolah' || s.role === 'panitia' || s.role === 'osis'
   );
 
   const activeMobileSessions = deviceSessions.filter((d) => d.deviceType === 'mobile' || d.deviceType === 'tablet').length;
@@ -173,6 +204,58 @@ export const SchoolOverviewTab: React.FC<SchoolOverviewTabProps> = ({
           </div>
           <p className="text-3xl font-black text-slate-900 mt-2">{schoolClasses.length || 6}</p>
           <p className="text-[11px] font-bold text-purple-700 mt-2">Kelas 7, 8, dan 9</p>
+        </div>
+      </div>
+
+      {/* Extended Real-Time Ecosystem Metrics (Akun Aktif, Nonaktif, Followers, Postingan, Absensi, Penggunaan TAMVESTA) */}
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
+        <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+          <div className="flex items-center justify-between text-xs font-bold text-slate-500">
+            <span>Akun Aktif</span>
+            <UserCheck className="w-4 h-4 text-emerald-600" />
+          </div>
+          <p className="text-2xl font-black text-emerald-700 mt-1.5">{activeAccounts}</p>
+          <p className="text-[10px] text-slate-400">Siap akses sistem</p>
+        </div>
+        <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+          <div className="flex items-center justify-between text-xs font-bold text-slate-500">
+            <span>Akun Nonaktif</span>
+            <UserX className="w-4 h-4 text-rose-500" />
+          </div>
+          <p className="text-2xl font-black text-rose-600 mt-1.5">{inactiveAccounts}</p>
+          <p className="text-[10px] text-slate-400">Akses ditangguhkan</p>
+        </div>
+        <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+          <div className="flex items-center justify-between text-xs font-bold text-slate-500">
+            <span>Total Pengguna</span>
+            <Users className="w-4 h-4 text-indigo-600" />
+          </div>
+          <p className="text-2xl font-black text-slate-900 mt-1.5">{totalUsers}</p>
+          <p className="text-[10px] text-slate-400">Siswa, Guru, Staf, OSIS</p>
+        </div>
+        <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+          <div className="flex items-center justify-between text-xs font-bold text-slate-500">
+            <span>Total Followers</span>
+            <Heart className="w-4 h-4 text-rose-500" />
+          </div>
+          <p className="text-2xl font-black text-slate-900 mt-1.5">{totalFollowers}</p>
+          <p className="text-[10px] text-slate-400">Koneksi sosial aktif</p>
+        </div>
+        <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+          <div className="flex items-center justify-between text-xs font-bold text-slate-500">
+            <span>Total Postingan</span>
+            <FileText className="w-4 h-4 text-amber-600" />
+          </div>
+          <p className="text-2xl font-black text-slate-900 mt-1.5">{totalPosts}</p>
+          <p className="text-[10px] text-slate-400">{analytics?.totalStories ?? 0} Story aktif</p>
+        </div>
+        <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+          <div className="flex items-center justify-between text-xs font-bold text-slate-500">
+            <span>Total Absensi QR</span>
+            <QrCode className="w-4 h-4 text-teal-600" />
+          </div>
+          <p className="text-2xl font-black text-teal-700 mt-1.5">{totalAttendance}</p>
+          <p className="text-[10px] text-slate-400">{analytics?.totalEvents ?? 0} Kegiatan tercatat</p>
         </div>
       </div>
 

@@ -1,14 +1,18 @@
 import React, { useState } from 'react';
 import { AuthProvider, useAuth } from './context/AuthContext.tsx';
 import { ToastProvider } from './context/ToastContext.tsx';
+import { MusicPlayerProvider } from './context/MusicPlayerContext.tsx';
 import { Login } from './pages/Login.tsx';
 import { Navbar } from './components/Navbar.tsx';
+import { OfflineStatusBanner } from './components/OfflineStatusBanner.tsx';
 import { StudentDashboard } from './pages/student/StudentDashboard.tsx';
 import { AdminDashboard } from './pages/admin/AdminDashboard.tsx';
 import { TeacherDashboard } from './pages/teacher/TeacherDashboard.tsx';
 import { PrincipalDashboard } from './pages/principal/PrincipalDashboard.tsx';
 import { TuDashboard } from './pages/tu/TuDashboard.tsx';
 import { SatpamDashboard } from './pages/satpam/SatpamDashboard.tsx';
+import { OsisDashboard } from './pages/osis/OsisDashboard.tsx';
+import { SupportHelpdeskPanel } from './pages/support/SupportHelpdeskPanel.tsx';
 import { ScannerPage } from './pages/attendance/ScannerPage.tsx';
 import { PasswordChangeModal } from './components/PasswordChangeModal.tsx';
 import { WelcomeAnimation } from './components/WelcomeAnimation.tsx';
@@ -86,6 +90,7 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundarySta
 function AppContent() {
   const { user, loading, mustChangePassword } = useAuth();
   const [currentView, setCurrentView] = useState<'dashboard' | 'scanner'>('dashboard');
+  const [supportMode, setSupportMode] = useState<'helpdesk' | 'feed'>('helpdesk');
   const [loginPrefillUsername, setLoginPrefillUsername] = useState<string>('');
   const [showWelcome, setShowWelcome] = useState<boolean>(() => {
     try {
@@ -155,8 +160,11 @@ function AppContent() {
         }}
       />
 
-      {/* Mandatory Password Change Gate for First Login (Kecuali Akun Admin & Support) */}
-      {mustChangePassword && userRole !== 'admin' && userRole !== 'support' && (
+      {/* Offline / Reconnect Status Strip */}
+      <OfflineStatusBanner />
+
+      {/* Mandatory Password Change Gate for First Login (Kecuali Akun Admin Utama; Support Helpdesk WAJIB ganti sandi awal!) */}
+      {mustChangePassword && userRole !== 'admin' && (
         <PasswordChangeModal
           isOpen={true}
           isMandatory={true}
@@ -177,7 +185,32 @@ function AppContent() {
               <TeacherDashboard onOpenScanner={() => setCurrentView('scanner')} />
             )}
 
-            {(userRole === 'siswa' || userRole === 'support') && <StudentDashboard />}
+            {userRole === 'osis' && <OsisDashboard />}
+
+            {userRole === 'support' && (
+              (user.isSupportHelpdesk || supportMode === 'helpdesk') && user.username.toLowerCase() !== 'tamvesta' ? (
+                <SupportHelpdeskPanel onOpenFeed={() => setSupportMode('feed')} />
+              ) : user.username.toLowerCase() === 'tamvesta' && supportMode === 'helpdesk' && currentView === 'dashboard' ? (
+                <SupportHelpdeskPanel onOpenFeed={() => setSupportMode('feed')} />
+              ) : (
+                <div className="space-y-3">
+                  {user.isSupportHelpdesk && (
+                    <div className="max-w-4xl mx-auto px-4 pt-3 flex justify-end">
+                      <button
+                        type="button"
+                        onClick={() => setSupportMode('helpdesk')}
+                        className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-black shadow"
+                      >
+                        Kembali ke Portal Support & Keamanan Akun
+                      </button>
+                    </div>
+                  )}
+                  <StudentDashboard />
+                </div>
+              )
+            )}
+
+            {userRole === 'siswa' && <StudentDashboard />}
 
             {userRole === 'panitia' && (
               <ScannerPage onBackToDashboard={() => setCurrentView('dashboard')} />
@@ -191,7 +224,7 @@ function AppContent() {
 
             {userRole === 'satpam' && <SatpamDashboard />}
 
-            {!['admin', 'guru', 'siswa', 'panitia', 'tata_usaha', 'kepala_sekolah', 'satpam', 'support'].includes(userRole) && (
+            {!['admin', 'guru', 'siswa', 'osis', 'panitia', 'tata_usaha', 'kepala_sekolah', 'satpam', 'support'].includes(userRole) && (
               <StudentDashboard />
             )}
           </ErrorBoundary>
@@ -212,7 +245,9 @@ export default function App() {
     <ErrorBoundary>
       <AuthProvider>
         <ToastProvider>
-          <AppContent />
+          <MusicPlayerProvider>
+            <AppContent />
+          </MusicPlayerProvider>
         </ToastProvider>
       </AuthProvider>
     </ErrorBoundary>

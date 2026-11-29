@@ -2,10 +2,20 @@ import {
   offlineStore,
   isDemoStudent,
 } from './offlineStore.ts';
+import { isAppOnline } from './onlineStatus.ts';
 import { getClientDeviceId, getClientSessionId, clearClientSessionId } from './deviceIdentity.ts';
 import type {
   User,
   UserRole,
+  UserBadgeCode,
+  StoryHighlight,
+  PostMediaItem,
+  PostMusicAttachment,
+  MusicTrack,
+  MusicPlaylist,
+  MusicUserLibrary,
+  AttendanceScanLog,
+  PasswordAuditEntry,
   Subject,
   DigitalBook,
   Announcement,
@@ -375,7 +385,10 @@ export const api = {
       setStoredToken(res.token);
       offlineStore.setCurrentUserId(res.user.id);
       offlineStore.syncUserFromServer(res.user);
-      return { ...res, mustChangePassword: false };
+      return {
+        ...res,
+        mustChangePassword: Boolean(res.mustChangePassword ?? res.user?.mustChangePassword),
+      };
     } catch (err: any) {
       if (err?.status === 401 || err?.status === 403 || err?.status === 400) {
         throw err;
@@ -1022,15 +1035,32 @@ export const api = {
     }
   },
 
-  scanAttendance: async (payload: { qrToken: string; eventId?: string }) => {
-    try {
-      return await tryServerRequest<{ success: boolean; message: string; record: AttendanceRecord }>('/api/attendance/scan', {
-        method: 'POST',
-        body: JSON.stringify(payload),
-      });
-    } catch (_) {
-      return offlineStore.recordAttendanceScan(payload);
+  scanAttendance: async (payload: {
+    qrData?: string;
+    qrToken?: string;
+    eventId?: string;
+    isManualEntry?: boolean;
+    allowCorrection?: boolean;
+    correctionReason?: string;
+  }): Promise<ScanResultPayload> => {
+    if (!isAppOnline()) {
+      return {
+        status: 'SERVER_ERROR',
+        reasonCode: 'OFFLINE',
+        message: 'Koneksi internet diperlukan untuk memvalidasi absensi QR.',
+        scanTime: new Date().toISOString(),
+      };
     }
+    return await tryServerRequest<ScanResultPayload>('/api/attendance/scan', {
+      method: 'POST',
+      body: JSON.stringify({
+        qrData: payload.qrData || payload.qrToken || '',
+        eventId: payload.eventId,
+        isManualEntry: payload.isManualEntry,
+        allowCorrection: payload.allowCorrection,
+        correctionReason: payload.correctionReason,
+      }),
+    });
   },
 
   getStudentAttendance: async (studentId: string) => {
@@ -1090,17 +1120,26 @@ export const api = {
     return merged;
   },
 
-  createPost: async (data: { caption: string; mediaUrl?: string; mediaType?: 'photo' | 'video'; mediaName?: string; isPinned?: boolean }) => {
-    try {
-      const res = await tryServerRequest<StudentPost>('/api/posts', {
-        method: 'POST',
-        body: JSON.stringify(data),
-      });
-      offlineStore.savePostDirect(res);
-      return res;
-    } catch (_) {
-      return offlineStore.createPost(data);
+  createPost: async (data: {
+    caption: string;
+    mediaUrl?: string;
+    mediaType?: 'photo' | 'video' | 'none';
+    mediaName?: string;
+    mediaUrls?: PostMediaItem[];
+    location?: string;
+    privacy?: 'public' | 'followers' | 'class';
+    music?: PostMusicAttachment;
+    isPinned?: boolean;
+  }) => {
+    if (!isAppOnline()) {
+      throw new Error('Koneksi internet diperlukan untuk menerbitkan postingan dan mengunggah media.');
     }
+    const res = await tryServerRequest<StudentPost>('/api/posts', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+    offlineStore.savePostDirect(res);
+    return res;
   },
 
   toggleLikePost: async (postId: string) => {
@@ -1294,17 +1333,23 @@ export const api = {
     return merged;
   },
 
-  createStory: async (data: { mediaUrl: string; mediaType: 'photo' | 'video'; caption?: string }) => {
-    try {
-      const res = await tryServerRequest<Story>('/api/stories', {
-        method: 'POST',
-        body: JSON.stringify(data),
-      });
-      offlineStore.saveStoryDirect(res);
-      return res;
-    } catch (_) {
-      return offlineStore.createStory(data);
+  createStory: async (data: {
+    mediaUrl: string;
+    mediaType: 'photo' | 'video';
+    caption?: string;
+    durationSeconds?: number;
+    durationHours?: number;
+    privacy?: 'public' | 'followers' | 'class';
+  }) => {
+    if (!isAppOnline()) {
+      throw new Error('Koneksi internet diperlukan untuk mengunggah Story baru.');
     }
+    const res = await tryServerRequest<Story>('/api/stories', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    });
+    offlineStore.saveStoryDirect(res);
+    return res;
   },
 
   deleteStory: async (id: string) => {
@@ -1725,20 +1770,43 @@ export const api = {
     }
   },
 
-  scanQr: async (payload: { qrData?: string; qrToken?: string; eventId?: string } | string, eventId?: string) => {
+  scanQr: async (
+    payload: {
+      qrData?: string;
+      qrToken?: string;
+      eventId?: string;
+      isManualEntry?: boolean;
+      allowCorrection?: boolean;
+      correctionReason?: string;
+    } | string,
+    eventId?: string
+  ): Promise<ScanResultPayload> => {
     const token = typeof payload === 'string' ? payload : (payload.qrData || payload.qrToken || '');
     const evId = typeof payload === 'string' ? eventId : (payload.eventId || eventId);
-    try {
-      const res = await api.scanAttendance({ qrToken: token, eventId: evId });
+    if (!isAppOnline()) {
       return {
-        status: (res.success ? 'SUCCESS' : 'INVALID_QR') as any,
-        message: res.message,
-        record: res.record,
+        status: 'SERVER_ERROR',
+        reasonCode: 'OFFLINE',
+        message: 'Koneksi internet diperlukan untuk melakukan absensi QR.',
+        scanTime: new Date().toISOString(),
       };
+    }
+    try {
+      return await tryServerRequest<ScanResultPayload>('/api/attendance/scan', {
+        method: 'POST',
+        body: JSON.stringify({
+          qrData: token,
+          eventId: evId,
+          isManualEntry: typeof payload === 'object' ? payload.isManualEntry : false,
+          allowCorrection: typeof payload === 'object' ? payload.allowCorrection : false,
+          correctionReason: typeof payload === 'object' ? payload.correctionReason : undefined,
+        }),
+      });
     } catch (err: any) {
       return {
-        status: 'SERVER_ERROR' as any,
-        message: err.message || 'Gagal memproses QR',
+        status: 'SERVER_ERROR',
+        message: err?.message || 'Koneksi ke server bermasalah saat memvalidasi QR.',
+        scanTime: new Date().toISOString(),
       };
     }
   },
@@ -1748,7 +1816,7 @@ export const api = {
   },
 
   getExportUrl: (eventId?: string) => {
-    return eventId ? `/api/attendance/export?eventId=${eventId}` : '/api/attendance/export';
+    return eventId ? `/api/attendance/export/${encodeURIComponent(eventId)}` : '/api/attendance/export';
   },
 
   getPublicProfile: async (userId: string) => {
@@ -2953,6 +3021,215 @@ export const api = {
       if (Array.isArray(res?.logs)) return res.logs;
     } catch (_) {}
     return [];
+  },
+
+  // -------------------------------------------------------------
+  // SEARCH ACCOUNT, BADGES, FOLLOWERS DISPLAY, TSID & ANALYTICS
+  // -------------------------------------------------------------
+  searchUsers: async (q: string, limit = 20): Promise<Partial<User>[]> => {
+    try {
+      return await tryServerRequest<Partial<User>[]>(`/api/users/search?q=${encodeURIComponent(q)}&limit=${limit}`);
+    } catch (_) {
+      const ql = q.trim().toLowerCase().replace(/^@+/, '');
+      return offlineStore
+        .getAllUsers()
+        .filter(
+          (u) =>
+            !ql ||
+            u.name.toLowerCase().includes(ql) ||
+            u.username.toLowerCase().includes(ql) ||
+            (u.tsidNumber || '').toLowerCase().includes(ql)
+        )
+        .slice(0, limit);
+    }
+  },
+
+  updateUserBadges: async (userId: string, badges: UserBadgeCode[]) => {
+    const res = await tryServerRequest<{ message: string; user: User }>(`/api/admin/users/${encodeURIComponent(userId)}/badges`, {
+      method: 'PATCH',
+      body: JSON.stringify({ badges }),
+    });
+    if (res?.user) offlineStore.syncUserFromServer(res.user);
+    return res;
+  },
+
+  updateFollowersDisplay: async (userId: string, followersCountDisplay: string) => {
+    const res = await tryServerRequest<{ message: string; user: User }>(`/api/admin/students/${encodeURIComponent(userId)}/followers-display`, {
+      method: 'PATCH',
+      body: JSON.stringify({ followersCountDisplay }),
+    });
+    if (res?.user) offlineStore.syncUserFromServer(res.user);
+    return res;
+  },
+
+  regenerateStudentTsid: async (studentId: string) => {
+    const res = await tryServerRequest<{ message: string; user: User }>(`/api/admin/students/${encodeURIComponent(studentId)}/tsid/regenerate`, {
+      method: 'POST',
+    });
+    if (res?.user) offlineStore.syncUserFromServer(res.user);
+    return res;
+  },
+
+  setTsidStatus: async (studentId: string, status: 'active' | 'revoked' | 'inactive') => {
+    const res = await tryServerRequest<{ message: string; user: User }>(`/api/admin/students/${encodeURIComponent(studentId)}/tsid/status`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status }),
+    });
+    if (res?.user) offlineStore.syncUserFromServer(res.user);
+    return res;
+  },
+
+  getAdminAnalytics: async () => {
+    return await tryServerRequest<{
+      totalStudents: number;
+      activeAccounts: number;
+      inactiveAccounts: number;
+      totalUsers: number;
+      totalFollowers: number;
+      totalPosts: number;
+      totalStories: number;
+      totalAttendance: number;
+      totalEvents: number;
+      roleDistribution: Record<string, number>;
+      recentActivities: SchoolActivityLog[];
+      usageStats: { dailyLogins: number; tsidIssuedCount: number; verifiedCount: number };
+    }>('/api/admin/analytics');
+  },
+
+  // -------------------------------------------------------------
+  // PORTAL OSIS & EVENT ATTENDANCE REPORTS
+  // -------------------------------------------------------------
+  getOsisStudents: async (): Promise<Partial<User>[]> => {
+    return await tryServerRequest<Partial<User>[]>('/api/osis/students');
+  },
+
+  updateAttendanceEvent: async (eventId: string, updates: Partial<AttendanceEvent>) => {
+    return await tryServerRequest<AttendanceEvent>(`/api/attendance/events/${encodeURIComponent(eventId)}`, {
+      method: 'PUT',
+      body: JSON.stringify(updates),
+    });
+  },
+
+  getAttendanceEventReport: async (eventId: string) => {
+    return await tryServerRequest<{
+      event: AttendanceEvent;
+      records: AttendanceRecord[];
+      presentStudents: Partial<User>[];
+      absentStudents: Partial<User>[];
+      totalStudents: number;
+      presentCount: number;
+      absentCount: number;
+    }>(`/api/attendance/events/${encodeURIComponent(eventId)}/report`);
+  },
+
+  getAttendanceScanLogs: async (eventId?: string): Promise<AttendanceScanLog[]> => {
+    const q = eventId ? `?eventId=${encodeURIComponent(eventId)}` : '';
+    return await tryServerRequest<AttendanceScanLog[]>(`/api/attendance/scan-logs${q}`);
+  },
+
+  // -------------------------------------------------------------
+  // SUPPORT BANTUAN AKUN & PERGANTIAN PASSWORD
+  // -------------------------------------------------------------
+  supportGetUsers: async (q = ''): Promise<User[]> => {
+    return await tryServerRequest<User[]>(`/api/support/users?q=${encodeURIComponent(q)}`);
+  },
+
+  supportVerifyIdentity: async (payload: { query: string; tsidNumber?: string; kelas?: string; emailOrPhone?: string }) => {
+    return await tryServerRequest<{ verified: boolean; user?: Partial<User>; matchedFields: string[]; message: string }>(
+      '/api/support/verify-identity',
+      { method: 'POST', body: JSON.stringify(payload) }
+    );
+  },
+
+  supportResetPassword: async (payload: { userId: string; newPassword: string; note?: string }) => {
+    return await tryServerRequest<{ message: string }>('/api/support/reset-password', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  supportGetPasswordLogs: async (): Promise<PasswordAuditEntry[]> => {
+    return await tryServerRequest<PasswordAuditEntry[]>('/api/support/password-logs');
+  },
+
+  supportSendSecurityAlert: async (payload: { targetUserId?: string; title: string; message: string }) => {
+    return await tryServerRequest<{ success: boolean; notification: AppNotification }>('/api/support/security-alert', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  // -------------------------------------------------------------
+  // SOROTAN / HIGHLIGHTS PROFIL
+  // -------------------------------------------------------------
+  getHighlightsForUser: async (userId: string): Promise<StoryHighlight[]> => {
+    try {
+      return await tryServerRequest<StoryHighlight[]>(`/api/highlights/user/${encodeURIComponent(userId)}`);
+    } catch (_) {
+      return [];
+    }
+  },
+
+  saveHighlight: async (payload: { id?: string; title: string; coverUrl?: string; storyId?: string; storyIds?: string[] }) => {
+    if (!isAppOnline()) {
+      throw new Error('Koneksi internet diperlukan untuk menyimpan Sorotan.');
+    }
+    return await tryServerRequest<StoryHighlight>('/api/highlights', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  deleteHighlight: async (id: string) => {
+    return await tryServerRequest<{ message: string }>(`/api/highlights/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    });
+  },
+
+  // -------------------------------------------------------------
+  // TAMVESTA MUSIC & PUSH NOTIFICATIONS
+  // -------------------------------------------------------------
+  searchMusicCatalog: async (q = '', genre = ''): Promise<{ tracks: MusicTrack[]; spotifyConfigured: boolean }> => {
+    return await tryServerRequest<{ tracks: MusicTrack[]; spotifyConfigured: boolean }>(
+      `/api/music/catalog?q=${encodeURIComponent(q)}&genre=${encodeURIComponent(genre)}`
+    );
+  },
+
+  getMusicLibrary: async (): Promise<MusicUserLibrary> => {
+    return await tryServerRequest<MusicUserLibrary>('/api/music/library');
+  },
+
+  toggleFavoriteMusic: async (track: MusicTrack): Promise<MusicUserLibrary> => {
+    return await tryServerRequest<MusicUserLibrary>('/api/music/favorites', {
+      method: 'POST',
+      body: JSON.stringify({ track }),
+    });
+  },
+
+  recordRecentlyPlayedMusic: async (track: MusicTrack): Promise<MusicUserLibrary> => {
+    return await tryServerRequest<MusicUserLibrary>('/api/music/history', {
+      method: 'POST',
+      body: JSON.stringify({ track }),
+    });
+  },
+
+  saveMusicPlaylist: async (payload: { id?: string; name: string; description?: string; coverUrl?: string; tracks?: MusicTrack[] }): Promise<MusicPlaylist> => {
+    return await tryServerRequest<MusicPlaylist>('/api/music/playlists', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+  },
+
+  deleteMusicPlaylist: async (id: string) => {
+    return await tryServerRequest<{ message: string }>(`/api/music/playlists/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+    });
+  },
+
+  sendTestPushNotification: async () => {
+    return await tryServerRequest<{ success: boolean; notification: AppNotification }>('/api/push/test', {
+      method: 'POST',
+    });
   },
 };
 

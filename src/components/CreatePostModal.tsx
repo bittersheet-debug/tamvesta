@@ -1,5 +1,5 @@
 import { compressImage } from '../lib/imageCompressor.ts';
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   X,
   Image as ImageIcon,
@@ -13,12 +13,25 @@ import {
   MessageCircle,
   Share2,
   Pin,
+  MapPin,
+  Lock,
+  Globe,
+  Users,
+  Music,
+  Play,
+  Pause,
+  ChevronLeft,
+  ChevronRight,
+  Search,
+  WifiOff,
+  Check,
 } from 'lucide-react';
-import { VerifiedBadge } from './VerifiedBadge.tsx';
+import { UserBadges, VerifiedBadge } from './VerifiedBadge.tsx';
 import { useAuth } from '../context/AuthContext.tsx';
 import { api } from '../lib/api.ts';
 import { ensurePermissionForFeature } from '../lib/permissionService.ts';
-import type { StudentPost } from '../types/index.ts';
+import { useOnlineStatus } from '../lib/onlineStatus.ts';
+import type { MusicTrack, PostMediaItem, PostMusicAttachment, StudentPost } from '../types/index.ts';
 
 interface CreatePostModalProps {
   isOpen: boolean;
@@ -32,6 +45,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
   onPostCreated,
 }) => {
   const { user } = useAuth();
+  const isOnline = useOnlineStatus();
   const isSupport =
     user?.role === 'support' ||
     user?.isDeveloper ||
@@ -42,6 +56,21 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
   const [mediaType, setMediaType] = useState<'photo' | 'video' | 'none'>('none');
   const [mediaUrl, setMediaUrl] = useState<string | null>(null);
   const [mediaName, setMediaName] = useState<string>('');
+  const [mediaItems, setMediaItems] = useState<PostMediaItem[]>([]);
+  const [previewSlideIdx, setPreviewSlideIdx] = useState(0);
+
+  const [location, setLocation] = useState('');
+  const [privacy, setPrivacy] = useState<'public' | 'followers' | 'class'>('public');
+
+  // Songs attachment state
+  const [showSongPicker, setShowSongPicker] = useState(false);
+  const [songQuery, setSongQuery] = useState('');
+  const [songCatalog, setSongCatalog] = useState<MusicTrack[]>([]);
+  const [loadingSongs, setLoadingSongs] = useState(false);
+  const [selectedSong, setSelectedSong] = useState<PostMusicAttachment | null>(null);
+  const [previewPlayingTrackId, setPreviewPlayingTrackId] = useState<string | null>(null);
+  const previewAudioRef = useRef<HTMLAudioElement | null>(null);
+
   const [isPreviewMode, setIsPreviewMode] = useState(false);
   const [isPinned, setIsPinned] = useState(true);
   const [loading, setLoading] = useState(false);
@@ -50,46 +79,114 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
   const photoInputRef = useRef<HTMLInputElement>(null);
   const videoInputRef = useRef<HTMLInputElement>(null);
 
+  useEffect(() => {
+    if (!isOpen) {
+      previewAudioRef.current?.pause();
+      setPreviewPlayingTrackId(null);
+    }
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!showSongPicker) return;
+    let cancelled = false;
+    setLoadingSongs(true);
+    api
+      .searchMusicCatalog(songQuery)
+      .then((res) => {
+        if (!cancelled) setSongCatalog(res.tracks || []);
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setLoadingSongs(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [showSongPicker, songQuery]);
+
   if (!isOpen) return null;
+
+  const stopPreviewAudio = () => {
+    if (previewAudioRef.current) {
+      previewAudioRef.current.pause();
+      previewAudioRef.current = null;
+    }
+    setPreviewPlayingTrackId(null);
+  };
+
+  const toggleSongPreview = (track: MusicTrack) => {
+    if (previewPlayingTrackId === track.id) {
+      stopPreviewAudio();
+      return;
+    }
+    stopPreviewAudio();
+    const audio = new Audio(track.previewUrl || track.audioUrl);
+    previewAudioRef.current = audio;
+    setPreviewPlayingTrackId(track.id);
+    audio.onended = () => setPreviewPlayingTrackId(null);
+    audio.play().catch(() => setPreviewPlayingTrackId(null));
+  };
 
   const handleResetMedia = () => {
     setMediaType('none');
     setMediaUrl(null);
     setMediaName('');
+    setMediaItems([]);
+    setPreviewSlideIdx(0);
     if (photoInputRef.current) photoInputRef.current.value = '';
     if (videoInputRef.current) videoInputRef.current.value = '';
   };
 
-  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  const handlePhotoUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = Array.from(e.target.files || []);
+    if (files.length === 0) return;
 
     setErrorMessage(null);
-    // Validate image mime
-    if (!file.type.startsWith('image/')) {
-      setErrorMessage('File yang dipilih bukan merupakan format foto/gambar yang valid (JPG, PNG, WEBP).');
-      return;
+    const nextPhotos: PostMediaItem[] = mediaType === 'photo' ? [...mediaItems] : [];
+
+    for (const file of files) {
+      if (nextPhotos.length >= 10) break;
+      if (!file.type.startsWith('image/')) {
+        setErrorMessage('File harus berformat foto/gambar valid (JPG, PNG, WEBP).');
+        continue;
+      }
+      if (file.size > 10 * 1024 * 1024) {
+        setErrorMessage(`Ukuran foto "${file.name}" melebihi 10MB.`);
+        continue;
+      }
+      try {
+        const compressed = await compressImage(file);
+        nextPhotos.push({ type: 'photo', url: compressed, name: file.name });
+      } catch {
+        const dataUrl = await new Promise<string>((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => resolve(String(reader.result || ''));
+          reader.readAsDataURL(file);
+        });
+        if (dataUrl) nextPhotos.push({ type: 'photo', url: dataUrl, name: file.name });
+      }
     }
 
-    // Max 10MB
-    if (file.size > 10 * 1024 * 1024) {
-      setErrorMessage('Ukuran file foto maksimal 10MB.');
-      return;
-    }
-
-    compressImage(file).then((compressed) => {
+    if (nextPhotos.length > 0) {
       setMediaType('photo');
-      setMediaUrl(compressed);
-      setMediaName(file.name);
-    }).catch(() => {
-      const reader = new FileReader();
-      reader.onload = () => {
-        setMediaType('photo');
-        setMediaUrl(reader.result as string);
-        setMediaName(file.name);
-      };
-      reader.readAsDataURL(file);
-    });
+      setMediaItems(nextPhotos);
+      setMediaUrl(nextPhotos[0].url);
+      setMediaName(nextPhotos[0].name || '');
+      setPreviewSlideIdx(0);
+    }
+    if (photoInputRef.current) photoInputRef.current.value = '';
+  };
+
+  const handleRemovePhotoAt = (idx: number) => {
+    const updated = mediaItems.filter((_, i) => i !== idx);
+    if (updated.length === 0) {
+      handleResetMedia();
+      return;
+    }
+    setMediaItems(updated);
+    setMediaUrl(updated[0].url);
+    setMediaName(updated[0].name || '');
+    setPreviewSlideIdx((prev) => Math.min(prev, updated.length - 1));
   };
 
   const handleVideoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -97,13 +194,11 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
     if (!file) return;
 
     setErrorMessage(null);
-    // Validate video mime
     if (!file.type.startsWith('video/')) {
       setErrorMessage('File yang dipilih bukan merupakan format video yang valid (MP4, WEBM).');
       return;
     }
 
-    // Max 25MB
     if (file.size > 25 * 1024 * 1024) {
       setErrorMessage('Ukuran file video maksimal 25MB.');
       return;
@@ -111,34 +206,49 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
 
     const reader = new FileReader();
     reader.onload = () => {
+      const url = reader.result as string;
       setMediaType('video');
-      setMediaUrl(reader.result as string);
+      setMediaUrl(url);
       setMediaName(file.name);
+      setMediaItems([{ type: 'video', url, name: file.name }]);
+      setPreviewSlideIdx(0);
     };
     reader.readAsDataURL(file);
   };
 
   const handlePublish = async () => {
-    if (!caption.trim() && !mediaUrl) {
+    if (!isOnline) {
+      setErrorMessage('Koneksi internet diperlukan untuk memposting atau mengunggah foto/video.');
+      return;
+    }
+    if (!caption.trim() && !mediaUrl && mediaItems.length === 0) {
       setErrorMessage('Silakan tulis keterangan (caption) atau tambahkan foto/video sebelum memposting.');
       return;
     }
 
     setLoading(true);
     setErrorMessage(null);
+    stopPreviewAudio();
 
     try {
       const created = await api.createPost({
         caption: caption.trim(),
         mediaType: mediaType === 'none' ? undefined : mediaType,
-        mediaUrl: mediaUrl || undefined,
-        mediaName: mediaName || undefined,
+        mediaUrl: mediaUrl || mediaItems[0]?.url || undefined,
+        mediaName: mediaName || mediaItems[0]?.name || undefined,
+        mediaUrls: mediaItems.length > 0 ? mediaItems : undefined,
+        location: location.trim() || undefined,
+        privacy,
+        music: selectedSong || undefined,
         isPinned: isSupport ? isPinned : undefined,
       });
 
       onPostCreated(created);
-      // Reset states
       setCaption('');
+      setLocation('');
+      setPrivacy('public');
+      setSelectedSong(null);
+      setShowSongPicker(false);
       handleResetMedia();
       setIsPreviewMode(false);
       onClose();
@@ -150,8 +260,8 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm overflow-y-auto">
-      <div className="bg-white w-full max-w-xl rounded-3xl shadow-2xl border border-slate-100 overflow-hidden my-auto animate-in fade-in zoom-in-95 duration-200">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 bg-slate-900/75 backdrop-blur-sm overflow-y-auto">
+      <div className="bg-white w-full max-w-3xl rounded-3xl shadow-2xl border border-slate-100 overflow-hidden my-auto max-h-[94vh] flex flex-col animate-in fade-in zoom-in-95 duration-200">
         {/* Header */}
         <div
           className={`flex items-center justify-between px-6 py-4 border-b ${
@@ -190,7 +300,14 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
         </div>
 
         {/* Content Body */}
-        <div className="p-6 space-y-4">
+        <div className="p-5 sm:p-6 space-y-4 overflow-y-auto flex-1">
+          {!isOnline && (
+            <div className="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold flex items-center gap-2.5">
+              <WifiOff className="w-4 h-4 shrink-0 text-amber-600" />
+              <span>Koneksi internet diperlukan untuk memposting atau mengunggah foto/video.</span>
+            </div>
+          )}
+
           {errorMessage && (
             <div className="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs flex items-center gap-2.5">
               <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
@@ -215,11 +332,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
             <div>
               <div className="flex items-center gap-1.5 flex-wrap">
                 <p className="text-sm font-black text-slate-900 leading-tight">{user?.name}</p>
-                {isSupport ? (
-                  <VerifiedBadge size="xs" isDeveloper={true} />
-                ) : (
-                  user?.isVerified && <VerifiedBadge size="xs" />
-                )}
+                <UserBadges user={user} size="xs" isDeveloper={isSupport} />
               </div>
               <p className="text-xs text-slate-500">
                 @{user?.username} •{' '}
@@ -301,25 +414,25 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                 </div>
               </div>
 
-              {/* Media Attachments Action Buttons */}
-              <div className="space-y-2">
-                <span className="block text-xs font-bold text-slate-700">Lampirkan Media:</span>
-                <div className="grid grid-cols-2 gap-2.5">
-                  {/* Photo Button */}
+              {/* Media & Songs Attachments Action Buttons */}
+              <div className="space-y-2.5">
+                <span className="block text-xs font-bold text-slate-700">Lampirkan Media & Musik:</span>
+                <div className="grid grid-cols-3 gap-2.5">
+                  {/* Multi-Photo Button */}
                   <button
                     type="button"
                     onClick={async () => {
                       const allowed = await ensurePermissionForFeature('media', 'Unggah Foto Postingan');
                       if (allowed) photoInputRef.current?.click();
                     }}
-                    className={`flex items-center justify-center gap-2 py-3 px-4 rounded-2xl border text-xs font-bold transition ${
+                    className={`flex items-center justify-center gap-1.5 py-3 px-3 rounded-2xl border text-xs font-bold transition ${
                       mediaType === 'photo'
                         ? 'border-emerald-500 bg-emerald-50 text-emerald-700 ring-2 ring-emerald-400/30'
                         : 'border-slate-200 hover:border-emerald-300 hover:bg-slate-50 text-slate-700'
                     }`}
                   >
-                    <ImageIcon className="w-4 h-4 text-emerald-600" />
-                    <span>Tambah Foto</span>
+                    <ImageIcon className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <span className="truncate">{mediaItems.length > 0 && mediaType === 'photo' ? `Foto (${mediaItems.length}/10)` : 'Foto / Carousel'}</span>
                   </button>
 
                   {/* Video Button */}
@@ -329,20 +442,35 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                       const allowed = await ensurePermissionForFeature('media', 'Unggah Video Postingan');
                       if (allowed) videoInputRef.current?.click();
                     }}
-                    className={`flex items-center justify-center gap-2 py-3 px-4 rounded-2xl border text-xs font-bold transition ${
+                    className={`flex items-center justify-center gap-1.5 py-3 px-3 rounded-2xl border text-xs font-bold transition ${
                       mediaType === 'video'
                         ? 'border-cyan-500 bg-cyan-50 text-cyan-700 ring-2 ring-cyan-400/30'
                         : 'border-slate-200 hover:border-cyan-300 hover:bg-slate-50 text-slate-700'
                     }`}
                   >
-                    <Video className="w-4 h-4 text-cyan-600" />
-                    <span>Tambah Video</span>
+                    <Video className="w-4 h-4 text-cyan-600 shrink-0" />
+                    <span>Video</span>
+                  </button>
+
+                  {/* Songs Button */}
+                  <button
+                    type="button"
+                    onClick={() => setShowSongPicker((prev) => !prev)}
+                    className={`flex items-center justify-center gap-1.5 py-3 px-3 rounded-2xl border text-xs font-bold transition ${
+                      selectedSong || showSongPicker
+                        ? 'border-violet-500 bg-violet-50 text-violet-700 ring-2 ring-violet-400/30'
+                        : 'border-slate-200 hover:border-violet-300 hover:bg-slate-50 text-slate-700'
+                    }`}
+                  >
+                    <Music className="w-4 h-4 text-violet-600 shrink-0" />
+                    <span>Songs</span>
                   </button>
 
                   <input
                     ref={photoInputRef}
                     type="file"
                     accept="image/*"
+                    multiple
                     onChange={handlePhotoUpload}
                     className="hidden"
                   />
@@ -356,35 +484,273 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                 </div>
               </div>
 
-              {/* Uploaded Media Preview Thumbnail */}
-              {mediaUrl && (
-                <div className="relative rounded-2xl border border-slate-200 overflow-hidden bg-slate-900 group">
-                  {mediaType === 'photo' ? (
-                    <img
-                      src={mediaUrl}
-                      alt="Uploaded preview"
-                      className="w-full max-h-56 object-contain bg-slate-900"
-                    />
-                  ) : (
-                    <video
-                      src={mediaUrl}
-                      controls
-                      className="w-full max-h-56 object-contain bg-slate-900"
-                    />
-                  )}
-                  <div className="absolute top-2 right-2 flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-full bg-slate-900/80 text-white text-[10px] font-bold backdrop-blur-sm">
-                      {mediaType === 'photo' ? 'Foto Terlampir' : 'Video Terlampir'}
+              {/* Songs Picker Drawer */}
+              {showSongPicker && (
+                <div className="p-3.5 rounded-2xl border border-violet-200 bg-violet-50/60 space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-xs font-black text-violet-900 flex items-center gap-1.5">
+                      <Music className="w-4 h-4 text-violet-600" /> Pilih Musik Resmi TAMVESTA
                     </span>
                     <button
                       type="button"
-                      onClick={handleResetMedia}
-                      className="p-1.5 rounded-full bg-rose-600/90 text-white hover:bg-rose-700 transition shadow-md"
-                      title="Hapus media"
+                      onClick={() => {
+                        stopPreviewAudio();
+                        setShowSongPicker(false);
+                      }}
+                      className="text-[11px] font-bold text-slate-500 hover:text-slate-800"
                     >
-                      <Trash2 className="w-3.5 h-3.5" />
+                      Tutup
                     </button>
                   </div>
+                  <div className="relative">
+                    <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-2.5" />
+                    <input
+                      type="text"
+                      value={songQuery}
+                      onChange={(e) => setSongQuery(e.target.value)}
+                      placeholder="Cari judul lagu, penyanyi, atau genre..."
+                      className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-violet-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-violet-400"
+                    />
+                  </div>
+                  <div className="max-h-48 overflow-y-auto space-y-1.5 pr-1">
+                    {loadingSongs ? (
+                      <p className="text-xs text-slate-500 py-3 text-center">Memuat katalog lagu berlisensi...</p>
+                    ) : songCatalog.length === 0 ? (
+                      <p className="text-xs text-slate-500 py-3 text-center">Lagu tidak ditemukan.</p>
+                    ) : (
+                      songCatalog.slice(0, 12).map((track) => {
+                        const isSelected = selectedSong?.trackId === track.id;
+                        const isPlaying = previewPlayingTrackId === track.id;
+                        return (
+                          <div
+                            key={track.id}
+                            className={`flex items-center justify-between gap-2 p-2 rounded-xl border bg-white ${
+                              isSelected ? 'border-violet-500 ring-1 ring-violet-400' : 'border-slate-200'
+                            }`}
+                          >
+                            <div className="flex items-center gap-2.5 min-w-0">
+                              <img
+                                src={track.coverUrl || '/assets/tamvesta_mascot.jpg'}
+                                alt={track.title}
+                                className="w-9 h-9 rounded-lg object-cover shrink-0"
+                              />
+                              <div className="min-w-0">
+                                <p className="text-xs font-bold text-slate-900 truncate">{track.title}</p>
+                                <p className="text-[10px] text-slate-500 truncate">
+                                  {track.artist} • {track.licenseLabel}
+                                </p>
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-1.5 shrink-0">
+                              <button
+                                type="button"
+                                onClick={() => toggleSongPreview(track)}
+                                className="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700"
+                                title={isPlaying ? 'Pause preview' : 'Putar preview'}
+                              >
+                                {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setSelectedSong({
+                                    trackId: track.id,
+                                    title: track.title,
+                                    artist: track.artist,
+                                    album: track.album,
+                                    coverUrl: track.coverUrl,
+                                    audioUrl: track.previewUrl || track.audioUrl,
+                                    startSec: 0,
+                                    clipDurationSec: Math.min(30, track.durationSec || 30),
+                                    sourceProvider: track.sourceProvider,
+                                    licenseLabel: track.licenseLabel,
+                                  });
+                                }}
+                                className={`px-2.5 py-1 rounded-lg text-[10px] font-black transition ${
+                                  isSelected
+                                    ? 'bg-violet-600 text-white'
+                                    : 'bg-violet-100 text-violet-800 hover:bg-violet-200'
+                                }`}
+                              >
+                                {isSelected ? <Check className="w-3.5 h-3.5" /> : 'Pilih'}
+                              </button>
+                            </div>
+                          </div>
+                        );
+                      })
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* Selected Song Card + Clip Start Picker */}
+              {selectedSong && (
+                <div className="p-3 rounded-2xl bg-violet-50 border border-violet-200 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <Music className="w-4 h-4 text-violet-600 shrink-0" />
+                      <div className="min-w-0">
+                        <p className="text-xs font-black text-violet-950 truncate">
+                          {selectedSong.title} — {selectedSong.artist}
+                        </p>
+                        <p className="text-[10px] text-violet-700">
+                          Mulai pada detik ke-{selectedSong.startSec || 0} (Preview {selectedSong.clipDurationSec || 30}s)
+                        </p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setSelectedSong(null)}
+                      className="text-xs font-bold text-rose-600 hover:underline shrink-0"
+                    >
+                      Hapus Lagu
+                    </button>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-[10px] font-bold text-violet-800 shrink-0">Bagian Awal:</span>
+                    <input
+                      type="range"
+                      min={0}
+                      max={20}
+                      value={selectedSong.startSec || 0}
+                      onChange={(e) =>
+                        setSelectedSong({ ...selectedSong, startSec: Number(e.target.value) })
+                      }
+                      className="flex-1 accent-violet-600"
+                    />
+                    <span className="text-[10px] font-mono font-bold text-violet-900">
+                      {selectedSong.startSec || 0}s
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              {/* Location & Privacy Controls */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="flex items-center gap-1 text-xs font-bold text-slate-700 mb-1">
+                    <MapPin className="w-3.5 h-3.5 text-emerald-600" /> Lokasi (Opsional):
+                  </label>
+                  <input
+                    type="text"
+                    value={location}
+                    onChange={(e) => setLocation(e.target.value)}
+                    placeholder="Contoh: Perguruan Tamansiswa Batam"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    maxLength={80}
+                  />
+                </div>
+                <div>
+                  <label className="flex items-center gap-1 text-xs font-bold text-slate-700 mb-1">
+                    <Lock className="w-3.5 h-3.5 text-emerald-600" /> Privasi Postingan:
+                  </label>
+                  <div className="grid grid-cols-3 gap-1.5">
+                    {[
+                      { id: 'public', label: 'Publik', icon: Globe },
+                      { id: 'followers', label: 'Pengikut', icon: Users },
+                      { id: 'class', label: 'Kelas', icon: Lock },
+                    ].map((opt) => {
+                      const Icon = opt.icon;
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => setPrivacy(opt.id as any)}
+                          className={`py-2 px-2 rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1 transition ${
+                            privacy === opt.id
+                              ? 'bg-emerald-50 border-emerald-500 text-emerald-800'
+                              : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
+                          }`}
+                        >
+                          <Icon className="w-3 h-3" />
+                          <span>{opt.label}</span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              {/* Uploaded Multi-Photo Carousel or Video Preview */}
+              {(mediaItems.length > 0 || mediaUrl) && (
+                <div className="space-y-2">
+                  <div className="relative rounded-2xl border border-slate-200 overflow-hidden bg-slate-900">
+                    {mediaType === 'photo' ? (
+                      <div className="relative">
+                        <img
+                          src={mediaItems[previewSlideIdx]?.url || mediaUrl || ''}
+                          alt={`Preview ${previewSlideIdx + 1}`}
+                          className="w-full max-h-72 object-contain bg-slate-950"
+                        />
+                        {mediaItems.length > 1 && (
+                          <>
+                            <span className="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-black/70 text-white text-[11px] font-black">
+                              {previewSlideIdx + 1}/{mediaItems.length}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setPreviewSlideIdx((i) => (i > 0 ? i - 1 : mediaItems.length - 1))
+                              }
+                              className="absolute left-2 top-1/2 -translate-y-1/2 p-1.5 rounded-full bg-black/60 text-white hover:bg-black/80"
+                            >
+                              <ChevronLeft className="w-4 h-4" />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setPreviewSlideIdx((i) => (i < mediaItems.length - 1 ? i + 1 : 0))
+                              }
+                              className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-full bg-black/60 text-white hover:bg-black/80"
+                            >
+                              <ChevronRight className="w-4 h-4" />
+                            </button>
+                          </>
+                        )}
+                      </div>
+                    ) : (
+                      <video
+                        src={mediaUrl || ''}
+                        controls
+                        className="w-full max-h-72 object-contain bg-slate-950"
+                      />
+                    )}
+                    <div className="absolute top-2.5 right-2.5 flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={handleResetMedia}
+                        className="p-1.5 rounded-full bg-rose-600/90 text-white hover:bg-rose-700 transition shadow-md"
+                        title="Hapus semua media"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Multi-Photo Strip */}
+                  {mediaType === 'photo' && mediaItems.length > 1 && (
+                    <div className="flex items-center gap-2 overflow-x-auto pb-1">
+                      {mediaItems.map((m, idx) => (
+                        <div key={idx} className="relative shrink-0">
+                          <img
+                            src={m.url}
+                            onClick={() => setPreviewSlideIdx(idx)}
+                            alt={`Slide ${idx + 1}`}
+                            className={`w-14 h-14 rounded-xl object-cover cursor-pointer border-2 ${
+                              previewSlideIdx === idx ? 'border-emerald-500' : 'border-slate-200 opacity-75'
+                            }`}
+                          />
+                          <button
+                            type="button"
+                            onClick={() => handleRemovePhotoAt(idx)}
+                            className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-rose-600 text-white text-[10px] flex items-center justify-center font-bold"
+                          >
+                            ×
+                          </button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
                 </div>
               )}
             </div>
@@ -401,12 +767,22 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                   className="w-10 h-10 rounded-2xl object-cover border"
                 />
                 <div>
-                  <h4 className="text-sm font-black text-slate-900 leading-tight">{user?.name}</h4>
+                  <h4 className="text-sm font-black text-slate-900 leading-tight flex items-center gap-1">
+                    <span>{user?.name}</span>
+                    <UserBadges user={user} size="xs" isDeveloper={isSupport} />
+                  </h4>
                   <p className="text-[11px] text-slate-500">
-                    @{user?.username} • Baru saja
+                    @{user?.username} • Baru saja {location ? `• 📍 ${location}` : ''}
                   </p>
                 </div>
               </div>
+
+              {selectedSong && (
+                <div className="px-3 py-1.5 rounded-xl bg-violet-50 border border-violet-200 text-violet-800 text-xs font-bold flex items-center gap-2">
+                  <Music className="w-3.5 h-3.5" />
+                  <span>{selectedSong.title} — {selectedSong.artist}</span>
+                </div>
+              )}
 
               {caption && (
                 <p className="text-xs sm:text-sm text-slate-800 whitespace-pre-line leading-relaxed">
@@ -414,20 +790,25 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                 </p>
               )}
 
-              {mediaUrl && (
-                <div className="rounded-2xl overflow-hidden border border-slate-100 bg-slate-950">
+              {(mediaItems.length > 0 || mediaUrl) && (
+                <div className="relative rounded-2xl overflow-hidden border border-slate-100 bg-slate-950">
                   {mediaType === 'photo' ? (
                     <img
-                      src={mediaUrl}
+                      src={mediaItems[previewSlideIdx]?.url || mediaUrl || ''}
                       alt="Preview"
                       className="w-full max-h-72 object-cover"
                     />
                   ) : (
                     <video
-                      src={mediaUrl}
+                      src={mediaUrl || ''}
                       controls
                       className="w-full max-h-72 object-cover"
                     />
+                  )}
+                  {mediaItems.length > 1 && (
+                    <span className="absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-black/70 text-white text-[11px] font-bold">
+                      {previewSlideIdx + 1}/{mediaItems.length}
+                    </span>
                   )}
                 </div>
               )}
@@ -445,7 +826,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-slate-100 bg-slate-50/70">
+        <div className="flex items-center justify-end gap-3 px-6 py-4 border-t border-slate-100 bg-slate-50/70 shrink-0">
           <button
             type="button"
             onClick={onClose}
@@ -457,7 +838,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
           <button
             type="button"
             onClick={handlePublish}
-            disabled={loading}
+            disabled={loading || !isOnline}
             className={`px-6 py-2.5 rounded-xl text-xs font-black shadow-lg transition flex items-center gap-2 active:scale-95 disabled:opacity-50 ${
               isSupport
                 ? 'bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-900 shadow-amber-500/25'

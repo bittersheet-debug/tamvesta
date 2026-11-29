@@ -20,12 +20,17 @@ import {
   Lock,
   Unlock,
   ArrowLeft,
+  Plus,
+  X,
+  SwitchCamera,
+  WifiOff,
 } from 'lucide-react';
 import { Html5Qrcode } from 'html5-qrcode';
 import confetti from 'canvas-confetti';
 import { api } from '../../lib/api.ts';
+import { isAppOnline } from '../../lib/onlineStatus.ts';
 import { ensurePermissionForFeature, openPermissionManager } from '../../lib/permissionService.ts';
-import type { AttendanceEvent, AttendanceRecord, ScanResultPayload } from '../../types/index.ts';
+import type { AttendanceEvent, AttendanceRecord, ScanResultPayload, User } from '../../types/index.ts';
 import { useAuth } from '../../context/AuthContext.tsx';
 import { useToast } from '../../context/ToastContext.tsx';
 
@@ -71,10 +76,26 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
   // Scanner states
   const [isScanning, setIsScanning] = useState(false);
   const [cameraError, setCameraError] = useState<string | null>(null);
+  const [cameras, setCameras] = useState<{ id: string; label: string }[]>([]);
+  const [selectedCameraId, setSelectedCameraId] = useState<string>('');
   const [lastScanResult, setLastScanResult] = useState<ScanResultPayload | null>(null);
+  const [lastScannedRaw, setLastScannedRaw] = useState<string>('');
   const [manualCode, setManualCode] = useState('');
   const [processingScan, setProcessingScan] = useState(false);
   const [tableSearch, setTableSearch] = useState('');
+  const [presentCount, setPresentCount] = useState(0);
+  const [absentCount, setAbsentCount] = useState(0);
+  const [absentStudents, setAbsentStudents] = useState<Partial<User>[]>([]);
+  const [rightListTab, setRightListTab] = useState<'hadir' | 'belum'>('hadir');
+
+  // Quick Event Creator Modal State
+  const [showNewEventModal, setShowNewEventModal] = useState(false);
+  const [newEventName, setNewEventName] = useState('');
+  const [newEventDate, setNewEventDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [newEventStart, setNewEventStart] = useState('08:00');
+  const [newEventEnd, setNewEventEnd] = useState('15:00');
+  const [newEventLocation, setNewEventLocation] = useState('Perguruan Tamansiswa Batam');
+  const [creatingEvent, setCreatingEvent] = useState(false);
 
   const html5QrCodeRef = useRef<Html5Qrcode | null>(null);
   const scannerContainerId = 'tamvesta-qr-reader-laptop';
@@ -85,7 +106,6 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
       const data = await api.getAttendanceEvents();
       setEvents(data);
       if (data.length > 0 && !selectedEventId) {
-        // default to first active event or first event
         const active = data.find((e) => e.isOpen) || data[0];
         setSelectedEventId(active.id);
       }
@@ -96,14 +116,23 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
     }
   };
 
-  // Load records for selected event
+  // Load records + full absent vs present counts for selected event
   const loadRecords = async (eventId: string) => {
     if (!eventId) return;
     try {
-      const data = await api.getAttendanceRecords(eventId);
-      setRecords(data);
-    } catch (err) {
-      console.error('Failed to load attendance records:', err);
+      const report = await api.getAttendanceEventReport(eventId);
+      setRecords(report.records || []);
+      setPresentCount(report.presentCount ?? (report.records || []).length);
+      setAbsentCount(report.absentCount ?? 0);
+      setAbsentStudents(report.absentStudents || []);
+    } catch {
+      try {
+        const data = await api.getAttendanceRecords(eventId);
+        setRecords(data);
+        setPresentCount(data.length);
+      } catch (err) {
+        console.error('Failed to load attendance records:', err);
+      }
     }
   };
 
@@ -142,15 +171,33 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
     }
   };
 
-  // Process QR Data through backend
-  const handleProcessQr = async (qrString: string) => {
+  // Process QR Data strictly validated by backend server (never fake success offline)
+  const handleProcessQr = async (
+    qrString: string,
+    opts?: { isManualEntry?: boolean; allowCorrection?: boolean; correctionReason?: string }
+  ) => {
     if (processingScan || !selectedEventId) return;
+    if (!isAppOnline()) {
+      playScanSound(false);
+      setLastScanResult({
+        status: 'SERVER_ERROR',
+        reasonCode: 'OFFLINE',
+        message: 'Koneksi internet bermasalah. Sambungkan ke internet untuk memvalidasi absensi QR.',
+        scanTime: new Date().toISOString(),
+      });
+      return;
+    }
+
     setProcessingScan(true);
+    setLastScannedRaw(qrString);
 
     try {
       const result = await api.scanQr({
         qrData: qrString,
         eventId: selectedEventId,
+        isManualEntry: opts?.isManualEntry,
+        allowCorrection: opts?.allowCorrection,
+        correctionReason: opts?.correctionReason,
       });
 
       setLastScanResult(result);
@@ -171,23 +218,23 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
       playScanSound(false);
       setLastScanResult({
         status: 'SERVER_ERROR',
-        message: err.message || 'VERIFIKASI GAGAL — SILAKAN COBA LAGI',
+        message: err.message || 'Koneksi internet / server bermasalah — Silakan coba lagi.',
         scanTime: new Date().toISOString(),
       });
     } finally {
       setTimeout(() => {
         setProcessingScan(false);
-      }, 1200);
+      }, 1100);
     }
   };
 
   // Start Camera only after explicit user action & native permission check
-  const startCameraScanner = async () => {
+  const startCameraScanner = async (overrideCameraId?: string) => {
     setCameraError(null);
-    const hasCameraPerm = await ensurePermissionForFeature('camera', 'Scanner QR Absensi');
+    const hasCameraPerm = await ensurePermissionForFeature('camera', 'Scanner QR Absensi Event');
     if (!hasCameraPerm) {
       setCameraError(
-        'Izin kamera belum diaktifkan. Aktifkan izin kamera di Pengaturan Aplikasi atau gunakan input kode manual di bawah.'
+        'Izin kamera ditolak. Ketuk Pengaturan Aplikasi atau izinkan kamera browser, lalu coba lagi.'
       );
       setIsScanning(false);
       return;
@@ -199,8 +246,27 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
       }
 
       if (html5QrCodeRef.current.isScanning) {
-        setIsScanning(true);
-        return;
+        if (!overrideCameraId) {
+          setIsScanning(true);
+          return;
+        }
+        await html5QrCodeRef.current.stop();
+      }
+
+      // Enumerate available cameras & select rear camera on Android/iOS or webcam on laptop
+      let chosenCameraId = overrideCameraId || selectedCameraId;
+      try {
+        const list = await Html5Qrcode.getCameras();
+        if (Array.isArray(list) && list.length > 0) {
+          setCameras(list.map((c) => ({ id: c.id, label: c.label || 'Kamera' })));
+          if (!chosenCameraId) {
+            const backCam = list.find((c) => /back|rear|environment|belakang/i.test(c.label || ''));
+            chosenCameraId = (backCam || list[0]).id;
+            setSelectedCameraId(chosenCameraId);
+          }
+        }
+      } catch {
+        // fallback to facingMode constraints below
       }
 
       const scanConfig = {
@@ -209,40 +275,43 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
           const edge = Math.min(viewfinderWidth, viewfinderHeight);
           const size = Math.floor(edge * 0.75);
           return {
-            width: Math.max(size, 220),
-            height: Math.max(size, 220),
+            width: Math.max(size, 210),
+            height: Math.max(size, 210),
           };
         },
         aspectRatio: 1.0,
       };
 
-      try {
-        // Coba kamera belakang (environment)
+      if (chosenCameraId) {
         await html5QrCodeRef.current.start(
-          { facingMode: 'environment' },
+          chosenCameraId,
           scanConfig,
-          (decodedText) => {
-            handleProcessQr(decodedText);
-          },
+          (decodedText) => handleProcessQr(decodedText),
           () => {}
         );
-      } catch (_envErr) {
-        // Fallback langsung ke webcam laptop / kamera depan tanpa memunculkan pesan error
-        await html5QrCodeRef.current.start(
-          { facingMode: 'user' },
-          scanConfig,
-          (decodedText) => {
-            handleProcessQr(decodedText);
-          },
-          () => {}
-        );
+      } else {
+        try {
+          await html5QrCodeRef.current.start(
+            { facingMode: 'environment' },
+            scanConfig,
+            (decodedText) => handleProcessQr(decodedText),
+            () => {}
+          );
+        } catch {
+          await html5QrCodeRef.current.start(
+            { facingMode: 'user' },
+            scanConfig,
+            (decodedText) => handleProcessQr(decodedText),
+            () => {}
+          );
+        }
       }
 
       setIsScanning(true);
     } catch (err: any) {
       console.error('Camera start error:', err);
       setCameraError(
-        'Kamera tidak dapat diakses secara otomatis. Pastikan perangkat Anda memiliki webcam/kamera aktif.'
+        'Kamera tidak dapat diakses. Pastikan izin kamera diizinkan pada perangkat Anda atau gunakan pergantian kamera.'
       );
       setIsScanning(false);
     }
@@ -262,7 +331,6 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
     setIsScanning(false);
   };
 
-  // Do NOT auto-start camera silently without user action (privacy & permission compliance)
   useEffect(() => {
     return () => {
       stopCameraScanner();
@@ -272,8 +340,33 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
   const handleManualCheckin = (e: React.FormEvent) => {
     e.preventDefault();
     if (!manualCode.trim()) return;
-    handleProcessQr(manualCode.trim());
+    handleProcessQr(manualCode.trim(), { isManualEntry: true });
     setManualCode('');
+  };
+
+  const handleCreateQuickEvent = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newEventName.trim() || !newEventDate) return;
+    setCreatingEvent(true);
+    try {
+      const created = await api.createAttendanceEvent({
+        name: newEventName.trim(),
+        category: user?.role === 'osis' ? 'Kegiatan OSIS' : 'Event Sekolah',
+        location: newEventLocation.trim() || 'Perguruan Tamansiswa Batam',
+        eventDate: newEventDate,
+        startTime: newEventStart,
+        endTime: newEventEnd,
+      });
+      await loadEvents();
+      setSelectedEventId(created.id);
+      setNewEventName('');
+      setShowNewEventModal(false);
+      showSuccess('Kegiatan Dibuat', `Kegiatan "${created.name}" siap menerima absensi QR.`);
+    } catch (err: any) {
+      showError('Gagal Membuat Kegiatan', err?.message || 'Gagal membuat kegiatan.');
+    } finally {
+      setCreatingEvent(false);
+    }
   };
 
   const filteredRecords = records.filter(
@@ -331,6 +424,14 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
           </div>
 
           <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setShowNewEventModal(true)}
+              className="flex items-center justify-center gap-1.5 px-4 py-3 bg-amber-400 hover:bg-amber-300 text-slate-950 rounded-2xl text-xs font-black shadow-md transition active:scale-95 whitespace-nowrap"
+            >
+              <Plus className="w-4 h-4" />
+              <span>Buat Kegiatan</span>
+            </button>
             {selectedEvent && (
               <>
                 <button
@@ -355,7 +456,7 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
                 </button>
 
                 <a
-                  href={api.getExportUrl(selectedEvent.id)}
+                  href={`${api.getExportUrl(selectedEvent.id)}?token=${encodeURIComponent(localStorage.getItem('tamvesta_auth_token') || '')}`}
                   download
                   className="flex items-center justify-center gap-1.5 px-4 py-3 bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 rounded-2xl text-xs font-bold shadow-md transition"
                   title="Ekspor CSV Laporan Absensi"
@@ -380,43 +481,78 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
         </div>
       </div>
 
+      {!isAppOnline() && (
+        <div className="p-3.5 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold flex items-center gap-2">
+          <WifiOff className="w-4 h-4 shrink-0 text-amber-600" />
+          <span>Koneksi internet terputus. Absensi QR membutuhkan koneksi internet aktif untuk validasi server secara real-time.</span>
+        </div>
+      )}
+
       {/* Main Grid: Left = Scanner & Live Verification Card, Right = Live Attendance List */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         {/* LEFT COLUMN: CAMERA & RESULT DISPLAY (7 cols) */}
         <div className="lg:col-span-7 space-y-6">
           {/* Active Event Status Bar */}
           {selectedEvent && (
-            <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div
-                  className={`w-3.5 h-3.5 rounded-full animate-pulse ${
-                    selectedEvent.isOpen ? 'bg-emerald-500 ring-4 ring-emerald-100' : 'bg-rose-500'
-                  }`}
-                />
-                <div>
-                  <h3 className="font-bold text-sm text-slate-800">{selectedEvent.name}</h3>
-                  <p className="text-xs text-slate-500">
-                    {selectedEvent.category} • {selectedEvent.location} • {selectedEvent.eventDate}
-                  </p>
+            <div className="bg-white p-4 sm:p-5 rounded-3xl border border-slate-200 shadow-sm space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-3">
+                  <div
+                    className={`w-3.5 h-3.5 rounded-full animate-pulse ${
+                      selectedEvent.isOpen ? 'bg-emerald-500 ring-4 ring-emerald-100' : 'bg-rose-500'
+                    }`}
+                  />
+                  <div>
+                    <h3 className="font-black text-sm sm:text-base text-slate-900">{selectedEvent.name}</h3>
+                    <p className="text-xs text-slate-500 flex flex-wrap items-center gap-2 mt-0.5">
+                      <span className="inline-flex items-center gap-1">
+                        <Calendar className="w-3.5 h-3.5 text-emerald-600" /> {selectedEvent.eventDate || '-'}
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <Clock className="w-3.5 h-3.5 text-amber-600" /> {selectedEvent.startTime || '08:00'} - {selectedEvent.endTime || '15:00'} WIB
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <MapPin className="w-3.5 h-3.5 text-rose-500" /> {selectedEvent.location || 'Tamansiswa Batam'}
+                      </span>
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <span
+                    className={`px-3 py-1 rounded-full text-xs font-extrabold ${
+                      selectedEvent.isOpen
+                        ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                        : 'bg-rose-100 text-rose-800 border border-rose-200'
+                    }`}
+                  >
+                    {selectedEvent.isOpen ? 'BERLANGSUNG / DIBUKA' : 'DITUTUP / SELESAI'}
+                  </span>
                 </div>
               </div>
 
-              <div className="flex items-center gap-3">
-                <span
-                  className={`px-3 py-1 rounded-full text-xs font-extrabold ${
-                    selectedEvent.isOpen
-                      ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
-                      : 'bg-rose-100 text-rose-800 border border-rose-200'
+              <div className="grid grid-cols-3 gap-2.5 pt-2 border-t border-slate-100">
+                <div className="p-2.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
+                  <span className="text-[10px] font-bold text-emerald-700 uppercase block">Hadir</span>
+                  <span className="text-base sm:text-lg font-black text-emerald-900">{presentCount} Siswa</span>
+                </div>
+                <div className="p-2.5 rounded-2xl bg-amber-50 border border-amber-200 text-center">
+                  <span className="text-[10px] font-bold text-amber-700 uppercase block">Belum Hadir</span>
+                  <span className="text-base sm:text-lg font-black text-amber-900">{absentCount} Siswa</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => (isScanning ? stopCameraScanner() : startCameraScanner())}
+                  disabled={!selectedEvent.isOpen && !isScanning}
+                  className={`p-2.5 rounded-2xl font-black text-xs shadow-sm transition flex items-center justify-center gap-1.5 ${
+                    isScanning
+                      ? 'bg-rose-600 hover:bg-rose-700 text-white'
+                      : 'bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white'
                   }`}
                 >
-                  {selectedEvent.isOpen ? 'SESI DIBUKA' : 'SESI DITUTUP'}
-                </span>
-                <div className="text-right pl-3 border-l border-slate-200">
-                  <span className="text-[10px] text-slate-400 font-bold uppercase block">Hadir</span>
-                  <span className="text-lg font-black text-emerald-700 leading-none">
-                    {records.length} Siswa
-                  </span>
-                </div>
+                  {isScanning ? <CameraOff className="w-4 h-4" /> : <Camera className="w-4 h-4" />}
+                  <span>{isScanning ? 'Stop Scanner' : 'Mulai Absensi'}</span>
+                </button>
               </div>
             </div>
           )}
@@ -459,8 +595,11 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
                       </div>
                     )}
                     {(lastScanResult.status === 'INVALID_QR' ||
+                      lastScanResult.status === 'IDENTITY_MISMATCH' ||
+                      lastScanResult.status === 'EXPIRED_QR' ||
                       lastScanResult.status === 'ACCOUNT_INACTIVE' ||
                       lastScanResult.status === 'SESSION_CLOSED' ||
+                      lastScanResult.status === 'EVENT_ENDED' ||
                       lastScanResult.status === 'SERVER_ERROR') && (
                       <div className="p-3 bg-rose-600 text-white rounded-2xl shadow-lg shadow-rose-600/30">
                         <XCircle className="w-8 h-8" />
@@ -468,21 +607,24 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
                     )}
                     <div>
                       <span className="text-[10px] font-black uppercase tracking-widest text-slate-500">
-                        STATUS HASIL SCAN
+                        STATUS VALIDASI SERVER
                       </span>
                       <h2 className="text-xl sm:text-2xl font-black tracking-tight leading-tight">
-                        {lastScanResult.status === 'SUCCESS' && 'TELAH MASUK — VERIFIKASI BERHASIL'}
-                        {lastScanResult.status === 'ALREADY_SCANNED' && 'SUDAH ABSEN'}
+                        {lastScanResult.status === 'SUCCESS' && 'ABSENSI BERHASIL — HADIR TERCATAT'}
+                        {lastScanResult.status === 'ALREADY_SCANNED' && 'SISWA SUDAH ABSEN'}
                         {lastScanResult.status === 'INVALID_QR' && 'QR CODE TIDAK VALID'}
-                        {lastScanResult.status === 'ACCOUNT_INACTIVE' && 'AKUN TIDAK AKTIF'}
+                        {lastScanResult.status === 'IDENTITY_MISMATCH' && 'IDENTITAS TIDAK COCOK'}
+                        {lastScanResult.status === 'EXPIRED_QR' && 'QR KEDALUWARSA / DICABUT'}
+                        {lastScanResult.status === 'ACCOUNT_INACTIVE' && 'AKUN / TSID NONAKTIF'}
                         {lastScanResult.status === 'SESSION_CLOSED' && 'SESI ABSENSI DITUTUP'}
-                        {lastScanResult.status === 'SERVER_ERROR' && 'VERIFIKASI GAGAL'}
+                        {lastScanResult.status === 'EVENT_ENDED' && 'KEGIATAN SUDAH BERAKHIR'}
+                        {lastScanResult.status === 'SERVER_ERROR' && 'KONEKSI / VALIDASI GAGAL'}
                       </h2>
                     </div>
                   </div>
                 </div>
 
-                {/* Verification Fields Grid (Easy to read from a distance for laptop panitia) */}
+                {/* Verification Fields Grid (Easy to read from a distance) */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 bg-white/90 backdrop-blur-xs p-4 rounded-xl border border-slate-200/80 shadow-xs text-xs sm:text-sm">
                   <div>
                     <span className="text-[10px] font-bold text-slate-400 uppercase block">Nama Siswa</span>
@@ -492,23 +634,24 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
                   </div>
 
                   <div>
-                    <span className="text-[10px] font-bold text-slate-400 uppercase block">Username / Akun</span>
-                    <strong className="font-mono text-sm sm:text-base font-bold text-slate-800 block">
-                      @{lastScanResult.student?.username || '-'}
+                    <span className="text-[10px] font-bold text-slate-400 uppercase block">Username & TSID</span>
+                    <strong className="font-mono text-sm sm:text-base font-bold text-slate-800 block truncate">
+                      {lastScanResult.student?.username ? `@${lastScanResult.student.username}` : '-'}{' '}
+                      {lastScanResult.student?.tsidNumber ? `• ${lastScanResult.student.tsidNumber}` : ''}
                     </strong>
                   </div>
 
                   <div>
                     <span className="text-[10px] font-bold text-slate-400 uppercase block">Status Absensi</span>
                     <span className="inline-block mt-0.5 px-2.5 py-0.5 bg-emerald-100 text-emerald-800 font-black rounded-md text-xs">
-                      {lastScanResult.status === 'SUCCESS' ? 'TELAH MASUK' : lastScanResult.status}
+                      {lastScanResult.status === 'SUCCESS' ? 'HADIR' : lastScanResult.status}
                     </span>
                   </div>
 
                   <div>
-                    <span className="text-[10px] font-bold text-slate-400 uppercase block">Verifikasi</span>
+                    <span className="text-[10px] font-bold text-slate-400 uppercase block">Hasil Validasi</span>
                     <span className="inline-block mt-0.5 px-2.5 py-0.5 bg-teal-100 text-teal-800 font-black rounded-md text-xs">
-                      {lastScanResult.status === 'SUCCESS' ? 'BERHASIL' : 'DITOLAK / PERINGATAN'}
+                      {lastScanResult.status === 'SUCCESS' ? 'VALID & TERSIMPAN' : 'DITOLAK / PERINGATAN'}
                     </span>
                   </div>
 
@@ -532,16 +675,33 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
                   </div>
                 </div>
 
-                <p className="text-xs font-medium mt-3 text-slate-600">
-                  Pesan: <strong>{lastScanResult.message}</strong>
-                </p>
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                  <p className="text-xs font-medium text-slate-700">
+                    Pesan: <strong>{lastScanResult.message}</strong>
+                  </p>
+                  {lastScanResult.status === 'ALREADY_SCANNED' && lastScanResult.canCorrect && lastScannedRaw && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        handleProcessQr(lastScannedRaw, {
+                          isManualEntry: !lastScannedRaw.startsWith('TAMVESTA:'),
+                          allowCorrection: true,
+                          correctionReason: 'Koreksi absensi resmi petugas OSIS/Sekolah',
+                        })
+                      }
+                      className="px-3 py-1.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-black shadow"
+                    >
+                      Koreksi Absensi Petugas
+                    </button>
+                  )}
+                </div>
               </div>
             ) : (
               <div className="py-12 px-4 text-center border-2 border-dashed border-slate-200 rounded-2xl bg-slate-50/50">
                 <Users className="w-12 h-12 text-slate-300 mx-auto mb-2" />
                 <h4 className="font-bold text-sm text-slate-700">Belum Ada QR Code yang Dipindai</h4>
                 <p className="text-xs text-slate-400 max-w-sm mx-auto mt-1">
-                  Arahkan kamera webcam laptop ke QR Code pada kartu siswa atau ketik username siswa di bawah.
+                  Arahkan kamera HP/Laptop ke QR Code pada Kartu TSID siswa atau masukkan username/TSID di bawah.
                 </p>
               </div>
             )}
@@ -549,38 +709,70 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
 
           {/* CAMERA VIEWPORT CONTAINER */}
           <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
-                <h3 className="font-bold text-sm text-slate-900">Kamera Pemindai Laptop</h3>
-                <p className="text-xs text-slate-500">Gunakan webcam laptop terintegrasi atau webcam eksternal</p>
+                <h3 className="font-bold text-sm text-slate-900">Kamera Scanner QR (HP / Tablet / Laptop)</h3>
+                <p className="text-xs text-slate-500">Prioritas kamera belakang di HP Android/iOS, otomatis webcam di Laptop</p>
               </div>
 
-              <button
-                onClick={isScanning ? stopCameraScanner : startCameraScanner}
-                disabled={!selectedEvent?.isOpen && !isScanning}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs shadow-md transition active:scale-95 ${
-                  isScanning
-                    ? 'bg-rose-600 hover:bg-rose-700 text-white'
-                    : 'bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white'
-                }`}
-              >
-                {isScanning ? (
-                  <>
-                    <CameraOff className="w-4 h-4" />
-                    <span>Matikan Kamera</span>
-                  </>
-                ) : (
-                  <>
-                    <Camera className="w-4 h-4" />
-                    <span>Hidupkan Kamera</span>
-                  </>
+              <div className="flex items-center gap-2">
+                {cameras.length > 1 && (
+                  <div className="flex items-center gap-1.5 bg-slate-100 px-2.5 py-1.5 rounded-xl border border-slate-200">
+                    <SwitchCamera className="w-4 h-4 text-slate-600" />
+                    <select
+                      value={selectedCameraId}
+                      onChange={(e) => {
+                        setSelectedCameraId(e.target.value);
+                        if (isScanning) {
+                          startCameraScanner(e.target.value);
+                        }
+                      }}
+                      className="bg-transparent text-xs font-bold text-slate-800 max-w-[140px] focus:outline-none"
+                      title="Pilih Kamera"
+                    >
+                      {cameras.map((cam, idx) => (
+                        <option key={cam.id} value={cam.id}>
+                          {cam.label || `Kamera ${idx + 1}`}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
                 )}
-              </button>
+
+                <button
+                  onClick={() => (isScanning ? stopCameraScanner() : startCameraScanner())}
+                  disabled={!selectedEvent?.isOpen && !isScanning}
+                  className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs shadow-md transition active:scale-95 ${
+                    isScanning
+                      ? 'bg-rose-600 hover:bg-rose-700 text-white'
+                      : 'bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white'
+                  }`}
+                >
+                  {isScanning ? (
+                    <>
+                      <CameraOff className="w-4 h-4" />
+                      <span>Matikan Kamera</span>
+                    </>
+                  ) : (
+                    <>
+                      <Camera className="w-4 h-4" />
+                      <span>Mulai Absensi</span>
+                    </>
+                  )}
+                </button>
+              </div>
             </div>
 
             {cameraError && (
-              <div className="p-3.5 bg-rose-50 text-rose-700 border border-rose-200 rounded-xl text-xs font-semibold">
-                {cameraError}
+              <div className="p-3.5 bg-rose-50 text-rose-700 border border-rose-200 rounded-xl text-xs font-semibold flex flex-wrap items-center justify-between gap-2">
+                <span>{cameraError}</span>
+                <button
+                  type="button"
+                  onClick={() => openPermissionManager('camera', 'Scanner QR Absensi')}
+                  className="px-3 py-1 rounded-lg bg-rose-600 text-white font-bold text-[11px]"
+                >
+                  Buka Izin Kamera
+                </button>
               </div>
             )}
 
@@ -593,18 +785,19 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
                     <Camera className="w-8 h-8" />
                   </div>
                   <div>
-                    <p className="font-bold text-sm">Kamera Sedang Mati</p>
+                    <p className="font-bold text-sm">Kamera Scanner Siap</p>
                     <p className="text-xs text-slate-400 mt-0.5">
-                      Klik tombol di bawah untuk langsung menyalakan kamera pemindai tanpa konfirmasi
+                      Tekan tombol Mulai Absensi untuk meminta izin kamera & memindai Kartu TSID siswa
                     </p>
                   </div>
                   <button
                     type="button"
-                    onClick={startCameraScanner}
-                    className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition shadow active:scale-95 flex items-center gap-2"
+                    onClick={() => startCameraScanner()}
+                    disabled={!selectedEvent?.isOpen}
+                    className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-xl text-xs font-bold transition shadow active:scale-95 flex items-center gap-2"
                   >
                     <Camera className="w-4 h-4" />
-                    <span>Hidupkan Kamera Sekarang</span>
+                    <span>Mulai Absensi Sekarang</span>
                   </button>
                 </div>
               )}
@@ -616,7 +809,7 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
                 type="text"
                 value={manualCode}
                 onChange={(e) => setManualCode(e.target.value)}
-                placeholder="Check-in manual (masukkan username / ID siswa)..."
+                placeholder="Verifikasi manual (masukkan Nomor TSID atau @username siswa)..."
                 className="flex-1 px-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 font-medium"
               />
               <button
@@ -638,9 +831,9 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
               <div>
                 <h3 className="font-bold text-sm text-slate-900 flex items-center gap-2">
                   <UserCheck className="w-4 h-4 text-emerald-600" />
-                  <span>Daftar Kehadiran Siswa</span>
+                  <span>Laporan Kehadiran Langsung</span>
                 </h3>
-                <p className="text-[11px] text-slate-500">Tersinkronisasi otomatis secara langsung</p>
+                <p className="text-[11px] text-slate-500">Hadir vs Belum Hadir real-time</p>
               </div>
 
               <div className="flex items-center gap-2">
@@ -652,9 +845,30 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
                   <RefreshCw className="w-4 h-4" />
                 </button>
                 <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-100 text-emerald-800">
-                  {records.length} Hadir
+                  {presentCount} Hadir
                 </span>
               </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
+              <button
+                type="button"
+                onClick={() => setRightListTab('hadir')}
+                className={`py-1.5 rounded-lg text-xs font-black transition ${
+                  rightListTab === 'hadir' ? 'bg-white text-emerald-800 shadow-xs' : 'text-slate-600'
+                }`}
+              >
+                Sudah Hadir ({presentCount})
+              </button>
+              <button
+                type="button"
+                onClick={() => setRightListTab('belum')}
+                className={`py-1.5 rounded-lg text-xs font-black transition ${
+                  rightListTab === 'belum' ? 'bg-white text-amber-800 shadow-xs' : 'text-slate-600'
+                }`}
+              >
+                Belum Hadir ({absentCount})
+              </button>
             </div>
 
             {/* Search Attendee */}
@@ -663,61 +877,91 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
                 type="text"
                 value={tableSearch}
                 onChange={(e) => setTableSearch(e.target.value)}
-                placeholder="Cari nama atau username siswa..."
+                placeholder="Cari nama, username, TSID, atau kelas..."
                 className="w-full pl-9 pr-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
               />
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
             </div>
 
-            {/* Attendees List / Table */}
-            <div className="flex-1 overflow-y-auto space-y-2 pr-1 max-h-[550px]">
-              {filteredRecords.length === 0 ? (
-                <div className="text-center py-12 text-slate-400 text-xs italic">
-                  {records.length === 0
-                    ? 'Belum ada siswa yang hadir pada kegiatan ini.'
-                    : 'Tidak ada siswa yang cocok dengan pencarian.'}
-                </div>
-              ) : (
-                filteredRecords.map((rec, i) => (
-                  <div
-                    key={rec.id}
-                    className="p-3 bg-slate-50/80 hover:bg-slate-100/80 rounded-xl border border-slate-200/80 transition flex items-center justify-between gap-3 text-xs"
-                  >
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px] flex items-center justify-center shrink-0">
-                        {i + 1}
-                      </span>
-                      <div className="min-w-0">
-                        <p className="font-bold text-slate-900 truncate">{rec.studentName}</p>
-                        <p className="text-[10px] text-slate-500 font-mono">
-                          @{rec.username} {rec.kelas ? `• ${rec.kelas}` : ''}
+            {/* Attendees List / Absent List */}
+            <div className="flex-1 overflow-y-auto space-y-2 pr-1 max-h-[520px]">
+              {rightListTab === 'hadir' ? (
+                filteredRecords.length === 0 ? (
+                  <div className="text-center py-12 text-slate-400 text-xs italic">
+                    {records.length === 0
+                      ? 'Belum ada siswa yang hadir pada kegiatan ini.'
+                      : 'Tidak ada siswa yang cocok dengan pencarian.'}
+                  </div>
+                ) : (
+                  filteredRecords.map((rec, i) => (
+                    <div
+                      key={rec.id}
+                      className="p-3 bg-slate-50/80 hover:bg-slate-100/80 rounded-xl border border-slate-200/80 transition flex items-center justify-between gap-3 text-xs"
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px] flex items-center justify-center shrink-0">
+                          {i + 1}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="font-bold text-slate-900 truncate">{rec.studentName}</p>
+                          <p className="text-[10px] text-slate-500 font-mono">
+                            @{rec.username} {rec.tsidNumber ? `• ${rec.tsidNumber}` : ''} {rec.kelas ? `• ${rec.kelas}` : ''}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="text-right shrink-0">
+                        <span className="inline-block px-2 py-0.5 bg-emerald-50 text-emerald-700 font-bold rounded text-[10px] border border-emerald-200">
+                          HADIR
+                        </span>
+                        <p className="text-[10px] text-slate-400 font-mono mt-0.5">
+                          {new Date(rec.verifiedAt).toLocaleTimeString('id-ID', {
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          })}{' '}
+                          WIB
                         </p>
                       </div>
                     </div>
-
-                    <div className="text-right shrink-0">
-                      <span className="inline-block px-2 py-0.5 bg-emerald-50 text-emerald-700 font-bold rounded text-[10px] border border-emerald-200">
-                        TELAH MASUK
-                      </span>
-                      <p className="text-[10px] text-slate-400 font-mono mt-0.5">
-                        {new Date(rec.verifiedAt).toLocaleTimeString('id-ID', {
-                          hour: '2-digit',
-                          minute: '2-digit',
-                        })}{' '}
-                        WIB
-                      </p>
+                  ))
+                )
+              ) : (
+                absentStudents
+                  .filter(
+                    (s) =>
+                      !tableSearch.trim() ||
+                      (s.name || '').toLowerCase().includes(tableSearch.toLowerCase()) ||
+                      (s.username || '').toLowerCase().includes(tableSearch.toLowerCase()) ||
+                      (s.kelas || '').toLowerCase().includes(tableSearch.toLowerCase())
+                  )
+                  .map((stu, i) => (
+                    <div
+                      key={stu.id}
+                      className="p-3 bg-amber-50/50 rounded-xl border border-amber-200/70 flex items-center justify-between gap-3 text-xs"
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span className="w-6 h-6 rounded-full bg-amber-100 text-amber-800 font-bold text-[10px] flex items-center justify-center shrink-0">
+                          {i + 1}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="font-bold text-slate-900 truncate">{stu.name}</p>
+                          <p className="text-[10px] text-slate-500 font-mono">
+                            @{stu.username} {stu.kelas ? `• ${stu.kelas}` : ''}
+                          </p>
+                        </div>
+                      </div>
+                      <span className="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">Belum Hadir</span>
                     </div>
-                  </div>
-                ))
+                  ))
               )}
             </div>
 
             {/* Bottom Actions */}
             {selectedEvent && (
               <div className="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
-                <span className="text-slate-400">Panitia: <strong>{user?.username}</strong></span>
+                <span className="text-slate-400">Petugas: <strong>{user?.username}</strong></span>
                 <a
-                  href={api.getExportUrl(selectedEvent.id)}
+                  href={`${api.getExportUrl(selectedEvent.id)}?token=${encodeURIComponent(localStorage.getItem('tamvesta_auth_token') || '')}`}
                   download
                   className="font-bold text-emerald-700 hover:text-emerald-800 flex items-center gap-1"
                 >
@@ -728,6 +972,86 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
           </div>
         </div>
       </div>
+
+      {/* Quick Create Event Modal */}
+      {showNewEventModal && (
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4">
+          <form onSubmit={handleCreateQuickEvent} className="bg-white rounded-3xl max-w-md w-full p-5 space-y-3.5 shadow-2xl">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+              <h3 className="font-black text-sm text-slate-900">Buat Kegiatan Absensi Baru</h3>
+              <button type="button" onClick={() => setShowNewEventModal(false)} className="p-1 rounded-full hover:bg-slate-100">
+                <X className="w-4 h-4 text-slate-500" />
+              </button>
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">Nama Kegiatan</label>
+              <input
+                type="text"
+                value={newEventName}
+                onChange={(e) => setNewEventName(e.target.value)}
+                placeholder="Contoh: Class Meeting / Upacara Bendera / LDKS"
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-bold"
+                required
+              />
+            </div>
+            <div className="grid grid-cols-3 gap-2">
+              <div>
+                <label className="block text-[11px] font-bold text-slate-700 mb-1">Tanggal</label>
+                <input
+                  type="date"
+                  value={newEventDate}
+                  onChange={(e) => setNewEventDate(e.target.value)}
+                  className="w-full px-2 py-2 rounded-xl border border-slate-200 text-xs"
+                  required
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-slate-700 mb-1">Jam Mulai</label>
+                <input
+                  type="time"
+                  value={newEventStart}
+                  onChange={(e) => setNewEventStart(e.target.value)}
+                  className="w-full px-2 py-2 rounded-xl border border-slate-200 text-xs"
+                />
+              </div>
+              <div>
+                <label className="block text-[11px] font-bold text-slate-700 mb-1">Jam Selesai</label>
+                <input
+                  type="time"
+                  value={newEventEnd}
+                  onChange={(e) => setNewEventEnd(e.target.value)}
+                  className="w-full px-2 py-2 rounded-xl border border-slate-200 text-xs"
+                />
+              </div>
+            </div>
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1">Lokasi Kegiatan</label>
+              <input
+                type="text"
+                value={newEventLocation}
+                onChange={(e) => setNewEventLocation(e.target.value)}
+                className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs"
+              />
+            </div>
+            <div className="flex justify-end gap-2 pt-2 border-t border-slate-100">
+              <button
+                type="button"
+                onClick={() => setShowNewEventModal(false)}
+                className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100"
+              >
+                Batal
+              </button>
+              <button
+                type="submit"
+                disabled={creatingEvent}
+                className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black"
+              >
+                {creatingEvent ? 'Menyimpan...' : 'Simpan & Buka Absensi'}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   );
 };

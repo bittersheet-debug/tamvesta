@@ -92,12 +92,14 @@ export async function requestNotificationPermission(): Promise<NotificationPermi
     return 'default';
   }
 
-  // Aktifkan sistem notifikasi TAMVESTA (Suara denting, getar, in-app banner, dan push)
+  // Aktifkan sistem notifikasi TAMVESTA (Suara denting, getar, in-app banner, dan native push)
   try {
     localStorage.setItem('tamvesta_notif_enabled', 'true');
     localStorage.setItem('tamvesta_notif_permission', 'granted');
     localStorage.removeItem(NOTIF_DISMISSED_KEY);
   } catch (_) {}
+
+  registerWebPushSubscription().catch(() => {});
 
   // Bunyikan denting dan getar perangkat
   try {
@@ -106,7 +108,7 @@ export async function requestNotificationPermission(): Promise<NotificationPermi
 
   // Kirim notifikasi sambutan ke perangkat
   sendNativeNotification('🔔 Notifikasi TAMVESTA Berhasil Aktif!', {
-    body: 'Anda sekarang akan menerima pengumuman sekolah, kuis, pesan DM, dan info pembayaran di perangkat ini.',
+    body: 'Anda sekarang akan menerima konfirmasi absensi, pengumuman sekolah, pesan DM, dan pemberitahuan keamanan di perangkat ini.',
     icon: '/assets/tamvesta_mascot.jpg',
     tag: 'tamvesta-welcome',
   });
@@ -121,8 +123,56 @@ export async function requestNotificationPermission(): Promise<NotificationPermi
   return 'granted';
 }
 
+function urlBase64ToUint8Array(base64String: string): Uint8Array {
+  const padding = '='.repeat((4 - (base64String.length % 4)) % 4);
+  const base64 = (base64String + padding).replace(/-/g, '+').replace(/_/g, '/');
+  const rawData = window.atob(base64);
+  const outputArray = new Uint8Array(rawData.length);
+  for (let i = 0; i < rawData.length; ++i) {
+    outputArray[i] = rawData.charCodeAt(i);
+  }
+  return outputArray;
+}
+
+export async function registerWebPushSubscription(): Promise<boolean> {
+  try {
+    if (typeof window === 'undefined' || !('serviceWorker' in navigator) || !('PushManager' in window)) {
+      return false;
+    }
+    if (Notification.permission !== 'granted') return false;
+    const token = localStorage.getItem('tamvesta_auth_token');
+    if (!token) return false;
+
+    const reg = await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) {
+      const vapidRes = await fetch('/api/push/vapid-public-key');
+      if (!vapidRes.ok) return false;
+      const { publicKey } = (await vapidRes.json()) as { publicKey?: string };
+      if (!publicKey) return false;
+      const applicationServerKey = urlBase64ToUint8Array(publicKey);
+      sub = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: applicationServerKey.buffer as ArrayBuffer,
+      });
+    }
+
+    await fetch('/api/push/subscribe', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Authorization: `Bearer ${token}`,
+      },
+      body: JSON.stringify({ subscription: sub.toJSON() }),
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 /**
- * Kirim notifikasi native sistem OS / perangkat HP & In-App Banner
+ * Kirim notifikasi native sistem OS / perangkat HP (status bar, Notification Center, layar kunci) & In-App Banner
  */
 export function sendNativeNotification(title: string, options?: NotificationOptions): boolean {
   if (typeof window === 'undefined') return false;
@@ -146,24 +196,43 @@ export function sendNativeNotification(title: string, options?: NotificationOpti
     );
   } catch (_) {}
 
-  // Coba kirimkan ke native OS Notification jika didukung oleh peramban/OS
+  // 1. Native Android Capacitor Notification Channel (bilah status, panel notifikasi & layar kunci Android)
+  if (isNativeAndroid()) {
+    showAndroidNativeNotification(title, options?.body || '', options?.tag || 'tamvesta-notif').catch(() => {});
+  }
+
+  // 2. Web / PWA System Notification via ServiceWorkerRegistration atau window.Notification
   try {
     if ('Notification' in window && Notification.permission === 'granted') {
       const finalOptions: NotificationOptions = {
         icon: '/assets/tamvesta_mascot.jpg',
-        badge: '/assets/tamvesta_mascot.jpg',
+        badge: '/assets/tamvesta_app_icon.jpg',
+        requireInteraction: false,
         ...options,
       };
 
-      const notif = new Notification(title, finalOptions);
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.ready
+          .then((reg) => reg.showNotification(title, finalOptions))
+          .catch(() => {
+            const notif = new Notification(title, finalOptions);
+            notif.onclick = () => {
+              try {
+                window.focus();
+              } catch (_) {}
+              notif.close();
+            };
+          });
+        return true;
+      }
 
+      const notif = new Notification(title, finalOptions);
       notif.onclick = () => {
         try {
           window.focus();
         } catch (_) {}
         notif.close();
 
-        // Jika ada navigasi khusus berdasarkan tag
         if (options?.tag?.startsWith('tamvesta-ann-')) {
           window.dispatchEvent(new CustomEvent('tamvesta_navigate', { detail: 'pengumuman' }));
         } else if (options?.tag?.startsWith('tamvesta-post-')) {
@@ -331,6 +400,18 @@ export function startNotificationSync(options?: {
     }
   };
 
+  // Daftarkan Web Push subscription jika izin notifikasi sudah diberikan
+  if (typeof Notification !== 'undefined' && Notification.permission === 'granted') {
+    registerWebPushSubscription().catch(() => {});
+  }
+
+  // Trigger check langsung saat SSE/sync event notifikasi masuk
+  const onRealtimeNotif = () => {
+    checkUpdates();
+  };
+  window.addEventListener('tamvesta_sync_notifications', onRealtimeNotif);
+  window.addEventListener('tamvesta_sync_announcements', onRealtimeNotif);
+
   // Jalankan segera setelah 1 detik, lalu berkala setiap 10 detik
   const initialTimeout = setTimeout(checkUpdates, 1200);
   const interval = setInterval(checkUpdates, 10000);
@@ -338,5 +419,7 @@ export function startNotificationSync(options?: {
   return () => {
     clearTimeout(initialTimeout);
     clearInterval(interval);
+    window.removeEventListener('tamvesta_sync_notifications', onRealtimeNotif);
+    window.removeEventListener('tamvesta_sync_announcements', onRealtimeNotif);
   };
 }

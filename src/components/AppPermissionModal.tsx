@@ -2,6 +2,8 @@ import React, { useState, useEffect, useCallback } from 'react';
 import {
   Bell,
   Camera,
+  Mic,
+  FolderOpen,
   Image as ImageIcon,
   ShieldCheck,
   CheckCircle2,
@@ -94,37 +96,11 @@ export const AppPermissionModal: React.FC<AppPermissionModalProps> = ({
     };
   }, []);
 
-  // First-launch onboarding check
+  // Just-in-Time modal check: hanya muncul saat diminta oleh fitur atau tombol pengaturan
   useEffect(() => {
     if (forceOpen) {
       setIsOpen(true);
-      return;
     }
-
-    if (hasCompletedPermissionOnboarding()) return;
-
-    let cancelled = false;
-    const timer = setTimeout(async () => {
-      const state = await checkAllPermissions();
-      if (cancelled) return;
-      setPermState(state);
-
-      const allGranted =
-        state.notifications.status === 'granted' &&
-        state.camera.status === 'granted' &&
-        (state.media.status === 'granted' || state.media.status === 'limited');
-
-      if (!allGranted) {
-        setIsOpen(true);
-      } else {
-        markPermissionOnboardingCompleted();
-      }
-    }, 900);
-
-    return () => {
-      cancelled = true;
-      clearTimeout(timer);
-    };
   }, [forceOpen]);
 
   if (!isOpen) return null;
@@ -147,11 +123,16 @@ export const AppPermissionModal: React.FC<AppPermissionModalProps> = ({
       const result = await requestAppPermission(type);
       await refreshPermissions();
       if (result.status === 'granted' || result.status === 'limited') {
+        const labelMap: Record<AppPermissionType, string> = {
+          notifications: 'Notifikasi',
+          camera: 'Kamera',
+          microphone: 'Mikrofon',
+          media: 'Foto & Media',
+          files: 'Akses File',
+        };
         setFeedback({
           type: 'success',
-          text: `Izin ${
-            type === 'notifications' ? 'Notifikasi' : type === 'camera' ? 'Kamera' : 'Foto & Media'
-          } berhasil diaktifkan.`,
+          text: `Izin ${labelMap[type]} berhasil diaktifkan.`,
         });
       } else if (result.permanentlyDenied) {
         setFeedback({
@@ -174,7 +155,7 @@ export const AppPermissionModal: React.FC<AppPermissionModalProps> = ({
     setFeedback(null);
     try {
       const current = await refreshPermissions();
-      const order: AppPermissionType[] = ['notifications', 'camera', 'media'];
+      const order: AppPermissionType[] = items.filter((i) => i.recommended).map((i) => i.type);
       let grantedCount = 0;
 
       for (const type of order) {
@@ -199,7 +180,7 @@ export const AppPermissionModal: React.FC<AppPermissionModalProps> = ({
         markPermissionOnboardingCompleted();
         setFeedback({
           type: 'success',
-          text: 'Semua izin perangkat aktif! TAMVESTA siap digunakan secara optimal.',
+          text: 'Izin utama perangkat aktif! TAMVESTA siap digunakan secara optimal.',
         });
         setTimeout(() => {
           handleClose();
@@ -225,7 +206,7 @@ export const AppPermissionModal: React.FC<AppPermissionModalProps> = ({
     if (!opened) {
       setFeedback({
         type: 'info',
-        text: 'Pada browser web, silakan klik ikon gembok/pengaturan situs di bilah alamat browser untuk mengubah izin Notifikasi & Kamera.',
+        text: 'Pada browser web, silakan klik ikon gembok/pengaturan situs di bilah alamat browser untuk mengubah izin Notifikasi, Kamera & Mikrofon.',
       });
     }
   };
@@ -233,6 +214,8 @@ export const AppPermissionModal: React.FC<AppPermissionModalProps> = ({
   const getIcon = (type: AppPermissionType) => {
     if (type === 'notifications') return <Bell className="w-5 h-5" />;
     if (type === 'camera') return <Camera className="w-5 h-5" />;
+    if (type === 'microphone') return <Mic className="w-5 h-5" />;
+    if (type === 'files') return <FolderOpen className="w-5 h-5" />;
     return <ImageIcon className="w-5 h-5" />;
   };
 

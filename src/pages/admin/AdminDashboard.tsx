@@ -57,6 +57,8 @@ import {
   PanelLeftOpen,
   CheckCheck,
   Loader2,
+  Crown,
+  CreditCard,
 } from 'lucide-react';
 import { SchoolOverviewTab } from './SchoolOverviewTab.tsx';
 import { ClassManagementTab } from './ClassManagementTab.tsx';
@@ -65,10 +67,12 @@ import { SocialMonitorTab } from './SocialMonitorTab.tsx';
 import { DeviceManagementTab } from './DeviceManagementTab.tsx';
 import { ActivityLogTab } from './ActivityLogTab.tsx';
 import { DirectMessagesPage } from '../dm/DirectMessagesPage.tsx';
+import { SupportHelpdeskPanel } from '../support/SupportHelpdeskPanel.tsx';
 import { api } from '../../lib/api.ts';
 import type {
   User,
   UserRole,
+  UserBadgeCode,
   Subject,
   DigitalBook,
   Announcement,
@@ -89,7 +93,7 @@ import type {
 } from '../../types/index.ts';
 import { StudentProfileModal } from '../../components/StudentProfileModal.tsx';
 import { ImageLightboxModal } from '../../components/ImageLightboxModal.tsx';
-import { VerifiedBadge } from '../../components/VerifiedBadge.tsx';
+import { UserBadges, resolveBadgeList } from '../../components/VerifiedBadge.tsx';
 import { NotificationBroadcastPanel } from '../../components/NotificationBroadcastPanel.tsx';
 import { ConfirmDeleteModal } from '../../components/ConfirmDeleteModal.tsx';
 import { useToast } from '../../context/ToastContext.tsx';
@@ -136,7 +140,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
   const [activityLogs, setActivityLogs] = useState<SchoolActivityLog[]>([]);
   const [feedPosts, setFeedPosts] = useState<StudentPost[]>([]);
   const [allStories, setAllStories] = useState<Story[]>([]);
-  const [newStaffRole, setNewStaffRole] = useState<'guru' | 'admin' | 'tata_usaha' | 'kepala_sekolah' | 'satpam' | 'panitia'>('guru');
+  const [newStaffRole, setNewStaffRole] = useState<'guru' | 'admin' | 'tata_usaha' | 'kepala_sekolah' | 'satpam' | 'panitia' | 'osis' | 'support'>('guru');
   const [resetRequests, setResetRequests] = useState<PasswordResetRequest[]>([]);
   const [lastSyncTime, setLastSyncTime] = useState<Date>(new Date());
   const [isSyncingMultiDevice, setIsSyncingMultiDevice] = useState<boolean>(false);
@@ -210,8 +214,14 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
   const [resetSuccess, setResetSuccess] = useState<string | null>(null);
   const [resetError, setResetError] = useState<string | null>(null);
 
-  // Student QR Preview
+  // Student QR Preview & Admin Badge / Followers Override Modals
   const [previewQrStudent, setPreviewQrStudent] = useState<User | null>(null);
+  const [badgeModalStudent, setBadgeModalStudent] = useState<User | null>(null);
+  const [editingBadges, setEditingBadges] = useState<UserBadgeCode[]>([]);
+  const [savingBadges, setSavingBadges] = useState(false);
+  const [followersModalStudent, setFollowersModalStudent] = useState<User | null>(null);
+  const [followersDisplayInput, setFollowersDisplayInput] = useState('');
+  const [savingFollowers, setSavingFollowers] = useState(false);
 
   // --- Subjects State ---
   const [subjects, setSubjects] = useState<Subject[]>([]);
@@ -2594,10 +2604,17 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                                     SISWA
                                   </span>
                                 )}
-                                {stu.isVerified && <VerifiedBadge size="xs" />}
+                                <UserBadges user={stu} size="xs" />
                               </div>
-                              <div className="flex items-center gap-2 mt-0.5">
-                                <span className="text-[10px] text-slate-400 font-mono">ID: {stu.id}</span>
+                              <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
+                                <span className="text-[10px] text-emerald-700 font-mono font-bold bg-emerald-50 px-1 rounded border border-emerald-200">
+                                  {stu.tsidNumber || `ID: ${stu.id}`}
+                                </span>
+                                {stu.followersCountDisplay && (
+                                  <span className="text-[10px] text-indigo-700 font-bold bg-indigo-50 px-1.5 rounded border border-indigo-200">
+                                    Followers: {stu.followersCountDisplay}
+                                  </span>
+                                )}
                                 {stu.registrationNumber && (
                                   <span className="text-[10px] text-amber-700 font-mono font-bold bg-amber-50 px-1 rounded border border-amber-200">
                                     {stu.registrationNumber}
@@ -2689,7 +2706,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                               <span>{stu.isAlumni ? 'Alumni' : 'Siswa'}</span>
                             </button>
 
-                            {/* Centang Biru (Verifikasi) */}
+                            {/* Centang Biru (Verifikasi) & Kelola Badge S.A / D.T */}
                             <button
                               onClick={() => handleToggleVerified(stu.id)}
                               className={`px-2 py-1 rounded-lg border transition inline-flex items-center gap-1 text-[10px] font-bold ${
@@ -2697,18 +2714,56 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                                   ? 'bg-blue-50 text-blue-700 border-blue-300 hover:bg-blue-100'
                                   : 'bg-slate-50 text-slate-400 border-slate-200 hover:bg-slate-100 hover:text-slate-600'
                               }`}
-                              title={
-                                stu.isVerified
-                                  ? 'Centang Biru: Terverifikasi (Klik untuk nonaktifkan)'
-                                  : 'Centang Biru: Belum Verifikasi (Klik untuk verifikasi)'
-                              }
+                              title="Toggle cepat Centang Biru"
                             >
                               <CheckCircle2
                                 className={`w-3.5 h-3.5 shrink-0 ${
                                   stu.isVerified ? 'fill-blue-500 text-white' : 'text-slate-400'
                                 }`}
                               />
-                              <span className="hidden xl:inline">{stu.isVerified ? 'Verif' : 'Verif'}</span>
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setBadgeModalStudent(stu);
+                                setEditingBadges(resolveBadgeList(stu));
+                              }}
+                              className="px-2 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-[10px] font-black inline-flex items-center gap-1 transition"
+                              title="Kelola Badge Verifikasi (Centang Biru, Siswa Aktif S.A, Developer Tamvesta D.T)"
+                            >
+                              <Crown className="w-3 h-3 text-amber-500" />
+                              <span className="hidden xl:inline">Badge</span>
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setFollowersModalStudent(stu);
+                                setFollowersDisplayInput(stu.followersCountDisplay || '');
+                              }}
+                              className="px-2 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200 text-[10px] font-black inline-flex items-center gap-1 transition"
+                              title="Pengaturan Tampilan Jumlah Followers (misal: 1.1M)"
+                            >
+                              <Users className="w-3 h-3 text-indigo-600" />
+                              <span className="hidden xl:inline">Followers</span>
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={async () => {
+                                try {
+                                  const res = await api.regenerateStudentTsid(stu.id);
+                                  setStudents((prev) => prev.map((s) => (s.id === stu.id ? { ...s, ...res.user } : s)));
+                                  showSuccess('TSID Diperbarui', `TSID ${res.user.tsidNumber} diterbitkan ulang.`);
+                                } catch (err: any) {
+                                  showError('Gagal', err?.message || 'Gagal menerbitkan ulang TSID.');
+                                }
+                              }}
+                              className="p-1.5 text-emerald-700 hover:bg-emerald-50 rounded-lg transition border border-transparent hover:border-emerald-200"
+                              title="Terbitkan Ulang Kartu TSID (QR Baru)"
+                            >
+                              <CreditCard className="w-3.5 h-3.5" />
                             </button>
 
                             {/* Edit Data */}
@@ -2954,7 +3009,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                                   >
                                     {stu.name}
                                   </span>
-                                  {stu.isVerified && <VerifiedBadge size="sm" />}
+                                  {stu.isVerified && <UserBadges user={stu} size="sm" />}
                                 </div>
                                 <span className="text-[11px] font-mono text-emerald-800">
                                   @{stu.username}
@@ -3317,7 +3372,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                           <td className="p-3.5">
                             <div className="font-bold text-slate-900 flex items-center gap-1.5">
                               <span>{staff.name}</span>
-                              {staff.isVerified && <VerifiedBadge size="xs" />}
+                              {staff.isVerified && <UserBadges user={staff} size="xs" />}
                             </div>
                             {staff.username === 'TAMANSISWA' && (
                               <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-1.5 py-0.2 rounded">
@@ -4014,6 +4069,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
       {/* TAB: TIKET KENDALA SISTEM (SUPPORT TAMVESTA & ADMIN) */}
       {activeTab === 'support_tickets' && (
         <div className="space-y-6">
+          <SupportHelpdeskPanel />
           <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-4 mb-6 gap-3">
               <div>
@@ -5279,6 +5335,8 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                     else if (r === 'kepala_sekolah') setNewTeacherForm((prev) => ({ ...prev, jabatan: 'Kepala Sekolah' }));
                     else if (r === 'satpam') setNewTeacherForm((prev) => ({ ...prev, jabatan: 'Satpam Sekolah' }));
                     else if (r === 'panitia') setNewTeacherForm((prev) => ({ ...prev, jabatan: 'Panitia Kegiatan Sekolah' }));
+                    else if (r === 'osis') setNewTeacherForm((prev) => ({ ...prev, jabatan: 'Pengurus OSIS Terverifikasi' }));
+                    else if (r === 'support') setNewTeacherForm((prev) => ({ ...prev, jabatan: 'Tim Support Bantuan Akun' }));
                   }}
                   className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500"
                 >
@@ -5287,6 +5345,8 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                   <option value="tata_usaha">Tata Usaha & Keuangan (Centang Biru Otomatis)</option>
                   <option value="kepala_sekolah">Kepala Sekolah / Yayasan (Centang Biru Otomatis)</option>
                   <option value="satpam">Satpam & Keamanan Sekolah (Centang Biru Otomatis)</option>
+                  <option value="osis">OSIS Tamansiswa Batam (Centang Biru Otomatis)</option>
+                  <option value="support">Support Bantuan & Keamanan Akun (Wajib Ganti Sandi Awal)</option>
                   <option value="panitia">Panitia Absensi & Event (Centang Biru Otomatis)</option>
                 </select>
               </div>
@@ -5377,48 +5437,6 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                     className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl"
                   />
                 </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block font-bold text-slate-700 mb-1">Peran / Hak Akses</label>
-                  <select
-                    value={editTeacherForm.role}
-                    onChange={(e) => setEditTeacherForm({ ...editTeacherForm, role: e.target.value as UserRole })}
-                    disabled={editingTeacher?.username === 'TAMANSISWA'}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold disabled:opacity-60"
-                  >
-                    <option value="guru">Guru</option>
-                    <option value="admin">Administrator</option>
-                    <option value="tata_usaha">Tata Usaha</option>
-                    <option value="kepala_sekolah">Kepala Sekolah</option>
-                    <option value="satpam">Satpam</option>
-                    <option value="panitia">Panitia</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block font-bold text-slate-700 mb-1">Status Akun</label>
-                  <select
-                    value={editTeacherForm.isActive ? 'active' : 'inactive'}
-                    onChange={(e) => setEditTeacherForm({ ...editTeacherForm, isActive: e.target.value === 'active' })}
-                    disabled={editingTeacher?.username === 'TAMANSISWA'}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold disabled:opacity-60"
-                  >
-                    <option value="active">Aktif (Boleh Login)</option>
-                    <option value="inactive">Dinonaktifkan (Akses Dicabut)</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label className="block font-bold text-slate-700 mb-1">Password Baru (Opsional, Min. 3 Karakter)</label>
-                <input
-                  type="password"
-                  value={editTeacherForm.password}
-                  onChange={(e) => setEditTeacherForm({ ...editTeacherForm, password: e.target.value })}
-                  placeholder="Kosongkan jika tidak ingin mengganti password"
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-mono"
-                />
               </div>
 
               <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
@@ -5522,6 +5540,8 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                     <option value="tata_usaha">Tata Usaha</option>
                     <option value="kepala_sekolah">Kepala Sekolah</option>
                     <option value="satpam">Satpam</option>
+                    <option value="osis">OSIS Tamansiswa Batam</option>
+                    <option value="support">Support Bantuan Akun</option>
                     <option value="panitia">Panitia</option>
                   </select>
                 </div>
@@ -5680,48 +5700,6 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                   onChange={(e) => setBackupStudentSearch(e.target.value)}
                   placeholder="Ketik nama siswa tertentu atau kosongkan untuk semua"
                   className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl"
-                />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label className="block font-bold text-slate-700 mb-1">Peran / Hak Akses</label>
-                  <select
-                    value={editTeacherForm.role}
-                    onChange={(e) => setEditTeacherForm({ ...editTeacherForm, role: e.target.value as UserRole })}
-                    disabled={editingTeacher?.username === 'TAMANSISWA'}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold disabled:opacity-60"
-                  >
-                    <option value="guru">Guru</option>
-                    <option value="admin">Administrator</option>
-                    <option value="tata_usaha">Tata Usaha</option>
-                    <option value="kepala_sekolah">Kepala Sekolah</option>
-                    <option value="satpam">Satpam</option>
-                    <option value="panitia">Panitia</option>
-                  </select>
-                </div>
-                <div>
-                  <label className="block font-bold text-slate-700 mb-1">Status Akun</label>
-                  <select
-                    value={editTeacherForm.isActive ? 'active' : 'inactive'}
-                    onChange={(e) => setEditTeacherForm({ ...editTeacherForm, isActive: e.target.value === 'active' })}
-                    disabled={editingTeacher?.username === 'TAMANSISWA'}
-                    className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold disabled:opacity-60"
-                  >
-                    <option value="active">Aktif (Boleh Login)</option>
-                    <option value="inactive">Dinonaktifkan (Akses Dicabut)</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label className="block font-bold text-slate-700 mb-1">Password Baru (Opsional, Min. 3 Karakter)</label>
-                <input
-                  type="password"
-                  value={editTeacherForm.password}
-                  onChange={(e) => setEditTeacherForm({ ...editTeacherForm, password: e.target.value })}
-                  placeholder="Kosongkan jika tidak ingin mengganti password"
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-mono"
                 />
               </div>
 
@@ -5905,6 +5883,171 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                   </div>
                 ))
               )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal Kelola Badge Verifikasi (Centang Biru, Siswa Aktif S.A, Developer Tamvesta D.T) */}
+      {badgeModalStudent && (
+        <div className="fixed inset-0 z-[95] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+          <div className="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h3 className="font-black text-base text-slate-900">Pengaturan Badge Akun</h3>
+                <p className="text-xs text-slate-500">
+                  {badgeModalStudent.name} (@{badgeModalStudent.username})
+                </p>
+              </div>
+              <button type="button" onClick={() => setBadgeModalStudent(null)} className="p-1.5 rounded-full hover:bg-slate-100">
+                <X className="w-4 h-4 text-slate-500" />
+              </button>
+            </div>
+
+            <div className="space-y-2.5">
+              {[
+                {
+                  code: 'blue' as UserBadgeCode,
+                  title: 'Centang Biru Terverifikasi',
+                  desc: 'Lencana verifikasi resmi sekolah.',
+                  preview: <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 text-[10px] font-black">Biru Resmi</span>,
+                },
+                {
+                  code: 'sa' as UserBadgeCode,
+                  title: 'Siswa Aktif (S.A)',
+                  desc: 'Ikon Mahkota Kuning — Singkatan S.A.',
+                  preview: <span className="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-black">👑 S.A</span>,
+                },
+                {
+                  code: 'dt' as UserBadgeCode,
+                  title: 'Developer Tamvesta (D.T)',
+                  desc: 'Ikon APP Abu-abu — Singkatan D.T.',
+                  preview: <span className="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 border border-slate-300 text-[10px] font-black">APP D.T</span>,
+                },
+              ].map((item) => {
+                const checked = editingBadges.includes(item.code);
+                return (
+                  <label
+                    key={item.code}
+                    className={`flex items-center justify-between gap-3 p-3 rounded-2xl border cursor-pointer transition ${
+                      checked ? 'bg-emerald-50 border-emerald-500' : 'bg-slate-50 border-slate-200'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={() =>
+                          setEditingBadges((prev) =>
+                            prev.includes(item.code) ? prev.filter((b) => b !== item.code) : [...prev, item.code]
+                          )
+                        }
+                        className="w-4 h-4 accent-emerald-600"
+                      />
+                      <div>
+                        <p className="text-xs font-black text-slate-900">{item.title}</p>
+                        <p className="text-[11px] text-slate-500">{item.desc}</p>
+                      </div>
+                    </div>
+                    {item.preview}
+                  </label>
+                );
+              })}
+            </div>
+
+            <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
+              <button
+                type="button"
+                onClick={() => setBadgeModalStudent(null)}
+                className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                disabled={savingBadges}
+                onClick={async () => {
+                  setSavingBadges(true);
+                  try {
+                    const res = await api.updateUserBadges(badgeModalStudent.id, editingBadges);
+                    setStudents((prev) => prev.map((s) => (s.id === badgeModalStudent.id ? { ...s, ...res.user } : s)));
+                    setBadgeModalStudent(null);
+                    showSuccess('Badge Diperbarui', 'Badge akun berhasil disimpan dan tampil di Story, Feed, Komentar & Profil.');
+                  } catch (err: any) {
+                    showError('Gagal', err?.message || 'Gagal memperbarui badge.');
+                  } finally {
+                    setSavingBadges(false);
+                  }
+                }}
+                className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black"
+              >
+                {savingBadges ? 'Menyimpan...' : 'Simpan Badge'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Modal Pengaturan Tampilan Followers (Misal: 1.1M) */}
+      {followersModalStudent && (
+        <div className="fixed inset-0 z-[95] flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+          <div className="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h3 className="font-black text-base text-slate-900">Pengaturan Followers Profil</h3>
+                <p className="text-xs text-slate-500">
+                  {followersModalStudent.name} (@{followersModalStudent.username})
+                </p>
+              </div>
+              <button type="button" onClick={() => setFollowersModalStudent(null)} className="p-1.5 rounded-full hover:bg-slate-100">
+                <X className="w-4 h-4 text-slate-500" />
+              </button>
+            </div>
+            <div className="space-y-2">
+              <label className="block text-xs font-bold text-slate-700">
+                Angka Tampilan Followers (Kosongkan untuk gunakan hitungan asli)
+              </label>
+              <input
+                type="text"
+                value={followersDisplayInput}
+                onChange={(e) => setFollowersDisplayInput(e.target.value)}
+                placeholder="Contoh: 1.1M atau 150K"
+                className="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-black text-indigo-900"
+              />
+              <p className="text-[11px] text-slate-500 leading-relaxed">
+                Pengaturan ini mengubah angka followers yang terlihat secara konsisten di Portal Siswa saat pengguna lain melihat profil siswa ini.
+              </p>
+            </div>
+            <div className="flex justify-end gap-2 pt-3 border-t border-slate-100">
+              <button
+                type="button"
+                onClick={() => setFollowersModalStudent(null)}
+                className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100"
+              >
+                Batal
+              </button>
+              <button
+                type="button"
+                disabled={savingFollowers}
+                onClick={async () => {
+                  setSavingFollowers(true);
+                  try {
+                    const res = await api.updateFollowersDisplay(followersModalStudent.id, followersDisplayInput.trim());
+                    setStudents((prev) =>
+                      prev.map((s) => (s.id === followersModalStudent.id ? { ...s, ...res.user } : s))
+                    );
+                    setFollowersModalStudent(null);
+                    showSuccess('Tampilan Followers Disimpan', 'Pengaturan jumlah followers berhasil diperbarui.');
+                  } catch (err: any) {
+                    showError('Gagal', err?.message || 'Gagal memperbarui tampilan followers.');
+                  } finally {
+                    setSavingFollowers(false);
+                  }
+                }}
+                className="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-black"
+              >
+                {savingFollowers ? 'Menyimpan...' : 'Simpan Pengaturan'}
+              </button>
             </div>
           </div>
         </div>

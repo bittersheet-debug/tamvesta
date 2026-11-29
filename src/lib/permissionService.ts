@@ -1,4 +1,4 @@
-export type AppPermissionType = 'notifications' | 'camera' | 'media';
+export type AppPermissionType = 'notifications' | 'camera' | 'microphone' | 'media' | 'files';
 
 export type AppPermissionStatus = 'granted' | 'denied' | 'prompt' | 'limited' | 'unsupported';
 
@@ -13,7 +13,9 @@ export interface AllPermissionsState {
   canOpenSettings: boolean;
   notifications: PermissionItemState;
   camera: PermissionItemState;
+  microphone: PermissionItemState;
   media: PermissionItemState;
+  files: PermissionItemState;
 }
 
 export interface RolePermissionMeta {
@@ -34,8 +36,12 @@ interface TamvestaPermissionsNativePlugin {
     notificationsPermanentlyDenied?: boolean;
     camera?: AppPermissionStatus;
     cameraPermanentlyDenied?: boolean;
+    microphone?: AppPermissionStatus;
+    microphonePermanentlyDenied?: boolean;
     media?: AppPermissionStatus;
     mediaPermanentlyDenied?: boolean;
+    files?: AppPermissionStatus;
+    filesPermanentlyDenied?: boolean;
   }>;
   requestPermission(options: { permission: AppPermissionType }): Promise<{
     status: AppPermissionStatus;
@@ -154,9 +160,17 @@ export async function checkAllPermissions(): Promise<AllPermissionsState> {
           status: normalizeStatus(res.camera),
           permanentlyDenied: !!res.cameraPermanentlyDenied,
         },
+        microphone: {
+          status: normalizeStatus(res.microphone),
+          permanentlyDenied: !!res.microphonePermanentlyDenied,
+        },
         media: {
           status: normalizeStatus(res.media),
           permanentlyDenied: !!res.mediaPermanentlyDenied,
+        },
+        files: {
+          status: normalizeStatus(res.files || res.media),
+          permanentlyDenied: !!(res.filesPermanentlyDenied ?? res.mediaPermanentlyDenied),
         },
       };
     } catch (err) {
@@ -181,8 +195,7 @@ export async function checkAllPermissions(): Promise<AllPermissionsState> {
   }
 
   const cameraStatus = await queryWebPermission('camera');
-  // In standard web browsers, file input (<input type="file">) uses the OS picker on user gesture
-  // without requiring a separate persistent storage permission.
+  const micStatus = await queryWebPermission('microphone');
   const mediaStatus: AppPermissionStatus =
     typeof document !== 'undefined' ? 'granted' : 'unsupported';
 
@@ -199,7 +212,15 @@ export async function checkAllPermissions(): Promise<AllPermissionsState> {
       status: cameraStatus,
       permanentlyDenied: cameraStatus === 'denied',
     },
+    microphone: {
+      status: micStatus,
+      permanentlyDenied: micStatus === 'denied',
+    },
     media: {
+      status: mediaStatus,
+      permanentlyDenied: false,
+    },
+    files: {
       status: mediaStatus,
       permanentlyDenied: false,
     },
@@ -299,7 +320,32 @@ export async function requestAppPermission(
     return { status: 'unsupported', permanentlyDenied: false };
   }
 
-  // Media on Web
+  if (type === 'microphone') {
+    try {
+      if (navigator.mediaDevices?.getUserMedia) {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        stream.getTracks().forEach((t) => t.stop());
+        setDeniedFlag('microphone', false);
+        window.dispatchEvent(
+          new CustomEvent('tamvesta_app_permissions_changed', {
+            detail: { type, status: 'granted', permanentlyDenied: false },
+          })
+        );
+        return { status: 'granted', permanentlyDenied: false };
+      }
+    } catch {
+      setDeniedFlag('microphone', true);
+      window.dispatchEvent(
+        new CustomEvent('tamvesta_app_permissions_changed', {
+          detail: { type, status: 'denied', permanentlyDenied: true },
+        })
+      );
+      return { status: 'denied', permanentlyDenied: true };
+    }
+    return { status: 'unsupported', permanentlyDenied: false };
+  }
+
+  // Media & Files on Web
   window.dispatchEvent(
     new CustomEvent('tamvesta_app_permissions_changed', {
       detail: { type, status: 'granted', permanentlyDenied: false },
@@ -495,41 +541,103 @@ export function getPermissionsForRole(role?: string): {
     };
   }
 
-  // Default: Portal Siswa (siswa, support, panitia)
+  if (r === 'osis' || r === 'panitia') {
+    return {
+      portalName: 'Portal OSIS Tamansiswa Batam',
+      items: [
+        {
+          type: 'notifications',
+          title: 'Izin Notifikasi OSIS',
+          subtitle: 'Kegiatan, Absensi Event & Pengumuman',
+          description:
+            'Terima notifikasi real-time untuk jadwal event sekolah, absensi QR kegiatan, pesan DM, dan informasi administrasi.',
+          features: ['Pengumuman kegiatan OSIS', 'Log & hasil absensi event', 'Pesan DM masuk'],
+          recommended: true,
+        },
+        {
+          type: 'camera',
+          title: 'Izin Kamera Scanner QR',
+          subtitle: 'Scan TSID Siswa Saat Event',
+          description:
+            'Wajib untuk memindai QR Code kartu pelajar digital TSID siswa pada menu Absensi Event.',
+          features: ['Kamera belakang Android/iOS', 'Webcam laptop', 'Validasi TSID real-time'],
+          recommended: true,
+        },
+        {
+          type: 'media',
+          title: 'Izin Foto & Media',
+          subtitle: 'Dokumentasi Event & Profil',
+          description:
+            'Memilih foto dokumentasi event OSIS atau memperbarui foto profil akun OSIS.',
+          features: ['Foto profil & story OSIS', 'Postingan kegiatan'],
+          recommended: true,
+        },
+        {
+          type: 'files',
+          title: 'Izin Akses File',
+          subtitle: 'Unduh & Ekspor Laporan Absensi',
+          description:
+            'Digunakan saat mengunduh laporan absensi event (CSV/Excel) atau mengunggah lampiran kegiatan.',
+          features: ['Unduh laporan absensi CSV', 'Unggah berkas kegiatan'],
+          recommended: false,
+        },
+      ],
+    };
+  }
+
+  // Default: Portal Siswa (siswa, support)
   return {
-    portalName: 'Portal Siswa',
+    portalName: r === 'support' ? 'Portal Support Keamanan Akun' : 'Portal Siswa',
     items: [
       {
         type: 'notifications',
         title: 'Izin Notifikasi Sekolah',
-        subtitle: 'Pengumuman, DM, Jadwal, Tugas & SPP',
+        subtitle: 'Absensi, Pengumuman, DM, Jadwal & Keamanan',
         description:
-          'Agar tidak ketinggalan pengumuman sekolah, pesan DM baru, jadwal pelajaran, tugas/kuis, dan info pembayaran.',
+          'Menampilkan notifikasi di bilah status HP, layar kunci (jika diizinkan), dan Pusat Notifikasi secara langsung.',
         features: [
-          'Pengumuman resmi sekolah',
-          'Pesan DM masuk',
-          'Jadwal pelajaran & tugas',
-          'Informasi administrasi & pembayaran',
+          'Konfirmasi Absensi Event TSID',
+          'Pengumuman sekolah & kegiatan OSIS',
+          'Pesan DM & pengingat keamanan akun',
+          'Informasi jadwal, kuis & administrasi',
         ],
         recommended: true,
       },
       {
         type: 'camera',
         title: 'Izin Kamera',
-        subtitle: 'Foto Profil, Dokumentasi & Scan QR',
+        subtitle: 'Foto Profil, Story & Dokumentasi',
         description:
-          'Kamera hanya aktif saat Anda memilih mengambil foto profil, memindai QR absensi, atau dokumentasi.',
-        features: ['Ambil foto profil', 'Dokumentasi & story', 'Scan QR absensi'],
+          'Kamera hanya aktif saat Anda memilih mengambil foto profil, story, atau unggahan langsung.',
+        features: ['Ambil foto profil', 'Dokumentasi & story'],
         recommended: true,
+      },
+      {
+        type: 'microphone',
+        title: 'Izin Mikrofon',
+        subtitle: 'Rekam Pesan Suara (Voice Note)',
+        description:
+          'Mikrofon hanya diaktifkan ketika Anda merekam Voice Note di Direct Messages atau fitur audio.',
+        features: ['Kirim Voice Note DM', 'Rekam catatan audio'],
+        recommended: false,
       },
       {
         type: 'media',
         title: 'Izin Foto & Media',
-        subtitle: 'Galeri Foto Profil, DM & Unggahan',
+        subtitle: 'Galeri Foto, Video, Story & Sorotan',
         description:
-          'Memilih dan mengunggah foto, gambar, atau dokumen dari galeri untuk foto profil, DM, dan laporan.',
-        features: ['Foto profil & pengaturan akun', 'Kirim foto melalui DM', 'Unggah dokumen & gambar'],
+          'Memilih dan mengunggah foto atau video dari galeri untuk Feed, Story, Sorotan, dan foto profil.',
+        features: ['Foto profil & bio', 'Upload Carousel & Video Feed', 'Story & Sorotan'],
         recommended: true,
+      },
+      {
+        type: 'files',
+        title: 'Izin Akses File',
+        subtitle: 'Upload & Download Kartu TSID / Berkas',
+        description:
+          'Diperlukan saat mengunduh kartu digital TSID, menyimpan dokumen sekolah, atau mengunggah berkas.',
+        features: ['Download Kartu TSID PNG', 'Unduh laporan / dokumen', 'Unggah file tugas'],
+        recommended: false,
       },
     ],
   };

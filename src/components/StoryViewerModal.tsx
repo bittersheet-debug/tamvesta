@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { X, Trash2, ChevronLeft, ChevronRight, Clock, Send, MessageCircle, Heart, Check } from 'lucide-react';
+import { X, Trash2, ChevronLeft, ChevronRight, Clock, Send, MessageCircle, Heart, Check, BookmarkPlus } from 'lucide-react';
 import type { Story } from '../types/index.ts';
 import { api } from '../lib/api.ts';
-import { VerifiedBadge } from './VerifiedBadge.tsx';
+import { UserBadges } from './VerifiedBadge.tsx';
 import { ConfirmDeleteModal } from './ConfirmDeleteModal.tsx';
 
 interface StoryViewerModalProps {
@@ -28,6 +28,9 @@ export const StoryViewerModal: React.FC<StoryViewerModalProps> = ({
   const [isReplying, setIsReplying] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [confirmDeleteStory, setConfirmDeleteStory] = useState(false);
+  const [showHighlightInput, setShowHighlightInput] = useState(false);
+  const [highlightTitle, setHighlightTitle] = useState('Sorotan');
+  const [savingHighlight, setSavingHighlight] = useState(false);
 
   useEffect(() => {
     if (isOpen) {
@@ -36,14 +39,16 @@ export const StoryViewerModal: React.FC<StoryViewerModalProps> = ({
       setReplyText('');
       setIsReplying(false);
       setToastMessage(null);
+      setShowHighlightInput(false);
     }
   }, [isOpen, initialIndex]);
 
   useEffect(() => {
-    if (!isOpen || stories.length === 0 || isReplying) return;
+    if (!isOpen || stories.length === 0 || isReplying || showHighlightInput) return;
 
+    const current = stories[currentIndex];
     const stepTime = 50; // ms
-    const totalDuration = 5000; // 5s per story
+    const totalDuration = Math.min(30000, Math.max(3000, ((current?.durationSeconds || 5) * 1000)));
     const stepIncrement = (stepTime / totalDuration) * 100;
 
     const timer = setInterval(() => {
@@ -139,7 +144,13 @@ export const StoryViewerModal: React.FC<StoryViewerModalProps> = ({
               <div>
                 <div className="font-bold text-xs flex items-center gap-1.5">
                   <span>{currentStory.authorName}</span>
-                  {currentStory.authorIsVerified && <VerifiedBadge size="xs" />}
+                  <UserBadges
+                    badges={currentStory.authorBadges}
+                    isVerified={currentStory.authorIsVerified}
+                    isDeveloper={currentStory.authorIsDeveloper}
+                    badgeType={currentStory.authorBadgeType}
+                    size="xs"
+                  />
                   {currentStory.authorKelas && (
                     <span className="text-[10px] text-emerald-400 font-semibold">
                       • {currentStory.authorKelas}
@@ -156,6 +167,16 @@ export const StoryViewerModal: React.FC<StoryViewerModalProps> = ({
             </div>
 
             <div className="flex items-center gap-1">
+              {isOwnStory && (
+                <button
+                  type="button"
+                  onClick={() => setShowHighlightInput((prev) => !prev)}
+                  className="p-2 rounded-full hover:bg-white/20 text-amber-300 transition"
+                  title="Simpan ke Sorotan (Highlights)"
+                >
+                  <BookmarkPlus className="w-4 h-4" />
+                </button>
+              )}
               {isOwnStory && onDeleteStory && (
                 <button
                   type="button"
@@ -328,19 +349,73 @@ export const StoryViewerModal: React.FC<StoryViewerModalProps> = ({
         )}
       </div>
 
-      <ConfirmDeleteModal
-        isOpen={confirmDeleteStory}
-        title="Hapus Story Permanen"
-        message="Apakah Anda yakin ingin menghapus data ini secara permanen?"
-        onCancel={() => setConfirmDeleteStory(false)}
-        onConfirm={() => {
-          setConfirmDeleteStory(false);
-          if (onDeleteStory) {
-            onDeleteStory(currentStory.id);
-            handleNext();
-          }
-        }}
-      />
-    </div>
-  );
-};
+          <ConfirmDeleteModal
+            isOpen={confirmDeleteStory}
+            title="Hapus Story Permanen"
+            message="Apakah Anda yakin ingin menghapus data ini secara permanen?"
+            onCancel={() => setConfirmDeleteStory(false)}
+            onConfirm={() => {
+              setConfirmDeleteStory(false);
+              if (onDeleteStory) {
+                onDeleteStory(currentStory.id);
+                handleNext();
+              }
+            }}
+          />
+
+          {/* Simpan ke Sorotan (Highlights) Dialog Overlay */}
+          {showHighlightInput && isOwnStory && (
+            <div className="fixed inset-0 z-[90] bg-black/70 flex items-center justify-center p-4">
+              <div className="bg-white rounded-2xl max-w-xs w-full p-4 space-y-3 shadow-2xl">
+                <h4 className="font-black text-sm text-slate-900 flex items-center gap-1.5">
+                  <BookmarkPlus className="w-4 h-4 text-emerald-600" />
+                  <span>Simpan ke Sorotan Profil</span>
+                </h4>
+                <input
+                  type="text"
+                  value={highlightTitle}
+                  onChange={(e) => setHighlightTitle(e.target.value)}
+                  placeholder="Nama Sorotan (misal: Momen OSIS)"
+                  className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold text-slate-800"
+                  maxLength={32}
+                />
+                <div className="flex justify-end gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowHighlightInput(false)}
+                    className="px-3 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100"
+                  >
+                    Batal
+                  </button>
+                  <button
+                    type="button"
+                    disabled={savingHighlight || !highlightTitle.trim()}
+                    onClick={async () => {
+                      setSavingHighlight(true);
+                      try {
+                        await api.saveHighlight({
+                          title: highlightTitle.trim(),
+                          coverUrl: currentStory.mediaUrl,
+                          storyId: currentStory.id,
+                        });
+                        setShowHighlightInput(false);
+                        setToastMessage(`Tersimpan di Sorotan "${highlightTitle.trim()}"!`);
+                        setTimeout(() => setToastMessage(null), 2500);
+                      } catch (err: any) {
+                        setToastMessage(err?.message || 'Gagal menyimpan Sorotan.');
+                        setTimeout(() => setToastMessage(null), 2500);
+                      } finally {
+                        setSavingHighlight(false);
+                      }
+                    }}
+                    className="px-4 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-black disabled:opacity-50"
+                  >
+                    {savingHighlight ? 'Menyimpan...' : 'Simpan'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    };
