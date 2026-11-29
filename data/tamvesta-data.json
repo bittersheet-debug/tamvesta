@@ -717,7 +717,16 @@
   ],
   "stories": [],
   "highlights": [],
-  "musicLibraries": [],
+  "musicLibraries": [
+    {
+      "userId": "user_admin_tamansiswa",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-11-29T14:06:44.365Z"
+    }
+  ],
   "pushSubscriptions": [],
   "vapidKeys": {
     "publicKey": "BM_cS5p9Q3Z4Bwu5s1jWCKdzutmAlww8K9WyXM_QNPfdVpUcPFWUWOHwGwYJNwUoALeU178kJLB-5MGw5S80vAQ",
@@ -1440,5 +1449,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1611
+  "syncVersion": 1612
 }
