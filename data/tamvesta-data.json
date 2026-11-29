@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T10:23:30.353Z",
+      "createdAt": "2026-11-29T10:11:30.458Z",
       "updatedAt": "2026-11-29T10:23:30.355Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T10:23:30.415Z",
+      "createdAt": "2026-11-29T10:11:30.533Z",
       "updatedAt": "2026-11-29T10:23:30.415Z"
     },
     {
@@ -461,8 +461,8 @@
       "tsidNumber": "TSID-2026-171324",
       "tsidIssuedAt": "2026-11-28T04:19:10.817Z",
       "tsidIssuedBy": "Administrasi TAMVESTA",
-      "tsidVersion": 1,
-      "tsidStatus": "active"
+      "tsidStatus": "active",
+      "tsidVersion": 1
     },
     {
       "id": "stu_1795866977051_m9dt1",
@@ -492,8 +492,8 @@
       "tsidNumber": "TSID-2026-406994",
       "tsidIssuedAt": "2026-11-28T11:56:17.051Z",
       "tsidIssuedBy": "Administrasi TAMVESTA",
-      "tsidVersion": 1,
-      "tsidStatus": "active"
+      "tsidStatus": "active",
+      "tsidVersion": 1
     }
   ],
   "subjects": [],
@@ -635,38 +635,15 @@
       "userId": "stu_1795839550817_nsfxm",
       "favoriteIds": [],
       "favoriteTracks": [],
-      "recentlyPlayed": [
-        {
-          "track": {
-            "id": "itunes_1568808266",
-            "title": "Bittersweet (feat. LeeHi)",
-            "artist": "WONWOO & MINGYU",
-            "album": "Bittersweet (feat. LeeHi) - Single",
-            "genre": "K-Pop",
-            "durationSec": 30,
-            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/43/f1/3e/43f13eb9-c323-ca37-b43b-549f5d1e4a64/192641603914_Cover.jpg/400x400bb.jpg",
-            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/ab/cc/b2/abccb2f3-4f14-302e-4de7-71ea1c1e4a72/mzaf_17954009006442838242.plus.aac.p.m4a",
-            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/ab/cc/b2/abccb2f3-4f14-302e-4de7-71ea1c1e4a72/mzaf_17954009006442838242.plus.aac.p.m4a",
-            "sourceProvider": "itunes_preview",
-            "externalUrl": "https://music.apple.com/id/album/bittersweet-feat-leehi/1568808261?i=1568808266&uo=4",
-            "licenseLabel": "Preview Resmi Berlisensi (30s Streaming)",
-            "downloadAllowed": false,
-            "isPopular": true,
-            "isRecommended": true,
-            "isNewRelease": false,
-            "releaseYear": "2021"
-          },
-          "playedAt": "2026-11-29T10:46:29.119Z"
-        }
-      ],
+      "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T10:46:29.119Z"
+      "updatedAt": "2026-11-29T10:46:47.443Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BGSTdtgU-qgRpXCXbl3bTefdCKtqxUAEAvaBG3uj-oE6KYKQKKxTB161pB8_a72Qa73wYISvnI1lh66912DOdCQ",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgMzOTM9uUVdXOZeqk\nkmvgl0p6TnwQud2kEJFsioJbcp2hRANCAARkk3bYFPqoEaVwl25d203n3QirasVA\nBAL2gRt7o/qBOimCkCisUwdetaQfP2u9kGu98GCEr5yNZYeuvddgznQk\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BKqms0wk8u2_CHGyH7QztFkcoFIQbyWCr9JFIAlSmju8zSVZ0TahfFfjm1q3sWUEvjZAwB_atwN_pG5acD4HKXw",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgFnkZhEZqH9ZhW0oj\n//nwk9Usl6G5B32ya9l1AroMk6WhRANCAASqprNMJPLtvwhxsh+0M7RZHKBSEG8l\ngq/SRSAJUpo7vM0lWdE2oXxX45tat7FlBL42QMAf2rcDf6RuWnA+Byl8\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1321,5 +1298,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 877
+  "syncVersion": 881
 }
