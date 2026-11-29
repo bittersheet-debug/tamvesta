@@ -507,6 +507,8 @@
       "role": "siswa",
       "gender": "Laki-laki",
       "kelas": "Kelas 8",
+      "phone": "082392112016",
+      "email": "kiaratania122@gmail.com",
       "passwordHash": "pbkdf2v2$c2b591350d8d813d130b13b5e6c5b188d5a52507b62e798d22fa2ac1d86b2bb06fd5f94b04abf62250f705b4e9c634da50a9579e0133b9b49248b12c5ae59029",
       "salt": "5ec1507380947f76dbfebf2c9f986bc0",
       "tokenVersion": 0,
@@ -521,7 +523,7 @@
       "qrToken": "TAMVESTA:TSID:stu_1795961996155_xzv7x:TSID-2026-921566:v1:0b3e9a1e19efb2a0",
       "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Gresia%20Metta%20Bong%20Cioufung&backgroundColor=0284c7",
       "createdAt": "2026-11-29T14:19:56.155Z",
-      "updatedAt": "2026-11-29T14:19:56.155Z",
+      "updatedAt": "2026-11-29T14:22:36.461Z",
       "isOfficial": true,
       "isCustom": true,
       "source": "admin",
@@ -1684,5 +1686,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1695
+  "syncVersion": 1705
 }
