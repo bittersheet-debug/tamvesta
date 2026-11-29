@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-29T13:49:51.846Z",
+      "createdAt": "2026-11-29T14:21:22.840Z",
       "updatedAt": "2026-11-29T14:21:22.889Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-29T13:49:51.920Z",
+      "createdAt": "2026-11-29T14:21:22.914Z",
       "updatedAt": "2026-11-29T14:21:22.960Z"
     },
     {
@@ -463,11 +463,11 @@
       "tsidIssuedBy": "Administrator Tamansiswa Batam",
       "tsidVersion": 4,
       "tsidStatus": "active",
+      "followersCountDisplay": "1.1B",
       "badges": [
         "blue",
         "dt"
-      ],
-      "followersCountDisplay": "1.1B"
+      ]
     },
     {
       "id": "stu_1795866977051_m9dt1",
@@ -507,8 +507,6 @@
       "role": "siswa",
       "gender": "Laki-laki",
       "kelas": "Kelas 8",
-      "phone": "082392112016",
-      "email": "kiaratania122@gmail.com",
       "passwordHash": "pbkdf2v2$c2b591350d8d813d130b13b5e6c5b188d5a52507b62e798d22fa2ac1d86b2bb06fd5f94b04abf62250f705b4e9c634da50a9579e0133b9b49248b12c5ae59029",
       "salt": "5ec1507380947f76dbfebf2c9f986bc0",
       "tokenVersion": 0,
@@ -530,9 +528,8 @@
       "isDemo": false,
       "isVerified": true,
       "badgeType": "blue",
-      "following": [
-        "stu_1795839550817_nsfxm"
-      ]
+      "phone": "082392112016",
+      "email": "kiaratania122@gmail.com"
     },
     {
       "id": "stu_1795962096990_fow9t",
@@ -798,20 +795,12 @@
   "highlights": [],
   "musicLibraries": [
     {
-      "userId": "user_admin_tamansiswa",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-11-29T14:05:47.907Z"
-    },
-    {
       "userId": "stu_1795961996155_xzv7x",
       "favoriteIds": [],
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T14:27:05.593Z"
+      "updatedAt": "2026-11-29T14:22:37.257Z"
     },
     {
       "userId": "stu_1795962096990_fow9t",
@@ -819,16 +808,28 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-29T14:27:11.222Z"
+      "updatedAt": "2026-11-29T14:26:11.320Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BJM4ZzugvObeVZC0wLJ14OTBbb2qUcexVDQUVz1HF9XqMqqRTOVkBKfEXCMIb4RvCxJ2HxHT9zYppr38c8yDPsM",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgqXhCEMvH+Ulxextd\nwbQLHXWspiAx/KduRS2EPiuA+bihRANCAASTOGc7oLzm3lWQtMCydeDkwW29qlHH\nsVQ0FFc9RxfV6jKqkUzlZASnxFwjCG+EbwsSdh8R0/c2Kaa9/HPMgz7D\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BEkReDioJaMRHRbVdATWF0rSZ0afMHu9C1Nx6sCkWyti5tCRvX522qtZy3rnqMFrJjG09J_qRleMRdcjNfrsm-U",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgrgG1FbFjgurQ5IIj\nLceiiqFaEwgrZg0uWvChpQSHqX+hRANCAARJEXg4qCWjER0W1XQE1hdK0mdGnzB7\nvQtTcerApFsrYubQkb1+dtqrWct656jBayYxtPSf6kZXjEXXIzX67Jvl\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
+    {
+      "id": "notif_1795962511643_3vqjy",
+      "title": "Pengajuan Ganti Sandi Baru",
+      "message": "Gresia Metta Bong Cioufung (Kelas 8) mengajukan ganti sandi (Tiket: TKT-688018).",
+      "type": "security",
+      "isImportant": false,
+      "linkType": "none",
+      "targetRole": "admin",
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-11-29T14:28:31.643Z"
+    },
     {
       "id": "notif_1795962097081_50t36",
       "title": "AKUN BARU DITAMBAHKAN",
@@ -1686,5 +1687,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1775
+  "syncVersion": 1786
 }
