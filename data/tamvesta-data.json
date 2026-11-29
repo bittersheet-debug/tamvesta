@@ -670,9 +670,33 @@
       "userId": "stu_1795839550817_nsfxm",
       "favoriteIds": [],
       "favoriteTracks": [],
-      "recentlyPlayed": [],
+      "recentlyPlayed": [
+        {
+          "track": {
+            "id": "itunes_1770297656",
+            "title": "Do It Like That",
+            "artist": "YoogioOs & ZiziElfric",
+            "album": "Do It Like That (ft. Zizielfric) - Single",
+            "genre": "Dance",
+            "durationSec": 30,
+            "fullDurationSec": 175,
+            "coverUrl": "https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/99/da/ad/99daad0d-4d9e-5575-8c0d-af95d197399b/723277854328.jpg/400x400bb.jpg",
+            "audioUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7b/6b/65/7b6b6540-7fdd-ad8d-c7b7-a77df9b060bc/mzaf_2118706329308905669.plus.aac.p.m4a",
+            "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/7b/6b/65/7b6b6540-7fdd-ad8d-c7b7-a77df9b060bc/mzaf_2118706329308905669.plus.aac.p.m4a",
+            "sourceProvider": "itunes_preview",
+            "externalUrl": "https://music.apple.com/id/album/do-it-like-that/1770297654?i=1770297656&uo=4",
+            "licenseLabel": "Lagu Asli Resmi (Klip 30s + Apple Music)",
+            "downloadAllowed": false,
+            "isPopular": true,
+            "isRecommended": true,
+            "isNewRelease": false,
+            "releaseYear": "2024"
+          },
+          "playedAt": "2026-11-29T11:25:55.271Z"
+        }
+      ],
       "playlists": [],
-      "updatedAt": "2026-11-29T11:25:38.376Z"
+      "updatedAt": "2026-11-29T11:25:55.271Z"
     }
   ],
   "pushSubscriptions": [],
@@ -1333,5 +1357,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1242
+  "syncVersion": 1249
 }
