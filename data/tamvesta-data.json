@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-30T00:23:51.510Z",
+      "createdAt": "2026-11-30T00:23:51.596Z",
       "updatedAt": "2026-11-30T00:23:51.660Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-30T00:23:51.568Z",
+      "createdAt": "2026-11-30T00:23:51.669Z",
       "updatedAt": "2026-11-30T00:23:51.732Z"
     },
     {
@@ -648,11 +648,28 @@
   ],
   "stories": [],
   "highlights": [],
-  "musicLibraries": [],
+  "musicLibraries": [
+    {
+      "userId": "user_admin_tamansiswa",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-11-30T00:28:56.005Z"
+    },
+    {
+      "userId": "stu_1795997852486_910ex",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-11-30T00:30:47.565Z"
+    }
+  ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BMrUmK3zPp68xvxRUqDXRMez9SLuf67wEO52cJ4W7yPDPjWw3tsOlmI2GjJAfGZsQAXT4F4JAl_9__hHMu8jtFI",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgVrX3CFYmYdnodFlq\nb+af8Z647dacanqOsIv3TZdK76OhRANCAATK1Jit8z6evMb8UVKg10THs/Ui7n+u\n8BDudnCeFu8jwz41sN7bDpZiNhoyQHxmbEAF0+BeCQJf/f/4RzLvI7RS\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BGdtYXxyr7E0aoJFjvf1BPpz6051fnsb8WnI_pPSkVYzUR5ZHgwKtoajTBqF9DsR8x3n1lW9M25cFqyaQz2_WLc",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgsY6cg1jzNNGzYtmx\nIK13LJ2dMU9mCrze5j5w2E1SYQahRANCAARnbWF8cq+xNGqCRY739QT6c+tOdX57\nG/FpyP6T0pFWM1EeWR4MCraGo0wahfQ7EfMd59ZVvTNuXBasmkM9v1i3\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1401,5 +1418,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 602
+  "syncVersion": 626
 }
