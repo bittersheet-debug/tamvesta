@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-30T00:11:05.597Z",
+      "createdAt": "2026-11-30T00:11:05.566Z",
       "updatedAt": "2026-11-30T00:11:42.069Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-30T00:11:05.671Z",
+      "createdAt": "2026-11-30T00:11:05.624Z",
       "updatedAt": "2026-11-30T00:11:42.140Z"
     },
     {
@@ -624,7 +624,7 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-30T00:17:01.853Z"
+      "updatedAt": "2026-11-30T00:11:53.480Z"
     },
     {
       "userId": "stu_1795997771929_9iumo",
@@ -632,13 +632,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-30T00:17:48.183Z"
+      "updatedAt": "2026-11-30T00:17:49.945Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BDJQjrvVINn6KHrq6B_zUZv0LDo9NYXV7T7N9XNk55vvCie_UMXZZLRQy16W239f_w63gNy7uTKtwhwC99cE0-E",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgSMDf+R/JGyRfi52m\nbO0o1nEQdGL7epjEbIPvSPL3UaWhRANCAAQyUI671SDZ+ih66ugf81Gb9Cw6PTWF\n1e0+zfVzZOeb7wonv1DF2WS0UMteltt/X/8Ot4Dcu7kyrcIcAvfXBNPh\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BCOm2bPSwo0dRywpWFL4LMfKBCROmpOrcsULYFadNF34MiBQmTlO79fqEQKN0dX9_p9tnGqO7KDmZMEg_7l2nUQ",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgYl+rAnAwgN2ACc3R\nmVxPxOk3/IyYaU445sVCovr6M7ihRANCAAQjptmz0sKNHUcsKVhS+CzHygQkTpqT\nq3LFC2BWnTRd+DIgUJk5Tu/X6hECjdHV/f6fbZxqjuyg5mTBIP+5dp1E\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1197,5 +1197,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 236
+  "syncVersion": 232
 }
