@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-30T00:11:05.566Z",
+      "createdAt": "2026-11-30T00:11:42.001Z",
       "updatedAt": "2026-11-30T00:11:42.069Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-30T00:11:05.624Z",
+      "createdAt": "2026-11-30T00:11:42.074Z",
       "updatedAt": "2026-11-30T00:11:42.140Z"
     },
     {
@@ -468,9 +468,9 @@
       "role": "siswa",
       "gender": "Perempuan",
       "kelas": "Kelas 8",
-      "passwordHash": "pbkdf2v2$d3073e9a1ba039a88e93709ac08d4d3157c0af3319d17a7c3fb294a2a4d7169385a972f5f202e6b6a3fa21fd3bf686b0324f432e4bb667dfa89fef4bb796a952",
-      "salt": "61a7a6524bb259cc48dced8f3acedd1f",
-      "tokenVersion": 0,
+      "passwordHash": "pbkdf2v2$acb8b6ccd952ddfec42d4239a0adbea4b09ce0256f1e6dd39cdd85e83646e47af0385cad8d8a8e88acb7f4ae522e375ff8c41efdb05c2f6114e125fb78bf93d1",
+      "salt": "f71fd4c7bbeb115d28aea1f669616318",
+      "tokenVersion": 1,
       "mustChangePassword": false,
       "isActive": true,
       "registrationStatus": "approved",
@@ -482,13 +482,14 @@
       "qrToken": "TAMVESTA:TSID:stu_1795997771929_9iumo:TSID-2026-955521:v1:1879e836d9568173",
       "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Gresia%20Metta%20Bong%20Ciufung&backgroundColor=0284c7",
       "createdAt": "2026-11-30T00:16:11.929Z",
-      "updatedAt": "2026-11-30T00:16:48.558Z",
+      "updatedAt": "2026-11-30T00:18:27.222Z",
       "isOfficial": true,
       "isCustom": true,
       "source": "admin",
       "isDemo": false,
       "phone": "082392112016",
-      "email": "kiaratania122@gmail.com"
+      "email": "kiaratania122@gmail.com",
+      "passwordChanged": true
     },
     {
       "id": "stu_1795997852486_910ex",
@@ -538,10 +539,13 @@
       "kelas": "Kelas 8",
       "role": "siswa",
       "reason": "Untuk mengamankan akun dari manusia yang ingin mengambil akunn saya",
-      "status": "pending",
+      "status": "approved",
       "newPasswordHash": "pbkdf2v2$acb8b6ccd952ddfec42d4239a0adbea4b09ce0256f1e6dd39cdd85e83646e47af0385cad8d8a8e88acb7f4ae522e375ff8c41efdb05c2f6114e125fb78bf93d1",
       "newSalt": "f71fd4c7bbeb115d28aea1f669616318",
-      "createdAt": "2026-11-29T14:28:31.642Z"
+      "createdAt": "2026-11-29T14:28:31.642Z",
+      "adminNote": "Telah Disetujui",
+      "processedAt": "2026-11-30T00:18:27.222Z",
+      "processedBy": "Administrator Tamansiswa Batam"
     },
     {
       "id": "pr_1793377899590",
@@ -617,31 +621,26 @@
   ],
   "stories": [],
   "highlights": [],
-  "musicLibraries": [
-    {
-      "userId": "user_admin_tamansiswa",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-11-30T00:11:53.480Z"
-    },
-    {
-      "userId": "stu_1795997771929_9iumo",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-11-30T00:17:49.945Z"
-    }
-  ],
+  "musicLibraries": [],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BCOm2bPSwo0dRywpWFL4LMfKBCROmpOrcsULYFadNF34MiBQmTlO79fqEQKN0dX9_p9tnGqO7KDmZMEg_7l2nUQ",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgYl+rAnAwgN2ACc3R\nmVxPxOk3/IyYaU445sVCovr6M7ihRANCAAQjptmz0sKNHUcsKVhS+CzHygQkTpqT\nq3LFC2BWnTRd+DIgUJk5Tu/X6hECjdHV/f6fbZxqjuyg5mTBIP+5dp1E\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BF3CqVShQ0MkCn_FlUmEA5OhX1jhqBJ_-f5DJ18XwpSjNUqfWTJD_U1lHBAPOeVuBEgBTFRmjbEYoLG5gntFpbg",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgr24vbFt77xEBnXBN\nVDJH7WEziyXt4VwrOuNCKvOLOIGhRANCAARdwqlUoUNDJAp/xZVJhAOToV9Y4agS\nf/n+QydfF8KUozVKn1kyQ/1NZRwQDznlbgRIAUxUZo2xGKCxuYJ7RaW4\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
+    {
+      "id": "notif_1795997907222_lo8zy",
+      "title": "Pengajuan Ganti Sandi di-ACC",
+      "message": "Pengajuan ganti sandi Anda (Tiket: TKT-688018) telah di-ACC oleh Admin. Kata sandi baru Anda telah aktif dan dapat langsung digunakan.",
+      "type": "security",
+      "isImportant": false,
+      "linkType": "none",
+      "targetUserId": "stu_1795997771929_9iumo",
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-11-30T00:18:27.222Z"
+    },
     {
       "id": "notif_1795997852608_0l0gk",
       "title": "AKUN BARU DITAMBAHKAN",
@@ -951,6 +950,16 @@
   "gameRooms": [],
   "refreshSignals": [
     {
+      "id": "sig_1795997907256_lrco",
+      "userId": "stu_1795961996155_xzv7x",
+      "userName": "Gresia Metta Bong Cioufung",
+      "userUsername": "netizenindo_pancasila",
+      "userKelas": "-",
+      "timestamp": "2026-11-30T00:18:27.228Z",
+      "formattedTime": "00.18.27 WIB",
+      "status": "received"
+    },
+    {
       "id": "sig_1794044519462_c63l",
       "userKelas": "-",
       "timestamp": "2026-11-07T09:41:59.462Z",
@@ -1197,5 +1206,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 246
+  "syncVersion": 253
 }
