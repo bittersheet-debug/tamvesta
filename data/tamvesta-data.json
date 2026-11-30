@@ -489,7 +489,9 @@
       "isDemo": false,
       "phone": "082392112016",
       "email": "kiaratania122@gmail.com",
-      "passwordChanged": true
+      "passwordChanged": true,
+      "isVerified": true,
+      "badgeType": "blue"
     },
     {
       "id": "stu_1795997852486_910ex",
@@ -1215,5 +1217,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 257
+  "syncVersion": 268
 }
