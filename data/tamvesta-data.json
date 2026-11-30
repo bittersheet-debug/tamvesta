@@ -903,6 +903,19 @@
       "os": "Android",
       "browser": "Chrome",
       "deviceName": "Android (Chrome)",
+      "userId": "stu_1795997771929_9iumo",
+      "username": "netizenindo_pancasila",
+      "userName": "Gresia Metta Bong Ciufung",
+      "userRole": "siswa",
+      "id": "sess_1795997774922_ruw6",
+      "lastActive": "2026-11-30T00:16:14.922Z",
+      "createdAt": "2026-11-30T00:16:14.922Z"
+    },
+    {
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceName": "Android (Chrome)",
       "userId": "user_admin_tamansiswa",
       "username": "TAMANSISWA",
       "userName": "Administrator Tamansiswa Batam",
@@ -1099,5 +1112,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 166
+  "syncVersion": 169
 }
