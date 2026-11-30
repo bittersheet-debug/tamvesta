@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-30T00:08:00.319Z",
+      "createdAt": "2026-11-30T00:11:05.684Z",
       "updatedAt": "2026-11-30T00:11:05.910Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-30T00:08:00.392Z",
+      "createdAt": "2026-11-30T00:11:05.758Z",
       "updatedAt": "2026-11-30T00:11:05.981Z"
     },
     {
@@ -460,6 +460,33 @@
       "badgeType": "blue",
       "phone": "081371400065",
       "email": "daryanti9449@gmail.com"
+    },
+    {
+      "id": "stu_1795997771929_9iumo",
+      "username": "netizenindo_pancasila",
+      "name": "Gresia Metta Bong Ciufung",
+      "role": "siswa",
+      "gender": "Perempuan",
+      "kelas": "Kelas 8",
+      "passwordHash": "pbkdf2v2$d3073e9a1ba039a88e93709ac08d4d3157c0af3319d17a7c3fb294a2a4d7169385a972f5f202e6b6a3fa21fd3bf686b0324f432e4bb667dfa89fef4bb796a952",
+      "salt": "61a7a6524bb259cc48dced8f3acedd1f",
+      "tokenVersion": 0,
+      "mustChangePassword": false,
+      "isActive": true,
+      "registrationStatus": "approved",
+      "tsidNumber": "TSID-2026-955521",
+      "tsidIssuedAt": "2026-11-30T00:16:11.929Z",
+      "tsidIssuedBy": "Administrator Tamansiswa Batam",
+      "tsidStatus": "active",
+      "tsidVersion": 1,
+      "qrToken": "TAMVESTA:TSID:stu_1795997771929_9iumo:TSID-2026-955521:v1:1879e836d9568173",
+      "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Gresia%20Metta%20Bong%20Ciufung&backgroundColor=0284c7",
+      "createdAt": "2026-11-30T00:16:11.929Z",
+      "updatedAt": "2026-11-30T00:16:11.929Z",
+      "isOfficial": true,
+      "isCustom": true,
+      "source": "admin",
+      "isDemo": false
     }
   ],
   "subjects": [],
@@ -554,7 +581,7 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-30T00:11:09.789Z"
+      "updatedAt": "2026-11-30T00:12:00.641Z"
     },
     {
       "userId": "stu_1795997545767_gls23",
@@ -562,16 +589,58 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-30T00:12:54.510Z"
+      "updatedAt": "2026-11-30T00:12:53.345Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BGzm5lRKdUOaug3Wf0je0dLQ0zIUp1T1YioPpi25t7LFgkxV9I-l6VLR-QZZxwUsnveRA09vdoNfSqZ5CAw5q88",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgR8WanpbHrCMM5ffz\nN+CZp6Q8Qoz5hjlrJsriYQZWtjyhRANCAARs5uZUSnVDmroN1n9I3tHS0NMyFKdU\n9WIqD6YtubeyxYJMVfSPpelS0fkGWccFLJ73kQNPb3aDX0qmeQgMOavP\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BPc_EhAzA45_K0tacxl_js78c-lPP3oPxPu8X9ib-OCmQgnTJo1MAKgttaEcKgE1HSEar1kXe8Jz_XlABl51rSI",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg2Y/iEaWneOqpxRuD\nTSjOhyCDq6AsSj+XXgnWEHH4ZjuhRANCAAT3PxIQMwOOfytLWnMZf47O/HPpTz96\nD8T7vF/Ym/jgpkIJ0yaNTACoLbWhHCoBNR0hGq9ZF3vCc/15QAZeda0i\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
+    {
+      "id": "notif_1795997772036_om1he",
+      "title": "AKUN BARU DITAMBAHKAN",
+      "message": "Admin lain (Administrator Tamansiswa Batam) telah menambahkan akun baru ke sistem TAMVESTA: Gresia Metta Bong Ciufung (@netizenindo_pancasila • Role: Siswa).",
+      "type": "admin_account_event",
+      "isImportant": true,
+      "linkType": "students",
+      "linkId": "stu_1795997771929_9iumo",
+      "targetRole": "admin",
+      "targetRoles": [
+        "admin"
+      ],
+      "excludeUserId": "user_admin_tamansiswa",
+      "excludeDeviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "dedupeKey": "admin_acct:created:stu_1795997771929_9iumo:created_once",
+      "actorId": "user_admin_tamansiswa",
+      "actorName": "Administrator Tamansiswa Batam",
+      "statusLabel": "Status: Berhasil ditambahkan.",
+      "metadata": {
+        "action": "created",
+        "targetUserId": "stu_1795997771929_9iumo",
+        "targetUsername": "netizenindo_pancasila",
+        "targetName": "Gresia Metta Bong Ciufung",
+        "targetRole": "siswa"
+      },
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-11-30T00:16:12.036Z"
+    },
+    {
+      "id": "notif_1795997772006_grqqd",
+      "title": "🎓 Akun & TSID Digital Aktif",
+      "message": "Selamat datang Gresia Metta Bong Ciufung! Kartu Tanda Siswa Digital (TSID: TSID-2026-955521) Anda telah resmi diterbitkan.",
+      "type": "system",
+      "isImportant": false,
+      "linkType": "tsid",
+      "linkId": "stu_1795997771929_9iumo",
+      "targetUserId": "stu_1795997771929_9iumo",
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-11-30T00:16:12.006Z"
+    },
     {
       "id": "notif_1795997643256_70icn",
       "title": "AKUN DIHAPUS PERMANEN",
@@ -797,13 +866,13 @@
   "gameRooms": [],
   "refreshSignals": [
     {
-      "id": "sig_1795997550725_4t4a",
-      "userId": "user_admin_tamansiswa",
-      "userName": "Administrator Tamansiswa Batam",
-      "userUsername": "TAMANSISWA",
-      "userKelas": "-",
-      "timestamp": "2026-11-30T00:12:30.699Z",
-      "formattedTime": "00.12.30 WIB",
+      "id": "sig_1795997772034_tiyb",
+      "userId": "stu_1795997771929_9iumo",
+      "userName": "Gresia Metta Bong Ciufung",
+      "userUsername": "netizenindo_pancasila",
+      "userKelas": "Kelas 8",
+      "timestamp": "2026-11-30T00:16:12.007Z",
+      "formattedTime": "00.16.12 WIB",
       "status": "received"
     },
     {
@@ -907,6 +976,16 @@
     }
   ],
   "activityLogs": [
+    {
+      "type": "account_created",
+      "title": "Pembuatan Akun Siswa & Penerbitan TSID",
+      "description": "Akun Siswa @netizenindo_pancasila (Gresia Metta Bong Ciufung - Kelas 8) & TSID TSID-2026-955521 berhasil diterbitkan oleh Administrator Tamansiswa Batam.",
+      "userId": "stu_1795997771929_9iumo",
+      "userName": "Gresia Metta Bong Ciufung",
+      "userRole": "siswa",
+      "id": "log_1795997772004_4eey",
+      "timestamp": "2026-11-30T00:16:12.004Z"
+    },
     {
       "type": "account_deleted",
       "title": "Penghapusan Akun Permanen",
@@ -1020,5 +1099,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 139
+  "syncVersion": 166
 }
