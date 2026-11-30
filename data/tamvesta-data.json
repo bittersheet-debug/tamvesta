@@ -456,7 +456,8 @@
       "isCustom": true,
       "source": "admin",
       "isDemo": false,
-      "isVerified": false,
+      "isVerified": true,
+      "badgeType": "blue",
       "phone": "081371400065",
       "email": "daryanti9449@gmail.com"
     },
@@ -1069,6 +1070,16 @@
   "gameRooms": [],
   "refreshSignals": [
     {
+      "id": "sig_1795998181440_l0n1",
+      "userId": "user_admin_tamansiswa",
+      "userName": "Administrator Tamansiswa Batam",
+      "userUsername": "TAMANSISWA",
+      "userKelas": "-",
+      "timestamp": "2026-11-30T00:23:01.440Z",
+      "formattedTime": "00.23.01 WIB",
+      "status": "received"
+    },
+    {
       "id": "sig_1795997907256_lrco",
       "userId": "stu_1795961996155_xzv7x",
       "userName": "Gresia Metta Bong Cioufung",
@@ -1348,5 +1359,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 405
+  "syncVersion": 408
 }
