@@ -398,14 +398,14 @@
       "mustChangePassword": true,
       "isActive": true,
       "isVerified": true,
-      "badgeType": "dt",
+      "badgeType": "developer",
       "badges": [
         "dt"
       ],
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-30T00:11:05.655Z",
+      "createdAt": "2026-11-30T00:10:51.159Z",
       "updatedAt": "2026-11-30T00:11:42.049Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-30T00:11:05.728Z",
+      "createdAt": "2026-11-30T00:10:51.222Z",
       "updatedAt": "2026-11-30T00:11:42.120Z"
     },
     {
@@ -583,13 +583,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-30T00:17:04.768Z"
+      "updatedAt": "2026-11-30T00:17:05.597Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BLuiSTfr6YQ237kvg116fMUaDLGWKc0EYbOT1HXWS5Cm_k3a9h0JZ0AzVSub_LQEyCd0VAyVz62rq4fMjauTdag",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgN/S/WexD3svxVKgq\nuHkaSrtatljvnCxyVthBaayhFnOhRANCAAS7okk36+mENt+5L4NdenzFGgyxlinN\nBGGzk9R11kuQpv5N2vYdCWdAM1Urm/y0BMgndFQMlc+tq6uHzI2rk3Wo\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BLfU1sUBj7vZZl-hgjfLapbVPhTnrkVFzm4jjDSRz_4heOQvaZ3qz5yPTe4IAZbuan3pOZTPOD8VXgSSzaOh0G8",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgVGg+WKNfDN1eJOlF\nmAkoirrZF16lmd0cewtWl/t/BUKhRANCAAS31NbFAY+72WZfoYI3y2qW1T4U565F\nRc5uI4w0kc/+IXjkL2md6s+cj03uCAGW7mp96TmUzzg/FV4Eks2jodBv\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1096,5 +1096,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 198
+  "syncVersion": 199
 }
