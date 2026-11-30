@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-30T00:23:51.546Z",
+      "createdAt": "2026-11-30T00:11:05.908Z",
       "updatedAt": "2026-11-30T00:23:51.660Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-30T00:23:51.604Z",
+      "createdAt": "2026-11-30T00:11:05.981Z",
       "updatedAt": "2026-11-30T00:23:51.732Z"
     },
     {
@@ -437,6 +437,8 @@
       "role": "siswa",
       "gender": "Perempuan",
       "kelas": "Kelas 8",
+      "phone": "081371400065",
+      "email": "daryanti9449@gmail.com",
       "passwordHash": "pbkdf2v2$e9b874dd8fb58ec96a34df7d77c3f833654c05c33b3f68d47d3ea173c184c66509dbde3935f45870bee7f90b81c08f205cd6de81c122982b3509b17e0430cccc",
       "salt": "506b2013252858349ecbb4ee83977cfe",
       "tokenVersion": 0,
@@ -457,9 +459,7 @@
       "source": "admin",
       "isDemo": false,
       "isVerified": true,
-      "badgeType": "blue",
-      "phone": "081371400065",
-      "email": "daryanti9449@gmail.com"
+      "badgeType": "blue"
     },
     {
       "id": "stu_1795997852486_910ex",
@@ -575,23 +575,6 @@
       "processedBy": "Administrator Tamansiswa Batam"
     },
     {
-      "id": "pr_1793377899590",
-      "ticketNumber": "TKT-994704",
-      "userId": "stu_1793373992097_jv1v1",
-      "username": "graniat",
-      "name": "Alvaro Pratama Herlen",
-      "kelas": "Kelas 8",
-      "role": "siswa",
-      "reason": "Pengajuan ganti sandi berkala",
-      "status": "approved",
-      "newPasswordHash": "2e666ad0450949ee296f2634e62471db45d1df66651bc716ac01fa85053e4ff28fe69fac585df32a5c9fe7afcb96a725cf764de0721d33b2b1c1820d4d1f0148",
-      "newSalt": "7e1e10ed5203669f3d107fecf5f68dfa",
-      "createdAt": "2026-10-30T16:31:39.590Z",
-      "processedAt": "2026-10-30T16:56:17.016Z",
-      "processedBy": "Administrator Tamansiswa Batam",
-      "adminNote": "Telah Disetujui"
-    },
-    {
       "id": "pr_1793379084239",
       "ticketNumber": "TKT-574403",
       "userId": "stu_1793377010945_uzghx",
@@ -605,6 +588,23 @@
       "newSalt": "264d2c9588c3de3d98c10077b8c82422",
       "createdAt": "2026-10-30T16:51:24.239Z",
       "processedAt": "2026-10-30T16:56:16.713Z",
+      "processedBy": "Administrator Tamansiswa Batam",
+      "adminNote": "Telah Disetujui"
+    },
+    {
+      "id": "pr_1793377899590",
+      "ticketNumber": "TKT-994704",
+      "userId": "stu_1793373992097_jv1v1",
+      "username": "graniat",
+      "name": "Alvaro Pratama Herlen",
+      "kelas": "Kelas 8",
+      "role": "siswa",
+      "reason": "Pengajuan ganti sandi berkala",
+      "status": "approved",
+      "newPasswordHash": "2e666ad0450949ee296f2634e62471db45d1df66651bc716ac01fa85053e4ff28fe69fac585df32a5c9fe7afcb96a725cf764de0721d33b2b1c1820d4d1f0148",
+      "newSalt": "7e1e10ed5203669f3d107fecf5f68dfa",
+      "createdAt": "2026-10-30T16:31:39.590Z",
+      "processedAt": "2026-10-30T16:56:17.016Z",
       "processedBy": "Administrator Tamansiswa Batam",
       "adminNote": "Telah Disetujui"
     }
@@ -655,21 +655,29 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-30T00:29:37.286Z"
+      "updatedAt": "2026-11-30T00:12:03.493Z"
     },
     {
-      "userId": "stu_1795997852486_910ex",
+      "userId": "stu_1795997545767_gls23",
       "favoriteIds": [],
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-30T00:33:05.042Z"
+      "updatedAt": "2026-11-30T00:12:50.384Z"
+    },
+    {
+      "userId": "stu_1795997771929_9iumo",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-11-30T00:16:15.145Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BO5CyycYSIUwH2lJrdrUzJjpl6KVhKB6k7nErCYUyG2Sj1sz0CCvZXn92n5-wUOhgonilUvaFh8dVmb-6B8gY18",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgOEqBa9lp0UG8ccgW\nW+30Xc6FhTNNrXRMWiwInD+5gg6hRANCAATuQssnGEiFMB9pSa3a1MyY6ZeilYSg\nepO5xKwmFMhtko9bM9Agr2V5/dp+fsFDoYKJ4pVL2hYfHVZm/ugfIGNf\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BH60D2nTpNw__YZJkfSmzUmUV6IxLviCrOflXpTpKJSAZyWCZeGuMAV_AYqHLZdqddd4gzeEKOefUapVugHxvck",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgSsQh4m0U31feDIkJ\n7P1vFjKlDIomIGN5BcQrFHaNKvWhRANCAAR+tA9p06TcP/2GSZH0ps1JlFeiMS74\ngqzn5V6U6SiUgGclgmXhrjAFfwGKhy2XanXXeIM3hCjnn1GqVboB8b3J\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1123,6 +1131,16 @@
   "gameRooms": [],
   "refreshSignals": [
     {
+      "id": "sig_1795997545877_r2pi",
+      "userId": "stu_1795997545767_gls23",
+      "userName": "Afika Khairiyah Putri",
+      "userUsername": "ffia",
+      "userKelas": "Kelas 8",
+      "timestamp": "2026-11-30T00:12:25.845Z",
+      "formattedTime": "00.12.25 WIB",
+      "status": "received"
+    },
+    {
       "id": "sig_1794044519462_c63l",
       "userKelas": "-",
       "timestamp": "2026-11-07T09:41:59.462Z",
@@ -1150,19 +1168,6 @@
       "os": "Android",
       "browser": "Chrome",
       "deviceName": "Android (Chrome)",
-      "userId": "user_admin_tamansiswa",
-      "username": "TAMANSISWA",
-      "userName": "Administrator Tamansiswa Batam",
-      "userRole": "admin",
-      "id": "sess_1795997447514_nzem",
-      "lastActive": "2026-11-30T00:10:47.514Z",
-      "createdAt": "2026-11-30T00:10:47.514Z"
-    },
-    {
-      "deviceType": "mobile",
-      "os": "Android",
-      "browser": "Chrome",
-      "deviceName": "Android (Chrome)",
       "userId": "stu_1795997545767_gls23",
       "username": "ffia",
       "userName": "Afika Khairiyah Putri",
@@ -1170,6 +1175,19 @@
       "id": "sess_1795997570395_18yx",
       "lastActive": "2026-11-30T00:12:50.395Z",
       "createdAt": "2026-11-30T00:12:50.395Z"
+    },
+    {
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceName": "Android (Chrome)",
+      "userId": "user_admin_tamansiswa",
+      "username": "TAMANSISWA",
+      "userName": "Administrator Tamansiswa Batam",
+      "userRole": "admin",
+      "id": "sess_1795997447514_nzem",
+      "lastActive": "2026-11-30T00:10:47.514Z",
+      "createdAt": "2026-11-30T00:10:47.514Z"
     },
     {
       "deviceType": "mobile",
