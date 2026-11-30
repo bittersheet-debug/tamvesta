@@ -537,6 +537,33 @@
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "createdAt": "2026-11-30T00:11:05.981Z",
       "updatedAt": "2026-11-30T00:11:05.981Z"
+    },
+    {
+      "id": "stu_1795997545767_gls23",
+      "username": "ffia",
+      "name": "Afika Khairiyah Putri",
+      "role": "siswa",
+      "gender": "Perempuan",
+      "kelas": "Kelas 8",
+      "passwordHash": "pbkdf2v2$e9b874dd8fb58ec96a34df7d77c3f833654c05c33b3f68d47d3ea173c184c66509dbde3935f45870bee7f90b81c08f205cd6de81c122982b3509b17e0430cccc",
+      "salt": "506b2013252858349ecbb4ee83977cfe",
+      "tokenVersion": 0,
+      "mustChangePassword": false,
+      "isActive": true,
+      "registrationStatus": "approved",
+      "tsidNumber": "TSID-2026-836908",
+      "tsidIssuedAt": "2026-11-30T00:12:25.767Z",
+      "tsidIssuedBy": "Administrator Tamansiswa Batam",
+      "tsidStatus": "active",
+      "tsidVersion": 1,
+      "qrToken": "TAMVESTA:TSID:stu_1795997545767_gls23:TSID-2026-836908:v1:fc673550733c016b",
+      "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Afika%20Khairiyah%20Putri&backgroundColor=0284c7",
+      "createdAt": "2026-11-30T00:12:25.767Z",
+      "updatedAt": "2026-11-30T00:12:25.767Z",
+      "isOfficial": true,
+      "isCustom": true,
+      "source": "admin",
+      "isDemo": false
     }
   ],
   "subjects": [],
@@ -642,6 +669,48 @@
   "notes": [],
   "notifications": [
     {
+      "id": "notif_1795997545880_kv54d",
+      "title": "AKUN BARU DITAMBAHKAN",
+      "message": "Admin lain (Administrator Tamansiswa Batam) telah menambahkan akun baru ke sistem TAMVESTA: Afika Khairiyah Putri (@ffia • Role: Siswa).",
+      "type": "admin_account_event",
+      "isImportant": true,
+      "linkType": "students",
+      "linkId": "stu_1795997545767_gls23",
+      "targetRole": "admin",
+      "targetRoles": [
+        "admin"
+      ],
+      "excludeUserId": "user_admin_tamansiswa",
+      "excludeDeviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "dedupeKey": "admin_acct:created:stu_1795997545767_gls23:created_once",
+      "actorId": "user_admin_tamansiswa",
+      "actorName": "Administrator Tamansiswa Batam",
+      "statusLabel": "Status: Berhasil ditambahkan.",
+      "metadata": {
+        "action": "created",
+        "targetUserId": "stu_1795997545767_gls23",
+        "targetUsername": "ffia",
+        "targetName": "Afika Khairiyah Putri",
+        "targetRole": "siswa"
+      },
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-11-30T00:12:25.880Z"
+    },
+    {
+      "id": "notif_1795997545843_2vuv8",
+      "title": "🎓 Akun & TSID Digital Aktif",
+      "message": "Selamat datang Afika Khairiyah Putri! Kartu Tanda Siswa Digital (TSID: TSID-2026-836908) Anda telah resmi diterbitkan.",
+      "type": "system",
+      "isImportant": false,
+      "linkType": "tsid",
+      "linkId": "stu_1795997545767_gls23",
+      "targetUserId": "stu_1795997545767_gls23",
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-11-30T00:12:25.844Z"
+    },
+    {
       "id": "notif_1794044519451_8fhlo",
       "title": "✅ Pendaftaran Siswa Di-ACC",
       "message": "Pendaftaran akun siswa Siswa Percobaan PPDB (@test.siswa.1794044519232) telah disetujui (ACC) oleh Admin Penguji. Akun kini aktif.",
@@ -707,6 +776,16 @@
   "tuMonthlyReports": [],
   "gameRooms": [],
   "refreshSignals": [
+    {
+      "id": "sig_1795997545877_r2pi",
+      "userId": "stu_1795997545767_gls23",
+      "userName": "Afika Khairiyah Putri",
+      "userUsername": "ffia",
+      "userKelas": "Kelas 8",
+      "timestamp": "2026-11-30T00:12:25.845Z",
+      "formattedTime": "00.12.25 WIB",
+      "status": "received"
+    },
     {
       "id": "sig_1794044519462_c63l",
       "userKelas": "-",
@@ -794,7 +873,18 @@
       "updatedAt": "2026-11-30T00:11:05.179Z"
     }
   ],
-  "activityLogs": [],
+  "activityLogs": [
+    {
+      "type": "account_created",
+      "title": "Pembuatan Akun Siswa & Penerbitan TSID",
+      "description": "Akun Siswa @ffia (Afika Khairiyah Putri - Kelas 8) & TSID TSID-2026-836908 berhasil diterbitkan oleh Administrator Tamansiswa Batam.",
+      "userId": "stu_1795997545767_gls23",
+      "userName": "Afika Khairiyah Putri",
+      "userRole": "siswa",
+      "id": "log_1795997545842_f8v7",
+      "timestamp": "2026-11-30T00:12:25.842Z"
+    }
+  ],
   "deletedUserIds": [
     "siswa.smp7a.001",
     "siswa.smp7a.002",
@@ -849,5 +939,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 31
+  "syncVersion": 44
 }
