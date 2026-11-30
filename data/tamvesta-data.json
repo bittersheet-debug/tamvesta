@@ -386,35 +386,6 @@
       ]
     },
     {
-      "id": "stu_1793377010945_uzghx",
-      "username": "siswa.rian.resmi",
-      "name": "Rian Pratama",
-      "role": "siswa",
-      "gender": "Laki-laki",
-      "kelas": "Kelas 7",
-      "passwordHash": "72b22dbf2916c98ddd64c3a03c64ff37dee932397c458d61858155176b0343e6eb04ae4bba89f4034ef08b2076f0c0cfa1c57c458d3c4b901607d0f533063ac5",
-      "salt": "8f3fa1fe2719f8b4f4fc6e37af3c6530",
-      "mustChangePassword": false,
-      "isActive": true,
-      "qrToken": "TAMVESTA:STUDENT:stu_1793377010945_uzghx:50e2cbb5a801b0d6",
-      "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Rian%20Pratama&backgroundColor=0284c7",
-      "createdAt": "2026-10-30T16:16:50.945Z",
-      "updatedAt": "2026-10-30T17:10:19.141Z",
-      "isOfficial": true,
-      "isCustom": true,
-      "source": "admin",
-      "isDemo": false,
-      "passwordChanged": true,
-      "phone": "494646499",
-      "email": "sjkslsksksnn@kimel.com",
-      "tokenVersion": 0,
-      "tsidNumber": "TSID-2026-865161",
-      "tsidIssuedAt": "2026-10-30T16:16:50.945Z",
-      "tsidIssuedBy": "Administrasi TAMVESTA",
-      "tsidVersion": 1,
-      "tsidStatus": "active"
-    },
-    {
       "id": "stu_1793373992097_jv1v1",
       "username": "graniat",
       "name": "Alvaro Pratama Herlen",
@@ -513,7 +484,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-30T00:08:00.319Z",
+      "createdAt": "2026-11-30T00:11:05.908Z",
       "updatedAt": "2026-11-30T00:11:05.910Z"
     },
     {
@@ -535,7 +506,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-30T00:08:00.392Z",
+      "createdAt": "2026-11-30T00:11:05.981Z",
       "updatedAt": "2026-11-30T00:11:05.981Z"
     },
     {
@@ -595,23 +566,6 @@
       "processedAt": "2026-10-30T16:56:17.016Z",
       "processedBy": "Administrator Tamansiswa Batam",
       "adminNote": "Telah Disetujui"
-    },
-    {
-      "id": "pr_1793379084239",
-      "ticketNumber": "TKT-574403",
-      "userId": "stu_1793377010945_uzghx",
-      "username": "siswa.rian.resmi",
-      "name": "Rian Pratama",
-      "kelas": "Kelas 7",
-      "role": "siswa",
-      "reason": "Pengajuan ganti sandi berkala",
-      "status": "approved",
-      "newPasswordHash": "1a3a6c21e8783c7bad84e7156b2a6c9b935a2996c2eeab2d6abb764e388304204f4879511103e652a8320ee979b735c378c5a81a4cbe1ddf1d3ca39006901447",
-      "newSalt": "264d2c9588c3de3d98c10077b8c82422",
-      "createdAt": "2026-10-30T16:51:24.239Z",
-      "processedAt": "2026-10-30T16:56:16.713Z",
-      "processedBy": "Administrator Tamansiswa Batam",
-      "adminNote": "Telah Disetujui"
     }
   ],
   "passwordChangeLogs": [],
@@ -660,7 +614,7 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-30T00:11:09.789Z"
+      "updatedAt": "2026-11-30T00:12:03.493Z"
     },
     {
       "userId": "stu_1795997545767_gls23",
@@ -668,16 +622,45 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-30T00:12:54.510Z"
+      "updatedAt": "2026-11-30T00:12:50.384Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BGzm5lRKdUOaug3Wf0je0dLQ0zIUp1T1YioPpi25t7LFgkxV9I-l6VLR-QZZxwUsnveRA09vdoNfSqZ5CAw5q88",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgR8WanpbHrCMM5ffz\nN+CZp6Q8Qoz5hjlrJsriYQZWtjyhRANCAARs5uZUSnVDmroN1n9I3tHS0NMyFKdU\n9WIqD6YtubeyxYJMVfSPpelS0fkGWccFLJ73kQNPb3aDX0qmeQgMOavP\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BH60D2nTpNw__YZJkfSmzUmUV6IxLviCrOflXpTpKJSAZyWCZeGuMAV_AYqHLZdqddd4gzeEKOefUapVugHxvck",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgSsQh4m0U31feDIkJ\n7P1vFjKlDIomIGN5BcQrFHaNKvWhRANCAAR+tA9p06TcP/2GSZH0ps1JlFeiMS74\ngqzn5V6U6SiUgGclgmXhrjAFfwGKhy2XanXXeIM3hCjnn1GqVboB8b3J\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
+    {
+      "id": "notif_1795997592531_ujdyq",
+      "title": "AKUN DIHAPUS PERMANEN",
+      "message": "Admin lain (Administrator Tamansiswa Batam) telah menghapus permanen akun Rian Pratama (@siswa.rian.resmi • Siswa) dari database TAMVESTA.",
+      "type": "admin_account_event",
+      "isImportant": true,
+      "linkType": "students",
+      "linkId": "stu_1793377010945_uzghx",
+      "targetRole": "admin",
+      "targetRoles": [
+        "admin"
+      ],
+      "excludeUserId": "user_admin_tamansiswa",
+      "excludeDeviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "dedupeKey": "admin_acct:deleted:stu_1793377010945_uzghx:deleted_598665864",
+      "actorId": "user_admin_tamansiswa",
+      "actorName": "Administrator Tamansiswa Batam",
+      "statusLabel": "Status: Dihapus permanen.",
+      "metadata": {
+        "action": "deleted",
+        "targetUserId": "stu_1793377010945_uzghx",
+        "targetUsername": "siswa.rian.resmi",
+        "targetName": "Rian Pratama",
+        "targetRole": "siswa"
+      },
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-11-30T00:13:12.531Z"
+    },
     {
       "id": "notif_1795997545880_kv54d",
       "title": "AKUN BARU DITAMBAHKAN",
@@ -787,13 +770,13 @@
   "gameRooms": [],
   "refreshSignals": [
     {
-      "id": "sig_1795997550725_4t4a",
-      "userId": "user_admin_tamansiswa",
-      "userName": "Administrator Tamansiswa Batam",
-      "userUsername": "TAMANSISWA",
-      "userKelas": "-",
-      "timestamp": "2026-11-30T00:12:30.699Z",
-      "formattedTime": "00.12.30 WIB",
+      "id": "sig_1795997545877_r2pi",
+      "userId": "stu_1795997545767_gls23",
+      "userName": "Afika Khairiyah Putri",
+      "userUsername": "ffia",
+      "userKelas": "Kelas 8",
+      "timestamp": "2026-11-30T00:12:25.845Z",
+      "formattedTime": "00.12.25 WIB",
       "status": "received"
     },
     {
@@ -824,19 +807,6 @@
       "os": "Android",
       "browser": "Chrome",
       "deviceName": "Android (Chrome)",
-      "userId": "user_admin_tamansiswa",
-      "username": "TAMANSISWA",
-      "userName": "Administrator Tamansiswa Batam",
-      "userRole": "admin",
-      "id": "sess_1795997447514_nzem",
-      "lastActive": "2026-11-30T00:10:47.514Z",
-      "createdAt": "2026-11-30T00:10:47.514Z"
-    },
-    {
-      "deviceType": "mobile",
-      "os": "Android",
-      "browser": "Chrome",
-      "deviceName": "Android (Chrome)",
       "userId": "stu_1795997545767_gls23",
       "username": "ffia",
       "userName": "Afika Khairiyah Putri",
@@ -844,6 +814,19 @@
       "id": "sess_1795997570395_18yx",
       "lastActive": "2026-11-30T00:12:50.395Z",
       "createdAt": "2026-11-30T00:12:50.395Z"
+    },
+    {
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceName": "Android (Chrome)",
+      "userId": "user_admin_tamansiswa",
+      "username": "TAMANSISWA",
+      "userName": "Administrator Tamansiswa Batam",
+      "userRole": "admin",
+      "id": "sess_1795997447514_nzem",
+      "lastActive": "2026-11-30T00:10:47.514Z",
+      "createdAt": "2026-11-30T00:10:47.514Z"
     }
   ],
   "schoolClasses": [
@@ -898,6 +881,16 @@
   ],
   "activityLogs": [
     {
+      "type": "account_deleted",
+      "title": "Penghapusan Akun Permanen",
+      "description": "Akun SISWA @siswa.rian.resmi (Rian Pratama) telah dihapus secara permanen dari database.",
+      "userId": "stu_1793377010945_uzghx",
+      "userName": "Rian Pratama",
+      "userRole": "siswa",
+      "id": "log_1795997592528_iq67",
+      "timestamp": "2026-11-30T00:13:12.528Z"
+    },
+    {
       "type": "account_created",
       "title": "Pembuatan Akun Siswa & Penerbitan TSID",
       "description": "Akun Siswa @ffia (Afika Khairiyah Putri - Kelas 8) & TSID TSID-2026-836908 berhasil diterbitkan oleh Administrator Tamansiswa Batam.",
@@ -939,7 +932,9 @@
     "guru.matematika",
     "guru.bahasa",
     "kepala.sekolah",
-    "panitia.osis"
+    "panitia.osis",
+    "stu_1793377010945_uzghx",
+    "siswa.rian.resmi"
   ],
   "deletedPostIds": [],
   "deletedStoryIds": [],
@@ -962,5 +957,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 64
+  "syncVersion": 76
 }
