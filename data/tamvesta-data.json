@@ -564,8 +564,7 @@
       "isCustom": true,
       "source": "admin",
       "isDemo": false,
-      "isVerified": true,
-      "badgeType": "blue"
+      "isVerified": false
     }
   ],
   "subjects": [],
@@ -931,5 +930,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 52
+  "syncVersion": 55
 }
