@@ -468,9 +468,9 @@
       "role": "siswa",
       "gender": "Perempuan",
       "kelas": "Kelas 8",
-      "passwordHash": "pbkdf2v2$acb8b6ccd952ddfec42d4239a0adbea4b09ce0256f1e6dd39cdd85e83646e47af0385cad8d8a8e88acb7f4ae522e375ff8c41efdb05c2f6114e125fb78bf93d1",
-      "salt": "f71fd4c7bbeb115d28aea1f669616318",
-      "tokenVersion": 1,
+      "passwordHash": "pbkdf2v2$8f931d3739e9edde389bc671d4a7893770491fe127f052bcd594f2b85859f648bee996962cbeb01b40257a4fbbf96aaa4ce5d99962c50a4dc265d5060947b930",
+      "salt": "40dd97352aa40a8ef140b90287026441",
+      "tokenVersion": 2,
       "mustChangePassword": false,
       "isActive": true,
       "registrationStatus": "approved",
@@ -482,7 +482,7 @@
       "qrToken": "TAMVESTA:TSID:stu_1795997771929_9iumo:TSID-2026-955521:v1:1879e836d9568173",
       "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Gresia%20Metta%20Bong%20Ciufung&backgroundColor=0284c7",
       "createdAt": "2026-11-30T00:16:11.929Z",
-      "updatedAt": "2026-11-30T00:18:27.222Z",
+      "updatedAt": "2026-11-30T00:19:54.514Z",
       "isOfficial": true,
       "isCustom": true,
       "source": "admin",
@@ -650,6 +650,35 @@
   },
   "notes": [],
   "notifications": [
+    {
+      "id": "notif_1795997994516_3y39n",
+      "title": "AKUN PENGGUNA DIPERBARUI",
+      "message": "Admin lain (Administrator Tamansiswa Batam) memperbarui data akun Gresia Metta Bong Ciufung (@netizenindo_pancasila • Siswa).",
+      "type": "admin_account_event",
+      "isImportant": true,
+      "linkType": "students",
+      "linkId": "stu_1795997771929_9iumo",
+      "targetRole": "admin",
+      "targetRoles": [
+        "admin"
+      ],
+      "excludeUserId": "user_admin_tamansiswa",
+      "excludeDeviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "dedupeKey": "admin_acct:updated:stu_1795997771929_9iumo:updated_598665998",
+      "actorId": "user_admin_tamansiswa",
+      "actorName": "Administrator Tamansiswa Batam",
+      "statusLabel": "Status: Perubahan disimpan.",
+      "metadata": {
+        "action": "updated",
+        "targetUserId": "stu_1795997771929_9iumo",
+        "targetUsername": "netizenindo_pancasila",
+        "targetName": "Gresia Metta Bong Ciufung",
+        "targetRole": "siswa"
+      },
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-11-30T00:19:54.516Z"
+    },
     {
       "id": "notif_1795997907222_lo8zy",
       "title": "Pengajuan Ganti Sandi di-ACC",
@@ -1237,5 +1266,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 294
+  "syncVersion": 305
 }
