@@ -513,7 +513,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-30T00:10:51.272Z",
+      "createdAt": "2026-11-30T00:08:00.319Z",
       "updatedAt": "2026-11-30T00:10:51.275Z"
     },
     {
@@ -535,7 +535,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-30T00:10:51.346Z",
+      "createdAt": "2026-11-30T00:08:00.392Z",
       "updatedAt": "2026-11-30T00:10:51.346Z"
     }
   ],
@@ -624,11 +624,20 @@
   ],
   "stories": [],
   "highlights": [],
-  "musicLibraries": [],
+  "musicLibraries": [
+    {
+      "userId": "user_admin_tamansiswa",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-11-30T00:11:09.789Z"
+    }
+  ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BD-hdsu4peJ7ngIc0SIp7u2VqByYufe0yt3HOxv8zIiIwLX7xqUPKy0W14Ho5IxZZ1EGf5W79b6gnh7-GOr10KY",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgj/QyERwddUF4/954\nV4kDFVgifD6N24XJCkghDlDDY8OhRANCAAQ/oXbLuKXie54CHNEiKe7tlagcmLn3\ntMrdxzsb/MyIiMC1+8alDystFteB6OSMWWdRBn+Vu/W+oJ4e/hjq9dCm\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BGzm5lRKdUOaug3Wf0je0dLQ0zIUp1T1YioPpi25t7LFgkxV9I-l6VLR-QZZxwUsnveRA09vdoNfSqZ5CAw5q88",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgR8WanpbHrCMM5ffz\nN+CZp6Q8Qoz5hjlrJsriYQZWtjyhRANCAARs5uZUSnVDmroN1n9I3tHS0NMyFKdU\n9WIqD6YtubeyxYJMVfSPpelS0fkGWccFLJ73kQNPb3aDX0qmeQgMOavP\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -840,5 +849,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 13
+  "syncVersion": 20
 }
