@@ -720,7 +720,21 @@
   "activityPermissions": [],
   "appReports": [],
   "schedules": [],
-  "deviceSessions": [],
+  "deviceSessions": [
+    {
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceName": "Android (Chrome)",
+      "userId": "user_admin_tamansiswa",
+      "username": "TAMANSISWA",
+      "userName": "Administrator Tamansiswa Batam",
+      "userRole": "admin",
+      "id": "sess_1795997447514_nzem",
+      "lastActive": "2026-11-30T00:10:47.514Z",
+      "createdAt": "2026-11-30T00:10:47.514Z"
+    }
+  ],
   "schoolClasses": [],
   "activityLogs": [],
   "deletedUserIds": [
@@ -777,5 +791,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": false,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 9
+  "syncVersion": 11
 }
