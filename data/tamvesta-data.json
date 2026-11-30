@@ -412,33 +412,6 @@
       "tsidStatus": "active"
     },
     {
-      "id": "stu_1793384582080_7ddbl",
-      "username": "aldongker",
-      "name": "Ibrahim Al Ashry",
-      "role": "siswa",
-      "gender": "Laki-laki",
-      "kelas": "Kelas 9",
-      "passwordHash": "f0320e943d32c0d49dcf3c55e6edd0e447d112500bd4c07f29197cff525b3f3af1868539b22bf795490c4ac903669192196ab89d859fbd517eb304b02f31b1b7",
-      "salt": "f3813b9374025ad1f3cfa7d2e9eafc8c",
-      "mustChangePassword": false,
-      "isActive": true,
-      "qrToken": "TAMVESTA:STUDENT:stu_1793384582080_7ddbl:afdc378c15556f3f",
-      "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Ibrahim%20Al%20Ashry&backgroundColor=0284c7",
-      "createdAt": "2026-10-30T18:23:02.080Z",
-      "updatedAt": "2026-10-31T07:57:50.805Z",
-      "isOfficial": true,
-      "isCustom": true,
-      "source": "admin",
-      "isDemo": false,
-      "isVerified": true,
-      "tokenVersion": 0,
-      "tsidNumber": "TSID-2026-241873",
-      "tsidIssuedAt": "2026-10-30T18:23:02.080Z",
-      "tsidIssuedBy": "Administrasi TAMVESTA",
-      "tsidVersion": 1,
-      "tsidStatus": "active"
-    },
-    {
       "id": "user_support_helpdesk",
       "username": "support",
       "name": "Support Bantuan Akun TAMVESTA",
@@ -458,7 +431,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-30T00:11:05.908Z",
+      "createdAt": "2026-11-30T00:11:05.684Z",
       "updatedAt": "2026-11-30T00:11:05.910Z"
     },
     {
@@ -480,7 +453,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-30T00:11:05.981Z",
+      "createdAt": "2026-11-30T00:11:05.758Z",
       "updatedAt": "2026-11-30T00:11:05.981Z"
     },
     {
@@ -540,6 +513,23 @@
       "processedAt": "2026-10-30T16:56:17.016Z",
       "processedBy": "Administrator Tamansiswa Batam",
       "adminNote": "Telah Disetujui"
+    },
+    {
+      "id": "pr_1793379084239",
+      "ticketNumber": "TKT-574403",
+      "userId": "stu_1793377010945_uzghx",
+      "username": "siswa.rian.resmi",
+      "name": "Rian Pratama",
+      "kelas": "Kelas 7",
+      "role": "siswa",
+      "reason": "Pengajuan ganti sandi berkala",
+      "status": "approved",
+      "newPasswordHash": "1a3a6c21e8783c7bad84e7156b2a6c9b935a2996c2eeab2d6abb764e388304204f4879511103e652a8320ee979b735c378c5a81a4cbe1ddf1d3ca39006901447",
+      "newSalt": "264d2c9588c3de3d98c10077b8c82422",
+      "createdAt": "2026-10-30T16:51:24.239Z",
+      "processedAt": "2026-10-30T16:56:16.713Z",
+      "processedBy": "Administrator Tamansiswa Batam",
+      "adminNote": "Telah Disetujui"
     }
   ],
   "passwordChangeLogs": [],
@@ -588,7 +578,7 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-30T00:12:03.493Z"
+      "updatedAt": "2026-11-30T00:12:00.641Z"
     },
     {
       "userId": "stu_1795997545767_gls23",
@@ -596,16 +586,45 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-30T00:12:50.384Z"
+      "updatedAt": "2026-11-30T00:12:53.345Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BH60D2nTpNw__YZJkfSmzUmUV6IxLviCrOflXpTpKJSAZyWCZeGuMAV_AYqHLZdqddd4gzeEKOefUapVugHxvck",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgSsQh4m0U31feDIkJ\n7P1vFjKlDIomIGN5BcQrFHaNKvWhRANCAAR+tA9p06TcP/2GSZH0ps1JlFeiMS74\ngqzn5V6U6SiUgGclgmXhrjAFfwGKhy2XanXXeIM3hCjnn1GqVboB8b3J\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BPc_EhAzA45_K0tacxl_js78c-lPP3oPxPu8X9ib-OCmQgnTJo1MAKgttaEcKgE1HSEar1kXe8Jz_XlABl51rSI",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg2Y/iEaWneOqpxRuD\nTSjOhyCDq6AsSj+XXgnWEHH4ZjuhRANCAAT3PxIQMwOOfytLWnMZf47O/HPpTz96\nD8T7vF/Ym/jgpkIJ0yaNTACoLbWhHCoBNR0hGq9ZF3vCc/15QAZeda0i\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
+    {
+      "id": "notif_1795997636565_whn0c",
+      "title": "AKUN DIHAPUS PERMANEN",
+      "message": "Admin lain (Administrator Tamansiswa Batam) telah menghapus permanen akun Ibrahim Al Ashry (@aldongker • Siswa) dari database TAMVESTA.",
+      "type": "admin_account_event",
+      "isImportant": true,
+      "linkType": "students",
+      "linkId": "stu_1793384582080_7ddbl",
+      "targetRole": "admin",
+      "targetRoles": [
+        "admin"
+      ],
+      "excludeUserId": "user_admin_tamansiswa",
+      "excludeDeviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "dedupeKey": "admin_acct:deleted:stu_1793384582080_7ddbl:deleted_598665878",
+      "actorId": "user_admin_tamansiswa",
+      "actorName": "Administrator Tamansiswa Batam",
+      "statusLabel": "Status: Dihapus permanen.",
+      "metadata": {
+        "action": "deleted",
+        "targetUserId": "stu_1793384582080_7ddbl",
+        "targetUsername": "aldongker",
+        "targetName": "Ibrahim Al Ashry",
+        "targetRole": "siswa"
+      },
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-11-30T00:13:56.565Z"
+    },
     {
       "id": "notif_1795997619134_kl9bw",
       "title": "AKUN DIHAPUS PERMANEN",
@@ -773,16 +792,6 @@
   "gameRooms": [],
   "refreshSignals": [
     {
-      "id": "sig_1795997545877_r2pi",
-      "userId": "stu_1795997545767_gls23",
-      "userName": "Afika Khairiyah Putri",
-      "userUsername": "ffia",
-      "userKelas": "Kelas 8",
-      "timestamp": "2026-11-30T00:12:25.845Z",
-      "formattedTime": "00.12.25 WIB",
-      "status": "received"
-    },
-    {
       "id": "sig_1794044519462_c63l",
       "userKelas": "-",
       "timestamp": "2026-11-07T09:41:59.462Z",
@@ -810,19 +819,6 @@
       "os": "Android",
       "browser": "Chrome",
       "deviceName": "Android (Chrome)",
-      "userId": "stu_1795997545767_gls23",
-      "username": "ffia",
-      "userName": "Afika Khairiyah Putri",
-      "userRole": "siswa",
-      "id": "sess_1795997570395_18yx",
-      "lastActive": "2026-11-30T00:12:50.395Z",
-      "createdAt": "2026-11-30T00:12:50.395Z"
-    },
-    {
-      "deviceType": "mobile",
-      "os": "Android",
-      "browser": "Chrome",
-      "deviceName": "Android (Chrome)",
       "userId": "user_admin_tamansiswa",
       "username": "TAMANSISWA",
       "userName": "Administrator Tamansiswa Batam",
@@ -830,6 +826,19 @@
       "id": "sess_1795997447514_nzem",
       "lastActive": "2026-11-30T00:10:47.514Z",
       "createdAt": "2026-11-30T00:10:47.514Z"
+    },
+    {
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceName": "Android (Chrome)",
+      "userId": "stu_1795997545767_gls23",
+      "username": "ffia",
+      "userName": "Afika Khairiyah Putri",
+      "userRole": "siswa",
+      "id": "sess_1795997570395_18yx",
+      "lastActive": "2026-11-30T00:12:50.395Z",
+      "createdAt": "2026-11-30T00:12:50.395Z"
     }
   ],
   "schoolClasses": [
@@ -883,6 +892,16 @@
     }
   ],
   "activityLogs": [
+    {
+      "type": "account_deleted",
+      "title": "Penghapusan Akun Permanen",
+      "description": "Akun SISWA @aldongker (Ibrahim Al Ashry) telah dihapus secara permanen dari database.",
+      "userId": "stu_1793384582080_7ddbl",
+      "userName": "Ibrahim Al Ashry",
+      "userRole": "siswa",
+      "id": "log_1795997636561_6bgj",
+      "timestamp": "2026-11-30T00:13:56.561Z"
+    },
     {
       "type": "account_deleted",
       "title": "Penghapusan Akun Permanen",
@@ -949,7 +968,9 @@
     "stu_1793377010945_uzghx",
     "siswa.rian.resmi",
     "stu_1793384638396_vxd3b",
-    "key"
+    "key",
+    "stu_1793384582080_7ddbl",
+    "aldongker"
   ],
   "deletedPostIds": [],
   "deletedStoryIds": [],
@@ -972,5 +993,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 90
+  "syncVersion": 101
 }
