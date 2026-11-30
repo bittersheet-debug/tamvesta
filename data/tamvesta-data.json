@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-30T00:23:51.657Z",
+      "createdAt": "2026-11-30T00:23:51.546Z",
       "updatedAt": "2026-11-30T00:23:51.660Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-30T00:23:51.732Z",
+      "createdAt": "2026-11-30T00:23:51.604Z",
       "updatedAt": "2026-11-30T00:23:51.732Z"
     },
     {
@@ -636,13 +636,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-30T00:28:55.997Z"
+      "updatedAt": "2026-11-30T00:29:37.286Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BGAoOeIw8_-mU7jvX784qMxfKBbofjriB2ulRgybRdwxru8oNPhOQ4er68qXeZSQnzo-osiFF91N0J8AJDvsy8U",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgK+6g3KoAAomnjiDK\nLyFSZvL1N3OxdVOU0giTEIlY6zShRANCAARgKDniMPP/plO471+/OKjMXygW6H46\n4gdrpUYMm0XcMa7vKDT4TkOHq+vKl3mUkJ86PqLIhRfdTdCfACQ77MvF\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BO5CyycYSIUwH2lJrdrUzJjpl6KVhKB6k7nErCYUyG2Sj1sz0CCvZXn92n5-wUOhgonilUvaFh8dVmb-6B8gY18",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgOEqBa9lp0UG8ccgW\nW+30Xc6FhTNNrXRMWiwInD+5gg6hRANCAATuQssnGEiFMB9pSa3a1MyY6ZeilYSg\nepO5xKwmFMhtko9bM9Agr2V5/dp+fsFDoYKJ4pVL2hYfHVZm/ugfIGNf\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1378,5 +1378,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 514
+  "syncVersion": 516
 }
