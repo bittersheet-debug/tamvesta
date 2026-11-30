@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-30T00:11:42.014Z",
+      "createdAt": "2026-11-30T00:11:05.620Z",
       "updatedAt": "2026-11-30T00:11:42.069Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-30T00:11:42.087Z",
+      "createdAt": "2026-11-30T00:11:05.694Z",
       "updatedAt": "2026-11-30T00:11:42.140Z"
     },
     {
@@ -457,6 +457,7 @@
       "source": "admin",
       "isDemo": false,
       "isVerified": false,
+      "badgeType": "blue",
       "phone": "081371400065",
       "email": "daryanti9449@gmail.com"
     },
@@ -627,34 +628,18 @@
   "highlights": [],
   "musicLibraries": [
     {
-      "userId": "user_admin_tamansiswa",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-11-30T00:16:48.483Z"
-    },
-    {
       "userId": "stu_1795997771929_9iumo",
       "favoriteIds": [],
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-30T00:16:48.531Z"
-    },
-    {
-      "userId": "stu_1795998161722_9vqfp",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-11-30T00:23:25.098Z"
+      "updatedAt": "2026-11-30T00:16:40.786Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BBGXHI-u6cH41W0fTpyHQaqZcGWPaWmkDFPjhCBHEADZSFg3hVXsEOz_KWk_5Oaf2TzqXCnDueNFlxfBOrcgBoU",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgpz9upHtM5cIq8rw0\ngb9OE/gjPvU9H/HuzrjdK0mY5BShRANCAAQRlxyPrunB+NVtH06ch0GqmXBlj2lp\npAxT44QgRxAA2UhYN4VV7BDs/ylpP+Tmn9k86lwpw7njRZcXwTq3IAaF\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BO3iK0zdI6EAZDO9iFMvtSiFmGW8x4ef-lZki1qTtxeOGWnAwWODB4HsT-F3V6Dr6i4oQT_L9_JW9QuBl_qlmdY",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgoTFc1Vnk7gxXiNt5\ntYOlqISzzCC1Dy1cRxHcCMoODrWhRANCAATt4itM3SOhAGQzvYhTL7UohZhlvMeH\nn/pWZItak7cXjhlpwMFjgweB7E/hd1eg6+ouKEE/y/fyVvULgZf6pZnW\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1106,19 +1091,6 @@
       "os": "Android",
       "browser": "Chrome",
       "deviceName": "Android (Chrome)",
-      "userId": "stu_1795998161722_9vqfp",
-      "username": "netizenindo",
-      "userName": "Gresia Metta Bong Ciufung",
-      "userRole": "siswa",
-      "id": "sess_1795998204846_zkj8",
-      "lastActive": "2026-11-30T00:23:24.846Z",
-      "createdAt": "2026-11-30T00:23:24.846Z"
-    },
-    {
-      "deviceType": "mobile",
-      "os": "Android",
-      "browser": "Chrome",
-      "deviceName": "Android (Chrome)",
       "userId": "user_admin_tamansiswa",
       "username": "TAMANSISWA",
       "userName": "Administrator Tamansiswa Batam",
@@ -1139,6 +1111,19 @@
       "id": "sess_1795997570395_18yx",
       "lastActive": "2026-11-30T00:12:50.395Z",
       "createdAt": "2026-11-30T00:12:50.395Z"
+    },
+    {
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceName": "Android (Chrome)",
+      "userId": "stu_1795998161722_9vqfp",
+      "username": "netizenindo",
+      "userName": "Gresia Metta Bong Ciufung",
+      "userRole": "siswa",
+      "id": "sess_1795998204846_zkj8",
+      "lastActive": "2026-11-30T00:23:24.846Z",
+      "createdAt": "2026-11-30T00:23:24.846Z"
     }
   ],
   "schoolClasses": [
@@ -1361,5 +1346,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 432
+  "syncVersion": 433
 }
