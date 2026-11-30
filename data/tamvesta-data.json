@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-30T00:23:51.596Z",
+      "createdAt": "2026-11-30T00:23:51.546Z",
       "updatedAt": "2026-11-30T00:23:51.660Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-30T00:23:51.669Z",
+      "createdAt": "2026-11-30T00:23:51.604Z",
       "updatedAt": "2026-11-30T00:23:51.732Z"
     },
     {
@@ -655,7 +655,7 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-30T00:28:56.005Z"
+      "updatedAt": "2026-11-30T00:29:37.286Z"
     },
     {
       "userId": "stu_1795997852486_910ex",
@@ -663,13 +663,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-30T00:30:47.565Z"
+      "updatedAt": "2026-11-30T00:33:05.042Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BGdtYXxyr7E0aoJFjvf1BPpz6051fnsb8WnI_pPSkVYzUR5ZHgwKtoajTBqF9DsR8x3n1lW9M25cFqyaQz2_WLc",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgsY6cg1jzNNGzYtmx\nIK13LJ2dMU9mCrze5j5w2E1SYQahRANCAARnbWF8cq+xNGqCRY739QT6c+tOdX57\nG/FpyP6T0pFWM1EeWR4MCraGo0wahfQ7EfMd59ZVvTNuXBasmkM9v1i3\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BO5CyycYSIUwH2lJrdrUzJjpl6KVhKB6k7nErCYUyG2Sj1sz0CCvZXn92n5-wUOhgonilUvaFh8dVmb-6B8gY18",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgOEqBa9lp0UG8ccgW\nW+30Xc6FhTNNrXRMWiwInD+5gg6hRANCAATuQssnGEiFMB9pSa3a1MyY6ZeilYSg\nepO5xKwmFMhtko9bM9Agr2V5/dp+fsFDoYKJ4pVL2hYfHVZm/ugfIGNf\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1418,5 +1418,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 660
+  "syncVersion": 645
 }
