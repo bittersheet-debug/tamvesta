@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-30T00:11:05.641Z",
+      "createdAt": "2026-11-30T00:11:05.594Z",
       "updatedAt": "2026-11-30T00:11:05.910Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-30T00:11:05.699Z",
+      "createdAt": "2026-11-30T00:11:05.652Z",
       "updatedAt": "2026-11-30T00:11:05.981Z"
     },
     {
@@ -581,13 +581,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-30T00:16:23.994Z"
+      "updatedAt": "2026-11-30T00:16:38.346Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BIrY19GahB_-7j2BaZzJ8z38xtd2-5Lqp0Poh-eY_Sq96fD-hjdakKfoQEt5DJJFtoAIcLfBpwuhJ7zGCfGXM9E",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgE9RjnjfnkeNHwV9m\n+2GRH46+YDH5tQCfijnvjLsYDwChRANCAASK2NfRmoQf/u49gWmcyfM9/MbXdvuS\n6qdD6IfnmP0qvenw/oY3WpCn6EBLeQySRbaACHC3wacLoSe8xgnxlzPR\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BCUgvN6vrM2glM0sMNQ87NjuyAeOWe1S8mdol0g82m9UYOsRMnV5AjJziV1SX_oXjTeAaporAeD9g240n_Y98kE",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQghMVkwjeep+kM3y5v\n/PV/+KSLjBwDBM9B4agMg8B47kyhRANCAAQlILzer6zNoJTNLDDUPOzY7sgHjlnt\nUvJnaJdIPNpvVGDrETJ1eQIyc4ldUl/6F403gGqaKwHg/YNuNJ/2PfJB\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1094,5 +1094,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 179
+  "syncVersion": 182
 }
