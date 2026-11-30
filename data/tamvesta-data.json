@@ -664,6 +664,14 @@
       "recentlyPlayed": [],
       "playlists": [],
       "updatedAt": "2026-11-30T00:17:13.306Z"
+    },
+    {
+      "userId": "stu_1795997852486_910ex",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-11-30T00:35:06.849Z"
     }
   ],
   "pushSubscriptions": [],
@@ -1418,5 +1426,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 743
+  "syncVersion": 750
 }
