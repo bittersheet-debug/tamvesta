@@ -456,7 +456,7 @@
       "isCustom": true,
       "source": "admin",
       "isDemo": false,
-      "isVerified": false,
+      "isVerified": true,
       "badgeType": "blue",
       "phone": "081371400065",
       "email": "daryanti9449@gmail.com"
@@ -1360,5 +1360,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 419
+  "syncVersion": 425
 }
