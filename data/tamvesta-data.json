@@ -439,32 +439,6 @@
       "tsidStatus": "active"
     },
     {
-      "id": "stu_1793384638396_vxd3b",
-      "username": "key",
-      "name": "Kheisya Nachua Billa",
-      "role": "siswa",
-      "gender": "Perempuan",
-      "kelas": "Kelas 9",
-      "passwordHash": "404c06180ed54bcfcd3ddce181f0a16a02695e2c12a1fceccd150be2f235ab4926a7b82d0b08630bf970a118d5380a695493cb6715e9a8967391b3b45f414a53",
-      "salt": "99840d995c8357114413a18d4e2e8dd0",
-      "mustChangePassword": false,
-      "isActive": true,
-      "qrToken": "TAMVESTA:STUDENT:stu_1793384638396_vxd3b:400314a3d6cf6e60",
-      "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Kheisya%20Nachua%20Billa&backgroundColor=0284c7",
-      "createdAt": "2026-10-30T18:23:58.396Z",
-      "updatedAt": "2026-10-31T07:57:50.805Z",
-      "isOfficial": true,
-      "isCustom": true,
-      "source": "admin",
-      "isDemo": false,
-      "tokenVersion": 0,
-      "tsidNumber": "TSID-2026-246853",
-      "tsidIssuedAt": "2026-10-30T18:23:58.396Z",
-      "tsidIssuedBy": "Administrasi TAMVESTA",
-      "tsidVersion": 1,
-      "tsidStatus": "active"
-    },
-    {
       "id": "user_support_helpdesk",
       "username": "support",
       "name": "Support Bantuan Akun TAMVESTA",
@@ -632,6 +606,35 @@
   },
   "notes": [],
   "notifications": [
+    {
+      "id": "notif_1795997619134_kl9bw",
+      "title": "AKUN DIHAPUS PERMANEN",
+      "message": "Admin lain (Administrator Tamansiswa Batam) telah menghapus permanen akun Kheisya Nachua Billa (@key • Siswa) dari database TAMVESTA.",
+      "type": "admin_account_event",
+      "isImportant": true,
+      "linkType": "students",
+      "linkId": "stu_1793384638396_vxd3b",
+      "targetRole": "admin",
+      "targetRoles": [
+        "admin"
+      ],
+      "excludeUserId": "user_admin_tamansiswa",
+      "excludeDeviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "dedupeKey": "admin_acct:deleted:stu_1793384638396_vxd3b:deleted_598665873",
+      "actorId": "user_admin_tamansiswa",
+      "actorName": "Administrator Tamansiswa Batam",
+      "statusLabel": "Status: Dihapus permanen.",
+      "metadata": {
+        "action": "deleted",
+        "targetUserId": "stu_1793384638396_vxd3b",
+        "targetUsername": "key",
+        "targetName": "Kheisya Nachua Billa",
+        "targetRole": "siswa"
+      },
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-11-30T00:13:39.134Z"
+    },
     {
       "id": "notif_1795997592531_ujdyq",
       "title": "AKUN DIHAPUS PERMANEN",
@@ -883,6 +886,16 @@
     {
       "type": "account_deleted",
       "title": "Penghapusan Akun Permanen",
+      "description": "Akun SISWA @key (Kheisya Nachua Billa) telah dihapus secara permanen dari database.",
+      "userId": "stu_1793384638396_vxd3b",
+      "userName": "Kheisya Nachua Billa",
+      "userRole": "siswa",
+      "id": "log_1795997619131_sr3y",
+      "timestamp": "2026-11-30T00:13:39.131Z"
+    },
+    {
+      "type": "account_deleted",
+      "title": "Penghapusan Akun Permanen",
       "description": "Akun SISWA @siswa.rian.resmi (Rian Pratama) telah dihapus secara permanen dari database.",
       "userId": "stu_1793377010945_uzghx",
       "userName": "Rian Pratama",
@@ -934,7 +947,9 @@
     "kepala.sekolah",
     "panitia.osis",
     "stu_1793377010945_uzghx",
-    "siswa.rian.resmi"
+    "siswa.rian.resmi",
+    "stu_1793384638396_vxd3b",
+    "key"
   ],
   "deletedPostIds": [],
   "deletedStoryIds": [],
@@ -957,5 +972,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 76
+  "syncVersion": 90
 }
