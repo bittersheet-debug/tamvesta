@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-30T00:11:41.956Z",
+      "createdAt": "2026-11-30T00:10:51.251Z",
       "updatedAt": "2026-11-30T00:11:42.069Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-30T00:11:42.014Z",
+      "createdAt": "2026-11-30T00:10:51.325Z",
       "updatedAt": "2026-11-30T00:11:42.140Z"
     },
     {
@@ -460,38 +460,6 @@
       "badgeType": "blue",
       "phone": "081371400065",
       "email": "daryanti9449@gmail.com"
-    },
-    {
-      "id": "stu_1795997771929_9iumo",
-      "username": "netizenindo_pancasila",
-      "name": "Gresia Metta Bong Ciufung",
-      "role": "siswa",
-      "gender": "Perempuan",
-      "kelas": "Kelas 8",
-      "passwordHash": "pbkdf2v2$8f931d3739e9edde389bc671d4a7893770491fe127f052bcd594f2b85859f648bee996962cbeb01b40257a4fbbf96aaa4ce5d99962c50a4dc265d5060947b930",
-      "salt": "40dd97352aa40a8ef140b90287026441",
-      "tokenVersion": 2,
-      "mustChangePassword": false,
-      "isActive": true,
-      "registrationStatus": "approved",
-      "tsidNumber": "TSID-2026-955521",
-      "tsidIssuedAt": "2026-11-30T00:16:11.929Z",
-      "tsidIssuedBy": "Administrator Tamansiswa Batam",
-      "tsidStatus": "active",
-      "tsidVersion": 1,
-      "qrToken": "TAMVESTA:TSID:stu_1795997771929_9iumo:TSID-2026-955521:v1:1879e836d9568173",
-      "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Gresia%20Metta%20Bong%20Ciufung&backgroundColor=0284c7",
-      "createdAt": "2026-11-30T00:16:11.929Z",
-      "updatedAt": "2026-11-30T00:19:54.514Z",
-      "isOfficial": true,
-      "isCustom": true,
-      "source": "admin",
-      "isDemo": false,
-      "phone": "082392112016",
-      "email": "kiaratania122@gmail.com",
-      "passwordChanged": true,
-      "isVerified": true,
-      "badgeType": "blue"
     },
     {
       "id": "stu_1795997852486_910ex",
@@ -538,23 +506,6 @@
   "attendanceRecords": [],
   "attendanceScanLogs": [],
   "passwordResetRequests": [
-    {
-      "id": "pr_1795962511642",
-      "ticketNumber": "TKT-688018",
-      "userId": "stu_1795961996155_xzv7x",
-      "username": "netizenindo_pancasila",
-      "name": "Gresia Metta Bong Cioufung",
-      "kelas": "Kelas 8",
-      "role": "siswa",
-      "reason": "Untuk mengamankan akun dari manusia yang ingin mengambil akunn saya",
-      "status": "approved",
-      "newPasswordHash": "pbkdf2v2$acb8b6ccd952ddfec42d4239a0adbea4b09ce0256f1e6dd39cdd85e83646e47af0385cad8d8a8e88acb7f4ae522e375ff8c41efdb05c2f6114e125fb78bf93d1",
-      "newSalt": "f71fd4c7bbeb115d28aea1f669616318",
-      "createdAt": "2026-11-29T14:28:31.642Z",
-      "adminNote": "Telah Disetujui",
-      "processedAt": "2026-11-30T00:18:27.222Z",
-      "processedBy": "Administrator Tamansiswa Batam"
-    },
     {
       "id": "pr_1793377899590",
       "ticketNumber": "TKT-994704",
@@ -636,7 +587,7 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-30T00:18:08.021Z"
+      "updatedAt": "2026-11-30T00:17:00.227Z"
     },
     {
       "userId": "stu_1795997771929_9iumo",
@@ -644,16 +595,45 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-30T00:20:37.314Z"
+      "updatedAt": "2026-11-30T00:17:00.253Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BIbiqFs3N70HxQPi_AXtPM_Nsh8jFtnRcwjbRHyoGdvOB2i4IAc6ZbdbwUVyMsU36VVE5BuJbNcnmiArKY6NnX4",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg6ceMHTQPgSpmK/Wn\nLlsBiqSCpXWR9ZNVJ3db3zR3b7ehRANCAASG4qhbNze9B8UD4vwF7TzPzbIfIxbZ\n0XMI20R8qBnbzgdouCAHOmW3W8FFcjLFN+lVROQbiWzXJ5ogKymOjZ1+\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BPMx0vN0h0Ix3f0fduD-5n00xSqQRiOBVSvvV9qYuYewOrttZXtO8_5fAuv9PXYASix6j0CLwE5lAtg8eLopomk",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgDKRaP70OEms4iyji\nnOC1YnjOJWDHeMQv8IHqHB4llwmhRANCAATzMdLzdIdCMd39H3bg/uZ9NMUqkEYj\ngVUr71famLmHsDq7bWV7TvP+XwLr/T12AEoseo9Ai8BOZQLYPHi6KaJp\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
+    {
+      "id": "notif_1795998063077_0zt6b",
+      "title": "AKUN DIHAPUS PERMANEN",
+      "message": "Admin lain (Administrator Tamansiswa Batam) telah menghapus permanen akun Gresia Metta Bong Ciufung (@netizenindo_pancasila • Siswa) dari database TAMVESTA.",
+      "type": "admin_account_event",
+      "isImportant": true,
+      "linkType": "students",
+      "linkId": "stu_1795997771929_9iumo",
+      "targetRole": "admin",
+      "targetRoles": [
+        "admin"
+      ],
+      "excludeUserId": "user_admin_tamansiswa",
+      "excludeDeviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "dedupeKey": "admin_acct:deleted:stu_1795997771929_9iumo:deleted_598666021",
+      "actorId": "user_admin_tamansiswa",
+      "actorName": "Administrator Tamansiswa Batam",
+      "statusLabel": "Status: Dihapus permanen.",
+      "metadata": {
+        "action": "deleted",
+        "targetUserId": "stu_1795997771929_9iumo",
+        "targetUsername": "netizenindo_pancasila",
+        "targetName": "Gresia Metta Bong Ciufung",
+        "targetRole": "siswa"
+      },
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-11-30T00:21:03.077Z"
+    },
     {
       "id": "notif_1795997994516_3y39n",
       "title": "AKUN PENGGUNA DIPERBARUI",
@@ -1004,6 +984,26 @@
   "gameRooms": [],
   "refreshSignals": [
     {
+      "id": "sig_1795997856244_1cm1",
+      "userId": "user_admin_tamansiswa",
+      "userName": "Administrator Tamansiswa Batam",
+      "userUsername": "TAMANSISWA",
+      "userKelas": "-",
+      "timestamp": "2026-11-30T00:17:36.243Z",
+      "formattedTime": "00.17.36 WIB",
+      "status": "received"
+    },
+    {
+      "id": "sig_1795997852605_5osd",
+      "userId": "stu_1795997852486_910ex",
+      "userName": "Alvaro Pratama Herlen",
+      "userUsername": "kimel",
+      "userKelas": "Kelas 8",
+      "timestamp": "2026-11-30T00:17:32.575Z",
+      "formattedTime": "00.17.32 WIB",
+      "status": "received"
+    },
+    {
       "id": "sig_1794044519462_c63l",
       "userKelas": "-",
       "timestamp": "2026-11-07T09:41:59.462Z",
@@ -1051,32 +1051,6 @@
       "id": "sess_1795997570395_18yx",
       "lastActive": "2026-11-30T00:12:50.395Z",
       "createdAt": "2026-11-30T00:12:50.395Z"
-    },
-    {
-      "deviceType": "mobile",
-      "os": "Android",
-      "browser": "Chrome",
-      "deviceName": "Android (Chrome)",
-      "userId": "stu_1795997771929_9iumo",
-      "username": "netizenindo_pancasila",
-      "userName": "Gresia Metta Bong Ciufung",
-      "userRole": "siswa",
-      "id": "sess_1795997774922_ruw6",
-      "lastActive": "2026-11-30T00:16:14.922Z",
-      "createdAt": "2026-11-30T00:16:14.922Z"
-    },
-    {
-      "deviceType": "mobile",
-      "os": "Android",
-      "browser": "Chrome",
-      "deviceName": "Android (Chrome)",
-      "userId": "stu_1795997771929_9iumo",
-      "username": "netizenindo_pancasila",
-      "userName": "Gresia Metta Bong Ciufung",
-      "userRole": "siswa",
-      "id": "sess_1795997997834_v54s",
-      "lastActive": "2026-11-30T00:19:57.834Z",
-      "createdAt": "2026-11-30T00:16:14.922Z"
     }
   ],
   "schoolClasses": [
@@ -1130,6 +1104,16 @@
     }
   ],
   "activityLogs": [
+    {
+      "type": "account_deleted",
+      "title": "Penghapusan Akun Permanen",
+      "description": "Akun SISWA @netizenindo_pancasila (Gresia Metta Bong Ciufung) telah dihapus secara permanen dari database.",
+      "userId": "stu_1795997771929_9iumo",
+      "userName": "Gresia Metta Bong Ciufung",
+      "userRole": "siswa",
+      "id": "log_1795998063074_vd2d",
+      "timestamp": "2026-11-30T00:21:03.074Z"
+    },
     {
       "type": "admin_action",
       "title": "Pembaruan Badge Verifikasi Akun",
@@ -1250,7 +1234,9 @@
     "stu_1793384582080_7ddbl",
     "aldongker",
     "stu_1793373992097_jv1v1",
-    "graniat"
+    "graniat",
+    "stu_1795997771929_9iumo",
+    "netizenindo_pancasila"
   ],
   "deletedPostIds": [],
   "deletedStoryIds": [],
@@ -1263,7 +1249,11 @@
   "deletedAnnouncementIds": [],
   "deletedScheduleIds": [],
   "deletedClassIds": [],
-  "deletedDeviceIds": [],
+  "deletedDeviceIds": [
+    "sess_1795997997834_v54s",
+    "sess_1795997774922_ruw6",
+    "sess_1795998037106_9gwo"
+  ],
   "deletedMessageIds": [],
   "deletedNotificationIds": [],
   "deletedArticleIds": [],
@@ -1273,5 +1263,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 340
+  "syncVersion": 363
 }
