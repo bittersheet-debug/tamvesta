@@ -513,7 +513,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-30T00:11:05.908Z",
+      "createdAt": "2026-11-30T00:08:00.319Z",
       "updatedAt": "2026-11-30T00:11:05.910Z"
     },
     {
@@ -535,7 +535,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-30T00:11:05.981Z",
+      "createdAt": "2026-11-30T00:08:00.392Z",
       "updatedAt": "2026-11-30T00:11:05.981Z"
     },
     {
@@ -658,13 +658,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-11-30T00:12:03.493Z"
+      "updatedAt": "2026-11-30T00:11:09.789Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BH60D2nTpNw__YZJkfSmzUmUV6IxLviCrOflXpTpKJSAZyWCZeGuMAV_AYqHLZdqddd4gzeEKOefUapVugHxvck",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgSsQh4m0U31feDIkJ\n7P1vFjKlDIomIGN5BcQrFHaNKvWhRANCAAR+tA9p06TcP/2GSZH0ps1JlFeiMS74\ngqzn5V6U6SiUgGclgmXhrjAFfwGKhy2XanXXeIM3hCjnn1GqVboB8b3J\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BGzm5lRKdUOaug3Wf0je0dLQ0zIUp1T1YioPpi25t7LFgkxV9I-l6VLR-QZZxwUsnveRA09vdoNfSqZ5CAw5q88",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgR8WanpbHrCMM5ffz\nN+CZp6Q8Qoz5hjlrJsriYQZWtjyhRANCAARs5uZUSnVDmroN1n9I3tHS0NMyFKdU\n9WIqD6YtubeyxYJMVfSPpelS0fkGWccFLJ73kQNPb3aDX0qmeQgMOavP\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -777,13 +777,13 @@
   "gameRooms": [],
   "refreshSignals": [
     {
-      "id": "sig_1795997545877_r2pi",
-      "userId": "stu_1795997545767_gls23",
-      "userName": "Afika Khairiyah Putri",
-      "userUsername": "ffia",
-      "userKelas": "Kelas 8",
-      "timestamp": "2026-11-30T00:12:25.845Z",
-      "formattedTime": "00.12.25 WIB",
+      "id": "sig_1795997550725_4t4a",
+      "userId": "user_admin_tamansiswa",
+      "userName": "Administrator Tamansiswa Batam",
+      "userUsername": "TAMANSISWA",
+      "userKelas": "-",
+      "timestamp": "2026-11-30T00:12:30.699Z",
+      "formattedTime": "00.12.30 WIB",
       "status": "received"
     },
     {
@@ -939,5 +939,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 44
+  "syncVersion": 47
 }
