@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-11-30T00:11:41.973Z",
+      "createdAt": "2026-11-30T00:10:51.251Z",
       "updatedAt": "2026-11-30T00:11:42.069Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-11-30T00:11:42.036Z",
+      "createdAt": "2026-11-30T00:10:51.325Z",
       "updatedAt": "2026-11-30T00:11:42.140Z"
     },
     {
@@ -617,11 +617,28 @@
   ],
   "stories": [],
   "highlights": [],
-  "musicLibraries": [],
+  "musicLibraries": [
+    {
+      "userId": "user_admin_tamansiswa",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-11-30T00:17:00.227Z"
+    },
+    {
+      "userId": "stu_1795997771929_9iumo",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-11-30T00:17:00.253Z"
+    }
+  ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BI5pbF1ADYo2VAilouU-3AjOhHQDOUS5Qwyv19OvIkqvPIpgvxaz1J8KeeyZxziwNsRVe3G0K-V9ZN76Yw5vkdE",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgTv8fL2GlgiDoY4R3\nfff69sCdPBVOZIzT9bia29h/pCyhRANCAASOaWxdQA2KNlQIpaLlPtwIzoR0AzlE\nuUMMr9fTryJKrzyKYL8Ws9SfCnnsmcc4sDbEVXtxtCvlfWTe+mMOb5HR\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BPMx0vN0h0Ix3f0fduD-5n00xSqQRiOBVSvvV9qYuYewOrttZXtO8_5fAuv9PXYASix6j0CLwE5lAtg8eLopomk",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgDKRaP70OEms4iyji\nnOC1YnjOJWDHeMQv8IHqHB4llwmhRANCAATzMdLzdIdCMd39H3bg/uZ9NMUqkEYj\ngVUr71famLmHsDq7bWV7TvP+XwLr/T12AEoseo9Ai8BOZQLYPHi6KaJp\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -934,6 +951,26 @@
   "gameRooms": [],
   "refreshSignals": [
     {
+      "id": "sig_1795997856244_1cm1",
+      "userId": "user_admin_tamansiswa",
+      "userName": "Administrator Tamansiswa Batam",
+      "userUsername": "TAMANSISWA",
+      "userKelas": "-",
+      "timestamp": "2026-11-30T00:17:36.243Z",
+      "formattedTime": "00.17.36 WIB",
+      "status": "received"
+    },
+    {
+      "id": "sig_1795997852605_5osd",
+      "userId": "stu_1795997852486_910ex",
+      "userName": "Alvaro Pratama Herlen",
+      "userUsername": "kimel",
+      "userKelas": "Kelas 8",
+      "timestamp": "2026-11-30T00:17:32.575Z",
+      "formattedTime": "00.17.32 WIB",
+      "status": "received"
+    },
+    {
       "id": "sig_1794044519462_c63l",
       "userKelas": "-",
       "timestamp": "2026-11-07T09:41:59.462Z",
@@ -1180,5 +1217,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 217
+  "syncVersion": 224
 }
