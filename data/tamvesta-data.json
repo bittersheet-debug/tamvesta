@@ -965,7 +965,7 @@
         }
       ],
       "playlists": [],
-      "updatedAt": "2026-12-01T13:48:58.160Z"
+      "updatedAt": "2026-12-01T13:49:00.792Z"
     }
   ],
   "pushSubscriptions": [],
@@ -2727,5 +2727,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 2254
+  "syncVersion": 2259
 }
