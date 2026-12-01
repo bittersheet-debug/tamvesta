@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T02:27:15.773Z",
+      "createdAt": "2026-12-01T02:35:17.384Z",
       "updatedAt": "2026-12-01T02:45:05.530Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T02:27:15.847Z",
+      "createdAt": "2026-12-01T02:35:17.458Z",
       "updatedAt": "2026-12-01T02:45:05.602Z"
     },
     {
@@ -524,8 +524,7 @@
       "isCustom": true,
       "source": "admin",
       "isDemo": false,
-      "isVerified": true,
-      "badgeType": "blue",
+      "isVerified": false,
       "phone": "082392112016",
       "email": "kiaratania122@gmail.com"
     },
@@ -571,23 +570,6 @@
   "attendanceScanLogs": [],
   "passwordResetRequests": [
     {
-      "id": "pr_1795842055353",
-      "ticketNumber": "TKT-302331",
-      "userId": "stu_1795839550817_nsfxm",
-      "username": "kimel",
-      "name": "Alvaro Pratama Herlen",
-      "kelas": "Kelas 8",
-      "role": "siswa",
-      "reason": "Pengajuan ganti sandi berkala",
-      "status": "approved",
-      "createdAt": "2026-11-28T05:00:55.353Z",
-      "adminNote": "Telah Disetujui",
-      "processedAt": "2026-11-28T05:01:03.854Z",
-      "processedBy": "Administrator Tamansiswa Batam",
-      "newPasswordHash": "pbkdf2v2$e7e613e2cec9fe62062f973c63b9efbfc38b05511d00e5d987904e2ce680cf263720b03a8bca9fe26498a9aa8ffbb8d8fa5fefc56699f666507228e6f6f78830",
-      "newSalt": "347f7a5b2ca2854c6dde822c6c71f6dd"
-    },
-    {
       "id": "pr_1795962511642",
       "ticketNumber": "TKT-688018",
       "userId": "stu_1795961996155_xzv7x",
@@ -603,6 +585,23 @@
       "adminNote": "Telah Disetujui",
       "processedAt": "2026-11-30T00:18:27.222Z",
       "processedBy": "Administrator Tamansiswa Batam"
+    },
+    {
+      "id": "pr_1795842055353",
+      "ticketNumber": "TKT-302331",
+      "userId": "stu_1795839550817_nsfxm",
+      "username": "kimel",
+      "name": "Alvaro Pratama Herlen",
+      "kelas": "Kelas 8",
+      "role": "siswa",
+      "reason": "Pengajuan ganti sandi berkala",
+      "status": "approved",
+      "createdAt": "2026-11-28T05:00:55.353Z",
+      "adminNote": "Telah Disetujui",
+      "processedAt": "2026-11-28T05:01:03.854Z",
+      "processedBy": "Administrator Tamansiswa Batam",
+      "newPasswordHash": "pbkdf2v2$e7e613e2cec9fe62062f973c63b9efbfc38b05511d00e5d987904e2ce680cf263720b03a8bca9fe26498a9aa8ffbb8d8fa5fefc56699f666507228e6f6f78830",
+      "newSalt": "347f7a5b2ca2854c6dde822c6c71f6dd"
     },
     {
       "id": "pr_1793377899590",
@@ -680,26 +679,18 @@
   "highlights": [],
   "musicLibraries": [
     {
-      "userId": "user_admin_tamansiswa",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-12-01T02:41:16.913Z"
-    },
-    {
       "userId": "stu_1796093266666_7qtpb",
       "favoriteIds": [],
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T02:49:10.649Z"
+      "updatedAt": "2026-12-01T02:49:20.964Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BB1tTWLVb0CGR74WBQS_-RIV9sTyJJ0CTvpHbWfCHUKZtM0HcGiLzfFNOhSxzwv1j0Qm4fWA5KXkM7QvUYtACHk",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgd0wPZQFd4DAI5vHN\nu2Lt1utSdqwcj3ZnWz85gERUtrqhRANCAAQdbU1i1W9Ahke+FgUEv/kSFfbE8iSd\nAk76R21nwh1CmbTNB3Boi83xTToUsc8L9Y9EJuH1gOSl5DO0L1GLQAh5\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BNKmsI7DwbAGbiZzLdDEEtgINMwSGNYg_an4-E7X_Qejdz6nS0MGQmo3Td9BhUYadXzOYxLOaAGHQlphHsCLMbg",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg9Gs5pBTUb6QRREgR\nlPcCNKN61nWUMwxgmsiXtcDXGSGhRANCAATSprCOw8GwBm4mcy3QxBLYCDTMEhjW\nIP2p+PhO1/0Ho3c+p0tDBkJqN03fQYVGGnV8zmMSzmgBh0JaYR7AizG4\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1961,5 +1952,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1567
+  "syncVersion": 1570
 }
