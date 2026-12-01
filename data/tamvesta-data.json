@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T02:07:36.066Z",
+      "createdAt": "2026-12-01T02:12:26.976Z",
       "updatedAt": "2026-12-01T02:15:42.875Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T02:07:36.140Z",
+      "createdAt": "2026-12-01T02:12:27.056Z",
       "updatedAt": "2026-12-01T02:15:42.947Z"
     },
     {
@@ -542,23 +542,6 @@
   "attendanceScanLogs": [],
   "passwordResetRequests": [
     {
-      "id": "pr_1795842055353",
-      "ticketNumber": "TKT-302331",
-      "userId": "stu_1795839550817_nsfxm",
-      "username": "kimel",
-      "name": "Alvaro Pratama Herlen",
-      "kelas": "Kelas 8",
-      "role": "siswa",
-      "reason": "Pengajuan ganti sandi berkala",
-      "status": "approved",
-      "createdAt": "2026-11-28T05:00:55.353Z",
-      "adminNote": "Telah Disetujui",
-      "processedAt": "2026-11-28T05:01:03.854Z",
-      "processedBy": "Administrator Tamansiswa Batam",
-      "newPasswordHash": "pbkdf2v2$e7e613e2cec9fe62062f973c63b9efbfc38b05511d00e5d987904e2ce680cf263720b03a8bca9fe26498a9aa8ffbb8d8fa5fefc56699f666507228e6f6f78830",
-      "newSalt": "347f7a5b2ca2854c6dde822c6c71f6dd"
-    },
-    {
       "id": "pr_1795962511642",
       "ticketNumber": "TKT-688018",
       "userId": "stu_1795961996155_xzv7x",
@@ -574,6 +557,23 @@
       "adminNote": "Telah Disetujui",
       "processedAt": "2026-11-30T00:18:27.222Z",
       "processedBy": "Administrator Tamansiswa Batam"
+    },
+    {
+      "id": "pr_1795842055353",
+      "ticketNumber": "TKT-302331",
+      "userId": "stu_1795839550817_nsfxm",
+      "username": "kimel",
+      "name": "Alvaro Pratama Herlen",
+      "kelas": "Kelas 8",
+      "role": "siswa",
+      "reason": "Pengajuan ganti sandi berkala",
+      "status": "approved",
+      "createdAt": "2026-11-28T05:00:55.353Z",
+      "adminNote": "Telah Disetujui",
+      "processedAt": "2026-11-28T05:01:03.854Z",
+      "processedBy": "Administrator Tamansiswa Batam",
+      "newPasswordHash": "pbkdf2v2$e7e613e2cec9fe62062f973c63b9efbfc38b05511d00e5d987904e2ce680cf263720b03a8bca9fe26498a9aa8ffbb8d8fa5fefc56699f666507228e6f6f78830",
+      "newSalt": "347f7a5b2ca2854c6dde822c6c71f6dd"
     },
     {
       "id": "pr_1793377899590",
@@ -656,13 +656,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T02:18:02.373Z"
+      "updatedAt": "2026-12-01T02:18:41.905Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BJBaJekKaSeg3D9WmKMK4iwp2gSJA-__TVcLxkBU6XjNiz8KNI6Hdo_Hb-vYScmgYfBNEpwSympVj3cFRmj_-h8",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgwN+FSfXaQPguk/3R\n4p2r7oRwT4GKLnfMiIQx9XOxF8ahRANCAASQWiXpCmknoNw/VpijCuIsKdoEiQPv\n/01XC8ZAVOl4zYs/CjSOh3aPx2/r2EnJoGHwTRKcEspqVY93BUZo//of\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BCs0lP7ALmC3o-q3quo_eDE4HfZuN5cCRtVBGooCDfTbA4jcOMKv_AYW5N44K4zxQonJ2ctPm1PrQ5J4G_ik5RE",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgtNHUNMAT+SMLL6ND\nb0Sw+6sZrelQrV6zJ7pAvLyDyoehRANCAAQrNJT+wC5gt6Pqt6rqP3gxOB32bjeX\nAkbVQRqKAg302wOI3DjCr/wGFuTeOCuM8UKJydnLT5tT60OSeBv4pOUR\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1168,6 +1168,19 @@
   ],
   "deviceSessions": [
     {
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "deviceName": "Windows (Chrome)",
+      "userId": "user_admin_tamansiswa",
+      "username": "TAMANSISWA",
+      "userName": "Administrator Tamansiswa Batam",
+      "userRole": "admin",
+      "id": "sess_1796090844578_1aug",
+      "lastActive": "2026-12-01T02:07:24.578Z",
+      "createdAt": "2026-12-01T02:07:24.578Z"
+    },
+    {
       "deviceType": "mobile",
       "os": "Android",
       "browser": "Chrome",
@@ -1244,33 +1257,9 @@
       "id": "sess_1796088233826_r5f1",
       "lastActive": "2026-12-01T01:23:53.826Z",
       "createdAt": "2026-11-30T00:30:43.140Z"
-    },
-    {
-      "deviceType": "desktop",
-      "os": "Windows",
-      "browser": "Chrome",
-      "deviceName": "Windows (Chrome)",
-      "userId": "user_admin_tamansiswa",
-      "username": "TAMANSISWA",
-      "userName": "Administrator Tamansiswa Batam",
-      "userRole": "admin",
-      "id": "sess_1796090844578_1aug",
-      "lastActive": "2026-12-01T02:07:24.578Z",
-      "createdAt": "2026-12-01T02:07:24.578Z"
     }
   ],
   "schoolClasses": [
-    {
-      "id": "class_7a",
-      "name": "Kelas 7",
-      "grade": "7",
-      "homeroomTeacherId": "user_staff_dina_nurziana",
-      "homeroomTeacherName": "Dina Nurziana",
-      "description": "Kelas 7 Unggulan",
-      "createdAt": "2026-11-30T00:11:05.178Z",
-      "updatedAt": "2026-12-01T02:12:23.884Z",
-      "totalStudents": 0
-    },
     {
       "id": "cls_1796091180357_kcrn",
       "name": "Kelas 8",
@@ -1281,6 +1270,17 @@
       "createdAt": "2026-12-01T02:13:00.357Z",
       "updatedAt": "2026-12-01T02:13:00.357Z",
       "totalStudents": 3
+    },
+    {
+      "id": "class_7a",
+      "name": "Kelas 7",
+      "grade": "7",
+      "homeroomTeacherId": "user_staff_dina_nurziana",
+      "homeroomTeacherName": "Dina Nurziana",
+      "description": "Kelas 7 Unggulan",
+      "createdAt": "2026-11-30T00:11:05.178Z",
+      "updatedAt": "2026-12-01T02:12:23.884Z",
+      "totalStudents": 0
     },
     {
       "id": "cls_1796091217008_ol93",
@@ -1651,5 +1651,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1270
+  "syncVersion": 1277
 }
