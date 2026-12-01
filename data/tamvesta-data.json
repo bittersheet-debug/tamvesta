@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T02:07:36.041Z",
+      "createdAt": "2026-12-01T02:07:26.734Z",
       "updatedAt": "2026-12-01T02:09:07.626Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T02:07:36.099Z",
+      "createdAt": "2026-12-01T02:07:26.813Z",
       "updatedAt": "2026-12-01T02:09:07.697Z"
     },
     {
@@ -541,23 +541,6 @@
   "attendanceScanLogs": [],
   "passwordResetRequests": [
     {
-      "id": "pr_1795962511642",
-      "ticketNumber": "TKT-688018",
-      "userId": "stu_1795961996155_xzv7x",
-      "username": "netizenindo_pancasila",
-      "name": "Gresia Metta Bong Cioufung",
-      "kelas": "Kelas 8",
-      "role": "siswa",
-      "reason": "Untuk mengamankan akun dari manusia yang ingin mengambil akunn saya",
-      "status": "approved",
-      "newPasswordHash": "pbkdf2v2$acb8b6ccd952ddfec42d4239a0adbea4b09ce0256f1e6dd39cdd85e83646e47af0385cad8d8a8e88acb7f4ae522e375ff8c41efdb05c2f6114e125fb78bf93d1",
-      "newSalt": "f71fd4c7bbeb115d28aea1f669616318",
-      "createdAt": "2026-11-29T14:28:31.642Z",
-      "adminNote": "Telah Disetujui",
-      "processedAt": "2026-11-30T00:18:27.222Z",
-      "processedBy": "Administrator Tamansiswa Batam"
-    },
-    {
       "id": "pr_1795842055353",
       "ticketNumber": "TKT-302331",
       "userId": "stu_1795839550817_nsfxm",
@@ -573,6 +556,23 @@
       "processedBy": "Administrator Tamansiswa Batam",
       "newPasswordHash": "pbkdf2v2$e7e613e2cec9fe62062f973c63b9efbfc38b05511d00e5d987904e2ce680cf263720b03a8bca9fe26498a9aa8ffbb8d8fa5fefc56699f666507228e6f6f78830",
       "newSalt": "347f7a5b2ca2854c6dde822c6c71f6dd"
+    },
+    {
+      "id": "pr_1795962511642",
+      "ticketNumber": "TKT-688018",
+      "userId": "stu_1795961996155_xzv7x",
+      "username": "netizenindo_pancasila",
+      "name": "Gresia Metta Bong Cioufung",
+      "kelas": "Kelas 8",
+      "role": "siswa",
+      "reason": "Untuk mengamankan akun dari manusia yang ingin mengambil akunn saya",
+      "status": "approved",
+      "newPasswordHash": "pbkdf2v2$acb8b6ccd952ddfec42d4239a0adbea4b09ce0256f1e6dd39cdd85e83646e47af0385cad8d8a8e88acb7f4ae522e375ff8c41efdb05c2f6114e125fb78bf93d1",
+      "newSalt": "f71fd4c7bbeb115d28aea1f669616318",
+      "createdAt": "2026-11-29T14:28:31.642Z",
+      "adminNote": "Telah Disetujui",
+      "processedAt": "2026-11-30T00:18:27.222Z",
+      "processedBy": "Administrator Tamansiswa Batam"
     },
     {
       "id": "pr_1793377899590",
@@ -655,13 +655,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T02:10:46.385Z"
+      "updatedAt": "2026-12-01T02:13:43.009Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BM7Yo_dqvltlwCNc1jyDhfEnk0hTscwHqBMGqzjEfLuavq-1xitCOrsh2-LAeSmr6b9RDLu1Jvp1MttYgSkysGM",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgk5E5OTn0zKkfDYHG\n4bEnvD97FGZ3y3N9oH7gjJsD45+hRANCAATO2KP3ar5bZcAjXNY8g4XxJ5NIU7HM\nB6gTBqs4xHy7mr6vtcYrQjq7IdviwHkpq+m/UQy7tSb6dTLbWIEpMrBj\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BLCnjjQrebqKXiI0KBzP6uY1d_kip2DxW4ZkaPdDxVb6LTPDs2Haazuy61swe1VzCwaNbtDD5AukkMtkT6c3OHQ",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg0886Cp4XHqJ25Wcz\n++77aaHRTyh6tFCYtvMDNu9PVaahRANCAASwp440K3m6il4iNCgcz+rmNXf5Iqdg\n8VuGZGj3Q8VW+i0zw7Nh2ms7sutbMHtVcwsGjW7Qw+QLpJDLZE+nNzh0\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1167,6 +1167,19 @@
   ],
   "deviceSessions": [
     {
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "deviceName": "Windows (Chrome)",
+      "userId": "user_admin_tamansiswa",
+      "username": "TAMANSISWA",
+      "userName": "Administrator Tamansiswa Batam",
+      "userRole": "admin",
+      "id": "sess_1796090844578_1aug",
+      "lastActive": "2026-12-01T02:07:24.578Z",
+      "createdAt": "2026-12-01T02:07:24.578Z"
+    },
+    {
       "deviceType": "mobile",
       "os": "Android",
       "browser": "Chrome",
@@ -1243,31 +1256,19 @@
       "id": "sess_1796088233826_r5f1",
       "lastActive": "2026-12-01T01:23:53.826Z",
       "createdAt": "2026-11-30T00:30:43.140Z"
-    },
-    {
-      "deviceType": "desktop",
-      "os": "Windows",
-      "browser": "Chrome",
-      "deviceName": "Windows (Chrome)",
-      "userId": "user_admin_tamansiswa",
-      "username": "TAMANSISWA",
-      "userName": "Administrator Tamansiswa Batam",
-      "userRole": "admin",
-      "id": "sess_1796090844578_1aug",
-      "lastActive": "2026-12-01T02:07:24.578Z",
-      "createdAt": "2026-12-01T02:07:24.578Z"
     }
   ],
   "schoolClasses": [
     {
-      "id": "cls_1796091217008_ol93",
-      "name": "Kelas 9",
-      "grade": "9",
-      "homeroomTeacherId": "user_staff_nia_damayanti",
-      "homeroomTeacherName": "Nia Damayanti",
+      "id": "cls_1796091180357_kcrn",
+      "name": "Kelas 8",
+      "grade": "8",
+      "homeroomTeacherId": "user_staff_nelly_silitonga",
+      "homeroomTeacherName": "Nelly Silitonga",
       "description": "",
-      "createdAt": "2026-12-01T02:13:37.008Z",
-      "updatedAt": "2026-12-01T02:13:37.008Z"
+      "createdAt": "2026-12-01T02:13:00.357Z",
+      "updatedAt": "2026-12-01T02:13:00.357Z",
+      "totalStudents": 3
     },
     {
       "id": "class_7a",
@@ -1281,15 +1282,14 @@
       "totalStudents": 0
     },
     {
-      "id": "cls_1796091180357_kcrn",
-      "name": "Kelas 8",
-      "grade": "8",
-      "homeroomTeacherId": "user_staff_nelly_silitonga",
-      "homeroomTeacherName": "Nelly Silitonga",
+      "id": "cls_1796091217008_ol93",
+      "name": "Kelas 9",
+      "grade": "9",
+      "homeroomTeacherId": "user_staff_nia_damayanti",
+      "homeroomTeacherName": "Nia Damayanti",
       "description": "",
-      "createdAt": "2026-12-01T02:13:00.357Z",
-      "updatedAt": "2026-12-01T02:13:00.357Z",
-      "totalStudents": 3
+      "createdAt": "2026-12-01T02:13:37.008Z",
+      "updatedAt": "2026-12-01T02:13:37.008Z"
     }
   ],
   "activityLogs": [
@@ -1530,5 +1530,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1184
+  "syncVersion": 1187
 }
