@@ -1258,6 +1258,16 @@
   "gameRooms": [],
   "refreshSignals": [
     {
+      "id": "sig_1796093203880_9231",
+      "userId": "user_admin_tamansiswa",
+      "userName": "Administrator Tamansiswa Batam",
+      "userUsername": "TAMANSISWA",
+      "userKelas": "-",
+      "timestamp": "2026-12-01T02:46:43.880Z",
+      "formattedTime": "02.46.43 WIB",
+      "status": "received"
+    },
+    {
       "id": "sig_1796093196620_s64d",
       "userId": "stu_1796093196506_bktad",
       "userName": "Ibrahim Al Asrhy",
@@ -1869,5 +1879,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1490
+  "syncVersion": 1494
 }
