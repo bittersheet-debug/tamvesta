@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T13:40:06.061Z",
+      "createdAt": "2026-12-01T13:40:31.198Z",
       "updatedAt": "2026-12-01T13:40:31.200Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T13:40:06.135Z",
+      "createdAt": "2026-12-01T13:40:31.273Z",
       "updatedAt": "2026-12-01T13:40:31.273Z"
     },
     {
@@ -758,23 +758,6 @@
   "attendanceScanLogs": [],
   "passwordResetRequests": [
     {
-      "id": "pr_1795842055353",
-      "ticketNumber": "TKT-302331",
-      "userId": "stu_1795839550817_nsfxm",
-      "username": "kimel",
-      "name": "Alvaro Pratama Herlen",
-      "kelas": "Kelas 8",
-      "role": "siswa",
-      "reason": "Pengajuan ganti sandi berkala",
-      "status": "approved",
-      "createdAt": "2026-11-28T05:00:55.353Z",
-      "adminNote": "Telah Disetujui",
-      "processedAt": "2026-11-28T05:01:03.854Z",
-      "processedBy": "Administrator Tamansiswa Batam",
-      "newPasswordHash": "pbkdf2v2$e7e613e2cec9fe62062f973c63b9efbfc38b05511d00e5d987904e2ce680cf263720b03a8bca9fe26498a9aa8ffbb8d8fa5fefc56699f666507228e6f6f78830",
-      "newSalt": "347f7a5b2ca2854c6dde822c6c71f6dd"
-    },
-    {
       "id": "pr_1795962511642",
       "ticketNumber": "TKT-688018",
       "userId": "stu_1795961996155_xzv7x",
@@ -790,6 +773,23 @@
       "adminNote": "Telah Disetujui",
       "processedAt": "2026-11-30T00:18:27.222Z",
       "processedBy": "Administrator Tamansiswa Batam"
+    },
+    {
+      "id": "pr_1795842055353",
+      "ticketNumber": "TKT-302331",
+      "userId": "stu_1795839550817_nsfxm",
+      "username": "kimel",
+      "name": "Alvaro Pratama Herlen",
+      "kelas": "Kelas 8",
+      "role": "siswa",
+      "reason": "Pengajuan ganti sandi berkala",
+      "status": "approved",
+      "createdAt": "2026-11-28T05:00:55.353Z",
+      "adminNote": "Telah Disetujui",
+      "processedAt": "2026-11-28T05:01:03.854Z",
+      "processedBy": "Administrator Tamansiswa Batam",
+      "newPasswordHash": "pbkdf2v2$e7e613e2cec9fe62062f973c63b9efbfc38b05511d00e5d987904e2ce680cf263720b03a8bca9fe26498a9aa8ffbb8d8fa5fefc56699f666507228e6f6f78830",
+      "newSalt": "347f7a5b2ca2854c6dde822c6c71f6dd"
     },
     {
       "id": "pr_1793377899590",
@@ -892,7 +892,8 @@
     {
       "userId": "stu_1796126024156_nk20m",
       "favoriteIds": [
-        "yt_zpAQyFbuvQM"
+        "yt_zpAQyFbuvQM",
+        "yt_4PgOJwUCdIc"
       ],
       "favoriteTracks": [
         {
@@ -914,96 +915,37 @@
           "isRecommended": true,
           "isNewRelease": true,
           "releaseYear": "2026"
-        }
-      ],
-      "recentlyPlayed": [
-        {
-          "track": {
-            "id": "yt_zpAQyFbuvQM",
-            "title": "Merry Christmas, Please Don’t Call (Lyrics)",
-            "artist": "Bleachers",
-            "album": "YouTube Music",
-            "genre": "YouTube Music",
-            "durationSec": 203,
-            "fullDurationSec": 203,
-            "coverUrl": "https://i.ytimg.com/vi/zpAQyFbuvQM/hqdefault.jpg",
-            "audioUrl": "https://www.youtube.com/watch?v=zpAQyFbuvQM",
-            "sourceProvider": "youtube_music",
-            "youtubeVideoId": "zpAQyFbuvQM",
-            "externalUrl": "https://music.youtube.com/watch?v=zpAQyFbuvQM",
-            "licenseLabel": "YouTube Music Resmi (Full)",
-            "downloadAllowed": false,
-            "isPopular": true,
-            "isRecommended": true,
-            "isNewRelease": true,
-            "releaseYear": "2026"
-          },
-          "playedAt": "2026-12-01T13:48:57.262Z"
         },
         {
-          "track": {
-            "id": "yt_avG00iein5Y",
-            "title": "Stuck (Lyrics)",
-            "artist": "LANY",
-            "album": "YouTube Music",
-            "genre": "Trending Indonesia",
-            "durationSec": 184,
-            "fullDurationSec": 184,
-            "coverUrl": "https://i.ytimg.com/vi/avG00iein5Y/hqdefault.jpg",
-            "audioUrl": "https://www.youtube.com/watch?v=avG00iein5Y",
-            "sourceProvider": "youtube_music",
-            "youtubeVideoId": "avG00iein5Y",
-            "externalUrl": "https://music.youtube.com/watch?v=avG00iein5Y",
-            "licenseLabel": "YouTube Music Resmi (Full)",
-            "downloadAllowed": false,
-            "isPopular": true,
-            "isRecommended": true,
-            "isNewRelease": true,
-            "releaseYear": "2026"
-          },
-          "playedAt": "2026-12-01T13:48:37.159Z"
+          "id": "yt_4PgOJwUCdIc",
+          "title": "About You",
+          "artist": "The 1975",
+          "album": "YouTube Music",
+          "genre": "YouTube Music",
+          "durationSec": 327,
+          "fullDurationSec": 327,
+          "coverUrl": "https://i.ytimg.com/vi/4PgOJwUCdIc/hqdefault.jpg",
+          "audioUrl": "https://www.youtube.com/watch?v=4PgOJwUCdIc",
+          "sourceProvider": "youtube_music",
+          "youtubeVideoId": "4PgOJwUCdIc",
+          "externalUrl": "https://music.youtube.com/watch?v=4PgOJwUCdIc",
+          "licenseLabel": "YouTube Music Resmi (Full)",
+          "downloadAllowed": false,
+          "isPopular": true,
+          "isRecommended": true,
+          "isNewRelease": true,
+          "releaseYear": "2025"
         }
       ],
-      "playlists": [
-        {
-          "id": "pl_1796132944044_56rz",
-          "ownerId": "stu_1796126024156_nk20m",
-          "name": "Playlist Favorit",
-          "description": "",
-          "coverUrl": "https://i.ytimg.com/vi/zpAQyFbuvQM/hqdefault.jpg",
-          "tracks": [
-            {
-              "id": "yt_zpAQyFbuvQM",
-              "title": "Merry Christmas, Please Don’t Call (Lyrics)",
-              "artist": "Bleachers",
-              "album": "YouTube Music",
-              "genre": "YouTube Music",
-              "durationSec": 203,
-              "fullDurationSec": 203,
-              "coverUrl": "https://i.ytimg.com/vi/zpAQyFbuvQM/hqdefault.jpg",
-              "audioUrl": "https://www.youtube.com/watch?v=zpAQyFbuvQM",
-              "sourceProvider": "youtube_music",
-              "youtubeVideoId": "zpAQyFbuvQM",
-              "externalUrl": "https://music.youtube.com/watch?v=zpAQyFbuvQM",
-              "licenseLabel": "YouTube Music Resmi (Full)",
-              "downloadAllowed": false,
-              "isPopular": true,
-              "isRecommended": true,
-              "isNewRelease": true,
-              "releaseYear": "2026"
-            }
-          ],
-          "createdAt": "2026-12-01T13:49:04.044Z",
-          "updatedAt": "2026-12-01T13:49:05.843Z"
-        }
-      ],
-      "updatedAt": "2026-12-01T13:49:05.843Z"
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-01T13:49:12.123Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BF3lTAvc4EHWNognHYACMIaoTzuYuys74EIf2VilTRvPVMO8J5Ub12wJl5tsLiLDVJUgTp60VCKinC1ysHZ1AFw",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg3ip8eEGuXPcB+pik\nobFrFTGwKT/xX73vklZMuJd2tpGhRANCAARd5UwL3OBB1jaIJx2AAjCGqE87mLsr\nO+BCH9lYpU0bz1TDvCeVG9dsCZebbC4iw1SVIE6etFQiopwtcrB2dQBc\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BJhh90ZRbEIiIhHeLs6lxTXkqCbrD9lk456Q2zeCABA2u3Z0fmwEToxT3IT3ZjI1yvOksLGJ3nQHP1HOzN9c0wU",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgqwn1aWGWMz79CKVM\nj2lOVECGZbZm0Uu7KB4GMSJkrjWhRANCAASYYfdGUWxCIiIR3i7OpcU15Kgm6w/Z\nZOOekNs3ggAQNrt2dH5sBE6MU9yE92YyNcrzpLCxid50Bz9RzszfXNMF\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -2759,5 +2701,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 2264
+  "syncVersion": 2270
 }
