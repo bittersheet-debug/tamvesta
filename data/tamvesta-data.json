@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T03:00:15.151Z",
+      "createdAt": "2026-12-01T02:45:43.639Z",
       "updatedAt": "2026-12-01T03:00:15.272Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T03:00:15.228Z",
+      "createdAt": "2026-12-01T02:45:43.714Z",
       "updatedAt": "2026-12-01T03:00:15.343Z"
     },
     {
@@ -803,12 +803,20 @@
   "highlights": [],
   "musicLibraries": [
     {
+      "userId": "stu_1796093266666_7qtpb",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-01T02:49:49.686Z"
+    },
+    {
       "userId": "user_admin_tamansiswa",
       "favoriteIds": [],
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T03:06:51.841Z"
+      "updatedAt": "2026-12-01T02:53:02.861Z"
     },
     {
       "userId": "stu_1796094658102_h9k0f",
@@ -816,21 +824,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T03:13:38.608Z"
-    },
-    {
-      "userId": "stu_1796094737973_kqmkc",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-12-01T03:13:41.977Z"
+      "updatedAt": "2026-12-01T03:13:46.494Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BHK8rr4reziFKyjfQg25voQngJdROPDk92_oc2lOa3_tnCR9me8--T8-hR5gcmlFo7F1M8SYA9mvPX06T0xPEf0",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgO5xQ+wzM2a6N7fsD\njgEkZfLsQiKzcGFk6+S2GEOoPZqhRANCAARyvK6+K3s4hSso30INub6EJ4CXUTjw\n5Pdv6HNpTmt/7ZwkfZnvPvk/PoUeYHJpRaOxdTPEmAPZrz19Ok9MTxH9\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BExZquxpGl0Ai772JE9rVIFs61w33yTdUPLT9P9ZRIMH9jn6dibbATD2yts9R2_B2YfEff2JVLF9zaNm4y6K5Go",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgGxpyakYmsXSpAbYj\nuaEIuvkYV+gWeVEJO4B/DmP0CWuhRANCAARMWarsaRpdAIu+9iRPa1SBbOtcN98k\n3VDy0/T/WUSDB/Y5+nYm2wEw9srbPUdvwdmHxH39iVSxfc2jZuMuiuRq\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1832,19 +1832,6 @@
       "os": "Android",
       "browser": "Chrome",
       "deviceName": "Android (Chrome)",
-      "userId": "stu_1796094460629_nrcj5",
-      "username": "paelja",
-      "userName": "Rafael Marcello Purba",
-      "userRole": "siswa",
-      "id": "sess_1796094488000_b2yh",
-      "lastActive": "2026-12-01T03:08:08.000Z",
-      "createdAt": "2026-12-01T03:08:08.000Z"
-    },
-    {
-      "deviceType": "mobile",
-      "os": "Android",
-      "browser": "Chrome",
-      "deviceName": "Android (Chrome)",
       "userId": "stu_1796094548400_onzdr",
       "username": "kemalbakurobeks",
       "userName": "Kemal Suherman",
@@ -1852,6 +1839,19 @@
       "id": "sess_1796094559465_w9s7",
       "lastActive": "2026-12-01T03:09:19.465Z",
       "createdAt": "2026-12-01T03:09:19.465Z"
+    },
+    {
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceName": "Android (Chrome)",
+      "userId": "stu_1796094460629_nrcj5",
+      "username": "paelja",
+      "userName": "Rafael Marcello Purba",
+      "userRole": "siswa",
+      "id": "sess_1796094488000_b2yh",
+      "lastActive": "2026-12-01T03:08:08.000Z",
+      "createdAt": "2026-12-01T03:08:08.000Z"
     },
     {
       "deviceType": "mobile",
@@ -2352,5 +2352,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1765
+  "syncVersion": 1767
 }
