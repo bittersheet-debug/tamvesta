@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T02:15:42.753Z",
+      "createdAt": "2026-12-01T02:07:36.066Z",
       "updatedAt": "2026-12-01T02:15:42.875Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T02:15:42.832Z",
+      "createdAt": "2026-12-01T02:07:36.140Z",
       "updatedAt": "2026-12-01T02:15:42.947Z"
     },
     {
@@ -542,23 +542,6 @@
   "attendanceScanLogs": [],
   "passwordResetRequests": [
     {
-      "id": "pr_1795962511642",
-      "ticketNumber": "TKT-688018",
-      "userId": "stu_1795961996155_xzv7x",
-      "username": "netizenindo_pancasila",
-      "name": "Gresia Metta Bong Cioufung",
-      "kelas": "Kelas 8",
-      "role": "siswa",
-      "reason": "Untuk mengamankan akun dari manusia yang ingin mengambil akunn saya",
-      "status": "approved",
-      "newPasswordHash": "pbkdf2v2$acb8b6ccd952ddfec42d4239a0adbea4b09ce0256f1e6dd39cdd85e83646e47af0385cad8d8a8e88acb7f4ae522e375ff8c41efdb05c2f6114e125fb78bf93d1",
-      "newSalt": "f71fd4c7bbeb115d28aea1f669616318",
-      "createdAt": "2026-11-29T14:28:31.642Z",
-      "adminNote": "Telah Disetujui",
-      "processedAt": "2026-11-30T00:18:27.222Z",
-      "processedBy": "Administrator Tamansiswa Batam"
-    },
-    {
       "id": "pr_1795842055353",
       "ticketNumber": "TKT-302331",
       "userId": "stu_1795839550817_nsfxm",
@@ -574,6 +557,23 @@
       "processedBy": "Administrator Tamansiswa Batam",
       "newPasswordHash": "pbkdf2v2$e7e613e2cec9fe62062f973c63b9efbfc38b05511d00e5d987904e2ce680cf263720b03a8bca9fe26498a9aa8ffbb8d8fa5fefc56699f666507228e6f6f78830",
       "newSalt": "347f7a5b2ca2854c6dde822c6c71f6dd"
+    },
+    {
+      "id": "pr_1795962511642",
+      "ticketNumber": "TKT-688018",
+      "userId": "stu_1795961996155_xzv7x",
+      "username": "netizenindo_pancasila",
+      "name": "Gresia Metta Bong Cioufung",
+      "kelas": "Kelas 8",
+      "role": "siswa",
+      "reason": "Untuk mengamankan akun dari manusia yang ingin mengambil akunn saya",
+      "status": "approved",
+      "newPasswordHash": "pbkdf2v2$acb8b6ccd952ddfec42d4239a0adbea4b09ce0256f1e6dd39cdd85e83646e47af0385cad8d8a8e88acb7f4ae522e375ff8c41efdb05c2f6114e125fb78bf93d1",
+      "newSalt": "f71fd4c7bbeb115d28aea1f669616318",
+      "createdAt": "2026-11-29T14:28:31.642Z",
+      "adminNote": "Telah Disetujui",
+      "processedAt": "2026-11-30T00:18:27.222Z",
+      "processedBy": "Administrator Tamansiswa Batam"
     },
     {
       "id": "pr_1793377899590",
@@ -656,13 +656,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T02:17:38.484Z"
+      "updatedAt": "2026-12-01T02:18:02.373Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BC-M_SbPYWNVy9NYexLWcJ9uE80DdrHk-UUDbXinlfAALvrdkH35WTfejECMX6R8wYVvOMacOlYlkdZ5_xti4DQ",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgvZeZWkulbmQPuujs\nbHHuo8N+MvLs1qW74EngDY1DHAChRANCAAQvjP0mz2FjVcvTWHsS1nCfbhPNA3ax\n5PlFA214p5XwAC763ZB9+Vk33oxAjF+kfMGFbzjGnDpWJZHWef8bYuA0\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BJBaJekKaSeg3D9WmKMK4iwp2gSJA-__TVcLxkBU6XjNiz8KNI6Hdo_Hb-vYScmgYfBNEpwSympVj3cFRmj_-h8",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgwN+FSfXaQPguk/3R\n4p2r7oRwT4GKLnfMiIQx9XOxF8ahRANCAASQWiXpCmknoNw/VpijCuIsKdoEiQPv\n/01XC8ZAVOl4zYs/CjSOh3aPx2/r2EnJoGHwTRKcEspqVY93BUZo//of\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1168,19 +1168,6 @@
   ],
   "deviceSessions": [
     {
-      "deviceType": "desktop",
-      "os": "Windows",
-      "browser": "Chrome",
-      "deviceName": "Windows (Chrome)",
-      "userId": "user_admin_tamansiswa",
-      "username": "TAMANSISWA",
-      "userName": "Administrator Tamansiswa Batam",
-      "userRole": "admin",
-      "id": "sess_1796090844578_1aug",
-      "lastActive": "2026-12-01T02:07:24.578Z",
-      "createdAt": "2026-12-01T02:07:24.578Z"
-    },
-    {
       "deviceType": "mobile",
       "os": "Android",
       "browser": "Chrome",
@@ -1257,20 +1244,22 @@
       "id": "sess_1796088233826_r5f1",
       "lastActive": "2026-12-01T01:23:53.826Z",
       "createdAt": "2026-11-30T00:30:43.140Z"
+    },
+    {
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "deviceName": "Windows (Chrome)",
+      "userId": "user_admin_tamansiswa",
+      "username": "TAMANSISWA",
+      "userName": "Administrator Tamansiswa Batam",
+      "userRole": "admin",
+      "id": "sess_1796090844578_1aug",
+      "lastActive": "2026-12-01T02:07:24.578Z",
+      "createdAt": "2026-12-01T02:07:24.578Z"
     }
   ],
   "schoolClasses": [
-    {
-      "id": "cls_1796091180357_kcrn",
-      "name": "Kelas 8",
-      "grade": "8",
-      "homeroomTeacherId": "user_staff_nelly_silitonga",
-      "homeroomTeacherName": "Nelly Silitonga",
-      "description": "",
-      "createdAt": "2026-12-01T02:13:00.357Z",
-      "updatedAt": "2026-12-01T02:13:00.357Z",
-      "totalStudents": 3
-    },
     {
       "id": "class_7a",
       "name": "Kelas 7",
@@ -1281,6 +1270,17 @@
       "createdAt": "2026-11-30T00:11:05.178Z",
       "updatedAt": "2026-12-01T02:12:23.884Z",
       "totalStudents": 0
+    },
+    {
+      "id": "cls_1796091180357_kcrn",
+      "name": "Kelas 8",
+      "grade": "8",
+      "homeroomTeacherId": "user_staff_nelly_silitonga",
+      "homeroomTeacherName": "Nelly Silitonga",
+      "description": "",
+      "createdAt": "2026-12-01T02:13:00.357Z",
+      "updatedAt": "2026-12-01T02:13:00.357Z",
+      "totalStudents": 3
     },
     {
       "id": "cls_1796091217008_ol93",
@@ -1651,5 +1651,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1265
+  "syncVersion": 1270
 }
