@@ -1821,7 +1821,9 @@
       "type": "subject_change",
       "isImportant": false,
       "linkType": "subject",
-      "readBy": [],
+      "readBy": [
+        "stu_1796126024156_nk20m"
+      ],
       "deletedBy": [],
       "createdAt": "2026-10-31T07:13:10.084Z"
     }
@@ -2655,5 +2657,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 2189
+  "syncVersion": 2204
 }
