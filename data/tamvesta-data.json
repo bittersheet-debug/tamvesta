@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T03:00:15.165Z",
+      "createdAt": "2026-12-01T03:00:15.095Z",
       "updatedAt": "2026-12-01T03:00:15.167Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T03:00:15.240Z",
+      "createdAt": "2026-12-01T03:00:15.153Z",
       "updatedAt": "2026-12-01T03:00:15.240Z"
     },
     {
@@ -712,13 +712,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T03:07:45.667Z"
+      "updatedAt": "2026-12-01T03:07:51.679Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BI8B6jlrZnBm4t-Ri2IYx9DSn600sZFERvACeKQGOgo5cEpRemotSXcpSo5ygST-eL2GtDuROAQt4k1hHjbzuto",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQga74r3sa1yvvamWKk\nKJKlBhe/6BImXCSRiDsNaVgIT2KhRANCAASPAeo5a2ZwZuLfkYtiGMfQ0p+tNLGR\nREbwAnikBjoKOXBKUXpqLUl3KUqOcoEk/ni9hrQ7kTgELeJNYR4287ra\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BA-HycwFvpicENxGj7p3pa5KU7RQHuIYMB2bJK9AYuyHY1_kV7HXhBFKKvDUSgou1QzgZKVlVKTONE59oXHDMAg",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg6nv9fkZCP5AobhIo\n/eajxxZMs0tK5ndtbJxe2vzpN/ChRANCAAQPh8nMBb6YnBDcRo+6d6WuSlO0UB7i\nGDAdmySvQGLsh2Nf5Fex14QRSirw1EoKLtUM4GSlZVSkzjROfaFxwzAI\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1370,16 +1370,6 @@
   "tuMonthlyReports": [],
   "gameRooms": [],
   "refreshSignals": [
-    {
-      "id": "sig_1796094466380_240m",
-      "userId": "user_admin_tamansiswa",
-      "userName": "Administrator Tamansiswa Batam",
-      "userUsername": "TAMANSISWA",
-      "userKelas": "-",
-      "timestamp": "2026-12-01T03:07:46.347Z",
-      "formattedTime": "03.07.46 WIB",
-      "status": "received"
-    },
     {
       "id": "sig_1794044519462_c63l",
       "userKelas": "-",
@@ -2042,5 +2032,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1600
+  "syncVersion": 1603
 }
