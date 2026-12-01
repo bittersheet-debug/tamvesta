@@ -1640,6 +1640,19 @@
       "os": "Android",
       "browser": "Chrome",
       "deviceName": "Android (Chrome)",
+      "userId": "stu_1796094658102_h9k0f",
+      "username": "zet250513",
+      "userName": "Louis Gregorius Simbolon",
+      "userRole": "siswa",
+      "id": "sess_1796094693609_inaf",
+      "lastActive": "2026-12-01T03:11:33.609Z",
+      "createdAt": "2026-12-01T03:11:33.609Z"
+    },
+    {
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceName": "Android (Chrome)",
       "userId": "stu_1796094548400_onzdr",
       "username": "kemalbakurobeks",
       "userName": "Kemal Suherman",
@@ -2280,5 +2293,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1694
+  "syncVersion": 1705
 }
