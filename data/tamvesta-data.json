@@ -646,6 +646,33 @@
       "isCustom": true,
       "source": "admin",
       "isDemo": false
+    },
+    {
+      "id": "stu_1796094737973_kqmkc",
+      "username": "joelx",
+      "name": "Joel Arjuna Sihombing",
+      "role": "siswa",
+      "gender": "Laki-laki",
+      "kelas": "Kelas 7",
+      "passwordHash": "pbkdf2v2$92311869368057fac058add8d07a034f04c2c14e973c9a3a6d58f76b84ab5116cb025fa2f87fc6c8c8f931a94a92bc6c71356e5a3ef333e0693979a9dd29029c",
+      "salt": "4a0d1f61fad80e382b5866f80f366495",
+      "tokenVersion": 0,
+      "mustChangePassword": false,
+      "isActive": true,
+      "registrationStatus": "approved",
+      "tsidNumber": "TSID-2026-257271",
+      "tsidIssuedAt": "2026-12-01T03:12:17.973Z",
+      "tsidIssuedBy": "Administrator Tamansiswa Batam",
+      "tsidStatus": "active",
+      "tsidVersion": 1,
+      "qrToken": "TAMVESTA:TSID:stu_1796094737973_kqmkc:TSID-2026-257271:v1:ef11ec7a05e054f9",
+      "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Joel%20Arjuna%20Sihombing&backgroundColor=0284c7",
+      "createdAt": "2026-12-01T03:12:17.973Z",
+      "updatedAt": "2026-12-01T03:12:17.973Z",
+      "isOfficial": true,
+      "isCustom": true,
+      "source": "admin",
+      "isDemo": false
     }
   ],
   "subjects": [],
@@ -808,6 +835,48 @@
   },
   "notes": [],
   "notifications": [
+    {
+      "id": "notif_1796094738069_y3c2u",
+      "title": "AKUN BARU DITAMBAHKAN",
+      "message": "Admin lain (Administrator Tamansiswa Batam) telah menambahkan akun baru ke sistem TAMVESTA: Joel Arjuna Sihombing (@joelx • Role: Siswa).",
+      "type": "admin_account_event",
+      "isImportant": true,
+      "linkType": "students",
+      "linkId": "stu_1796094737973_kqmkc",
+      "targetRole": "admin",
+      "targetRoles": [
+        "admin"
+      ],
+      "excludeUserId": "user_admin_tamansiswa",
+      "excludeDeviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "dedupeKey": "admin_acct:created:stu_1796094737973_kqmkc:created_once",
+      "actorId": "user_admin_tamansiswa",
+      "actorName": "Administrator Tamansiswa Batam",
+      "statusLabel": "Status: Berhasil ditambahkan.",
+      "metadata": {
+        "action": "created",
+        "targetUserId": "stu_1796094737973_kqmkc",
+        "targetUsername": "joelx",
+        "targetName": "Joel Arjuna Sihombing",
+        "targetRole": "siswa"
+      },
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-01T03:12:18.069Z"
+    },
+    {
+      "id": "notif_1796094738057_2dlu3",
+      "title": "🎓 Akun & TSID Digital Aktif",
+      "message": "Selamat datang Joel Arjuna Sihombing! Kartu Tanda Siswa Digital (TSID: TSID-2026-257271) Anda telah resmi diterbitkan.",
+      "type": "system",
+      "isImportant": false,
+      "linkType": "tsid",
+      "linkId": "stu_1796094737973_kqmkc",
+      "targetUserId": "stu_1796094737973_kqmkc",
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-01T03:12:18.057Z"
+    },
     {
       "id": "notif_1796094658196_cix95",
       "title": "AKUN BARU DITAMBAHKAN",
@@ -1541,6 +1610,16 @@
   "gameRooms": [],
   "refreshSignals": [
     {
+      "id": "sig_1796094738063_dcbg",
+      "userId": "stu_1796094737973_kqmkc",
+      "userName": "Joel Arjuna Sihombing",
+      "userUsername": "joelx",
+      "userKelas": "Kelas 7",
+      "timestamp": "2026-12-01T03:12:18.063Z",
+      "formattedTime": "03.12.18 WIB",
+      "status": "received"
+    },
+    {
       "id": "sig_1796094663754_bwe3",
       "userId": "user_admin_tamansiswa",
       "userName": "Administrator Tamansiswa Batam",
@@ -1874,6 +1953,16 @@
     }
   ],
   "activityLogs": [
+    {
+      "type": "account_created",
+      "title": "Pembuatan Akun Siswa & Penerbitan TSID",
+      "description": "Akun Siswa @joelx (Joel Arjuna Sihombing - Kelas 7) & TSID TSID-2026-257271 berhasil diterbitkan oleh Administrator Tamansiswa Batam.",
+      "userId": "stu_1796094737973_kqmkc",
+      "userName": "Joel Arjuna Sihombing",
+      "userRole": "siswa",
+      "id": "log_1796094738052_i28e",
+      "timestamp": "2026-12-01T03:12:18.052Z"
+    },
     {
       "type": "account_created",
       "title": "Pembuatan Akun Siswa & Penerbitan TSID",
@@ -2301,5 +2390,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1707
+  "syncVersion": 1728
 }
