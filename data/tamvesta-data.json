@@ -896,6 +896,29 @@
       "recentlyPlayed": [
         {
           "track": {
+            "id": "yt_zpAQyFbuvQM",
+            "title": "Merry Christmas, Please Don’t Call (Lyrics)",
+            "artist": "Bleachers",
+            "album": "YouTube Music",
+            "genre": "YouTube Music",
+            "durationSec": 203,
+            "fullDurationSec": 203,
+            "coverUrl": "https://i.ytimg.com/vi/zpAQyFbuvQM/hqdefault.jpg",
+            "audioUrl": "https://www.youtube.com/watch?v=zpAQyFbuvQM",
+            "sourceProvider": "youtube_music",
+            "youtubeVideoId": "zpAQyFbuvQM",
+            "externalUrl": "https://music.youtube.com/watch?v=zpAQyFbuvQM",
+            "licenseLabel": "YouTube Music Resmi (Full)",
+            "downloadAllowed": false,
+            "isPopular": true,
+            "isRecommended": true,
+            "isNewRelease": true,
+            "releaseYear": "2026"
+          },
+          "playedAt": "2026-12-01T13:48:57.262Z"
+        },
+        {
+          "track": {
             "id": "yt_avG00iein5Y",
             "title": "Stuck (Lyrics)",
             "artist": "LANY",
@@ -919,7 +942,7 @@
         }
       ],
       "playlists": [],
-      "updatedAt": "2026-12-01T13:48:37.159Z"
+      "updatedAt": "2026-12-01T13:48:57.262Z"
     }
   ],
   "pushSubscriptions": [],
@@ -2681,5 +2704,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 2244
+  "syncVersion": 2252
 }
