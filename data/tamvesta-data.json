@@ -392,8 +392,8 @@
       "role": "support",
       "jabatan": "Layanan Bantuan Akun & Keamanan Password",
       "isSupportHelpdesk": true,
-      "passwordHash": "pbkdf2v2$e8b6568645d459958f86df1bda0fec032b9d99fea575f827c9e97198d340027dece3564e546ae514dc8b1dc72ab3f792b5a53ee187c7db1edf9fad6a879d54c4",
-      "salt": "1fd3271fc007ca03e27e16e7889cee92",
+      "passwordHash": "pbkdf2v2$b8d8ca734702bb631c04eddeebacaa7038f6ca0621633a9561c5145bfddff35be53dade0260b5d41564080d9cd004b3aae85ac4178389aeed70de37cb8c9ef68",
+      "salt": "d8965f3bd8697e9e210eb605dc0beb08",
       "tokenVersion": 0,
       "mustChangePassword": true,
       "isActive": true,
@@ -405,8 +405,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T03:00:15.069Z",
-      "updatedAt": "2026-12-01T03:00:15.071Z"
+      "createdAt": "2026-12-01T03:00:15.165Z",
+      "updatedAt": "2026-12-01T03:00:15.167Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -414,8 +414,8 @@
       "name": "OSIS Perguruan Tamansiswa Batam",
       "role": "osis",
       "jabatan": "Pengurus OSIS Terverifikasi",
-      "passwordHash": "pbkdf2v2$83a30319b82a314c53097634066e87590ffc7782f5161059f6769a79d4f67608b96d14bcb4b23cd89fce9fc17b0a2f91a53a2be1c06b95dfab8bb8ef263e2d15",
-      "salt": "47c29ec52d7bda42549fbbef2fd287eb",
+      "passwordHash": "pbkdf2v2$9e7d0f81e39127848dc2ea52108be5e89a8602395d4959d4c589493eb0ff41bddfb9c5dc8d48041d6c493a424200d9f4f8810d63cb84f8bb268cd94f88dd6608",
+      "salt": "65a14dcaead3e55c4c01d6ec78ce5de5",
       "tokenVersion": 0,
       "mustChangePassword": false,
       "isActive": true,
@@ -427,8 +427,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T03:00:15.126Z",
-      "updatedAt": "2026-12-01T03:00:15.126Z"
+      "createdAt": "2026-12-01T03:00:15.240Z",
+      "updatedAt": "2026-12-01T03:00:15.240Z"
     },
     {
       "id": "stu_1795997545767_gls23",
@@ -712,13 +712,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T03:06:47.219Z"
+      "updatedAt": "2026-12-01T03:07:45.667Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BJWTqHsaHMmc8xZYGMP4riFkGF0JchgXJsyADUdr0Z6UH5botGO9ZIa-fH7ssC3Z8IvjWljdB7IZlB9bsmEcwWQ",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgukyLZVQlkKHrf+FM\nnIQ++WqXMa3/23fPl/MlXpRRnbChRANCAASVk6h7GhzJnPMWWBjD+K4hZBhdCXIY\nFybMgA1Ha9GelB+W6LRjvWSGvnx+7LAt2fCL41pY3QeyGZQfW7JhHMFk\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BI8B6jlrZnBm4t-Ri2IYx9DSn600sZFERvACeKQGOgo5cEpRemotSXcpSo5ygST-eL2GtDuROAQt4k1hHjbzuto",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQga74r3sa1yvvamWKk\nKJKlBhe/6BImXCSRiDsNaVgIT2KhRANCAASPAeo5a2ZwZuLfkYtiGMfQ0p+tNLGR\nREbwAnikBjoKOXBKUXpqLUl3KUqOcoEk/ni9hrQ7kTgELeJNYR4287ra\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1371,13 +1371,13 @@
   "gameRooms": [],
   "refreshSignals": [
     {
-      "id": "sig_1796094460765_11y2",
-      "userId": "stu_1796094460629_nrcj5",
-      "userName": "Rafael Marcello Purba",
-      "userUsername": "paelja",
-      "userKelas": "Kelas 8",
-      "timestamp": "2026-12-01T03:07:40.739Z",
-      "formattedTime": "03.07.40 WIB",
+      "id": "sig_1796094466380_240m",
+      "userId": "user_admin_tamansiswa",
+      "userName": "Administrator Tamansiswa Batam",
+      "userUsername": "TAMANSISWA",
+      "userKelas": "-",
+      "timestamp": "2026-12-01T03:07:46.347Z",
+      "formattedTime": "03.07.46 WIB",
       "status": "received"
     },
     {
@@ -2042,5 +2042,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1596
+  "syncVersion": 1600
 }
