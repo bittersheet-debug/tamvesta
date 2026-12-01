@@ -1533,6 +1533,16 @@
   "gameRooms": [],
   "refreshSignals": [
     {
+      "id": "sig_1796094663754_bwe3",
+      "userId": "user_admin_tamansiswa",
+      "userName": "Administrator Tamansiswa Batam",
+      "userUsername": "TAMANSISWA",
+      "userKelas": "-",
+      "timestamp": "2026-12-01T03:11:03.754Z",
+      "formattedTime": "03.11.03 WIB",
+      "status": "received"
+    },
+    {
       "id": "sig_1796094658192_vubw",
       "userId": "stu_1796094658102_h9k0f",
       "userName": "Louis Gregorius Simbolon",
@@ -2270,5 +2280,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1690
+  "syncVersion": 1694
 }
