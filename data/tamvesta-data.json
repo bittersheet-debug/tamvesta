@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T02:27:20.392Z",
+      "createdAt": "2026-12-01T03:00:15.089Z",
       "updatedAt": "2026-12-01T03:00:15.272Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T02:27:20.465Z",
+      "createdAt": "2026-12-01T03:00:15.146Z",
       "updatedAt": "2026-12-01T03:00:15.343Z"
     },
     {
@@ -457,9 +457,9 @@
       "source": "admin",
       "isDemo": false,
       "isVerified": false,
-      "badgeType": "blue",
       "phone": "081371400065",
-      "email": "daryanti9449@gmail.com"
+      "email": "daryanti9449@gmail.com",
+      "badgeType": "blue"
     },
     {
       "id": "stu_1795997852486_910ex",
@@ -559,60 +559,6 @@
       "badgeType": "blue",
       "phone": "82170090314",
       "email": "cenibrahimal@gmail.com"
-    },
-    {
-      "id": "stu_1796094189712_p3cic",
-      "username": "biyanaja",
-      "name": "Febrian Arya Yudha Pratama",
-      "role": "siswa",
-      "gender": "Laki-laki",
-      "kelas": "Kelas 8",
-      "passwordHash": "pbkdf2v2$a4f215f89574c190f1b6507033b4882b838267bd09c6e093a9720bdd13d9432d579d6207e424e24c2e7b1d201a0e9873ebd296c99d53a96becedabedb16c2c86",
-      "salt": "c07f3f9f0d19376de96c06eb631cdb0c",
-      "tokenVersion": 0,
-      "mustChangePassword": false,
-      "isActive": true,
-      "registrationStatus": "approved",
-      "tsidNumber": "TSID-2026-692580",
-      "tsidIssuedAt": "2026-12-01T03:03:09.712Z",
-      "tsidIssuedBy": "Administrator Tamansiswa Batam",
-      "tsidStatus": "active",
-      "tsidVersion": 1,
-      "qrToken": "TAMVESTA:TSID:stu_1796094189712_p3cic:TSID-2026-692580:v1:bc1fc3e74477520b",
-      "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Febrian%20Arya%20Yudha%20Pratama&backgroundColor=0284c7",
-      "createdAt": "2026-12-01T03:03:09.712Z",
-      "updatedAt": "2026-12-01T03:03:09.712Z",
-      "isOfficial": true,
-      "isCustom": true,
-      "source": "admin",
-      "isDemo": false
-    },
-    {
-      "id": "stu_1796094295304_8fnwb",
-      "username": "biy4naja",
-      "name": "Febrian Arya Yudha Pratama",
-      "role": "siswa",
-      "gender": "Laki-laki",
-      "kelas": "Kelas 8",
-      "passwordHash": "pbkdf2v2$35dc9c5e0592c215f9226b5be66fb978e021cdbd23b510cfde6eeeb926c1bafe4fb12add118e0150d6e5d7a350c5060ec87ea9f773bc7406184814b3bb13bc27",
-      "salt": "d173371fe244d8dc7ad6f78518ff2d31",
-      "tokenVersion": 0,
-      "mustChangePassword": false,
-      "isActive": true,
-      "registrationStatus": "approved",
-      "tsidNumber": "TSID-2026-479515",
-      "tsidIssuedAt": "2026-12-01T03:04:55.304Z",
-      "tsidIssuedBy": "Administrator Tamansiswa Batam",
-      "tsidStatus": "active",
-      "tsidVersion": 1,
-      "qrToken": "TAMVESTA:TSID:stu_1796094295304_8fnwb:TSID-2026-479515:v1:8dec860fbe87d714",
-      "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Febrian%20Arya%20Yudha%20Pratama&backgroundColor=0284c7",
-      "createdAt": "2026-12-01T03:04:55.304Z",
-      "updatedAt": "2026-12-01T03:04:55.304Z",
-      "isOfficial": true,
-      "isCustom": true,
-      "source": "admin",
-      "isDemo": false
     },
     {
       "id": "stu_1796094460629_nrcj5",
@@ -801,29 +747,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T02:29:28.380Z"
-    },
-    {
-      "userId": "stu_1796094189712_p3cic",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-12-01T03:03:14.083Z"
-    },
-    {
-      "userId": "stu_1796094548400_onzdr",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-12-01T03:09:48.248Z"
+      "updatedAt": "2026-12-01T03:08:02.266Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BHjCBRvhQMdVRkOEdRiwtZp657Evu9434v_m39o1amq1LxD6mKSJYvevVXUltDZo6oUqZ1SC3QKXKrXQS0-UY3E",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgFeqbvktRHVmY7bFH\nCkeMzaKp2EIhW+5VAMHqyrXqyEGhRANCAAR4wgUb4UDHVUZDhHUYsLWaeuexL7ve\nN+L/5t/aNWpqtS8Q+pikiWL3r1V1JbQ2aOqFKmdUgt0Clyq10EtPlGNx\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BCqHwz9KKnH_IvzCMBywf4qmVLwzGyqbKJXE6y6XgKC7d7aLI6bZSe_a-98uWLUXTuoyMsTynZyNVhqNnOOyua4",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgZY3hZVpcmdzGHooL\n0Xg7tVc8LCzmLamkJJLqyuuZEzShRANCAAQqh8M/Sipx/yL8wjAcsH+KplS8Mxsq\nmyiVxOsul4Cgu3e2iyOm2Unv2vvfLli1F07qMjLE8p2cjVYajZzjsrmu\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -910,90 +840,6 @@
       "readBy": [],
       "deletedBy": [],
       "createdAt": "2026-12-01T03:07:40.725Z"
-    },
-    {
-      "id": "notif_1796094295401_6xc7v",
-      "title": "AKUN BARU DITAMBAHKAN",
-      "message": "Admin lain (Administrator Tamansiswa Batam) telah menambahkan akun baru ke sistem TAMVESTA: Febrian Arya Yudha Pratama (@biy4naja • Role: Siswa).",
-      "type": "admin_account_event",
-      "isImportant": true,
-      "linkType": "students",
-      "linkId": "stu_1796094295304_8fnwb",
-      "targetRole": "admin",
-      "targetRoles": [
-        "admin"
-      ],
-      "excludeUserId": "user_admin_tamansiswa",
-      "excludeDeviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
-      "dedupeKey": "admin_acct:created:stu_1796094295304_8fnwb:created_once",
-      "actorId": "user_admin_tamansiswa",
-      "actorName": "Administrator Tamansiswa Batam",
-      "statusLabel": "Status: Berhasil ditambahkan.",
-      "metadata": {
-        "action": "created",
-        "targetUserId": "stu_1796094295304_8fnwb",
-        "targetUsername": "biy4naja",
-        "targetName": "Febrian Arya Yudha Pratama",
-        "targetRole": "siswa"
-      },
-      "readBy": [],
-      "deletedBy": [],
-      "createdAt": "2026-12-01T03:04:55.401Z"
-    },
-    {
-      "id": "notif_1796094295389_aaazv",
-      "title": "🎓 Akun & TSID Digital Aktif",
-      "message": "Selamat datang Febrian Arya Yudha Pratama! Kartu Tanda Siswa Digital (TSID: TSID-2026-479515) Anda telah resmi diterbitkan.",
-      "type": "system",
-      "isImportant": false,
-      "linkType": "tsid",
-      "linkId": "stu_1796094295304_8fnwb",
-      "targetUserId": "stu_1796094295304_8fnwb",
-      "readBy": [],
-      "deletedBy": [],
-      "createdAt": "2026-12-01T03:04:55.389Z"
-    },
-    {
-      "id": "notif_1796094189839_y2u87",
-      "title": "AKUN BARU DITAMBAHKAN",
-      "message": "Admin lain (Administrator Tamansiswa Batam) telah menambahkan akun baru ke sistem TAMVESTA: Febrian Arya Yudha Pratama (@biyanaja • Role: Siswa).",
-      "type": "admin_account_event",
-      "isImportant": true,
-      "linkType": "students",
-      "linkId": "stu_1796094189712_p3cic",
-      "targetRole": "admin",
-      "targetRoles": [
-        "admin"
-      ],
-      "excludeUserId": "user_admin_tamansiswa",
-      "excludeDeviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
-      "dedupeKey": "admin_acct:created:stu_1796094189712_p3cic:created_once",
-      "actorId": "user_admin_tamansiswa",
-      "actorName": "Administrator Tamansiswa Batam",
-      "statusLabel": "Status: Berhasil ditambahkan.",
-      "metadata": {
-        "action": "created",
-        "targetUserId": "stu_1796094189712_p3cic",
-        "targetUsername": "biyanaja",
-        "targetName": "Febrian Arya Yudha Pratama",
-        "targetRole": "siswa"
-      },
-      "readBy": [],
-      "deletedBy": [],
-      "createdAt": "2026-12-01T03:03:09.839Z"
-    },
-    {
-      "id": "notif_1796094189799_l0ur7",
-      "title": "🎓 Akun & TSID Digital Aktif",
-      "message": "Selamat datang Febrian Arya Yudha Pratama! Kartu Tanda Siswa Digital (TSID: TSID-2026-692580) Anda telah resmi diterbitkan.",
-      "type": "system",
-      "isImportant": false,
-      "linkType": "tsid",
-      "linkId": "stu_1796094189712_p3cic",
-      "targetUserId": "stu_1796094189712_p3cic",
-      "readBy": [],
-      "deletedBy": [],
-      "createdAt": "2026-12-01T03:03:09.799Z"
     },
     {
       "id": "notif_1796093266758_blqkx",
@@ -1602,33 +1448,13 @@
   "gameRooms": [],
   "refreshSignals": [
     {
-      "id": "sig_1796094295396_ja8q",
-      "userId": "stu_1796094295304_8fnwb",
-      "userName": "Febrian Arya Yudha Pratama",
-      "userUsername": "biy4naja",
-      "userKelas": "Kelas 8",
-      "timestamp": "2026-12-01T03:04:55.396Z",
-      "formattedTime": "03.04.55 WIB",
-      "status": "received"
-    },
-    {
-      "id": "sig_1796094191717_mbap",
-      "userId": "user_admin_tamansiswa",
-      "userName": "Administrator Tamansiswa Batam",
-      "userUsername": "TAMANSISWA",
-      "userKelas": "-",
-      "timestamp": "2026-12-01T03:03:11.717Z",
-      "formattedTime": "03.03.11 WIB",
-      "status": "received"
-    },
-    {
-      "id": "sig_1796094189834_uclk",
-      "userId": "stu_1796094189712_p3cic",
-      "userName": "Febrian Arya Yudha Pratama",
-      "userUsername": "biyanaja",
-      "userKelas": "Kelas 8",
-      "timestamp": "2026-12-01T03:03:09.805Z",
-      "formattedTime": "03.03.09 WIB",
+      "id": "sig_1796094590935_l3l0",
+      "userId": "stu_1796094548400_onzdr",
+      "userName": "Kemal Suherman",
+      "userUsername": "kemalbakurobeks",
+      "userKelas": "Kelas 7",
+      "timestamp": "2026-12-01T03:09:50.910Z",
+      "formattedTime": "03.09.50 WIB",
       "status": "received"
     },
     {
@@ -1703,8 +1529,8 @@
       "username": "TAMANSISWA",
       "userName": "Administrator Tamansiswa Batam",
       "userRole": "admin",
-      "id": "sess_1796090844578_1aug",
-      "lastActive": "2026-12-01T02:07:24.578Z",
+      "id": "sess_1796092347985_x9bf",
+      "lastActive": "2026-12-01T02:32:27.985Z",
       "createdAt": "2026-12-01T02:07:24.578Z"
     },
     {
@@ -1794,8 +1620,8 @@
       "username": "TAMANSISWA",
       "userName": "Administrator Tamansiswa Batam",
       "userRole": "admin",
-      "id": "sess_1796092347985_x9bf",
-      "lastActive": "2026-12-01T02:32:27.985Z",
+      "id": "sess_1796090844578_1aug",
+      "lastActive": "2026-12-01T02:07:24.578Z",
       "createdAt": "2026-12-01T02:07:24.578Z"
     },
     {
@@ -1810,19 +1636,6 @@
       "id": "sess_1796093121991_cgop",
       "lastActive": "2026-12-01T02:45:21.991Z",
       "createdAt": "2026-11-30T00:10:47.514Z"
-    },
-    {
-      "deviceType": "mobile",
-      "os": "iOS",
-      "browser": "Safari",
-      "deviceName": "iOS (Safari)",
-      "userId": "stu_1796093196506_bktad",
-      "username": "aldongker",
-      "userName": "Ibrahim Al Asrhy",
-      "userRole": "siswa",
-      "id": "sess_1796093219542_q6gz",
-      "lastActive": "2026-12-01T02:46:59.542Z",
-      "createdAt": "2026-12-01T02:46:59.542Z"
     },
     {
       "deviceType": "mobile",
@@ -1849,6 +1662,19 @@
       "id": "sess_1796093290154_hgnz",
       "lastActive": "2026-12-01T02:48:10.154Z",
       "createdAt": "2026-12-01T02:48:10.154Z"
+    },
+    {
+      "deviceType": "mobile",
+      "os": "iOS",
+      "browser": "Safari",
+      "deviceName": "iOS (Safari)",
+      "userId": "stu_1796093196506_bktad",
+      "username": "aldongker",
+      "userName": "Ibrahim Al Asrhy",
+      "userRole": "siswa",
+      "id": "sess_1796093219542_q6gz",
+      "lastActive": "2026-12-01T02:46:59.542Z",
+      "createdAt": "2026-12-01T02:46:59.542Z"
     },
     {
       "deviceType": "mobile",
@@ -1931,26 +1757,6 @@
       "userRole": "siswa",
       "id": "log_1796094460719_ty8d",
       "timestamp": "2026-12-01T03:07:40.719Z"
-    },
-    {
-      "type": "account_created",
-      "title": "Pembuatan Akun Siswa & Penerbitan TSID",
-      "description": "Akun Siswa @biy4naja (Febrian Arya Yudha Pratama - Kelas 8) & TSID TSID-2026-479515 berhasil diterbitkan oleh Administrator Tamansiswa Batam.",
-      "userId": "stu_1796094295304_8fnwb",
-      "userName": "Febrian Arya Yudha Pratama",
-      "userRole": "siswa",
-      "id": "log_1796094295383_nsx5",
-      "timestamp": "2026-12-01T03:04:55.383Z"
-    },
-    {
-      "type": "account_created",
-      "title": "Pembuatan Akun Siswa & Penerbitan TSID",
-      "description": "Akun Siswa @biyanaja (Febrian Arya Yudha Pratama - Kelas 8) & TSID TSID-2026-692580 berhasil diterbitkan oleh Administrator Tamansiswa Batam.",
-      "userId": "stu_1796094189712_p3cic",
-      "userName": "Febrian Arya Yudha Pratama",
-      "userRole": "siswa",
-      "id": "log_1796094189792_kmtv",
-      "timestamp": "2026-12-01T03:03:09.792Z"
     },
     {
       "type": "account_created",
@@ -2310,11 +2116,11 @@
     "stu_1793384638396_vxd3b",
     "key",
     "stu_1793384582080_7ddbl",
-    "aldongker",
     "stu_1793373992097_jv1v1",
     "graniat",
     "stu_1795997771929_9iumo",
-    "netizenindo_pancasila"
+    "netizenindo_pancasila",
+    "aldongker"
   ],
   "deletedPostIds": [],
   "deletedStoryIds": [],
@@ -2349,5 +2155,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1665
+  "syncVersion": 1666
 }
