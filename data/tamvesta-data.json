@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T02:07:36.054Z",
+      "createdAt": "2026-12-01T02:07:26.846Z",
       "updatedAt": "2026-12-01T02:07:36.056Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T02:07:36.127Z",
+      "createdAt": "2026-12-01T02:07:26.920Z",
       "updatedAt": "2026-12-01T02:07:36.127Z"
     },
     {
@@ -648,20 +648,11 @@
   ],
   "stories": [],
   "highlights": [],
-  "musicLibraries": [
-    {
-      "userId": "user_admin_tamansiswa",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-12-01T02:08:23.319Z"
-    }
-  ],
+  "musicLibraries": [],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BHQHM36YEC10s9C4poo0GUCOooMMOex1Nc-8daXSoLOMBzbSn0RWfH4LZQGTnz0zR4E6SdqvJbQCpnQ-kxs3hno",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgkbotRwX19A210fQ+\n7viS2WUHI5yXx2KskNBFD0fBRLihRANCAAR0BzN+mBAtdLPQuKaKNBlAjqKDDDns\ndTXPvHWl0qCzjAc20p9EVnx+C2UBk589M0eBOknaryW0AqZ0PpMbN4Z6\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BGEKZWVGMrwJyYw8NKP78s16dhIwRQ0GCLWYysQhNn_PRU2crxhjzY9kDurnhwelDsm4tdISkxwPr0gyKRcEJV4",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg0XAwy87t/Sbl7pPt\nUHHNIciKOPXeC6coGIpz/Tg6s12hRANCAARhCmVlRjK8CcmMPDSj+/LNenYSMEUN\nBgi1mMrEITZ/z0VNnK8YY82PZA7q54cHpQ7JuLXSEpMcD69IMikXBCVe\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1049,17 +1040,6 @@
       "createdAt": "2026-11-30T00:12:25.844Z"
     },
     {
-      "id": "notif_1794044519451_8fhlo",
-      "title": "✅ Pendaftaran Siswa Di-ACC",
-      "message": "Pendaftaran akun siswa Siswa Percobaan PPDB (@test.siswa.1794044519232) telah disetujui (ACC) oleh Admin Penguji. Akun kini aktif.",
-      "type": "system",
-      "isImportant": false,
-      "linkType": "none",
-      "readBy": [],
-      "deletedBy": [],
-      "createdAt": "2026-11-07T09:41:59.451Z"
-    },
-    {
       "id": "notif_1794044519265_sww7u",
       "title": "📋 Pendaftaran Siswa Baru (Menunggu ACC)",
       "message": "Calon siswa: Siswa Percobaan PPDB (REG-2026-16538) mendaftar untuk kelas Kelas 7. Menunggu verifikasi dan persetujuan (ACC).",
@@ -1178,6 +1158,19 @@
   ],
   "deviceSessions": [
     {
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "deviceName": "Windows (Chrome)",
+      "userId": "user_admin_tamansiswa",
+      "username": "TAMANSISWA",
+      "userName": "Administrator Tamansiswa Batam",
+      "userRole": "admin",
+      "id": "sess_1796090844578_1aug",
+      "lastActive": "2026-12-01T02:07:24.578Z",
+      "createdAt": "2026-12-01T02:07:24.578Z"
+    },
+    {
       "deviceType": "mobile",
       "os": "Android",
       "browser": "Chrome",
@@ -1254,19 +1247,6 @@
       "id": "sess_1796088233826_r5f1",
       "lastActive": "2026-12-01T01:23:53.826Z",
       "createdAt": "2026-11-30T00:30:43.140Z"
-    },
-    {
-      "deviceType": "desktop",
-      "os": "Windows",
-      "browser": "Chrome",
-      "deviceName": "Windows (Chrome)",
-      "userId": "user_admin_tamansiswa",
-      "username": "TAMANSISWA",
-      "userName": "Administrator Tamansiswa Batam",
-      "userRole": "admin",
-      "id": "sess_1796090844578_1aug",
-      "lastActive": "2026-12-01T02:07:24.578Z",
-      "createdAt": "2026-12-01T02:07:24.578Z"
     }
   ],
   "schoolClasses": [
@@ -1541,7 +1521,9 @@
     "sess_1795998037106_9gwo"
   ],
   "deletedMessageIds": [],
-  "deletedNotificationIds": [],
+  "deletedNotificationIds": [
+    "notif_1794044519451_8fhlo"
+  ],
   "deletedArticleIds": [],
   "deletedEventIds": [],
   "deletedNoteIds": [],
@@ -1549,5 +1531,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1083
+  "syncVersion": 1096
 }
