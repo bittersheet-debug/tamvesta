@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T03:00:15.135Z",
+      "createdAt": "2026-12-01T03:00:15.151Z",
       "updatedAt": "2026-12-01T03:00:15.272Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T03:00:15.209Z",
+      "createdAt": "2026-12-01T03:00:15.228Z",
       "updatedAt": "2026-12-01T03:00:15.343Z"
     },
     {
@@ -617,9 +617,9 @@
       "isCustom": true,
       "source": "admin",
       "isDemo": false,
-      "isVerified": false,
       "phone": "085923690273",
-      "email": "zakikemalaja@gmail.com"
+      "email": "zakikemalaja@gmail.com",
+      "isVerified": false
     },
     {
       "id": "stu_1796094658102_h9k0f",
@@ -808,15 +808,7 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T03:07:59.644Z"
-    },
-    {
-      "userId": "stu_1796094737973_kqmkc",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-12-01T03:13:37.324Z"
+      "updatedAt": "2026-12-01T03:06:51.841Z"
     },
     {
       "userId": "stu_1796094658102_h9k0f",
@@ -824,13 +816,21 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T03:13:38.406Z"
+      "updatedAt": "2026-12-01T03:13:38.608Z"
+    },
+    {
+      "userId": "stu_1796094737973_kqmkc",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-01T03:13:41.977Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BEGqHbYlW9_AYKPnaRhGwXC1QCBy3fDI-CoUQOpSpHUFw2TbfEw6_h76D_Yht6RUug5Tlteu9yro-JnmDhIxeWU",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgGxcratBE1Az8a9Yz\nK3HnfjdCnXFdtLstIy5FGD5ChgOhRANCAARBqh22JVvfwGCj52kYRsFwtUAgct3w\nyPgqFEDqUqR1BcNk23xMOv4e+g/2IbekVLoOU5bXrvcq6PiZ5g4SMXll\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BHK8rr4reziFKyjfQg25voQngJdROPDk92_oc2lOa3_tnCR9me8--T8-hR5gcmlFo7F1M8SYA9mvPX06T0xPEf0",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgO5xQ+wzM2a6N7fsD\njgEkZfLsQiKzcGFk6+S2GEOoPZqhRANCAARyvK6+K3s4hSso30INub6EJ4CXUTjw\n5Pdv6HNpTmt/7ZwkfZnvPvk/PoUeYHJpRaOxdTPEmAPZrz19Ok9MTxH9\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1672,19 +1672,6 @@
   ],
   "deviceSessions": [
     {
-      "deviceType": "mobile",
-      "os": "Android",
-      "browser": "Chrome",
-      "deviceName": "Android (Chrome)",
-      "userId": "stu_1796094460629_nrcj5",
-      "username": "paelja",
-      "userName": "Rafael Marcello Purba",
-      "userRole": "siswa",
-      "id": "sess_1796094488000_b2yh",
-      "lastActive": "2026-12-01T03:08:08.000Z",
-      "createdAt": "2026-12-01T03:08:08.000Z"
-    },
-    {
       "deviceType": "desktop",
       "os": "Windows",
       "browser": "Chrome",
@@ -1839,6 +1826,19 @@
       "id": "sess_1796093219542_q6gz",
       "lastActive": "2026-12-01T02:46:59.542Z",
       "createdAt": "2026-12-01T02:46:59.542Z"
+    },
+    {
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceName": "Android (Chrome)",
+      "userId": "stu_1796094460629_nrcj5",
+      "username": "paelja",
+      "userName": "Rafael Marcello Purba",
+      "userRole": "siswa",
+      "id": "sess_1796094488000_b2yh",
+      "lastActive": "2026-12-01T03:08:08.000Z",
+      "createdAt": "2026-12-01T03:08:08.000Z"
     },
     {
       "deviceType": "mobile",
@@ -2352,5 +2352,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1762
+  "syncVersion": 1765
 }
