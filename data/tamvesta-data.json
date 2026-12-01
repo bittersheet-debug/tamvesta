@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T02:07:36.041Z",
+      "createdAt": "2026-12-01T02:07:22.066Z",
       "updatedAt": "2026-12-01T02:07:36.104Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T02:07:36.099Z",
+      "createdAt": "2026-12-01T02:07:22.140Z",
       "updatedAt": "2026-12-01T02:07:36.158Z"
     },
     {
@@ -655,13 +655,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T02:10:46.385Z"
+      "updatedAt": "2026-12-01T02:07:31.789Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BM7Yo_dqvltlwCNc1jyDhfEnk0hTscwHqBMGqzjEfLuavq-1xitCOrsh2-LAeSmr6b9RDLu1Jvp1MttYgSkysGM",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgk5E5OTn0zKkfDYHG\n4bEnvD97FGZ3y3N9oH7gjJsD45+hRANCAATO2KP3ar5bZcAjXNY8g4XxJ5NIU7HM\nB6gTBqs4xHy7mr6vtcYrQjq7IdviwHkpq+m/UQy7tSb6dTLbWIEpMrBj\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BIHnb5LJiKt-8YVBUIODLG-0zd4CNsZ079mU1hK0xwknthk-SVuM1SbeiX9i0sw8LSN868tKr9dDWDkjRsJ1T2M",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQghuH936yZGmVFZ/gq\nHNP9ddMilvHEtvcldY3/uEZ41KGhRANCAASB52+SyYirfvGFQVCDgyxvtM3eAjbG\ndO/ZlNYStMcJJ7YZPklbjNUm3ol/YtLMPC0jfOvLSq/XQ1g5I0bCdU9j\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1290,14 +1290,6 @@
       "description": "Kelas 8 Reguler",
       "createdAt": "2026-11-30T00:11:05.178Z",
       "updatedAt": "2026-11-30T00:11:05.179Z"
-    },
-    {
-      "id": "class_9a",
-      "name": "Kelas 9A",
-      "grade": "9",
-      "description": "Kelas 9 Persiapan Ujian",
-      "createdAt": "2026-11-30T00:11:05.179Z",
-      "updatedAt": "2026-11-30T00:11:05.179Z"
     }
   ],
   "activityLogs": [
@@ -1516,7 +1508,8 @@
   "deletedAnnouncementIds": [],
   "deletedScheduleIds": [],
   "deletedClassIds": [
-    "class_9b"
+    "class_9b",
+    "class_9a"
   ],
   "deletedDeviceIds": [
     "sess_1795997997834_v54s",
@@ -1534,5 +1527,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1111
+  "syncVersion": 1129
 }
