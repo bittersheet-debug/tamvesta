@@ -836,6 +836,22 @@
       "recentlyPlayed": [],
       "playlists": [],
       "updatedAt": "2026-12-01T03:07:05.535Z"
+    },
+    {
+      "userId": "stu_1796094737973_kqmkc",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-01T03:14:15.403Z"
+    },
+    {
+      "userId": "stu_1796094658102_h9k0f",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-01T03:14:15.817Z"
     }
   ],
   "pushSubscriptions": [],
@@ -2425,5 +2441,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1783
+  "syncVersion": 1786
 }
