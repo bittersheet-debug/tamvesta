@@ -684,6 +684,14 @@
       "recentlyPlayed": [],
       "playlists": [],
       "updatedAt": "2026-12-01T02:43:50.161Z"
+    },
+    {
+      "userId": "stu_1796093196506_bktad",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-01T02:46:59.692Z"
     }
   ],
   "pushSubscriptions": [],
@@ -1341,6 +1349,19 @@
   ],
   "deviceSessions": [
     {
+      "deviceType": "mobile",
+      "os": "iOS",
+      "browser": "Safari",
+      "deviceName": "iOS (Safari)",
+      "userId": "stu_1796093196506_bktad",
+      "username": "aldongker",
+      "userName": "Ibrahim Al Asrhy",
+      "userRole": "siswa",
+      "id": "sess_1796093219542_q6gz",
+      "lastActive": "2026-12-01T02:46:59.542Z",
+      "createdAt": "2026-12-01T02:46:59.542Z"
+    },
+    {
       "deviceType": "desktop",
       "os": "Windows",
       "browser": "Chrome",
@@ -1879,5 +1900,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1494
+  "syncVersion": 1504
 }
