@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T01:19:53.694Z",
+      "createdAt": "2026-12-01T01:15:25.569Z",
       "updatedAt": "2026-12-01T01:19:53.696Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T01:19:53.767Z",
+      "createdAt": "2026-12-01T01:15:25.643Z",
       "updatedAt": "2026-12-01T01:19:53.767Z"
     },
     {
@@ -655,7 +655,7 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T01:20:09.991Z"
+      "updatedAt": "2026-12-01T01:21:40.194Z"
     },
     {
       "userId": "stu_1795997852486_910ex",
@@ -663,13 +663,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T01:23:54.084Z"
+      "updatedAt": "2026-12-01T01:23:59.029Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BC82PucGWhffSha2dK5u0cKRMIjKuP0kRQtPr64NKiGPN3B0izWqpnAG6lSgbtTe_Z_iqWe5xCSHdI03bitxm2Q",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgv2q7o5VBMLLeAsRk\ni1WPxuuGIz8Ew+m1ZuwBQ4MdwbShRANCAAQvNj7nBloX30oWtnSubtHCkTCIyrj9\nJEULT6+uDSohjzdwdIs1qqZwBupUoG7U3v2f4qlnucQkh3SNN24rcZtk\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BI8yReDit9rDWFkAXZUdFR3tSX98vJgvBLc-Vbn6bS7mDyLC_a0F-m3gMSIyEBd0YiO0yDaUQ47SdCahY2WRJuc",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgd/ElnZkRmkoFhW7B\ntTiZbsL5oWi7UO1LyY6e5B+i4LahRANCAASPMkXg4rfaw1hZAF2VHRUd7Ul/fLyY\nLwS3PlW5+m0u5g8iwv2tBfpt4DEiMhAXdGIjtMg2lEOO0nQmoWNlkSbn\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1233,8 +1233,8 @@
       "username": "kimel",
       "userName": "Alvaro Pratama Herlen",
       "userRole": "siswa",
-      "id": "sess_1796088233826_r5f1",
-      "lastActive": "2026-12-01T01:23:53.826Z",
+      "id": "sess_1795998643140_raut",
+      "lastActive": "2026-11-30T00:30:43.140Z",
       "createdAt": "2026-11-30T00:30:43.140Z"
     },
     {
@@ -1249,6 +1249,19 @@
       "id": "sess_1796087244984_3gm8",
       "lastActive": "2026-12-01T01:07:24.984Z",
       "createdAt": "2026-11-30T00:10:47.514Z"
+    },
+    {
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceName": "Android (Chrome)",
+      "userId": "stu_1795997852486_910ex",
+      "username": "kimel",
+      "userName": "Alvaro Pratama Herlen",
+      "userRole": "siswa",
+      "id": "sess_1796088233826_r5f1",
+      "lastActive": "2026-12-01T01:23:53.826Z",
+      "createdAt": "2026-11-30T00:30:43.140Z"
     }
   ],
   "schoolClasses": [
@@ -1531,5 +1544,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1050
+  "syncVersion": 1052
 }
