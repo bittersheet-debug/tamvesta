@@ -685,7 +685,8 @@
       "email": "joel.nababan51@gmail.com",
       "bio": "Tiada jalan tanpa debu tiada kesuksesan tanpa doa ibu",
       "following": [
-        "stu_1795839550817_nsfxm"
+        "stu_1795839550817_nsfxm",
+        "stu_1793373992097_jv1v1"
       ]
     },
     {
@@ -2764,5 +2765,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 2345
+  "syncVersion": 2347
 }
