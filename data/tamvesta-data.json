@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T02:14:15.263Z",
+      "createdAt": "2026-12-01T02:12:26.885Z",
       "updatedAt": "2026-12-01T02:14:15.265Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T02:14:15.319Z",
+      "createdAt": "2026-12-01T02:12:26.952Z",
       "updatedAt": "2026-12-01T02:14:15.319Z"
     },
     {
@@ -444,14 +444,14 @@
       "isActive": true,
       "registrationStatus": "approved",
       "tsidNumber": "TSID-2026-836908",
-      "tsidIssuedAt": "2026-11-30T00:12:25.767Z",
+      "tsidIssuedAt": "2026-12-01T02:14:46.169Z",
       "tsidIssuedBy": "Administrator Tamansiswa Batam",
       "tsidStatus": "active",
-      "tsidVersion": 1,
-      "qrToken": "TAMVESTA:TSID:stu_1795997545767_gls23:TSID-2026-836908:v1:fc673550733c016b",
+      "tsidVersion": 2,
+      "qrToken": "TAMVESTA:TSID:stu_1795997545767_gls23:TSID-2026-836908:v2:8d8787d3bce6fc70",
       "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Afika%20Khairiyah%20Putri&backgroundColor=0284c7",
       "createdAt": "2026-11-30T00:12:25.767Z",
-      "updatedAt": "2026-11-30T00:15:05.943Z",
+      "updatedAt": "2026-12-01T02:14:46.169Z",
       "isOfficial": true,
       "isCustom": true,
       "source": "admin",
@@ -542,23 +542,6 @@
   "attendanceScanLogs": [],
   "passwordResetRequests": [
     {
-      "id": "pr_1795842055353",
-      "ticketNumber": "TKT-302331",
-      "userId": "stu_1795839550817_nsfxm",
-      "username": "kimel",
-      "name": "Alvaro Pratama Herlen",
-      "kelas": "Kelas 8",
-      "role": "siswa",
-      "reason": "Pengajuan ganti sandi berkala",
-      "status": "approved",
-      "createdAt": "2026-11-28T05:00:55.353Z",
-      "adminNote": "Telah Disetujui",
-      "processedAt": "2026-11-28T05:01:03.854Z",
-      "processedBy": "Administrator Tamansiswa Batam",
-      "newPasswordHash": "pbkdf2v2$e7e613e2cec9fe62062f973c63b9efbfc38b05511d00e5d987904e2ce680cf263720b03a8bca9fe26498a9aa8ffbb8d8fa5fefc56699f666507228e6f6f78830",
-      "newSalt": "347f7a5b2ca2854c6dde822c6c71f6dd"
-    },
-    {
       "id": "pr_1795962511642",
       "ticketNumber": "TKT-688018",
       "userId": "stu_1795961996155_xzv7x",
@@ -574,6 +557,23 @@
       "adminNote": "Telah Disetujui",
       "processedAt": "2026-11-30T00:18:27.222Z",
       "processedBy": "Administrator Tamansiswa Batam"
+    },
+    {
+      "id": "pr_1795842055353",
+      "ticketNumber": "TKT-302331",
+      "userId": "stu_1795839550817_nsfxm",
+      "username": "kimel",
+      "name": "Alvaro Pratama Herlen",
+      "kelas": "Kelas 8",
+      "role": "siswa",
+      "reason": "Pengajuan ganti sandi berkala",
+      "status": "approved",
+      "createdAt": "2026-11-28T05:00:55.353Z",
+      "adminNote": "Telah Disetujui",
+      "processedAt": "2026-11-28T05:01:03.854Z",
+      "processedBy": "Administrator Tamansiswa Batam",
+      "newPasswordHash": "pbkdf2v2$e7e613e2cec9fe62062f973c63b9efbfc38b05511d00e5d987904e2ce680cf263720b03a8bca9fe26498a9aa8ffbb8d8fa5fefc56699f666507228e6f6f78830",
+      "newSalt": "347f7a5b2ca2854c6dde822c6c71f6dd"
     },
     {
       "id": "pr_1793377899590",
@@ -656,13 +656,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T02:14:16.041Z"
+      "updatedAt": "2026-12-01T02:14:00.670Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BCaTFNYA0A7mRTKjO5gxqmj1QbTBWXBOsEqpwOqWJrIHr4k-ikEfYPb71zDIFny4-RS0w4kzXxZ6zWkem_0kvOc",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgglP2r5xEl5mCLXHW\nnZVNwx9jGx9xmFVhkDyYJdVoswShRANCAAQmkxTWANAO5kUyozuYMapo9UG0wVlw\nTrBKqcDqliayB6+JPopBH2D2+9cwyBZ8uPkUtMOJM18Wes1pHpv9JLzn\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BFcfjraiUF2YHoZQNsYM1SHflUYtMI7eMFBQUEGk2A2D0Jkgq_rwrSz04sewOMiKW6B_orN7ZcryAM5WBIIvYkI",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgvSbKleYqJRFaPOSP\nrPZ7osh2P2kPgI3RdFNCVsTuRbuhRANCAARXH462olBdmB6GUDbGDNUh35VGLTCO\n3jBQUFBBpNgNg9CZIKv68K0s9OLHsDjIilugf6Kze2XK8gDOVgSCL2JC\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1296,6 +1296,16 @@
   "activityLogs": [
     {
       "type": "admin_action",
+      "title": "Pembaruan / Penerbitan Ulang TSID",
+      "description": "TSID TSID-2026-836908 (v2) untuk Afika Khairiyah Putri (@ffia) diterbitkan ulang oleh Administrator Tamansiswa Batam. QR lama otomatis dicabut.",
+      "userId": "user_admin_tamansiswa",
+      "userName": "Administrator Tamansiswa Batam",
+      "userRole": "admin",
+      "id": "log_1796091286169_25xu",
+      "timestamp": "2026-12-01T02:14:46.169Z"
+    },
+    {
+      "type": "admin_action",
       "title": "Pengaturan Tampilan Followers",
       "description": "Tampilan jumlah followers @kimel (Alvaro Pratama Herlen) diatur menjadi \"5,5M\" oleh Administrator Tamansiswa Batam.",
       "userId": "user_admin_tamansiswa",
@@ -1541,5 +1551,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1202
+  "syncVersion": 1208
 }
