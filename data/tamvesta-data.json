@@ -6,8 +6,8 @@
       "name": "Administrator Tamansiswa Batam",
       "role": "admin",
       "jabatan": "Administrator Utama TAMVESTA",
-      "passwordHash": "pbkdf2v2$97ca7dad39d8f541e60c556fb264cd6c4bf05e6ab7e51f52813c0c8561a3c2e6bc4423525f62a0bb260742afa091035a753d67aaca1af71d0c2f79a0f1a6fd1a",
-      "salt": "16394cafe90b6c573fabe2e1dce320f4",
+      "passwordHash": "e60a35a9dcf3df1b25a0d19370f37583e56667c19fa208dd03b93db3686060dc15e1c6199532b2ab94199d562a252b3d56430ccbc0e2916bb01915d7df2a61c9",
+      "salt": "4695dcae3cb5ea4582fa9d67886b9de5",
       "mustChangePassword": false,
       "isActive": true,
       "qrToken": "TAMVESTA:STUDENT:user_admin_tamansiswa:785efa956b468c8f",
@@ -993,7 +993,9 @@
       "linkType": "tsid",
       "linkId": "stu_1796126024156_nk20m",
       "targetUserId": "stu_1796126024156_nk20m",
-      "readBy": [],
+      "readBy": [
+        "stu_1796126024156_nk20m"
+      ],
       "deletedBy": [],
       "createdAt": "2026-12-01T11:53:44.242Z"
     },
@@ -1818,9 +1820,7 @@
       "type": "general",
       "isImportant": true,
       "linkType": "none",
-      "readBy": [
-        "stu_1796126024156_nk20m"
-      ],
+      "readBy": [],
       "deletedBy": [],
       "createdAt": "2026-10-31T09:13:10.084Z"
     },
@@ -1832,9 +1832,7 @@
       "isImportant": true,
       "linkType": "announcement",
       "linkId": "ann_1",
-      "readBy": [
-        "stu_1796126024156_nk20m"
-      ],
+      "readBy": [],
       "deletedBy": [],
       "createdAt": "2026-10-31T08:13:10.084Z"
     },
@@ -1845,9 +1843,7 @@
       "type": "subject_change",
       "isImportant": false,
       "linkType": "subject",
-      "readBy": [
-        "stu_1796126024156_nk20m"
-      ],
+      "readBy": [],
       "deletedBy": [],
       "createdAt": "2026-10-31T07:13:10.084Z"
     }
@@ -2681,5 +2677,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 2328
+  "syncVersion": 2347
 }
