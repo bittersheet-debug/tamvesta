@@ -392,8 +392,8 @@
       "role": "support",
       "jabatan": "Layanan Bantuan Akun & Keamanan Password",
       "isSupportHelpdesk": true,
-      "passwordHash": "pbkdf2v2$2b29152ad8b830bb6e25eed1112677b331fe97bad328278d4b0a91df02c9700d5d4dc05d729e23ee474ea1f4bbe35280d01fc82a6b24235f72a00c54b10a0772",
-      "salt": "e5daffc35bfdfc1ba21b5412c52b64c0",
+      "passwordHash": "pbkdf2v2$6bb94686d7832dbeb6de005c485ef4b31ae3326c98e9101c89aaa84d7bdeed7324940b62c1fc95f774400a1e8cf02ac9c7c5c61666782b3e509fc9c75b210209",
+      "salt": "1265fb642231def7a8813794eff1b789",
       "tokenVersion": 0,
       "mustChangePassword": true,
       "isActive": true,
@@ -406,7 +406,7 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
       "createdAt": "2026-12-01T02:15:42.770Z",
-      "updatedAt": "2026-12-01T02:27:20.483Z"
+      "updatedAt": "2026-12-01T02:42:08.298Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -414,8 +414,8 @@
       "name": "OSIS Perguruan Tamansiswa Batam",
       "role": "osis",
       "jabatan": "Pengurus OSIS Terverifikasi",
-      "passwordHash": "pbkdf2v2$b320516d7aad75f31f74f3f405ad4dc79aed1e218f23d53bfd9de8816083b2e9487294f3cbb7e9de8f3bed7a6e2d84d8d3d0decd4dd0c183efd6141e6d724570",
-      "salt": "41e37e16b5e38110a2c6a4631c23d8ef",
+      "passwordHash": "pbkdf2v2$ef9241e13a07aeb72318f385f02d14b094676f88c16d53286460fe89ee3972ca6fb3a62bb36ef6b0253270fff6e1a408004d5314d942c82a9ace36a811e98a61",
+      "salt": "4245047d3db67d41e7b362202958301e",
       "tokenVersion": 0,
       "mustChangePassword": false,
       "isActive": true,
@@ -428,7 +428,7 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "createdAt": "2026-12-01T02:15:42.845Z",
-      "updatedAt": "2026-12-01T02:27:20.554Z"
+      "updatedAt": "2026-12-01T02:42:08.356Z"
     },
     {
       "id": "stu_1795997545767_gls23",
@@ -457,6 +457,7 @@
       "source": "admin",
       "isDemo": false,
       "isVerified": false,
+      "badgeType": "blue",
       "phone": "081371400065",
       "email": "daryanti9449@gmail.com"
     },
@@ -527,6 +528,33 @@
       "badgeType": "blue",
       "phone": "082392112016",
       "email": "kiaratania122@gmail.com"
+    },
+    {
+      "id": "stu_1796093069334_jiopt",
+      "username": "aldongker",
+      "name": "Ibrahim Al Ashry",
+      "role": "siswa",
+      "gender": "Laki-laki",
+      "kelas": "Kelas 9",
+      "passwordHash": "pbkdf2v2$d5e6cbf6c60c84a8725cf624938dfa3151a87ecfd9ef470beedb4c0c2c6236c99ecefbb7bef32982aa75854b2d99280a85b0d84cb7ab6e5ff1cd33be51865a85",
+      "salt": "68dbcd8cee825925018fad34bc262dff",
+      "tokenVersion": 0,
+      "mustChangePassword": false,
+      "isActive": true,
+      "registrationStatus": "approved",
+      "tsidNumber": "TSID-2026-317474",
+      "tsidIssuedAt": "2026-12-01T02:44:29.334Z",
+      "tsidIssuedBy": "Administrator Tamansiswa Batam",
+      "tsidStatus": "active",
+      "tsidVersion": 1,
+      "qrToken": "TAMVESTA:TSID:stu_1796093069334_jiopt:TSID-2026-317474:v1:05a8bf878d7cc47e",
+      "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Ibrahim%20Al%20Ashry&backgroundColor=0284c7",
+      "createdAt": "2026-12-01T02:44:29.334Z",
+      "updatedAt": "2026-12-01T02:44:29.334Z",
+      "isOfficial": true,
+      "isCustom": true,
+      "source": "admin",
+      "isDemo": false
     }
   ],
   "subjects": [],
@@ -665,6 +693,48 @@
   },
   "notes": [],
   "notifications": [
+    {
+      "id": "notif_1796093069423_2omah",
+      "title": "AKUN BARU DITAMBAHKAN",
+      "message": "Admin lain (Administrator Tamansiswa Batam) telah menambahkan akun baru ke sistem TAMVESTA: Ibrahim Al Ashry (@aldongker • Role: Siswa).",
+      "type": "admin_account_event",
+      "isImportant": true,
+      "linkType": "students",
+      "linkId": "stu_1796093069334_jiopt",
+      "targetRole": "admin",
+      "targetRoles": [
+        "admin"
+      ],
+      "excludeUserId": "user_admin_tamansiswa",
+      "excludeDeviceId": "dev_e369c4ee-ae96-4533-aeca-b9cf25939bb4",
+      "dedupeKey": "admin_acct:created:stu_1796093069334_jiopt:created_once",
+      "actorId": "user_admin_tamansiswa",
+      "actorName": "Administrator Tamansiswa Batam",
+      "statusLabel": "Status: Berhasil ditambahkan.",
+      "metadata": {
+        "action": "created",
+        "targetUserId": "stu_1796093069334_jiopt",
+        "targetUsername": "aldongker",
+        "targetName": "Ibrahim Al Ashry",
+        "targetRole": "siswa"
+      },
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-01T02:44:29.423Z"
+    },
+    {
+      "id": "notif_1796093069414_73ojf",
+      "title": "🎓 Akun & TSID Digital Aktif",
+      "message": "Selamat datang Ibrahim Al Ashry! Kartu Tanda Siswa Digital (TSID: TSID-2026-317474) Anda telah resmi diterbitkan.",
+      "type": "system",
+      "isImportant": false,
+      "linkType": "tsid",
+      "linkId": "stu_1796093069334_jiopt",
+      "targetUserId": "stu_1796093069334_jiopt",
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-01T02:44:29.414Z"
+    },
     {
       "id": "notif_1796092984895_4r28q",
       "title": "AKUN BARU DITAMBAHKAN",
@@ -1146,6 +1216,16 @@
   "gameRooms": [],
   "refreshSignals": [
     {
+      "id": "sig_1796093069418_hok0",
+      "userId": "stu_1796093069334_jiopt",
+      "userName": "Ibrahim Al Ashry",
+      "userUsername": "aldongker",
+      "userKelas": "Kelas 9",
+      "timestamp": "2026-12-01T02:44:29.418Z",
+      "formattedTime": "02.44.29 WIB",
+      "status": "received"
+    },
+    {
       "id": "sig_1796092984889_0a6o",
       "userId": "stu_1796092984777_w24y1",
       "userName": "Ibrahim Al Ashry",
@@ -1358,6 +1438,16 @@
     }
   ],
   "activityLogs": [
+    {
+      "type": "account_created",
+      "title": "Pembuatan Akun Siswa & Penerbitan TSID",
+      "description": "Akun Siswa @aldongker (Ibrahim Al Ashry - Kelas 9) & TSID TSID-2026-317474 berhasil diterbitkan oleh Administrator Tamansiswa Batam.",
+      "userId": "stu_1796093069334_jiopt",
+      "userName": "Ibrahim Al Ashry",
+      "userRole": "siswa",
+      "id": "log_1796093069409_72og",
+      "timestamp": "2026-12-01T02:44:29.409Z"
+    },
     {
       "type": "account_created",
       "title": "Pembuatan Akun Siswa & Penerbitan TSID",
@@ -1689,8 +1779,7 @@
     "stu_1793373992097_jv1v1",
     "graniat",
     "stu_1795997771929_9iumo",
-    "netizenindo_pancasila",
-    "aldongker"
+    "netizenindo_pancasila"
   ],
   "deletedPostIds": [],
   "deletedStoryIds": [],
@@ -1725,5 +1814,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1402
+  "syncVersion": 1430
 }
