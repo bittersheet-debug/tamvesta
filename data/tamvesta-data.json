@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T03:14:16.530Z",
+      "createdAt": "2026-12-01T02:27:20.434Z",
       "updatedAt": "2026-12-01T03:14:16.533Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T03:14:16.605Z",
+      "createdAt": "2026-12-01T02:27:20.507Z",
       "updatedAt": "2026-12-01T03:14:16.605Z"
     },
     {
@@ -457,9 +457,9 @@
       "source": "admin",
       "isDemo": false,
       "isVerified": false,
+      "badgeType": "blue",
       "phone": "081371400065",
-      "email": "daryanti9449@gmail.com",
-      "badgeType": "blue"
+      "email": "daryanti9449@gmail.com"
     },
     {
       "id": "stu_1795997852486_910ex",
@@ -561,12 +561,14 @@
       "email": "cenibrahimal@gmail.com"
     },
     {
-      "id": "stu_1796094460629_nrcj5",
+      "id": "stu_1796094348195_gjy3l",
       "username": "paelja",
       "name": "Rafael Marcello Purba",
       "role": "siswa",
       "gender": "Laki-laki",
       "kelas": "Kelas 8",
+      "phone": "+6289638101858",
+      "email": "marcellopurbarafael@gmail.com",
       "passwordHash": "pbkdf2v2$279eaca8c856d0539d76f2e92817cbe6a16ffce4121760a081f80fa68cba797260fa1528701dae769ba36f3d5c4d07988047a2a5729af9905918c588ae6598cf",
       "salt": "f9066c0b9625ec318f8b694a1002be91",
       "tokenVersion": 0,
@@ -580,16 +582,14 @@
       "tsidVersion": 1,
       "qrToken": "TAMVESTA:TSID:stu_1796094460629_nrcj5:TSID-2026-306845:v1:bcd7e4e03671b16b",
       "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Rafael%20Marcello%20Purba&backgroundColor=0284c7",
-      "createdAt": "2026-12-01T03:07:40.629Z",
+      "createdAt": "2026-12-01T03:05:48.194Z",
       "updatedAt": "2026-12-01T03:08:44.640Z",
       "isOfficial": true,
       "isCustom": true,
       "source": "admin",
       "isDemo": false,
       "isVerified": true,
-      "badgeType": "blue",
-      "phone": "+6289638101858",
-      "email": "marcellopurbarafael@gmail.com"
+      "badgeType": "blue"
     },
     {
       "id": "stu_1796094548400_onzdr",
@@ -642,13 +642,15 @@
       "qrToken": "TAMVESTA:TSID:stu_1796094658102_h9k0f:TSID-2026-414078:v1:23a3ddcb263c05d4",
       "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Louis%20Gregorius%20Simbolon&backgroundColor=0284c7",
       "createdAt": "2026-12-01T03:10:58.102Z",
-      "updatedAt": "2026-12-01T03:10:58.102Z",
+      "updatedAt": "2026-12-01T03:14:28.549Z",
       "isOfficial": true,
       "isCustom": true,
       "source": "admin",
       "isDemo": false,
       "isVerified": true,
-      "badgeType": "blue"
+      "badgeType": "blue",
+      "phone": "081372442747",
+      "email": "kristina.andriani32@gmail.com"
     },
     {
       "id": "stu_1796094737973_kqmkc",
@@ -706,7 +708,9 @@
       "isOfficial": true,
       "isCustom": true,
       "source": "admin",
-      "isDemo": false
+      "isDemo": false,
+      "isVerified": true,
+      "badgeType": "blue"
     }
   ],
   "subjects": [],
@@ -830,12 +834,20 @@
   "highlights": [],
   "musicLibraries": [
     {
-      "userId": "stu_1796094737973_kqmkc",
+      "userId": "stu_1795997852486_910ex",
       "favoriteIds": [],
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T03:14:25.355Z"
+      "updatedAt": "2026-12-01T02:44:57.174Z"
+    },
+    {
+      "userId": "user_admin_tamansiswa",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-01T03:05:40.486Z"
     },
     {
       "userId": "stu_1796094658102_h9k0f",
@@ -843,13 +855,21 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T03:14:29.677Z"
+      "updatedAt": "2026-12-01T03:12:48.268Z"
+    },
+    {
+      "userId": "stu_1796094737973_kqmkc",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-01T03:14:30.132Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BO0eRpDPDn9rmiZM2InsvFUvLkc7OBUGa5bV85kHXC4st_CnP0h5WJ4oYyj73_n9kalOO13xv0Te-Al-Cu12QN0",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg+Zzg+YgWcF/S6vOS\nTGy7i+5si7dUVi4/03fM2wjovmahRANCAATtHkaQzw5/a5omTNiJ7LxVLy5HOzgV\nBmuW1fOZB1wuLLfwpz9IeVieKGMo+9/5/ZGpTjtd8b9E3vgJfgrtdkDd\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BBQ5MyaYNVpp-o1iq741ioQURrSIO_AZuxNCygCs7Is-0fhPN2HXXj2a1BImU_36RVVAfOpqOEQ6a8RgUfgqZuc",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgcFZVo1WDTbQgcl03\nDgqVurha5znGiA2NsHTxcaAbUxihRANCAAQUOTMmmDVaafqNYqu+NYqEFEa0iDvw\nGbsTQsoArOyLPtH4Tzdh1149mtQSJlP9+kVVQHzqajhEOmvEYFH4Kmbn\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1062,6 +1082,48 @@
       "readBy": [],
       "deletedBy": [],
       "createdAt": "2026-12-01T03:07:40.725Z"
+    },
+    {
+      "id": "notif_1796094348318_oe2g1",
+      "title": "AKUN BARU DITAMBAHKAN",
+      "message": "Admin lain (Administrator Tamansiswa Batam) telah menambahkan akun baru ke sistem TAMVESTA: Rafael Marcello Purba (@paelja • Role: Siswa).",
+      "type": "admin_account_event",
+      "isImportant": true,
+      "linkType": "students",
+      "linkId": "stu_1796094348195_gjy3l",
+      "targetRole": "admin",
+      "targetRoles": [
+        "admin"
+      ],
+      "excludeUserId": "user_admin_tamansiswa",
+      "excludeDeviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "dedupeKey": "admin_acct:created:stu_1796094348195_gjy3l:created_once",
+      "actorId": "user_admin_tamansiswa",
+      "actorName": "Administrator Tamansiswa Batam",
+      "statusLabel": "Status: Berhasil ditambahkan.",
+      "metadata": {
+        "action": "created",
+        "targetUserId": "stu_1796094348195_gjy3l",
+        "targetUsername": "paelja",
+        "targetName": "Rafael Marcello Purba",
+        "targetRole": "siswa"
+      },
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-01T03:05:48.318Z"
+    },
+    {
+      "id": "notif_1796094348280_590ty",
+      "title": "🎓 Akun & TSID Digital Aktif",
+      "message": "Selamat datang Rafael Marcello Purba! Kartu Tanda Siswa Digital (TSID: TSID-2026-436518) Anda telah resmi diterbitkan.",
+      "type": "system",
+      "isImportant": false,
+      "linkType": "tsid",
+      "linkId": "stu_1796094348195_gjy3l",
+      "targetUserId": "stu_1796094348195_gjy3l",
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-01T03:05:48.280Z"
     },
     {
       "id": "notif_1796093266758_blqkx",
@@ -1670,6 +1732,16 @@
   "gameRooms": [],
   "refreshSignals": [
     {
+      "id": "sig_1796094348313_i74x",
+      "userId": "stu_1796094348195_gjy3l",
+      "userName": "Rafael Marcello Purba",
+      "userUsername": "paelja",
+      "userKelas": "Kelas 8",
+      "timestamp": "2026-12-01T03:05:48.286Z",
+      "formattedTime": "03.05.48 WIB",
+      "status": "received"
+    },
+    {
       "id": "sig_1794044519462_c63l",
       "userKelas": "-",
       "timestamp": "2026-11-07T09:41:59.462Z",
@@ -1741,8 +1813,8 @@
       "username": "TAMANSISWA",
       "userName": "Administrator Tamansiswa Batam",
       "userRole": "admin",
-      "id": "sess_1796092347985_x9bf",
-      "lastActive": "2026-12-01T02:32:27.985Z",
+      "id": "sess_1796090844578_1aug",
+      "lastActive": "2026-12-01T02:07:24.578Z",
       "createdAt": "2026-12-01T02:07:24.578Z"
     },
     {
@@ -1832,8 +1904,8 @@
       "username": "TAMANSISWA",
       "userName": "Administrator Tamansiswa Batam",
       "userRole": "admin",
-      "id": "sess_1796090844578_1aug",
-      "lastActive": "2026-12-01T02:07:24.578Z",
+      "id": "sess_1796092347985_x9bf",
+      "lastActive": "2026-12-01T02:32:27.985Z",
       "createdAt": "2026-12-01T02:07:24.578Z"
     },
     {
@@ -1893,19 +1965,6 @@
       "os": "Android",
       "browser": "Chrome",
       "deviceName": "Android (Chrome)",
-      "userId": "stu_1796094460629_nrcj5",
-      "username": "paelja",
-      "userName": "Rafael Marcello Purba",
-      "userRole": "siswa",
-      "id": "sess_1796094488000_b2yh",
-      "lastActive": "2026-12-01T03:08:08.000Z",
-      "createdAt": "2026-12-01T03:08:08.000Z"
-    },
-    {
-      "deviceType": "mobile",
-      "os": "Android",
-      "browser": "Chrome",
-      "deviceName": "Android (Chrome)",
       "userId": "stu_1796094548400_onzdr",
       "username": "kemalbakurobeks",
       "userName": "Kemal Suherman",
@@ -1913,6 +1972,19 @@
       "id": "sess_1796094559465_w9s7",
       "lastActive": "2026-12-01T03:09:19.465Z",
       "createdAt": "2026-12-01T03:09:19.465Z"
+    },
+    {
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceName": "Android (Chrome)",
+      "userId": "stu_1796094460629_nrcj5",
+      "username": "paelja",
+      "userName": "Rafael Marcello Purba",
+      "userRole": "siswa",
+      "id": "sess_1796094488000_b2yh",
+      "lastActive": "2026-12-01T03:08:08.000Z",
+      "createdAt": "2026-12-01T03:08:08.000Z"
     },
     {
       "deviceType": "mobile",
@@ -2025,6 +2097,16 @@
       "userRole": "siswa",
       "id": "log_1796094460719_ty8d",
       "timestamp": "2026-12-01T03:07:40.719Z"
+    },
+    {
+      "type": "account_created",
+      "title": "Pembuatan Akun Siswa & Penerbitan TSID",
+      "description": "Akun Siswa @paelja (Rafael Marcello Purba - Kelas 8) & TSID TSID-2026-436518 berhasil diterbitkan oleh Administrator Tamansiswa Batam.",
+      "userId": "stu_1796094348195_gjy3l",
+      "userName": "Rafael Marcello Purba",
+      "userRole": "siswa",
+      "id": "log_1796094348275_cat6",
+      "timestamp": "2026-12-01T03:05:48.275Z"
     },
     {
       "type": "account_created",
@@ -2384,11 +2466,11 @@
     "stu_1793384638396_vxd3b",
     "key",
     "stu_1793384582080_7ddbl",
+    "aldongker",
     "stu_1793373992097_jv1v1",
     "graniat",
     "stu_1795997771929_9iumo",
-    "netizenindo_pancasila",
-    "aldongker"
+    "netizenindo_pancasila"
   ],
   "deletedPostIds": [],
   "deletedStoryIds": [],
@@ -2423,5 +2505,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1796
+  "syncVersion": 1805
 }
