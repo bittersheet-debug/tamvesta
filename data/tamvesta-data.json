@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T02:07:26.734Z",
+      "createdAt": "2026-12-01T02:07:26.846Z",
       "updatedAt": "2026-12-01T02:09:07.626Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T02:07:26.813Z",
+      "createdAt": "2026-12-01T02:07:26.920Z",
       "updatedAt": "2026-12-01T02:09:07.697Z"
     },
     {
@@ -648,11 +648,20 @@
   ],
   "stories": [],
   "highlights": [],
-  "musicLibraries": [],
+  "musicLibraries": [
+    {
+      "userId": "user_admin_tamansiswa",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-01T02:13:00.525Z"
+    }
+  ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BLCnjjQrebqKXiI0KBzP6uY1d_kip2DxW4ZkaPdDxVb6LTPDs2Haazuy61swe1VzCwaNbtDD5AukkMtkT6c3OHQ",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg0886Cp4XHqJ25Wcz\n++77aaHRTyh6tFCYtvMDNu9PVaahRANCAASwp440K3m6il4iNCgcz+rmNXf5Iqdg\n8VuGZGj3Q8VW+i0zw7Nh2ms7sutbMHtVcwsGjW7Qw+QLpJDLZE+nNzh0\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BGEKZWVGMrwJyYw8NKP78s16dhIwRQ0GCLWYysQhNn_PRU2crxhjzY9kDurnhwelDsm4tdISkxwPr0gyKRcEJV4",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg0XAwy87t/Sbl7pPt\nUHHNIciKOPXeC6coGIpz/Tg6s12hRANCAARhCmVlRjK8CcmMPDSj+/LNenYSMEUN\nBgi1mMrEITZ/z0VNnK8YY82PZA7q54cHpQ7JuLXSEpMcD69IMikXBCVe\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1251,16 +1260,6 @@
   ],
   "schoolClasses": [
     {
-      "id": "cls_1796091180357_kcrn",
-      "name": "Kelas 8",
-      "grade": "8",
-      "homeroomTeacherId": "user_staff_nelly_silitonga",
-      "homeroomTeacherName": "Nelly Silitonga",
-      "description": "",
-      "createdAt": "2026-12-01T02:13:00.357Z",
-      "updatedAt": "2026-12-01T02:13:00.357Z"
-    },
-    {
       "id": "class_7a",
       "name": "Kelas 7",
       "grade": "7",
@@ -1509,5 +1508,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1166
+  "syncVersion": 1160
 }
