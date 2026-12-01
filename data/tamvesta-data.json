@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T02:49:40.857Z",
+      "createdAt": "2026-12-01T02:15:42.712Z",
       "updatedAt": "2026-12-01T03:00:15.272Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T02:49:40.931Z",
+      "createdAt": "2026-12-01T02:15:42.785Z",
       "updatedAt": "2026-12-01T03:00:15.343Z"
     },
     {
@@ -457,9 +457,9 @@
       "source": "admin",
       "isDemo": false,
       "isVerified": false,
+      "badgeType": "blue",
       "phone": "081371400065",
-      "email": "daryanti9449@gmail.com",
-      "badgeType": "blue"
+      "email": "daryanti9449@gmail.com"
     },
     {
       "id": "stu_1795997852486_910ex",
@@ -808,15 +808,7 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T03:09:54.371Z"
-    },
-    {
-      "userId": "stu_1796094548400_onzdr",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-12-01T03:09:55.399Z"
+      "updatedAt": "2026-12-01T02:16:46.138Z"
     },
     {
       "userId": "stu_1796094658102_h9k0f",
@@ -824,7 +816,7 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T03:13:49.043Z"
+      "updatedAt": "2026-12-01T03:13:49.273Z"
     },
     {
       "userId": "stu_1796094737973_kqmkc",
@@ -832,13 +824,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T03:13:52.613Z"
+      "updatedAt": "2026-12-01T03:13:56.749Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BGBFzw8OVFA60zi8IUcQCAw0L68uA9KTyWF-HsyR3sDLQMYvJjfCRk0oGxf9IlIEBK8qSpjYTAOxuPjs0HiMv0s",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgpMf1NvO+5xFGcFk6\n3gscZuwz4DaGRFwbwS4QZUy/GguhRANCAARgRc8PDlRQOtM4vCFHEAgMNC+vLgPS\nk8lhfh7Mkd7Ay0DGLyY3wkZNKBsX/SJSBASvKkqY2EwDsbj47NB4jL9L\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BBf5xB-XGR-fJfk4acSWR2m2d3x2a92jULx4xDwDJm2-eg6w09qcFMW543xK6PBQ9Z85skCFcIWmj__tYh10YlM",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgJTXYS6F8kJYOAUzR\n1vCOgd3aFjAGCOrVEXR3tsX+ZwahRANCAAQX+cQflxkfnyX5OGnElkdptnd8dmvd\no1C8eMQ8AyZtvnoOsNPanBTFueN8SujwUPWfObJAhXCFpo//7WIddGJT\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1617,16 +1609,6 @@
   "gameRooms": [],
   "refreshSignals": [
     {
-      "id": "sig_1796094594900_s6c0",
-      "userId": "stu_1796094548400_onzdr",
-      "userName": "Kemal Suherman",
-      "userUsername": "kemalbakurobeks",
-      "userKelas": "Kelas 7",
-      "timestamp": "2026-12-01T03:09:54.875Z",
-      "formattedTime": "03.09.54 WIB",
-      "status": "received"
-    },
-    {
       "id": "sig_1794044519462_c63l",
       "userKelas": "-",
       "timestamp": "2026-11-07T09:41:59.462Z",
@@ -1698,8 +1680,8 @@
       "username": "TAMANSISWA",
       "userName": "Administrator Tamansiswa Batam",
       "userRole": "admin",
-      "id": "sess_1796092347985_x9bf",
-      "lastActive": "2026-12-01T02:32:27.985Z",
+      "id": "sess_1796090844578_1aug",
+      "lastActive": "2026-12-01T02:07:24.578Z",
       "createdAt": "2026-12-01T02:07:24.578Z"
     },
     {
@@ -1789,8 +1771,8 @@
       "username": "TAMANSISWA",
       "userName": "Administrator Tamansiswa Batam",
       "userRole": "admin",
-      "id": "sess_1796090844578_1aug",
-      "lastActive": "2026-12-01T02:07:24.578Z",
+      "id": "sess_1796092347985_x9bf",
+      "lastActive": "2026-12-01T02:32:27.985Z",
       "createdAt": "2026-12-01T02:07:24.578Z"
     },
     {
@@ -1805,6 +1787,19 @@
       "id": "sess_1796093121991_cgop",
       "lastActive": "2026-12-01T02:45:21.991Z",
       "createdAt": "2026-11-30T00:10:47.514Z"
+    },
+    {
+      "deviceType": "mobile",
+      "os": "iOS",
+      "browser": "Safari",
+      "deviceName": "iOS (Safari)",
+      "userId": "stu_1796093196506_bktad",
+      "username": "aldongker",
+      "userName": "Ibrahim Al Asrhy",
+      "userRole": "siswa",
+      "id": "sess_1796093219542_q6gz",
+      "lastActive": "2026-12-01T02:46:59.542Z",
+      "createdAt": "2026-12-01T02:46:59.542Z"
     },
     {
       "deviceType": "mobile",
@@ -1831,19 +1826,6 @@
       "id": "sess_1796093290154_hgnz",
       "lastActive": "2026-12-01T02:48:10.154Z",
       "createdAt": "2026-12-01T02:48:10.154Z"
-    },
-    {
-      "deviceType": "mobile",
-      "os": "iOS",
-      "browser": "Safari",
-      "deviceName": "iOS (Safari)",
-      "userId": "stu_1796093196506_bktad",
-      "username": "aldongker",
-      "userName": "Ibrahim Al Asrhy",
-      "userRole": "siswa",
-      "id": "sess_1796093219542_q6gz",
-      "lastActive": "2026-12-01T02:46:59.542Z",
-      "createdAt": "2026-12-01T02:46:59.542Z"
     },
     {
       "deviceType": "mobile",
@@ -2331,11 +2313,11 @@
     "stu_1793384638396_vxd3b",
     "key",
     "stu_1793384582080_7ddbl",
+    "aldongker",
     "stu_1793373992097_jv1v1",
     "graniat",
     "stu_1795997771929_9iumo",
-    "netizenindo_pancasila",
-    "aldongker"
+    "netizenindo_pancasila"
   ],
   "deletedPostIds": [],
   "deletedStoryIds": [],
@@ -2370,5 +2352,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1770
+  "syncVersion": 1771
 }
