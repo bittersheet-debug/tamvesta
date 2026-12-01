@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T02:49:40.857Z",
+      "createdAt": "2026-12-01T03:00:15.270Z",
       "updatedAt": "2026-12-01T03:00:15.272Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T02:49:40.931Z",
+      "createdAt": "2026-12-01T03:00:15.343Z",
       "updatedAt": "2026-12-01T03:00:15.343Z"
     },
     {
@@ -598,6 +598,8 @@
       "role": "siswa",
       "gender": "Laki-laki",
       "kelas": "Kelas 7",
+      "phone": "085923690273",
+      "email": "zakikemalaja@gmail.com",
       "passwordHash": "pbkdf2v2$59ed77c4b1a19b026402ab30841f66188cc90c693f3f5366f03564c4f5172874d20c64071d4339f2d5edaab61a128d853f8f5ed6dcd3b0ec001b17ce7353e58c",
       "salt": "35e8b82ac6504080529403c3416de931",
       "tokenVersion": 0,
@@ -616,9 +618,34 @@
       "isOfficial": true,
       "isCustom": true,
       "source": "admin",
-      "isDemo": false,
-      "phone": "085923690273",
-      "email": "zakikemalaja@gmail.com"
+      "isDemo": false
+    },
+    {
+      "id": "stu_1796094658102_h9k0f",
+      "username": "zet250513",
+      "name": "Louis Gregorius Simbolon",
+      "role": "siswa",
+      "gender": "Laki-laki",
+      "kelas": "Kelas 8",
+      "passwordHash": "pbkdf2v2$5f65456d3ea294d87d9593438cf81001258241f1412270519fcff815938ce8cedf50d6a5e3429fb6237d230410a29b2e92fbad03916093d5aa97e2d0441aa091",
+      "salt": "ab501add65209bb3a736321d3e096243",
+      "tokenVersion": 0,
+      "mustChangePassword": false,
+      "isActive": true,
+      "registrationStatus": "approved",
+      "tsidNumber": "TSID-2026-414078",
+      "tsidIssuedAt": "2026-12-01T03:10:58.102Z",
+      "tsidIssuedBy": "Administrator Tamansiswa Batam",
+      "tsidStatus": "active",
+      "tsidVersion": 1,
+      "qrToken": "TAMVESTA:TSID:stu_1796094658102_h9k0f:TSID-2026-414078:v1:23a3ddcb263c05d4",
+      "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Louis%20Gregorius%20Simbolon&backgroundColor=0284c7",
+      "createdAt": "2026-12-01T03:10:58.102Z",
+      "updatedAt": "2026-12-01T03:10:58.102Z",
+      "isOfficial": true,
+      "isCustom": true,
+      "source": "admin",
+      "isDemo": false
     }
   ],
   "subjects": [],
@@ -747,16 +774,74 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T03:09:54.371Z"
+      "updatedAt": "2026-12-01T03:06:39.583Z"
+    },
+    {
+      "userId": "stu_1796094460629_nrcj5",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-01T03:08:08.107Z"
+    },
+    {
+      "userId": "stu_1796094548400_onzdr",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-01T03:09:23.600Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BGBFzw8OVFA60zi8IUcQCAw0L68uA9KTyWF-HsyR3sDLQMYvJjfCRk0oGxf9IlIEBK8qSpjYTAOxuPjs0HiMv0s",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgpMf1NvO+5xFGcFk6\n3gscZuwz4DaGRFwbwS4QZUy/GguhRANCAARgRc8PDlRQOtM4vCFHEAgMNC+vLgPS\nk8lhfh7Mkd7Ay0DGLyY3wkZNKBsX/SJSBASvKkqY2EwDsbj47NB4jL9L\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BLfQGIpfLO9X4h2vahI4dkH9llBsqmobEthxn9JgVd_IJaZAb7q3H-pwgjWlguQED031CEIHzNI06I4dr19BgHE",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgTXvHzivsd2lD8dQ7\nOzIc+e2Lm7IOdxkYGDLNzkllbVyhRANCAAS30BiKXyzvV+Idr2oSOHZB/ZZQbKpq\nGxLYcZ/SYFXfyCWmQG+6tx/qcII1pYLkBA9N9QhCB8zSNOiOHa9fQYBx\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
+    {
+      "id": "notif_1796094658196_cix95",
+      "title": "AKUN BARU DITAMBAHKAN",
+      "message": "Admin lain (Administrator Tamansiswa Batam) telah menambahkan akun baru ke sistem TAMVESTA: Louis Gregorius Simbolon (@zet250513 • Role: Siswa).",
+      "type": "admin_account_event",
+      "isImportant": true,
+      "linkType": "students",
+      "linkId": "stu_1796094658102_h9k0f",
+      "targetRole": "admin",
+      "targetRoles": [
+        "admin"
+      ],
+      "excludeUserId": "user_admin_tamansiswa",
+      "excludeDeviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "dedupeKey": "admin_acct:created:stu_1796094658102_h9k0f:created_once",
+      "actorId": "user_admin_tamansiswa",
+      "actorName": "Administrator Tamansiswa Batam",
+      "statusLabel": "Status: Berhasil ditambahkan.",
+      "metadata": {
+        "action": "created",
+        "targetUserId": "stu_1796094658102_h9k0f",
+        "targetUsername": "zet250513",
+        "targetName": "Louis Gregorius Simbolon",
+        "targetRole": "siswa"
+      },
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-01T03:10:58.196Z"
+    },
+    {
+      "id": "notif_1796094658187_ndzxy",
+      "title": "🎓 Akun & TSID Digital Aktif",
+      "message": "Selamat datang Louis Gregorius Simbolon! Kartu Tanda Siswa Digital (TSID: TSID-2026-414078) Anda telah resmi diterbitkan.",
+      "type": "system",
+      "isImportant": false,
+      "linkType": "tsid",
+      "linkId": "stu_1796094658102_h9k0f",
+      "targetUserId": "stu_1796094658102_h9k0f",
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-01T03:10:58.187Z"
+    },
     {
       "id": "notif_1796094548525_e4mx5",
       "title": "AKUN BARU DITAMBAHKAN",
@@ -1448,13 +1533,33 @@
   "gameRooms": [],
   "refreshSignals": [
     {
-      "id": "sig_1796094594900_s6c0",
+      "id": "sig_1796094658192_vubw",
+      "userId": "stu_1796094658102_h9k0f",
+      "userName": "Louis Gregorius Simbolon",
+      "userUsername": "zet250513",
+      "userKelas": "Kelas 8",
+      "timestamp": "2026-12-01T03:10:58.191Z",
+      "formattedTime": "03.10.58 WIB",
+      "status": "received"
+    },
+    {
+      "id": "sig_1796094552741_s51b",
+      "userId": "user_admin_tamansiswa",
+      "userName": "Administrator Tamansiswa Batam",
+      "userUsername": "TAMANSISWA",
+      "userKelas": "-",
+      "timestamp": "2026-12-01T03:09:12.741Z",
+      "formattedTime": "03.09.12 WIB",
+      "status": "received"
+    },
+    {
+      "id": "sig_1796094548517_woyj",
       "userId": "stu_1796094548400_onzdr",
       "userName": "Kemal Suherman",
       "userUsername": "kemalbakurobeks",
       "userKelas": "Kelas 7",
-      "timestamp": "2026-12-01T03:09:54.875Z",
-      "formattedTime": "03.09.54 WIB",
+      "timestamp": "2026-12-01T03:09:08.489Z",
+      "formattedTime": "03.09.08 WIB",
       "status": "received"
     },
     {
@@ -1520,6 +1625,19 @@
     }
   ],
   "deviceSessions": [
+    {
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceName": "Android (Chrome)",
+      "userId": "stu_1796094548400_onzdr",
+      "username": "kemalbakurobeks",
+      "userName": "Kemal Suherman",
+      "userRole": "siswa",
+      "id": "sess_1796094559465_w9s7",
+      "lastActive": "2026-12-01T03:09:19.465Z",
+      "createdAt": "2026-12-01T03:09:19.465Z"
+    },
     {
       "deviceType": "desktop",
       "os": "Windows",
@@ -1681,19 +1799,6 @@
       "os": "Android",
       "browser": "Chrome",
       "deviceName": "Android (Chrome)",
-      "userId": "stu_1796094548400_onzdr",
-      "username": "kemalbakurobeks",
-      "userName": "Kemal Suherman",
-      "userRole": "siswa",
-      "id": "sess_1796094559465_w9s7",
-      "lastActive": "2026-12-01T03:09:19.465Z",
-      "createdAt": "2026-12-01T03:09:19.465Z"
-    },
-    {
-      "deviceType": "mobile",
-      "os": "Android",
-      "browser": "Chrome",
-      "deviceName": "Android (Chrome)",
       "userId": "stu_1796094460629_nrcj5",
       "username": "paelja",
       "userName": "Rafael Marcello Purba",
@@ -1738,6 +1843,16 @@
     }
   ],
   "activityLogs": [
+    {
+      "type": "account_created",
+      "title": "Pembuatan Akun Siswa & Penerbitan TSID",
+      "description": "Akun Siswa @zet250513 (Louis Gregorius Simbolon - Kelas 8) & TSID TSID-2026-414078 berhasil diterbitkan oleh Administrator Tamansiswa Batam.",
+      "userId": "stu_1796094658102_h9k0f",
+      "userName": "Louis Gregorius Simbolon",
+      "userRole": "siswa",
+      "id": "log_1796094658182_17si",
+      "timestamp": "2026-12-01T03:10:58.182Z"
+    },
     {
       "type": "account_created",
       "title": "Pembuatan Akun Siswa & Penerbitan TSID",
@@ -2155,5 +2270,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1669
+  "syncVersion": 1690
 }
