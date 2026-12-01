@@ -392,21 +392,21 @@
       "role": "support",
       "jabatan": "Layanan Bantuan Akun & Keamanan Password",
       "isSupportHelpdesk": true,
-      "passwordHash": "pbkdf2v2$303513d4027d29e6de8659d7a4b7e42fe95d826cfbf7cb4cc2798cfa03241c60b89c449d868f92cf193393beafb4dbba8bfebf5c5d0b0ce1db131fbf029c12d9",
-      "salt": "36755237eb9d8e622ae4b8662e8178cd",
+      "passwordHash": "pbkdf2v2$e96ee6ab0bbc4e2ad3ce19cdaf5ba1249c5b08abd85d3714434d1dae2cf529a00d35b1b3f7a72087b827a6925ad6394eaab9d44d7bd30add398ccc35aebca804",
+      "salt": "8e19f23b128ef856de749acb0152dba8",
       "tokenVersion": 0,
       "mustChangePassword": true,
       "isActive": true,
       "isVerified": true,
-      "badgeType": "dt",
+      "badgeType": "developer",
       "badges": [
         "dt"
       ],
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T02:15:42.648Z",
-      "updatedAt": "2026-12-01T02:15:42.651Z"
+      "createdAt": "2026-12-01T02:15:42.749Z",
+      "updatedAt": "2026-12-01T02:15:42.751Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -414,8 +414,8 @@
       "name": "OSIS Perguruan Tamansiswa Batam",
       "role": "osis",
       "jabatan": "Pengurus OSIS Terverifikasi",
-      "passwordHash": "pbkdf2v2$b13b80d178a135c246e95eba66f0bdba0a735e10f5b18ddd6a32cedb63b81f3a7fd512ba82c200c2a318c5e2d6156776ddf219293e9568e1b4d59b233e28b3a4",
-      "salt": "97295cce38637e10a7aff71ee0a740c7",
+      "passwordHash": "pbkdf2v2$9835a30b2d55e9893a4f94718f445c218c8dfafe0bc0bc42ffa30788f7f4d756a9fada32bfdbfd927108cd43cff7be2b0b1e5228d128e8e2b8ec6237476e4a0d",
+      "salt": "74a0ba4f2223dc66cfac609de5b778aa",
       "tokenVersion": 0,
       "mustChangePassword": false,
       "isActive": true,
@@ -427,8 +427,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T02:15:42.705Z",
-      "updatedAt": "2026-12-01T02:15:42.705Z"
+      "createdAt": "2026-12-01T02:15:42.824Z",
+      "updatedAt": "2026-12-01T02:15:42.824Z"
     },
     {
       "id": "stu_1795997545767_gls23",
@@ -656,13 +656,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T02:16:46.126Z"
+      "updatedAt": "2026-12-01T02:16:45.898Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BBCCn83woohrGQtA73BfPm5RRAUtCDNxQFHH504AWgN3ZnPt9CKQrcx58_7cxMNN_kUPEvywFKfiygpKzG9duu4",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgsLFk/Q6PaY3c6rfc\nRT9dDDdppBy25Bv4SyzsjOHPsoyhRANCAAQQgp/N8KKIaxkLQO9wXz5uUUQFLQgz\ncUBRx+dOAFoDd2Zz7fQikK3MefP+3MTDTf5FDxL8sBSn4soKSsxvXbru\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BOkxOjkmhFpScOgW4MUGM72atDdcuGxtNY81lV2g_JrLskQVwqAhqMDHfQfSXaTyPlgOjz9GgxKuyNYFmNnOEic",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgEpMnRsEovhEqwa4r\nYBD1m7SOS5hKywx8+R9763h7GKOhRANCAATpMTo5JoRaUnDoFuDFBjO9mrQ3XLhs\nbTWPNZVdoPyay7JEFcKgIajAx30H0l2k8j5YDo8/RoMSrsjWBZjZzhIn\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1651,5 +1651,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1254
+  "syncVersion": 1256
 }
