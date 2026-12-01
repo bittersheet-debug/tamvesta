@@ -392,21 +392,21 @@
       "role": "support",
       "jabatan": "Layanan Bantuan Akun & Keamanan Password",
       "isSupportHelpdesk": true,
-      "passwordHash": "pbkdf2v2$1d6ffcbc53ebabf2bd973428e8a78fa086e779a2b1772f43ae69ce96cfd3e0824a96c6196d9b8f6ddb96907e15306af1e09723af3ce0d024efcb56f79ece64a5",
-      "salt": "742b552241e0ecc1810fb191fbcf0044",
+      "passwordHash": "pbkdf2v2$66a2b51766ee83fc4a0dd97a8483904cef12e4af51f809896531c9a30e7b47ee3ff363cde5c77fa1c7041cc7e11e2ae409ce2f52a7fa5fafa07db80add348e0a",
+      "salt": "532e1796907b2ad23918ae741c7d6ca1",
       "tokenVersion": 0,
       "mustChangePassword": true,
       "isActive": true,
       "isVerified": true,
-      "badgeType": "dt",
+      "badgeType": "developer",
       "badges": [
         "dt"
       ],
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T02:07:25.185Z",
-      "updatedAt": "2026-12-01T02:07:25.188Z"
+      "createdAt": "2026-12-01T02:07:22.066Z",
+      "updatedAt": "2026-12-01T02:07:22.068Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -414,8 +414,8 @@
       "name": "OSIS Perguruan Tamansiswa Batam",
       "role": "osis",
       "jabatan": "Pengurus OSIS Terverifikasi",
-      "passwordHash": "pbkdf2v2$d4516c44bc9e0a0eedb8312691e4cea78b424e377947bb87f86dc19473404c828e7b476f9a3fb2ae199605bdb0bdc89fc9e91972ffbe186c98611bb7f432860a",
-      "salt": "777f3f78dc826f9cfe0e1956183942ff",
+      "passwordHash": "pbkdf2v2$aa67343736377e97fad9a73f6c37392118eb875c8db77a7cf4320c69013fa6c6a4bc38d15e5d531ac5c6eeaebe47c220ac4b24558b3d32986aaaaf10f69302ac",
+      "salt": "36e9e7660a4c0fdea565b177d749b5b4",
       "tokenVersion": 0,
       "mustChangePassword": false,
       "isActive": true,
@@ -427,8 +427,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T02:07:25.242Z",
-      "updatedAt": "2026-12-01T02:07:25.242Z"
+      "createdAt": "2026-12-01T02:07:22.140Z",
+      "updatedAt": "2026-12-01T02:07:22.140Z"
     },
     {
       "id": "stu_1795997545767_gls23",
@@ -655,13 +655,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T02:07:25.818Z"
+      "updatedAt": "2026-12-01T02:07:31.789Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BHElESgf2D2NDSnj1_D61UKXP7VwvG62h1AUb-ZsA4HXn-1ZbmygtliBHKdLdj4ntaDfv8KI4p_YxauM408CiCA",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg6nRpWZC4TiYd2JuE\n4k8/AGDwTClDDgt5OmsGiJAGh96hRANCAARxJREoH9g9jQ0p49fw+tVClz+1cLxu\ntodQFG/mbAOB15/tWW5soLZYgRynS3Y+J7Wg37/CiOKf2MWrjONPAogg\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BIHnb5LJiKt-8YVBUIODLG-0zd4CNsZ079mU1hK0xwknthk-SVuM1SbeiX9i0sw8LSN868tKr9dDWDkjRsJ1T2M",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQghuH936yZGmVFZ/gq\nHNP9ddMilvHEtvcldY3/uEZ41KGhRANCAASB52+SyYirfvGFQVCDgyxvtM3eAjbG\ndO/ZlNYStMcJJ7YZPklbjNUm3ol/YtLMPC0jfOvLSq/XQ1g5I0bCdU9j\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1254,6 +1254,19 @@
       "id": "sess_1796088233826_r5f1",
       "lastActive": "2026-12-01T01:23:53.826Z",
       "createdAt": "2026-11-30T00:30:43.140Z"
+    },
+    {
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "deviceName": "Windows (Chrome)",
+      "userId": "user_admin_tamansiswa",
+      "username": "TAMANSISWA",
+      "userName": "Administrator Tamansiswa Batam",
+      "userRole": "admin",
+      "id": "sess_1796090844578_1aug",
+      "lastActive": "2026-12-01T02:07:24.578Z",
+      "createdAt": "2026-12-01T02:07:24.578Z"
     }
   ],
   "schoolClasses": [
@@ -1536,5 +1549,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1069
+  "syncVersion": 1074
 }
