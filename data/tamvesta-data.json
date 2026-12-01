@@ -1274,14 +1274,6 @@
       "description": "Kelas 7 Reguler",
       "createdAt": "2026-11-30T00:11:05.178Z",
       "updatedAt": "2026-11-30T00:11:05.178Z"
-    },
-    {
-      "id": "class_8a",
-      "name": "Kelas 8A",
-      "grade": "8",
-      "description": "Kelas 8 Unggulan",
-      "createdAt": "2026-11-30T00:11:05.178Z",
-      "updatedAt": "2026-11-30T00:11:05.178Z"
     }
   ],
   "activityLogs": [
@@ -1502,7 +1494,8 @@
   "deletedClassIds": [
     "class_9b",
     "class_9a",
-    "class_8b"
+    "class_8b",
+    "class_8a"
   ],
   "deletedDeviceIds": [
     "sess_1795997997834_v54s",
@@ -1520,5 +1513,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1134
+  "syncVersion": 1138
 }
