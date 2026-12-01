@@ -1610,6 +1610,16 @@
   "gameRooms": [],
   "refreshSignals": [
     {
+      "id": "sig_1796094747703_uaqi",
+      "userId": "user_admin_tamansiswa",
+      "userName": "Administrator Tamansiswa Batam",
+      "userUsername": "TAMANSISWA",
+      "userKelas": "-",
+      "timestamp": "2026-12-01T03:12:27.702Z",
+      "formattedTime": "03.12.27 WIB",
+      "status": "received"
+    },
+    {
       "id": "sig_1796094738063_dcbg",
       "userId": "stu_1796094737973_kqmkc",
       "userName": "Joel Arjuna Sihombing",
@@ -2390,5 +2400,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1728
+  "syncVersion": 1734
 }
