@@ -915,11 +915,11 @@
             "isNewRelease": true,
             "releaseYear": "2026"
           },
-          "playedAt": "2026-12-01T13:48:25.128Z"
+          "playedAt": "2026-12-01T13:48:37.159Z"
         }
       ],
       "playlists": [],
-      "updatedAt": "2026-12-01T13:48:25.128Z"
+      "updatedAt": "2026-12-01T13:48:37.159Z"
     }
   ],
   "pushSubscriptions": [],
@@ -2681,5 +2681,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 2238
+  "syncVersion": 2244
 }
