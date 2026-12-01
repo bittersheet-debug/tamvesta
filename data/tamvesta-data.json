@@ -1442,6 +1442,19 @@
       "os": "iOS",
       "browser": "Safari",
       "deviceName": "iOS (Safari)",
+      "userId": "stu_1796093266666_7qtpb",
+      "username": "al501",
+      "userName": "Ibrahim Al Asrhy",
+      "userRole": "siswa",
+      "id": "sess_1796093290154_hgnz",
+      "lastActive": "2026-12-01T02:48:10.154Z",
+      "createdAt": "2026-12-01T02:48:10.154Z"
+    },
+    {
+      "deviceType": "mobile",
+      "os": "iOS",
+      "browser": "Safari",
+      "deviceName": "iOS (Safari)",
       "userId": "stu_1796093196506_bktad",
       "username": "aldongker",
       "userName": "Ibrahim Al Asrhy",
@@ -1999,5 +2012,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1537
+  "syncVersion": 1545
 }
