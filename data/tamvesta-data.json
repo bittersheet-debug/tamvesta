@@ -645,7 +645,9 @@
       "isOfficial": true,
       "isCustom": true,
       "source": "admin",
-      "isDemo": false
+      "isDemo": false,
+      "isVerified": true,
+      "badgeType": "blue"
     },
     {
       "id": "stu_1796094737973_kqmkc",
@@ -2400,5 +2402,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1734
+  "syncVersion": 1736
 }
