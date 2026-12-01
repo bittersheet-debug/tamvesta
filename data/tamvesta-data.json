@@ -495,7 +495,10 @@
       ],
       "passwordChanged": true,
       "phone": "0895410591097",
-      "email": "paro.pratama.herlenn@gmail.com"
+      "email": "paro.pratama.herlenn@gmail.com",
+      "following": [
+        "stu_1795839550817_nsfxm"
+      ]
     },
     {
       "id": "stu_1795998161722_9vqfp",
@@ -1410,5 +1413,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 778
+  "syncVersion": 817
 }
