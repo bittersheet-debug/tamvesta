@@ -850,9 +850,7 @@
       "isPinned": false,
       "caption": "Hai",
       "mediaType": "none",
-      "likes": [
-        "stu_1796094460629_nrcj5"
-      ],
+      "likes": [],
       "comments": [],
       "createdAt": "2026-10-30T17:12:19.460Z"
     }
@@ -2498,5 +2496,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1984
+  "syncVersion": 1987
 }
