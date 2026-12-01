@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T03:00:15.089Z",
+      "createdAt": "2026-12-01T03:00:15.135Z",
       "updatedAt": "2026-12-01T03:00:15.167Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T03:00:15.146Z",
+      "createdAt": "2026-12-01T03:00:15.209Z",
       "updatedAt": "2026-12-01T03:00:15.240Z"
     },
     {
@@ -714,13 +714,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T03:08:02.266Z"
+      "updatedAt": "2026-12-01T03:07:59.644Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BCqHwz9KKnH_IvzCMBywf4qmVLwzGyqbKJXE6y6XgKC7d7aLI6bZSe_a-98uWLUXTuoyMsTynZyNVhqNnOOyua4",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgZY3hZVpcmdzGHooL\n0Xg7tVc8LCzmLamkJJLqyuuZEzShRANCAAQqh8M/Sipx/yL8wjAcsH+KplS8Mxsq\nmyiVxOsul4Cgu3e2iyOm2Unv2vvfLli1F07qMjLE8p2cjVYajZzjsrmu\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BEGqHbYlW9_AYKPnaRhGwXC1QCBy3fDI-CoUQOpSpHUFw2TbfEw6_h76D_Yht6RUug5Tlteu9yro-JnmDhIxeWU",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgGxcratBE1Az8a9Yz\nK3HnfjdCnXFdtLstIy5FGD5ChgOhRANCAARBqh22JVvfwGCj52kYRsFwtUAgct3w\nyPgqFEDqUqR1BcNk23xMOv4e+g/2IbekVLoOU5bXrvcq6PiZ5g4SMXll\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -2034,5 +2034,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1609
+  "syncVersion": 1608
 }
