@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T11:51:08.493Z",
+      "createdAt": "2026-12-01T11:51:08.505Z",
       "updatedAt": "2026-12-01T11:51:08.577Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T11:51:08.568Z",
+      "createdAt": "2026-12-01T11:51:08.579Z",
       "updatedAt": "2026-12-01T11:51:08.649Z"
     },
     {
@@ -893,13 +893,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T11:54:17.582Z"
+      "updatedAt": "2026-12-01T11:54:22.232Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BJ_seGc4NEgO0sX9WdFGZYxKQY39Hgex5XRN-_U3VhgldwBoCSvIKpe96Nuka8033HCKgGkk4yXdnQSodaG7K68",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgRtOfMdC/K2E/LpUM\nByP+/DXOxbvsF88iVvHVv+sJwIahRANCAASf7HhnODRIDtLF/VnRRmWMSkGN/R4H\nseV0Tfv1N1YYJXcAaAkryCqXvejbpGvNN9xwioBpJOMl3Z0EqHWhuyuv\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BM8uzp92Ct7MPlF3PpNuo2NZTqQaITpYd3lIYBgjCLpnwhH-FvUq-pVLxggLfG-M3kg-ob3gyzIrPhFvAoT-dr4",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgfBAiapi6F2uVQzct\ncm/7PqViBssCFvxzOZ2NKAISJE6hRANCAATPLs6fdgrezD5Rdz6TbqNjWU6kGiE6\nWHd5SGAYIwi6Z8IR/hb1KvqVS8YIC3xvjN5IPqG94MsyKz4RbwKE/na+\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -2577,5 +2577,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 2067
+  "syncVersion": 2069
 }
