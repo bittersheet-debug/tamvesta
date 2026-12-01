@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T11:18:58.930Z",
+      "createdAt": "2026-12-01T11:18:56.596Z",
       "updatedAt": "2026-12-01T11:18:58.932Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T11:18:59.004Z",
+      "createdAt": "2026-12-01T11:18:56.670Z",
       "updatedAt": "2026-12-01T11:18:59.004Z"
     },
     {
@@ -864,13 +864,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T11:19:14.880Z"
+      "updatedAt": "2026-12-01T11:19:25.594Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BA-FygtEZLiiK6G-3gAVh-v1LoeS1Z_OmBkE7XRTal767b9e9r67NiNN8gIfzbJboswII1u-sbmRrDfBDJGyVD8",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgcbX0dfVZ9mBa89Sh\nTBgQIPEelm2IFFKaQVMVjD0Qm/yhRANCAAQPhcoLRGS4oiuhvt4AFYfr9S6HktWf\nzpgZBO10U2pe+u2/Xva+uzYjTfICH82yW6LMCCNbvrG5kaw3wQyRslQ/\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BHSJksWF3Ec5sKtAaH1WzRrb7A6ror9_KD13XpnzEySS7VRj3F1NKxiUXLgRjfq-6J1TY5ESQkjsZszkwCfoeuM",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgT9eePTkWSJ4Rp/qB\nQONoYveIxBDfCKNH6m9k5xT17/+hRANCAAR0iZLFhdxHObCrQGh9Vs0a2+wOq6K/\nfyg9d16Z8xMkku1UY9xdTSsYlFy4EY36vuidU2OREkJI7GbM5MAn6Hrj\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -2496,5 +2496,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1964
+  "syncVersion": 1966
 }
