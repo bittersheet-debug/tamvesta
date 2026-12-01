@@ -846,6 +846,14 @@
       "recentlyPlayed": [],
       "playlists": [],
       "updatedAt": "2026-12-01T03:14:26.374Z"
+    },
+    {
+      "userId": "stu_1796094737973_kqmkc",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-01T03:14:29.683Z"
     }
   ],
   "pushSubscriptions": [],
@@ -1672,6 +1680,16 @@
   "gameRooms": [],
   "refreshSignals": [
     {
+      "id": "sig_1796094870561_6ar5",
+      "userId": "user_admin_tamansiswa",
+      "userName": "Administrator Tamansiswa Batam",
+      "userUsername": "TAMANSISWA",
+      "userKelas": "-",
+      "timestamp": "2026-12-01T03:14:30.526Z",
+      "formattedTime": "03.14.30 WIB",
+      "status": "received"
+    },
+    {
       "id": "sig_1794044519462_c63l",
       "userKelas": "-",
       "timestamp": "2026-11-07T09:41:59.462Z",
@@ -2425,5 +2443,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1796
+  "syncVersion": 1800
 }
