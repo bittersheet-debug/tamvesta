@@ -1448,6 +1448,16 @@
   "gameRooms": [],
   "refreshSignals": [
     {
+      "id": "sig_1796094594900_s6c0",
+      "userId": "stu_1796094548400_onzdr",
+      "userName": "Kemal Suherman",
+      "userUsername": "kemalbakurobeks",
+      "userKelas": "Kelas 7",
+      "timestamp": "2026-12-01T03:09:54.875Z",
+      "formattedTime": "03.09.54 WIB",
+      "status": "received"
+    },
+    {
       "id": "sig_1794044519462_c63l",
       "userKelas": "-",
       "timestamp": "2026-11-07T09:41:59.462Z",
@@ -2145,5 +2155,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1667
+  "syncVersion": 1669
 }
