@@ -1436,6 +1436,19 @@
   ],
   "deviceSessions": [
     {
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceName": "Android (Chrome)",
+      "userId": "stu_1796094460629_nrcj5",
+      "username": "paelja",
+      "userName": "Rafael Marcello Purba",
+      "userRole": "siswa",
+      "id": "sess_1796094488000_b2yh",
+      "lastActive": "2026-12-01T03:08:08.000Z",
+      "createdAt": "2026-12-01T03:08:08.000Z"
+    },
+    {
       "deviceType": "desktop",
       "os": "Windows",
       "browser": "Chrome",
@@ -2034,5 +2047,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1608
+  "syncVersion": 1614
 }
