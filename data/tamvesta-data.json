@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T11:44:13.745Z",
+      "createdAt": "2026-12-01T11:44:11.639Z",
       "updatedAt": "2026-12-01T11:44:13.747Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T11:44:13.819Z",
+      "createdAt": "2026-12-01T11:44:11.714Z",
       "updatedAt": "2026-12-01T11:44:13.819Z"
     },
     {
@@ -864,13 +864,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T11:45:07.235Z"
+      "updatedAt": "2026-12-01T11:45:14.100Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BDm6-ERmL27kqjnEDdrIbDx47hA6sSLvoqFZ7EsrT_wDx6ndwbJeGp-vTxSTX11hAB0b0kWWKWJaGOsgaRTKp7I",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgoaasHtsdp6T4nlw+\ndU+eo/GqgA2VR3e7+x9vg/ZeEgmhRANCAAQ5uvhEZi9u5Ko5xA3ayGw8eO4QOrEi\n76KhWexLK0/8A8ep3cGyXhqfr08Uk19dYQAdG9JFliliWhjrIGkUyqey\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BKvKhTh3TxxkTiG_zndZqYErP0O0LsJyK5G7F5XU7odMrw6je7L8yxeQuhQ8SOlXrN3mLU5Ce-C-RDFTuJO5x-0",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgwJRg2B0Tks7HVOE/\nb8EZB4DA3EdEvWuoh0xscJ7uXAyhRANCAASryoU4d08cZE4hv853WamBKz9DtC7C\nciuRuxeV1O6HTK8Oo3uy/MsXkLoUPEjpV6zd5i1OQnvgvkQxU7iTucft\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -2496,5 +2496,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1992
+  "syncVersion": 1994
 }
