@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T11:51:08.574Z",
+      "createdAt": "2026-12-01T11:49:05.870Z",
       "updatedAt": "2026-12-01T11:51:08.577Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T11:51:08.649Z",
+      "createdAt": "2026-12-01T11:49:05.944Z",
       "updatedAt": "2026-12-01T11:51:08.649Z"
     },
     {
@@ -713,6 +713,33 @@
       "isDemo": false,
       "isVerified": true,
       "badgeType": "blue"
+    },
+    {
+      "id": "stu_1796126024156_nk20m",
+      "username": "fujimiyaao",
+      "name": "Juan Hagata Girsang",
+      "role": "siswa",
+      "gender": "Laki-laki",
+      "kelas": "Kelas 9",
+      "passwordHash": "pbkdf2v2$31c46d8e0b1e3c7622324ea256b4b7733bb7d5e983765711ed946df68fbb7285f5e6e0ef3da6ad0abb2a0ad8829551fe51ac5305b8366557e971e434c10eb950",
+      "salt": "1791a5fe7bc8d30e9dcdb969660bb80c",
+      "tokenVersion": 0,
+      "mustChangePassword": false,
+      "isActive": true,
+      "registrationStatus": "approved",
+      "tsidNumber": "TSID-2026-743891",
+      "tsidIssuedAt": "2026-12-01T11:53:44.156Z",
+      "tsidIssuedBy": "Administrator Tamansiswa Batam",
+      "tsidStatus": "active",
+      "tsidVersion": 1,
+      "qrToken": "TAMVESTA:TSID:stu_1796126024156_nk20m:TSID-2026-743891:v1:10f547b88f21b589",
+      "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Juan%20Hagata%20Girsang&backgroundColor=0284c7",
+      "createdAt": "2026-12-01T11:53:44.156Z",
+      "updatedAt": "2026-12-01T11:53:44.156Z",
+      "isOfficial": true,
+      "isCustom": true,
+      "source": "admin",
+      "isDemo": false
     }
   ],
   "subjects": [],
@@ -726,23 +753,6 @@
   "attendanceRecords": [],
   "attendanceScanLogs": [],
   "passwordResetRequests": [
-    {
-      "id": "pr_1795962511642",
-      "ticketNumber": "TKT-688018",
-      "userId": "stu_1795961996155_xzv7x",
-      "username": "netizenindo_pancasila",
-      "name": "Gresia Metta Bong Cioufung",
-      "kelas": "Kelas 8",
-      "role": "siswa",
-      "reason": "Untuk mengamankan akun dari manusia yang ingin mengambil akunn saya",
-      "status": "approved",
-      "newPasswordHash": "pbkdf2v2$acb8b6ccd952ddfec42d4239a0adbea4b09ce0256f1e6dd39cdd85e83646e47af0385cad8d8a8e88acb7f4ae522e375ff8c41efdb05c2f6114e125fb78bf93d1",
-      "newSalt": "f71fd4c7bbeb115d28aea1f669616318",
-      "createdAt": "2026-11-29T14:28:31.642Z",
-      "adminNote": "Telah Disetujui",
-      "processedAt": "2026-11-30T00:18:27.222Z",
-      "processedBy": "Administrator Tamansiswa Batam"
-    },
     {
       "id": "pr_1795842055353",
       "ticketNumber": "TKT-302331",
@@ -759,6 +769,23 @@
       "processedBy": "Administrator Tamansiswa Batam",
       "newPasswordHash": "pbkdf2v2$e7e613e2cec9fe62062f973c63b9efbfc38b05511d00e5d987904e2ce680cf263720b03a8bca9fe26498a9aa8ffbb8d8fa5fefc56699f666507228e6f6f78830",
       "newSalt": "347f7a5b2ca2854c6dde822c6c71f6dd"
+    },
+    {
+      "id": "pr_1795962511642",
+      "ticketNumber": "TKT-688018",
+      "userId": "stu_1795961996155_xzv7x",
+      "username": "netizenindo_pancasila",
+      "name": "Gresia Metta Bong Cioufung",
+      "kelas": "Kelas 8",
+      "role": "siswa",
+      "reason": "Untuk mengamankan akun dari manusia yang ingin mengambil akunn saya",
+      "status": "approved",
+      "newPasswordHash": "pbkdf2v2$acb8b6ccd952ddfec42d4239a0adbea4b09ce0256f1e6dd39cdd85e83646e47af0385cad8d8a8e88acb7f4ae522e375ff8c41efdb05c2f6114e125fb78bf93d1",
+      "newSalt": "f71fd4c7bbeb115d28aea1f669616318",
+      "createdAt": "2026-11-29T14:28:31.642Z",
+      "adminNote": "Telah Disetujui",
+      "processedAt": "2026-11-30T00:18:27.222Z",
+      "processedBy": "Administrator Tamansiswa Batam"
     },
     {
       "id": "pr_1793377899590",
@@ -864,16 +891,58 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T11:51:09.309Z"
+      "updatedAt": "2026-12-01T11:49:25.707Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BOVp6e8p7itfIfkoAPfp-9ITO6z_w-vVYJIrxYBMm776yalo5rcbayN3Q3lMicKTYeBPwnMIg4DY3nYNUI1fMcs",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgVbP20oer5VuHxweu\n/LXbsym/nnP6jOroDh65PnAznbChRANCAATlaenvKe4rXyH5KAD36fvSEzus/8Pr\n1WCSK8WATJu++smpaOa3G2sjd0N5TInCk2HgT8JzCIOA2N52DVCNXzHL\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BPbmJCxTqdSVSXAAzb65G4VtnN_PQ-5tYpvfJA7ZD5hgj72asJ-lYWmkBfb2sVkoqowNDz8a_EukPbWVanptz9Y",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg2WmdSN8zOjP+mh7T\nwBtD0q08pQf9o4Vg2XxFfpvYhLahRANCAAT25iQsU6nUlUlwAM2+uRuFbZzfz0Pu\nbWKb3yQO2Q+YYI+9mrCfpWFppAX29rFZKKqMDQ8/GvxLpD21lWp6bc/W\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
+    {
+      "id": "notif_1796126024283_kwvy9",
+      "title": "AKUN BARU DITAMBAHKAN",
+      "message": "Admin lain (Administrator Tamansiswa Batam) telah menambahkan akun baru ke sistem TAMVESTA: Juan Hagata Girsang (@fujimiyaao • Role: Siswa).",
+      "type": "admin_account_event",
+      "isImportant": true,
+      "linkType": "students",
+      "linkId": "stu_1796126024156_nk20m",
+      "targetRole": "admin",
+      "targetRoles": [
+        "admin"
+      ],
+      "excludeUserId": "user_admin_tamansiswa",
+      "excludeDeviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "dedupeKey": "admin_acct:created:stu_1796126024156_nk20m:created_once",
+      "actorId": "user_admin_tamansiswa",
+      "actorName": "Administrator Tamansiswa Batam",
+      "statusLabel": "Status: Berhasil ditambahkan.",
+      "metadata": {
+        "action": "created",
+        "targetUserId": "stu_1796126024156_nk20m",
+        "targetUsername": "fujimiyaao",
+        "targetName": "Juan Hagata Girsang",
+        "targetRole": "siswa"
+      },
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-01T11:53:44.283Z"
+    },
+    {
+      "id": "notif_1796126024242_f5jbv",
+      "title": "🎓 Akun & TSID Digital Aktif",
+      "message": "Selamat datang Juan Hagata Girsang! Kartu Tanda Siswa Digital (TSID: TSID-2026-743891) Anda telah resmi diterbitkan.",
+      "type": "system",
+      "isImportant": false,
+      "linkType": "tsid",
+      "linkId": "stu_1796126024156_nk20m",
+      "targetUserId": "stu_1796126024156_nk20m",
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-01T11:53:44.242Z"
+    },
     {
       "id": "notif_1796094853579_tcrv3",
       "title": "AKUN BARU DITAMBAHKAN",
@@ -1733,6 +1802,16 @@
   "gameRooms": [],
   "refreshSignals": [
     {
+      "id": "sig_1796126024275_8c3d",
+      "userId": "stu_1796126024156_nk20m",
+      "userName": "Juan Hagata Girsang",
+      "userUsername": "fujimiyaao",
+      "userKelas": "Kelas 9",
+      "timestamp": "2026-12-01T11:53:44.248Z",
+      "formattedTime": "11.53.44 WIB",
+      "status": "received"
+    },
+    {
       "id": "sig_1794044519462_c63l",
       "userKelas": "-",
       "timestamp": "2026-11-07T09:41:59.462Z",
@@ -2039,6 +2118,16 @@
     }
   ],
   "activityLogs": [
+    {
+      "type": "account_created",
+      "title": "Pembuatan Akun Siswa & Penerbitan TSID",
+      "description": "Akun Siswa @fujimiyaao (Juan Hagata Girsang - Kelas 9) & TSID TSID-2026-743891 berhasil diterbitkan oleh Administrator Tamansiswa Batam.",
+      "userId": "stu_1796126024156_nk20m",
+      "userName": "Juan Hagata Girsang",
+      "userRole": "siswa",
+      "id": "log_1796126024236_dc96",
+      "timestamp": "2026-12-01T11:53:44.236Z"
+    },
     {
       "type": "account_created",
       "title": "Pembuatan Akun Siswa & Penerbitan TSID",
@@ -2496,5 +2585,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 2019
+  "syncVersion": 2053
 }
