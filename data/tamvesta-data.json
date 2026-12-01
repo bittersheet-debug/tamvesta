@@ -619,7 +619,8 @@
       "isDemo": false,
       "phone": "085923690273",
       "email": "zakikemalaja@gmail.com",
-      "isVerified": false
+      "isVerified": true,
+      "badgeType": "blue"
     },
     {
       "id": "stu_1796094658102_h9k0f",
@@ -2505,5 +2506,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1805
+  "syncVersion": 1807
 }
