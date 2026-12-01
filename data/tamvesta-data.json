@@ -392,8 +392,8 @@
       "role": "support",
       "jabatan": "Layanan Bantuan Akun & Keamanan Password",
       "isSupportHelpdesk": true,
-      "passwordHash": "pbkdf2v2$b8d8ca734702bb631c04eddeebacaa7038f6ca0621633a9561c5145bfddff35be53dade0260b5d41564080d9cd004b3aae85ac4178389aeed70de37cb8c9ef68",
-      "salt": "d8965f3bd8697e9e210eb605dc0beb08",
+      "passwordHash": "pbkdf2v2$de88cf257cfaddca49424447a57a1d891d4c2effddd9644c340845872f9903380a23f35280f92adb478e199b59905016d295e0f77eb5da15329961757cdf48d5",
+      "salt": "2eb568c839d1e6dbe36968a422a9f67b",
       "tokenVersion": 0,
       "mustChangePassword": true,
       "isActive": true,
@@ -405,8 +405,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T03:00:15.135Z",
-      "updatedAt": "2026-12-01T03:00:15.167Z"
+      "createdAt": "2026-12-01T03:00:15.270Z",
+      "updatedAt": "2026-12-01T03:00:15.272Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -414,8 +414,8 @@
       "name": "OSIS Perguruan Tamansiswa Batam",
       "role": "osis",
       "jabatan": "Pengurus OSIS Terverifikasi",
-      "passwordHash": "pbkdf2v2$9e7d0f81e39127848dc2ea52108be5e89a8602395d4959d4c589493eb0ff41bddfb9c5dc8d48041d6c493a424200d9f4f8810d63cb84f8bb268cd94f88dd6608",
-      "salt": "65a14dcaead3e55c4c01d6ec78ce5de5",
+      "passwordHash": "pbkdf2v2$a81cd76a53a394da5da99b3ce9f796e69301ad1cb9b0b78a45623d9f4b12dc5e8d70179e4137994d4328f866915fee5df008cd4c2b57a369b9ce16fc7a6b6301",
+      "salt": "67725e8b0fa4b7975178e6929f6e28e6",
       "tokenVersion": 0,
       "mustChangePassword": false,
       "isActive": true,
@@ -427,8 +427,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T03:00:15.209Z",
-      "updatedAt": "2026-12-01T03:00:15.240Z"
+      "createdAt": "2026-12-01T03:00:15.343Z",
+      "updatedAt": "2026-12-01T03:00:15.343Z"
     },
     {
       "id": "stu_1795997545767_gls23",
@@ -714,13 +714,21 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T03:07:59.644Z"
+      "updatedAt": "2026-12-01T03:06:39.583Z"
+    },
+    {
+      "userId": "stu_1796094460629_nrcj5",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-01T03:08:08.107Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BEGqHbYlW9_AYKPnaRhGwXC1QCBy3fDI-CoUQOpSpHUFw2TbfEw6_h76D_Yht6RUug5Tlteu9yro-JnmDhIxeWU",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgGxcratBE1Az8a9Yz\nK3HnfjdCnXFdtLstIy5FGD5ChgOhRANCAARBqh22JVvfwGCj52kYRsFwtUAgct3w\nyPgqFEDqUqR1BcNk23xMOv4e+g/2IbekVLoOU5bXrvcq6PiZ5g4SMXll\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BLfQGIpfLO9X4h2vahI4dkH9llBsqmobEthxn9JgVd_IJaZAb7q3H-pwgjWlguQED031CEIHzNI06I4dr19BgHE",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgTXvHzivsd2lD8dQ7\nOzIc+e2Lm7IOdxkYGDLNzkllbVyhRANCAAS30BiKXyzvV+Idr2oSOHZB/ZZQbKpq\nGxLYcZ/SYFXfyCWmQG+6tx/qcII1pYLkBA9N9QhCB8zSNOiOHa9fQYBx\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1436,19 +1444,6 @@
   ],
   "deviceSessions": [
     {
-      "deviceType": "mobile",
-      "os": "Android",
-      "browser": "Chrome",
-      "deviceName": "Android (Chrome)",
-      "userId": "stu_1796094460629_nrcj5",
-      "username": "paelja",
-      "userName": "Rafael Marcello Purba",
-      "userRole": "siswa",
-      "id": "sess_1796094488000_b2yh",
-      "lastActive": "2026-12-01T03:08:08.000Z",
-      "createdAt": "2026-12-01T03:08:08.000Z"
-    },
-    {
       "deviceType": "desktop",
       "os": "Windows",
       "browser": "Chrome",
@@ -2047,5 +2042,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1614
+  "syncVersion": 1611
 }
