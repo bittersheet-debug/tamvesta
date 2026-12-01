@@ -1809,9 +1809,7 @@
       "type": "system",
       "isImportant": false,
       "linkType": "none",
-      "readBy": [
-        "stu_1796126024156_nk20m"
-      ],
+      "readBy": [],
       "deletedBy": [],
       "createdAt": "2026-11-07T09:41:59.265Z"
     },
@@ -1822,9 +1820,7 @@
       "type": "general",
       "isImportant": true,
       "linkType": "none",
-      "readBy": [
-        "stu_1796126024156_nk20m"
-      ],
+      "readBy": [],
       "deletedBy": [],
       "createdAt": "2026-10-31T09:13:10.084Z"
     },
@@ -2681,5 +2677,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 2351
+  "syncVersion": 2354
 }
