@@ -398,14 +398,14 @@
       "mustChangePassword": true,
       "isActive": true,
       "isVerified": true,
-      "badgeType": "dt",
+      "badgeType": "developer",
       "badges": [
         "dt"
       ],
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T03:00:15.270Z",
+      "createdAt": "2026-12-01T02:45:05.528Z",
       "updatedAt": "2026-12-01T03:14:16.533Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T03:00:15.343Z",
+      "createdAt": "2026-12-01T02:45:05.602Z",
       "updatedAt": "2026-12-01T03:14:16.605Z"
     },
     {
@@ -457,9 +457,9 @@
       "source": "admin",
       "isDemo": false,
       "isVerified": false,
+      "badgeType": "blue",
       "phone": "081371400065",
-      "email": "daryanti9449@gmail.com",
-      "badgeType": "blue"
+      "email": "daryanti9449@gmail.com"
     },
     {
       "id": "stu_1795997852486_910ex",
@@ -619,7 +619,8 @@
       "isCustom": true,
       "source": "admin",
       "isDemo": false,
-      "isVerified": false
+      "isVerified": true,
+      "badgeType": "blue"
     },
     {
       "id": "stu_1796094658102_h9k0f",
@@ -725,23 +726,6 @@
   "attendanceScanLogs": [],
   "passwordResetRequests": [
     {
-      "id": "pr_1795962511642",
-      "ticketNumber": "TKT-688018",
-      "userId": "stu_1795961996155_xzv7x",
-      "username": "netizenindo_pancasila",
-      "name": "Gresia Metta Bong Cioufung",
-      "kelas": "Kelas 8",
-      "role": "siswa",
-      "reason": "Untuk mengamankan akun dari manusia yang ingin mengambil akunn saya",
-      "status": "approved",
-      "newPasswordHash": "pbkdf2v2$acb8b6ccd952ddfec42d4239a0adbea4b09ce0256f1e6dd39cdd85e83646e47af0385cad8d8a8e88acb7f4ae522e375ff8c41efdb05c2f6114e125fb78bf93d1",
-      "newSalt": "f71fd4c7bbeb115d28aea1f669616318",
-      "createdAt": "2026-11-29T14:28:31.642Z",
-      "adminNote": "Telah Disetujui",
-      "processedAt": "2026-11-30T00:18:27.222Z",
-      "processedBy": "Administrator Tamansiswa Batam"
-    },
-    {
       "id": "pr_1795842055353",
       "ticketNumber": "TKT-302331",
       "userId": "stu_1795839550817_nsfxm",
@@ -757,6 +741,23 @@
       "processedBy": "Administrator Tamansiswa Batam",
       "newPasswordHash": "pbkdf2v2$e7e613e2cec9fe62062f973c63b9efbfc38b05511d00e5d987904e2ce680cf263720b03a8bca9fe26498a9aa8ffbb8d8fa5fefc56699f666507228e6f6f78830",
       "newSalt": "347f7a5b2ca2854c6dde822c6c71f6dd"
+    },
+    {
+      "id": "pr_1795962511642",
+      "ticketNumber": "TKT-688018",
+      "userId": "stu_1795961996155_xzv7x",
+      "username": "netizenindo_pancasila",
+      "name": "Gresia Metta Bong Cioufung",
+      "kelas": "Kelas 8",
+      "role": "siswa",
+      "reason": "Untuk mengamankan akun dari manusia yang ingin mengambil akunn saya",
+      "status": "approved",
+      "newPasswordHash": "pbkdf2v2$acb8b6ccd952ddfec42d4239a0adbea4b09ce0256f1e6dd39cdd85e83646e47af0385cad8d8a8e88acb7f4ae522e375ff8c41efdb05c2f6114e125fb78bf93d1",
+      "newSalt": "f71fd4c7bbeb115d28aea1f669616318",
+      "createdAt": "2026-11-29T14:28:31.642Z",
+      "adminNote": "Telah Disetujui",
+      "processedAt": "2026-11-30T00:18:27.222Z",
+      "processedBy": "Administrator Tamansiswa Batam"
     },
     {
       "id": "pr_1793377899590",
@@ -839,23 +840,15 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T03:06:39.583Z"
+      "updatedAt": "2026-12-01T02:45:53.510Z"
     },
     {
-      "userId": "stu_1796094460629_nrcj5",
+      "userId": "stu_1796093266666_7qtpb",
       "favoriteIds": [],
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T03:08:08.107Z"
-    },
-    {
-      "userId": "stu_1796094548400_onzdr",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-12-01T03:09:23.600Z"
+      "updatedAt": "2026-12-01T02:48:10.179Z"
     },
     {
       "userId": "stu_1796094658102_h9k0f",
@@ -863,7 +856,7 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T03:11:36.314Z"
+      "updatedAt": "2026-12-01T03:13:02.618Z"
     },
     {
       "userId": "stu_1796094737973_kqmkc",
@@ -871,13 +864,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T03:12:54.396Z"
+      "updatedAt": "2026-12-01T03:14:48.525Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BLfQGIpfLO9X4h2vahI4dkH9llBsqmobEthxn9JgVd_IJaZAb7q3H-pwgjWlguQED031CEIHzNI06I4dr19BgHE",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgTXvHzivsd2lD8dQ7\nOzIc+e2Lm7IOdxkYGDLNzkllbVyhRANCAAS30BiKXyzvV+Idr2oSOHZB/ZZQbKpq\nGxLYcZ/SYFXfyCWmQG+6tx/qcII1pYLkBA9N9QhCB8zSNOiOHa9fQYBx\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BADjxJ18-yAkgJCavEmzm8WIUfzJfWrQoBzTSDoUN_nr2Pn2rcDnOmwFiKmFNcjqKdWFYjqGmx5k_O3sfde2Gtk",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgDbt1bg2BcfQIAFfz\ni/fZXadAC5aJo8N8+auROGsGLtChRANCAAQA48SdfPsgJICQmrxJs5vFiFH8yX1q\n0KAc00g6FDf569j59q3A5zpsBYiphTXI6inVhWI6hpseZPzt7H3XthrZ\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1740,66 +1733,6 @@
   "gameRooms": [],
   "refreshSignals": [
     {
-      "id": "sig_1796094747703_uaqi",
-      "userId": "user_admin_tamansiswa",
-      "userName": "Administrator Tamansiswa Batam",
-      "userUsername": "TAMANSISWA",
-      "userKelas": "-",
-      "timestamp": "2026-12-01T03:12:27.702Z",
-      "formattedTime": "03.12.27 WIB",
-      "status": "received"
-    },
-    {
-      "id": "sig_1796094738063_dcbg",
-      "userId": "stu_1796094737973_kqmkc",
-      "userName": "Joel Arjuna Sihombing",
-      "userUsername": "joelx",
-      "userKelas": "Kelas 7",
-      "timestamp": "2026-12-01T03:12:18.063Z",
-      "formattedTime": "03.12.18 WIB",
-      "status": "received"
-    },
-    {
-      "id": "sig_1796094663754_bwe3",
-      "userId": "user_admin_tamansiswa",
-      "userName": "Administrator Tamansiswa Batam",
-      "userUsername": "TAMANSISWA",
-      "userKelas": "-",
-      "timestamp": "2026-12-01T03:11:03.754Z",
-      "formattedTime": "03.11.03 WIB",
-      "status": "received"
-    },
-    {
-      "id": "sig_1796094658192_vubw",
-      "userId": "stu_1796094658102_h9k0f",
-      "userName": "Louis Gregorius Simbolon",
-      "userUsername": "zet250513",
-      "userKelas": "Kelas 8",
-      "timestamp": "2026-12-01T03:10:58.191Z",
-      "formattedTime": "03.10.58 WIB",
-      "status": "received"
-    },
-    {
-      "id": "sig_1796094552741_s51b",
-      "userId": "user_admin_tamansiswa",
-      "userName": "Administrator Tamansiswa Batam",
-      "userUsername": "TAMANSISWA",
-      "userKelas": "-",
-      "timestamp": "2026-12-01T03:09:12.741Z",
-      "formattedTime": "03.09.12 WIB",
-      "status": "received"
-    },
-    {
-      "id": "sig_1796094548517_woyj",
-      "userId": "stu_1796094548400_onzdr",
-      "userName": "Kemal Suherman",
-      "userUsername": "kemalbakurobeks",
-      "userKelas": "Kelas 7",
-      "timestamp": "2026-12-01T03:09:08.489Z",
-      "formattedTime": "03.09.08 WIB",
-      "status": "received"
-    },
-    {
       "id": "sig_1794044519462_c63l",
       "userKelas": "-",
       "timestamp": "2026-11-07T09:41:59.462Z",
@@ -1863,32 +1796,6 @@
   ],
   "deviceSessions": [
     {
-      "deviceType": "mobile",
-      "os": "Android",
-      "browser": "Chrome",
-      "deviceName": "Android (Chrome)",
-      "userId": "stu_1796094658102_h9k0f",
-      "username": "zet250513",
-      "userName": "Louis Gregorius Simbolon",
-      "userRole": "siswa",
-      "id": "sess_1796094693609_inaf",
-      "lastActive": "2026-12-01T03:11:33.609Z",
-      "createdAt": "2026-12-01T03:11:33.609Z"
-    },
-    {
-      "deviceType": "mobile",
-      "os": "Android",
-      "browser": "Chrome",
-      "deviceName": "Android (Chrome)",
-      "userId": "stu_1796094548400_onzdr",
-      "username": "kemalbakurobeks",
-      "userName": "Kemal Suherman",
-      "userRole": "siswa",
-      "id": "sess_1796094559465_w9s7",
-      "lastActive": "2026-12-01T03:09:19.465Z",
-      "createdAt": "2026-12-01T03:09:19.465Z"
-    },
-    {
       "deviceType": "desktop",
       "os": "Windows",
       "browser": "Chrome",
@@ -1910,8 +1817,8 @@
       "username": "TAMANSISWA",
       "userName": "Administrator Tamansiswa Batam",
       "userRole": "admin",
-      "id": "sess_1795997447514_nzem",
-      "lastActive": "2026-11-30T00:10:47.514Z",
+      "id": "sess_1796093121991_cgop",
+      "lastActive": "2026-12-01T02:45:21.991Z",
       "createdAt": "2026-11-30T00:10:47.514Z"
     },
     {
@@ -2001,8 +1908,8 @@
       "username": "TAMANSISWA",
       "userName": "Administrator Tamansiswa Batam",
       "userRole": "admin",
-      "id": "sess_1796093121991_cgop",
-      "lastActive": "2026-12-01T02:45:21.991Z",
+      "id": "sess_1795997447514_nzem",
+      "lastActive": "2026-11-30T00:10:47.514Z",
       "createdAt": "2026-11-30T00:10:47.514Z"
     },
     {
@@ -2043,6 +1950,32 @@
       "id": "sess_1796093219542_q6gz",
       "lastActive": "2026-12-01T02:46:59.542Z",
       "createdAt": "2026-12-01T02:46:59.542Z"
+    },
+    {
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceName": "Android (Chrome)",
+      "userId": "stu_1796094658102_h9k0f",
+      "username": "zet250513",
+      "userName": "Louis Gregorius Simbolon",
+      "userRole": "siswa",
+      "id": "sess_1796094693609_inaf",
+      "lastActive": "2026-12-01T03:11:33.609Z",
+      "createdAt": "2026-12-01T03:11:33.609Z"
+    },
+    {
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceName": "Android (Chrome)",
+      "userId": "stu_1796094548400_onzdr",
+      "username": "kemalbakurobeks",
+      "userName": "Kemal Suherman",
+      "userRole": "siswa",
+      "id": "sess_1796094559465_w9s7",
+      "lastActive": "2026-12-01T03:09:19.465Z",
+      "createdAt": "2026-12-01T03:09:19.465Z"
     },
     {
       "deviceType": "mobile",
@@ -2563,5 +2496,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1812
+  "syncVersion": 1811
 }
