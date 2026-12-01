@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T03:00:15.140Z",
+      "createdAt": "2026-12-01T03:00:15.235Z",
       "updatedAt": "2026-12-01T03:10:06.143Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T03:00:15.213Z",
+      "createdAt": "2026-12-01T03:00:15.311Z",
       "updatedAt": "2026-12-01T03:10:06.215Z"
     },
     {
@@ -830,20 +830,12 @@
   "highlights": [],
   "musicLibraries": [
     {
-      "userId": "user_admin_tamansiswa",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-12-01T03:07:05.535Z"
-    },
-    {
       "userId": "stu_1796094737973_kqmkc",
       "favoriteIds": [],
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T03:14:15.403Z"
+      "updatedAt": "2026-12-01T03:13:48.786Z"
     },
     {
       "userId": "stu_1796094658102_h9k0f",
@@ -851,13 +843,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T03:14:15.817Z"
+      "updatedAt": "2026-12-01T03:14:19.038Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BIlgNZBuB9tP_kvHHpScS0fDWK-nN9cbNkJ321Thu5mWt9olf2ZNwrOil9o5SIo-97A0PDlwKVsNCy3F8pQSNPk",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgsvFIxW1mIij8NPap\nM2BScCcjLBQmMtEQ+QM6FHQQIymhRANCAASJYDWQbgfbT/5Lxx6UnEtHw1ivpzfX\nGzZCd9tU4buZlrfaJX9mTcKzopfaOUiKPvewNDw5cClbDQstxfKUEjT5\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BBbIXogntAMihpLr8HirsgxFpBOKEpSxCPkF2ykO7cILZujDwttkcIAGV-nXhmNg7gtFWmisSIfYZc1feIbbWno",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgTXkmbpn8JdZmYiqc\nYsfcbFt/NtDGvMMGSuQarhKtE1WhRANCAAQWyF6IJ7QDIoaS6/B4q7IMRaQTihKU\nsQj5BdspDu3CC2bow8LbZHCABlfp14ZjYO4LRVporEiH2GXNX3iG21p6\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1678,16 +1670,6 @@
   "gameRooms": [],
   "refreshSignals": [
     {
-      "id": "sig_1796094853574_qk75",
-      "userId": "stu_1796094853458_a4t4q",
-      "userName": "Antonius Rafael Valencia Sinaga",
-      "userUsername": "antongantengbangets",
-      "userKelas": "Kelas 8",
-      "timestamp": "2026-12-01T03:14:13.548Z",
-      "formattedTime": "03.14.13 WIB",
-      "status": "received"
-    },
-    {
       "id": "sig_1794044519462_c63l",
       "userKelas": "-",
       "timestamp": "2026-11-07T09:41:59.462Z",
@@ -2441,5 +2423,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1786
+  "syncVersion": 1788
 }
