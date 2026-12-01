@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T03:00:15.270Z",
+      "createdAt": "2026-12-01T03:00:15.154Z",
       "updatedAt": "2026-12-01T03:00:15.272Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T03:00:15.343Z",
+      "createdAt": "2026-12-01T03:00:15.228Z",
       "updatedAt": "2026-12-01T03:00:15.343Z"
     },
     {
@@ -581,15 +581,13 @@
       "qrToken": "TAMVESTA:TSID:stu_1796094460629_nrcj5:TSID-2026-306845:v1:bcd7e4e03671b16b",
       "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Rafael%20Marcello%20Purba&backgroundColor=0284c7",
       "createdAt": "2026-12-01T03:07:40.629Z",
-      "updatedAt": "2026-12-01T03:08:44.640Z",
+      "updatedAt": "2026-12-01T03:07:40.629Z",
       "isOfficial": true,
       "isCustom": true,
       "source": "admin",
       "isDemo": false,
       "isVerified": true,
-      "badgeType": "blue",
-      "phone": "+6289638101858",
-      "email": "marcellopurbarafael@gmail.com"
+      "badgeType": "blue"
     }
   ],
   "subjects": [],
@@ -718,7 +716,7 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T03:06:39.583Z"
+      "updatedAt": "2026-12-01T03:07:57.896Z"
     },
     {
       "userId": "stu_1796094460629_nrcj5",
@@ -726,13 +724,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T03:08:08.107Z"
+      "updatedAt": "2026-12-01T03:08:45.408Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BLfQGIpfLO9X4h2vahI4dkH9llBsqmobEthxn9JgVd_IJaZAb7q3H-pwgjWlguQED031CEIHzNI06I4dr19BgHE",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgTXvHzivsd2lD8dQ7\nOzIc+e2Lm7IOdxkYGDLNzkllbVyhRANCAAS30BiKXyzvV+Idr2oSOHZB/ZZQbKpq\nGxLYcZ/SYFXfyCWmQG+6tx/qcII1pYLkBA9N9QhCB8zSNOiOHa9fQYBx\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BO9FExcVgEjTGASZll_z4277qXlScxOOISm4-Ojdt5PS0jQC1Fu1yASQ64P4N9EQQZY1Bz9nmI6g6LbLApkVhJY",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgivsgH9NpmnLCOUU8\nKryxgw88l+hQ/AfyYj+2LwVQeMqhRANCAATvRRMXFYBI0xgEmZZf8+Nu+6l5UnMT\njiEpuPjo3beT0tI0AtRbtcgEkOuD+DfREEGWNQc/Z5iOoOi2ywKZFYSW\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -2046,5 +2044,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1626
+  "syncVersion": 1620
 }
