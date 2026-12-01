@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T01:19:53.694Z",
+      "createdAt": "2026-12-01T01:15:25.569Z",
       "updatedAt": "2026-12-01T01:19:53.696Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T01:19:53.767Z",
+      "createdAt": "2026-12-01T01:15:25.643Z",
       "updatedAt": "2026-12-01T01:19:53.767Z"
     },
     {
@@ -655,13 +655,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T01:20:09.991Z"
+      "updatedAt": "2026-12-01T01:21:40.194Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BC82PucGWhffSha2dK5u0cKRMIjKuP0kRQtPr64NKiGPN3B0izWqpnAG6lSgbtTe_Z_iqWe5xCSHdI03bitxm2Q",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgv2q7o5VBMLLeAsRk\ni1WPxuuGIz8Ew+m1ZuwBQ4MdwbShRANCAAQvNj7nBloX30oWtnSubtHCkTCIyrj9\nJEULT6+uDSohjzdwdIs1qqZwBupUoG7U3v2f4qlnucQkh3SNN24rcZtk\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BI8yReDit9rDWFkAXZUdFR3tSX98vJgvBLc-Vbn6bS7mDyLC_a0F-m3gMSIyEBd0YiO0yDaUQ47SdCahY2WRJuc",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgd/ElnZkRmkoFhW7B\ntTiZbsL5oWi7UO1LyY6e5B+i4LahRANCAASPMkXg4rfaw1hZAF2VHRUd7Ul/fLyY\nLwS3PlW5+m0u5g8iwv2tBfpt4DEiMhAXdGIjtMg2lEOO0nQmoWNlkSbn\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1513,5 +1513,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1000
+  "syncVersion": 1002
 }
