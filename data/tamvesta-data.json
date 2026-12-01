@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T02:27:20.396Z",
+      "createdAt": "2026-12-01T02:15:42.770Z",
       "updatedAt": "2026-12-01T02:27:20.398Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T02:27:20.469Z",
+      "createdAt": "2026-12-01T02:15:42.845Z",
       "updatedAt": "2026-12-01T02:27:20.469Z"
     },
     {
@@ -656,13 +656,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T02:29:49.584Z"
+      "updatedAt": "2026-12-01T02:17:32.248Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BNJqTQvwSfNHseT0WA-qedxjMyurwQ2y1n4U8OC1bCIpTwx9ZItSleGNQ3XWpCU0-0-r-qtAsI7kCmFgleUHOdQ",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgsidlOtgBk8fGXw5A\nHx5Ew1HKCKyvuxewS/kdVAYDwa+hRANCAATSak0L8EnzR7Hk9FgPqnncYzMrq8EN\nstZ+FPDgtWwiKU8MfWSLUpXhjUN11qQlNPtPq/qrQLCO5AphYJXlBznU\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BB3Hbp6gs2n8gPX_045m1VBwojSETndxBCBOmUad0sNEkXljlsVVPTko6qHbqvD7Sg04zVuMxaxpavf8wTlDQ2U",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgwIZkv4qNRAShaKEP\n7U5VY4GKif3ZuVd6Zz5XiQlofjuhRANCAAQdx26eoLNp/ID1/9OOZtVQcKI0hE53\ncQQgTplGndLDRJF5Y5bFVT05KOqh26rw+0oNOM1bjMWsaWr3/ME5Q0Nl\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1176,8 +1176,8 @@
       "username": "TAMANSISWA",
       "userName": "Administrator Tamansiswa Batam",
       "userRole": "admin",
-      "id": "sess_1796090844578_1aug",
-      "lastActive": "2026-12-01T02:07:24.578Z",
+      "id": "sess_1796092347985_x9bf",
+      "lastActive": "2026-12-01T02:32:27.985Z",
       "createdAt": "2026-12-01T02:07:24.578Z"
     },
     {
@@ -1651,5 +1651,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1297
+  "syncVersion": 1318
 }
