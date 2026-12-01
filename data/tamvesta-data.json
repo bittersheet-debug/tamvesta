@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T03:10:06.215Z",
+      "createdAt": "2026-12-01T03:10:06.214Z",
       "updatedAt": "2026-12-01T03:10:06.215Z"
     },
     {
@@ -808,21 +808,21 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T03:13:59.274Z"
+      "updatedAt": "2026-12-01T03:14:00.898Z"
     },
     {
-      "userId": "user_admin_tamansiswa",
+      "userId": "stu_1796094658102_h9k0f",
       "favoriteIds": [],
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T03:14:00.238Z"
+      "updatedAt": "2026-12-01T03:14:09.243Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BFzQA55mJTzvy6PRfulsox2qvvfZGTPFNhTCz1hxaMgefVjBL6RneqjmDwkSSPvLM7gBDMHx2jnrnYOZ0tQPs6s",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgOxuRungv0xAtGDwb\nrSQebxox+DmX9HsNwVOkBHuOxMyhRANCAARc0AOeZiU878uj0X7pbKMdqr732Rkz\nxTYUws9YcWjIHn1YwS+kZ3qo5g8JEkj7yzO4AQzB8do5652DmdLUD7Or\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BFUogrs9tl_mKGxmAFA1EJ2e04s6chK9c1rsBUIPUXFIf4wR7gpAW5LY3xBxHRWJm7teUPxj1TAddCB5K0ABPLs",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgOa3KTlvjZTXdRbw+\nZyYgw7Kaxcs2qJMrTi5IM5xJnb2hRANCAARVKIK7PbZf5ihsZgBQNRCdntOLOnIS\nvXNa7AVCD1FxSH+MEe4KQFuS2N8QcR0ViZu7XlD8Y9UwHXQgeStAATy7\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -2344,5 +2344,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1773
+  "syncVersion": 1775
 }
