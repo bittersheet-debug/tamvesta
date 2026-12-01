@@ -405,7 +405,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-01T03:00:15.270Z",
+      "createdAt": "2026-12-01T03:00:15.170Z",
       "updatedAt": "2026-12-01T03:00:15.272Z"
     },
     {
@@ -427,7 +427,7 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-01T03:00:15.343Z",
+      "createdAt": "2026-12-01T03:00:15.244Z",
       "updatedAt": "2026-12-01T03:00:15.343Z"
     },
     {
@@ -598,8 +598,6 @@
       "role": "siswa",
       "gender": "Laki-laki",
       "kelas": "Kelas 7",
-      "phone": "085923690273",
-      "email": "zakikemalaja@gmail.com",
       "passwordHash": "pbkdf2v2$59ed77c4b1a19b026402ab30841f66188cc90c693f3f5366f03564c4f5172874d20c64071d4339f2d5edaab61a128d853f8f5ed6dcd3b0ec001b17ce7353e58c",
       "salt": "35e8b82ac6504080529403c3416de931",
       "tokenVersion": 0,
@@ -618,7 +616,11 @@
       "isOfficial": true,
       "isCustom": true,
       "source": "admin",
-      "isDemo": false
+      "isDemo": false,
+      "isVerified": true,
+      "badgeType": "blue",
+      "phone": "085923690273",
+      "email": "zakikemalaja@gmail.com"
     },
     {
       "id": "stu_1796094658102_h9k0f",
@@ -774,15 +776,7 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T03:06:39.583Z"
-    },
-    {
-      "userId": "stu_1796094460629_nrcj5",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-12-01T03:08:08.107Z"
+      "updatedAt": "2026-12-01T03:07:07.751Z"
     },
     {
       "userId": "stu_1796094548400_onzdr",
@@ -790,13 +784,21 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-01T03:09:23.600Z"
+      "updatedAt": "2026-12-01T03:09:19.577Z"
+    },
+    {
+      "userId": "stu_1796094658102_h9k0f",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-01T03:11:33.635Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BLfQGIpfLO9X4h2vahI4dkH9llBsqmobEthxn9JgVd_IJaZAb7q3H-pwgjWlguQED031CEIHzNI06I4dr19BgHE",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgTXvHzivsd2lD8dQ7\nOzIc+e2Lm7IOdxkYGDLNzkllbVyhRANCAAS30BiKXyzvV+Idr2oSOHZB/ZZQbKpq\nGxLYcZ/SYFXfyCWmQG+6tx/qcII1pYLkBA9N9QhCB8zSNOiOHa9fQYBx\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BJa0DHVGrhDgcQq1BP5u1-R0s7XRcEiX7I7Va7C9h_5YUx37NUlphWZSY1WhXkkhBzjvpaj_gHeT7FkNb3wcsYU",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgJ/wyiz5H/5Xl5lch\nJN54kIo9aEke7Q5/UuwV5LVgr+ChRANCAASWtAx1Rq4Q4HEKtQT+btfkdLO10XBI\nl+yO1WuwvYf+WFMd+zVJaYVmUmNVoV5JIQc476Wo/4B3k+xZDW98HLGF\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1533,46 +1535,6 @@
   "gameRooms": [],
   "refreshSignals": [
     {
-      "id": "sig_1796094663754_bwe3",
-      "userId": "user_admin_tamansiswa",
-      "userName": "Administrator Tamansiswa Batam",
-      "userUsername": "TAMANSISWA",
-      "userKelas": "-",
-      "timestamp": "2026-12-01T03:11:03.754Z",
-      "formattedTime": "03.11.03 WIB",
-      "status": "received"
-    },
-    {
-      "id": "sig_1796094658192_vubw",
-      "userId": "stu_1796094658102_h9k0f",
-      "userName": "Louis Gregorius Simbolon",
-      "userUsername": "zet250513",
-      "userKelas": "Kelas 8",
-      "timestamp": "2026-12-01T03:10:58.191Z",
-      "formattedTime": "03.10.58 WIB",
-      "status": "received"
-    },
-    {
-      "id": "sig_1796094552741_s51b",
-      "userId": "user_admin_tamansiswa",
-      "userName": "Administrator Tamansiswa Batam",
-      "userUsername": "TAMANSISWA",
-      "userKelas": "-",
-      "timestamp": "2026-12-01T03:09:12.741Z",
-      "formattedTime": "03.09.12 WIB",
-      "status": "received"
-    },
-    {
-      "id": "sig_1796094548517_woyj",
-      "userId": "stu_1796094548400_onzdr",
-      "userName": "Kemal Suherman",
-      "userUsername": "kemalbakurobeks",
-      "userKelas": "Kelas 7",
-      "timestamp": "2026-12-01T03:09:08.489Z",
-      "formattedTime": "03.09.08 WIB",
-      "status": "received"
-    },
-    {
       "id": "sig_1794044519462_c63l",
       "userKelas": "-",
       "timestamp": "2026-11-07T09:41:59.462Z",
@@ -1635,32 +1597,6 @@
     }
   ],
   "deviceSessions": [
-    {
-      "deviceType": "mobile",
-      "os": "Android",
-      "browser": "Chrome",
-      "deviceName": "Android (Chrome)",
-      "userId": "stu_1796094658102_h9k0f",
-      "username": "zet250513",
-      "userName": "Louis Gregorius Simbolon",
-      "userRole": "siswa",
-      "id": "sess_1796094693609_inaf",
-      "lastActive": "2026-12-01T03:11:33.609Z",
-      "createdAt": "2026-12-01T03:11:33.609Z"
-    },
-    {
-      "deviceType": "mobile",
-      "os": "Android",
-      "browser": "Chrome",
-      "deviceName": "Android (Chrome)",
-      "userId": "stu_1796094548400_onzdr",
-      "username": "kemalbakurobeks",
-      "userName": "Kemal Suherman",
-      "userRole": "siswa",
-      "id": "sess_1796094559465_w9s7",
-      "lastActive": "2026-12-01T03:09:19.465Z",
-      "createdAt": "2026-12-01T03:09:19.465Z"
-    },
     {
       "deviceType": "desktop",
       "os": "Windows",
@@ -1829,6 +1765,19 @@
       "id": "sess_1796094488000_b2yh",
       "lastActive": "2026-12-01T03:08:08.000Z",
       "createdAt": "2026-12-01T03:08:08.000Z"
+    },
+    {
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceName": "Android (Chrome)",
+      "userId": "stu_1796094548400_onzdr",
+      "username": "kemalbakurobeks",
+      "userName": "Kemal Suherman",
+      "userRole": "siswa",
+      "id": "sess_1796094559465_w9s7",
+      "lastActive": "2026-12-01T03:09:19.465Z",
+      "createdAt": "2026-12-01T03:09:19.465Z"
     }
   ],
   "schoolClasses": [
@@ -2293,5 +2242,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 1705
+  "syncVersion": 1702
 }
