@@ -6,19 +6,21 @@
       "name": "Administrator Tamansiswa Batam",
       "role": "admin",
       "jabatan": "Administrator Utama TAMVESTA",
-      "passwordHash": "pbkdf2v2$8f3efd3b0bcf54a1904ce15e8b149c51fcf8fd4e0d0ad334f785a9692664fd057fbf851fdbd5fedc62eb8d1950361862b2b6f496e38b59d172da2ce9342d1a99",
-      "salt": "a0dcadd26bb7f9657cd3db947a1f4bf4",
+      "passwordHash": "pbkdf2v2$c67777cbd72a4a380c45c22aab8df1448904219cef46b356ac8d047d1f5df6374f8fccea311cc7abee09ca5d7db9a6b771758605ab7aa60def783147896f6acb",
+      "salt": "7e5085698b13496d0c24709e438b409b",
       "mustChangePassword": false,
       "isActive": true,
       "qrToken": "TAMVESTA:STUDENT:user_admin_tamansiswa:785efa956b468c8f",
       "createdAt": "2026-10-24T08:22:45.298Z",
-      "updatedAt": "2026-10-24T08:22:45.298Z",
-      "tokenVersion": 0,
+      "updatedAt": "2026-12-02T16:38:15.333Z",
+      "tokenVersion": 1,
       "isVerified": true,
       "badgeType": "blue",
       "badges": [
         "blue"
-      ]
+      ],
+      "email": "",
+      "phone": ""
     },
     {
       "id": "user_staff_bambang_kepsek",
@@ -913,6 +915,35 @@
   },
   "notes": [],
   "notifications": [
+    {
+      "id": "notif_1796229495340_yy782",
+      "title": "AKUN PENGGUNA DIPERBARUI",
+      "message": "Admin lain (Administrator Tamansiswa Batam) memperbarui data akun Administrator Tamansiswa Batam (@TAMANSISWA • Admin).",
+      "type": "admin_account_event",
+      "isImportant": true,
+      "linkType": "staff",
+      "linkId": "user_admin_tamansiswa",
+      "targetRole": "admin",
+      "targetRoles": [
+        "admin"
+      ],
+      "excludeUserId": "user_admin_tamansiswa",
+      "excludeDeviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "dedupeKey": "admin_acct:updated:user_admin_tamansiswa:updated_598743165",
+      "actorId": "user_admin_tamansiswa",
+      "actorName": "Administrator Tamansiswa Batam",
+      "statusLabel": "Status: Perubahan disimpan.",
+      "metadata": {
+        "action": "updated",
+        "targetUserId": "user_admin_tamansiswa",
+        "targetUsername": "TAMANSISWA",
+        "targetName": "Administrator Tamansiswa Batam",
+        "targetRole": "admin"
+      },
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-02T16:38:15.340Z"
+    },
     {
       "id": "notif_1796128601670_s8x0p",
       "title": "Pesan dari Alvaro Pratama Herlen",
@@ -2659,5 +2690,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 2457
+  "syncVersion": 2476
 }
