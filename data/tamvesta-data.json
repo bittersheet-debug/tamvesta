@@ -394,8 +394,8 @@
       "role": "support",
       "jabatan": "Layanan Bantuan Akun & Keamanan Password",
       "isSupportHelpdesk": true,
-      "passwordHash": "pbkdf2v2$524ae40b85b07fe9390b4600dc48bc1b2bf258d4a436ffd7169c79fb84b06972b9c7715f9f72ad238494a30cca7aeac356b56b9d4e8eed9d69ce3ce40ea85a6a",
-      "salt": "64d4c96b3416b2840b917913224363df",
+      "passwordHash": "pbkdf2v2$7b2114b5b1fb9b134f9b31fbfb8e4c3b82d6c6bbfc8fef971cb88ea2f4fbf33fb86b5ed419e5637004e2f76fa3077f4647436553fa83c255f33383f29a14f3d5",
+      "salt": "a7e7f561a5913042fa0ab6e192ad6198",
       "tokenVersion": 0,
       "mustChangePassword": true,
       "isActive": true,
@@ -407,8 +407,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-02T17:06:21.943Z",
-      "updatedAt": "2026-12-02T17:06:21.945Z"
+      "createdAt": "2026-12-02T17:03:10.872Z",
+      "updatedAt": "2026-12-02T17:03:10.874Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -416,8 +416,8 @@
       "name": "OSIS Perguruan Tamansiswa Batam",
       "role": "osis",
       "jabatan": "Pengurus OSIS Terverifikasi",
-      "passwordHash": "pbkdf2v2$90e266552c94940a7f082cae5b0c25670d54e6745118885282b5dd2a37804493a46dfa4518e2e7a2826284fe33b2eec044ed58ec9532c7b16188654f4d18cc8f",
-      "salt": "19d750a0ed0ab4300194f52ca71dd024",
+      "passwordHash": "pbkdf2v2$8238ce49674ac564a550a3eae8d1d1840e2cc7ac3b35f95c85c3521420ad67a03094f64327a3f733e029c4f53f18a826c352c813d7bcc94c1d7be0b8328a9a02",
+      "salt": "c0d9c55adcf4aeb3e3dffb0ca669ef28",
       "tokenVersion": 0,
       "mustChangePassword": false,
       "isActive": true,
@@ -429,8 +429,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-02T17:06:22.017Z",
-      "updatedAt": "2026-12-02T17:06:22.018Z"
+      "createdAt": "2026-12-02T17:03:10.945Z",
+      "updatedAt": "2026-12-02T17:03:10.945Z"
     },
     {
       "id": "stu_1795997545767_gls23",
@@ -890,11 +890,20 @@
   ],
   "stories": [],
   "highlights": [],
-  "musicLibraries": [],
+  "musicLibraries": [
+    {
+      "userId": "stu_1795997852486_910ex",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-02T17:06:25.114Z"
+    }
+  ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BOUAOpgKenithYapmpTPObjxqjuIKv4U-MIPK_0rPjuo2AhPSsyt_grk5pF9LRgPbA6AoaUIzyXDpzMja1DmbkY",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgqJeU+G9VQ8E9ugd8\n8RqOjJbkWWrDiOf6L8W3ffKuE9ihRANCAATlADqYCnp4rYWGqZqUzzm48ao7iCr+\nFPjCDyv9Kz47qNgIT0rMrf4K5OaRfS0YD2wOgKGlCM8lw6czI2tQ5m5G\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BOX2BBDnHex_IvDYzbGg92n3yURrG7DKhUwjEKmxWL_DynJj2YSAg33KtbeAejKwioJBqu9Qy4tEHf74f-XT6dg",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQggLwLyWMlbwuwcyM9\nyIRKuVKTrPKThDyUtsS6O3k1NsehRANCAATl9gQQ5x3sfyLw2M2xoPdp98lEaxuw\nyoVMIxCpsVi/w8pyY9mEgIN9yrW3gHoysIqCQarvUMuLRB3++H/l0+nY\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1950,19 +1959,6 @@
   ],
   "deviceSessions": [
     {
-      "deviceType": "desktop",
-      "os": "Windows",
-      "browser": "Chrome",
-      "deviceName": "Windows (Chrome)",
-      "userId": "stu_1795997852486_910ex",
-      "username": "kimel",
-      "userName": "Alvaro Pratama Herlen",
-      "userRole": "siswa",
-      "id": "sess_1796231182751_hrhu",
-      "lastActive": "2026-12-02T17:06:22.751Z",
-      "createdAt": "2026-12-02T17:06:22.751Z"
-    },
-    {
       "deviceType": "mobile",
       "os": "Android",
       "browser": "Chrome",
@@ -2686,5 +2682,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 2480
+  "syncVersion": 2495
 }
