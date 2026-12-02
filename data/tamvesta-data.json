@@ -948,12 +948,33 @@
           "name": "Njay",
           "description": "",
           "coverUrl": "/assets/tamvesta_mascot.jpg",
-          "tracks": [],
+          "tracks": [
+            {
+              "id": "yt_zpAQyFbuvQM",
+              "title": "Merry Christmas, Please Don’t Call (Lyrics)",
+              "artist": "Bleachers",
+              "album": "YouTube Music",
+              "genre": "YouTube Music",
+              "durationSec": 203,
+              "fullDurationSec": 203,
+              "coverUrl": "https://i.ytimg.com/vi/zpAQyFbuvQM/hqdefault.jpg",
+              "audioUrl": "https://www.youtube.com/watch?v=zpAQyFbuvQM",
+              "sourceProvider": "youtube_music",
+              "youtubeVideoId": "zpAQyFbuvQM",
+              "externalUrl": "https://music.youtube.com/watch?v=zpAQyFbuvQM",
+              "licenseLabel": "YouTube Music Resmi (Full)",
+              "downloadAllowed": false,
+              "isPopular": true,
+              "isRecommended": true,
+              "isNewRelease": true,
+              "releaseYear": "2026"
+            }
+          ],
           "createdAt": "2026-12-02T09:38:37.234Z",
-          "updatedAt": "2026-12-02T09:38:37.234Z"
+          "updatedAt": "2026-12-02T09:39:18.395Z"
         }
       ],
-      "updatedAt": "2026-12-02T09:39:15.031Z"
+      "updatedAt": "2026-12-02T09:39:18.395Z"
     }
   ],
   "pushSubscriptions": [],
@@ -2709,5 +2730,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 2407
+  "syncVersion": 2410
 }
