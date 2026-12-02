@@ -896,6 +896,16 @@
       "recentlyPlayed": [],
       "playlists": [
         {
+          "id": "pl_1796204317690_8qco",
+          "ownerId": "stu_1796126024156_nk20m",
+          "name": "Njay",
+          "description": "",
+          "coverUrl": "/assets/tamvesta_mascot.jpg",
+          "tracks": [],
+          "createdAt": "2026-12-02T09:38:37.690Z",
+          "updatedAt": "2026-12-02T09:38:37.690Z"
+        },
+        {
           "id": "pl_1796204316057_zuhi",
           "ownerId": "stu_1796126024156_nk20m",
           "name": "Njay",
@@ -906,7 +916,7 @@
           "updatedAt": "2026-12-02T09:38:36.057Z"
         }
       ],
-      "updatedAt": "2026-12-02T09:38:36.057Z"
+      "updatedAt": "2026-12-02T09:38:37.690Z"
     }
   ],
   "pushSubscriptions": [],
@@ -2662,5 +2672,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 2385
+  "syncVersion": 2389
 }
