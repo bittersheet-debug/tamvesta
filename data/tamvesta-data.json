@@ -971,10 +971,10 @@
             }
           ],
           "createdAt": "2026-12-02T09:38:37.234Z",
-          "updatedAt": "2026-12-02T09:39:18.395Z"
+          "updatedAt": "2026-12-02T09:39:20.074Z"
         }
       ],
-      "updatedAt": "2026-12-02T09:39:18.395Z"
+      "updatedAt": "2026-12-02T09:39:20.074Z"
     }
   ],
   "pushSubscriptions": [],
@@ -2730,5 +2730,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 2410
+  "syncVersion": 2416
 }
