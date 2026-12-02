@@ -894,8 +894,19 @@
       "favoriteIds": [],
       "favoriteTracks": [],
       "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-12-02T09:37:47.436Z"
+      "playlists": [
+        {
+          "id": "pl_1796204314810_w6kp",
+          "ownerId": "stu_1796126024156_nk20m",
+          "name": "Njay",
+          "description": "",
+          "coverUrl": "/assets/tamvesta_mascot.jpg",
+          "tracks": [],
+          "createdAt": "2026-12-02T09:38:34.810Z",
+          "updatedAt": "2026-12-02T09:38:34.810Z"
+        }
+      ],
+      "updatedAt": "2026-12-02T09:38:34.810Z"
     }
   ],
   "pushSubscriptions": [],
@@ -2651,5 +2662,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 2370
+  "syncVersion": 2386
 }
