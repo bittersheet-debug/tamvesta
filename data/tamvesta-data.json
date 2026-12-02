@@ -891,8 +891,31 @@
   "musicLibraries": [
     {
       "userId": "stu_1796126024156_nk20m",
-      "favoriteIds": [],
-      "favoriteTracks": [],
+      "favoriteIds": [
+        "yt_zpAQyFbuvQM"
+      ],
+      "favoriteTracks": [
+        {
+          "id": "yt_zpAQyFbuvQM",
+          "title": "Merry Christmas, Please Don’t Call (Lyrics)",
+          "artist": "Bleachers",
+          "album": "YouTube Music",
+          "genre": "YouTube Music",
+          "durationSec": 203,
+          "fullDurationSec": 203,
+          "coverUrl": "https://i.ytimg.com/vi/zpAQyFbuvQM/hqdefault.jpg",
+          "audioUrl": "https://www.youtube.com/watch?v=zpAQyFbuvQM",
+          "sourceProvider": "youtube_music",
+          "youtubeVideoId": "zpAQyFbuvQM",
+          "externalUrl": "https://music.youtube.com/watch?v=zpAQyFbuvQM",
+          "licenseLabel": "YouTube Music Resmi (Full)",
+          "downloadAllowed": false,
+          "isPopular": true,
+          "isRecommended": true,
+          "isNewRelease": true,
+          "releaseYear": "2026"
+        }
+      ],
       "recentlyPlayed": [
         {
           "track": {
@@ -930,7 +953,7 @@
           "updatedAt": "2026-12-02T09:38:37.234Z"
         }
       ],
-      "updatedAt": "2026-12-02T09:39:09.383Z"
+      "updatedAt": "2026-12-02T09:39:15.031Z"
     }
   ],
   "pushSubscriptions": [],
@@ -2686,5 +2709,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 2403
+  "syncVersion": 2407
 }
