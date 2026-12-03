@@ -879,6 +879,43 @@
       "isCustom": true,
       "source": "admin",
       "isDemo": false
+    },
+    {
+      "id": "stu_e9e64b82-402",
+      "username": "kemalbakurobeks",
+      "name": "Kemal Suherman",
+      "role": "siswa",
+      "gender": "Laki-laki",
+      "kelas": "Kelas 7",
+      "passwordHash": "$2b$12$diD/PANIrl5uJYB3N5kYw.2ALdkTHehio.WUUJpaa8k7UY3mHBdje",
+      "salt": "bcrypt",
+      "tokenVersion": 0,
+      "mustChangePassword": false,
+      "isActive": true,
+      "isVerified": true,
+      "verified": true,
+      "verifiedAt": "2026-12-03T23:43:54.843Z",
+      "verifiedBy": "Administrator Tamansiswa Batam",
+      "badges": [
+        "blue"
+      ],
+      "badgeType": "blue",
+      "isPermanent": true,
+      "securityMigratedV2": true,
+      "registrationStatus": "approved",
+      "tsidNumber": "TSID-2026-594471",
+      "tsidIssuedAt": "2026-12-03T23:43:54.843Z",
+      "tsidIssuedBy": "Administrator Tamansiswa Batam",
+      "tsidStatus": "active",
+      "tsidVersion": 1,
+      "qrToken": "TAMVESTA:TSID:stu_e9e64b82-402:TSID-2026-594471:v1:3d59cc0fa72a5126",
+      "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Kemal%20Suherman&backgroundColor=0284c7",
+      "createdAt": "2026-12-03T23:43:54.843Z",
+      "updatedAt": "2026-12-03T23:43:54.843Z",
+      "isOfficial": true,
+      "isCustom": true,
+      "source": "admin",
+      "isDemo": false
     }
   ],
   "subjects": [],
@@ -983,6 +1020,48 @@
   },
   "notes": [],
   "notifications": [
+    {
+      "id": "notif_1796341435219_pya3w",
+      "title": "AKUN BARU DITAMBAHKAN",
+      "message": "Admin lain (Administrator Tamansiswa Batam) telah menambahkan akun baru ke sistem TAMVESTA: Kemal Suherman (@kemalbakurobeks • Role: Siswa).",
+      "type": "admin_account_event",
+      "isImportant": true,
+      "linkType": "students",
+      "linkId": "stu_e9e64b82-402",
+      "targetRole": "admin",
+      "targetRoles": [
+        "admin"
+      ],
+      "excludeUserId": "user_admin_tamansiswa",
+      "excludeDeviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "dedupeKey": "admin_acct:created:stu_e9e64b82-402:created_once",
+      "actorId": "user_admin_tamansiswa",
+      "actorName": "Administrator Tamansiswa Batam",
+      "statusLabel": "Status: Berhasil ditambahkan.",
+      "metadata": {
+        "action": "created",
+        "targetUserId": "stu_e9e64b82-402",
+        "targetUsername": "kemalbakurobeks",
+        "targetName": "Kemal Suherman",
+        "targetRole": "siswa"
+      },
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-03T23:43:55.219Z"
+    },
+    {
+      "id": "notif_1796341435214_sr1ge",
+      "title": "🎓 Akun & TSID Digital Aktif",
+      "message": "Selamat datang Kemal Suherman! Kartu Tanda Siswa Digital (TSID: TSID-2026-594471) Anda telah resmi diterbitkan dengan status terverifikasi.",
+      "type": "system",
+      "isImportant": false,
+      "linkType": "tsid",
+      "linkId": "stu_e9e64b82-402",
+      "targetUserId": "stu_e9e64b82-402",
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-03T23:43:55.214Z"
+    },
     {
       "id": "notif_1796341390630_hwnmf",
       "title": "AKUN BARU DITAMBAHKAN",
@@ -1440,6 +1519,16 @@
   "gameRooms": [],
   "refreshSignals": [
     {
+      "id": "sig_1796341435217_8w1c",
+      "userId": "stu_e9e64b82-402",
+      "userName": "Kemal Suherman",
+      "userUsername": "kemalbakurobeks",
+      "userKelas": "Kelas 7",
+      "timestamp": "2026-12-03T23:43:55.216Z",
+      "formattedTime": "23.43.55 WIB",
+      "status": "received"
+    },
+    {
       "id": "sig_1796341401308_l0lx",
       "userId": "user_admin_tamansiswa",
       "userName": "Administrator Tamansiswa Batam",
@@ -1640,6 +1729,16 @@
     }
   ],
   "activityLogs": [
+    {
+      "type": "account_created",
+      "title": "Pembuatan Akun Siswa & Penerbitan TSID",
+      "description": "Akun Siswa @kemalbakurobeks (Kemal Suherman - Kelas 7) & TSID TSID-2026-594471 berhasil diterbitkan oleh Administrator Tamansiswa Batam (Centang Biru Otomatis).",
+      "userId": "stu_e9e64b82-402",
+      "userName": "Kemal Suherman",
+      "userRole": "siswa",
+      "id": "log_1796341435212_iym3",
+      "timestamp": "2026-12-03T23:43:55.212Z"
+    },
     {
       "type": "account_created",
       "title": "Pembuatan Akun Siswa & Penerbitan TSID",
@@ -2437,6 +2536,22 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "account",
+      "action": "account_created",
+      "severity": "info",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "TAMANSISWA",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "stu_e9e64b82-402",
+      "targetUsername": "kemalbakurobeks",
+      "summary": "Akun siswa @kemalbakurobeks dibuat oleh Administrator (verified=true)",
+      "details": "TSID: TSID-2026-594471, Kelas: Kelas 7",
+      "id": "audit_1796341435214_2ee3c6",
+      "timestamp": "2026-12-03T23:43:55.214Z",
+      "integrityHash": "930aebf2b34e9c2d1762696089104eae02a8ebe29a4236de0d00e3b5332883e9"
+    },
     {
       "category": "account",
       "action": "account_created",
@@ -3843,5 +3958,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 881
+  "syncVersion": 895
 }
