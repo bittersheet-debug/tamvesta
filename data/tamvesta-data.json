@@ -12,7 +12,7 @@
       "isActive": true,
       "qrToken": "TAMVESTA:STUDENT:user_admin_tamansiswa:785efa956b468c8f",
       "createdAt": "2026-10-24T08:22:45.298Z",
-      "updatedAt": "2026-12-03T05:52:43.923Z",
+      "updatedAt": "2026-12-03T05:53:39.858Z",
       "tokenVersion": 1,
       "isVerified": true,
       "badgeType": "blue",
@@ -24,11 +24,7 @@
         "blue"
       ],
       "isPermanent": true,
-      "securityMigratedV2": true,
-      "failedLoginCount": 0,
-      "lastLoginAt": "2026-12-03T05:54:51.314Z",
-      "lastLoginIp": "103.124.196.131",
-      "lastLoginDevice": "Android (Chrome)"
+      "securityMigratedV2": true
     },
     {
       "id": "user_staff_bambang_kepsek",
@@ -494,7 +490,7 @@
       "isActive": true,
       "isVerified": true,
       "verified": true,
-      "verifiedAt": "2026-12-03T05:52:43.923Z",
+      "verifiedAt": "2026-12-03T05:53:39.858Z",
       "verifiedBy": "System Initialization",
       "isPermanent": true,
       "badgeType": "dt",
@@ -506,8 +502,8 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T05:52:43.923Z",
-      "updatedAt": "2026-12-03T05:52:43.923Z"
+      "createdAt": "2026-12-03T05:53:39.858Z",
+      "updatedAt": "2026-12-03T05:53:39.858Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -523,7 +519,7 @@
       "isActive": true,
       "isVerified": true,
       "verified": true,
-      "verifiedAt": "2026-12-03T05:52:43.923Z",
+      "verifiedAt": "2026-12-03T05:53:39.858Z",
       "verifiedBy": "System Initialization",
       "isPermanent": true,
       "badgeType": "blue",
@@ -534,8 +530,8 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T05:52:43.923Z",
-      "updatedAt": "2026-12-03T05:52:43.923Z"
+      "createdAt": "2026-12-03T05:53:39.858Z",
+      "updatedAt": "2026-12-03T05:53:39.858Z"
     }
   ],
   "subjects": [],
@@ -626,8 +622,8 @@
   "musicLibraries": [],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BKZ5iSg_D0ZoVrG3Bj4omkLA9GVHs1hCfRgp76smm6gJkQC4vDmlrcGxp27ThBbC42wRqZ0VVcJ9iymZGOiTEkw",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQghOZmRIENOstz9+QF\nREaB+0P6Fgmeg3278aOypX9RWoGhRANCAASmeYkoPw9GaFaxtwY+KJpCwPRlR7NY\nQn0YKe+rJpuoCZEAuLw5pa3Bsadu04QWwuNsEamdFVXCfYspmRjokxJM\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BLr1chNO85Pe-A8PXOS27awxB2VPI1nqfc-FUyCHfLmZ4EDyje_k18X5hJJWaqyeTGnOeJMKi6HjnI875PHeVjM",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgA2nMhL6k1jC+zhJK\nxS++S3pb2+kaWttm+IAueaMmFjWhRANCAAS69XITTvOT3vgPD1zktu2sMQdlTyNZ\n6n3PhVMgh3y5meBA8o3v5NfF+YSSVmqsnkxpzniTCouh45yPO+Tx3lYz\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -796,6 +792,21 @@
   "hasSeededDefaultNotifications": true,
   "loginHistory": [
     {
+      "id": "lh_1796277491938_fb0c6a",
+      "username": "kimel",
+      "status": "failed",
+      "reason": "Username tidak terdaftar",
+      "ipAddress": "103.124.196.131",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "deviceName": "Windows (Chrome)",
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
+      "isSuspicious": false,
+      "timestamp": "2026-12-03T05:58:11.937Z"
+    },
+    {
       "id": "lh_1796277291314_ca24c1",
       "userId": "user_admin_tamansiswa",
       "username": "TAMANSISWA",
@@ -818,6 +829,22 @@
   "securityAuditLogs": [
     {
       "category": "auth",
+      "action": "login_failed",
+      "severity": "warning",
+      "actorId": "unknown",
+      "actorUsername": "kimel",
+      "actorName": "kimel",
+      "actorRole": "unknown",
+      "targetUsername": "kimel",
+      "summary": "Percobaan login ditolak (failed) untuk \"kimel\": Username tidak terdaftar",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Windows (Chrome)",
+      "id": "audit_1796277491938_460efa",
+      "timestamp": "2026-12-03T05:58:11.938Z",
+      "integrityHash": "0bb3dca18abca24d541e76d223868accacbc59947b780c6404b2099fdd0ac9ac"
+    },
+    {
+      "category": "auth",
       "action": "login_success",
       "severity": "info",
       "actorId": "user_admin_tamansiswa",
@@ -835,6 +862,25 @@
     }
   ],
   "securityBackups": [
+    {
+      "id": "bkp_auto_v2_1796277219860",
+      "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
+      "trigger": "auto_migration",
+      "createdBy": "SYSTEM MIGRATION",
+      "createdAt": "2026-12-03T05:53:39.858Z",
+      "userCount": 23,
+      "recordCounts": {
+        "users": 23,
+        "posts": 2,
+        "stories": 0,
+        "announcements": 0,
+        "quizzes": 0,
+        "attendanceRecords": 0,
+        "auditLogs": 0
+      },
+      "sha256Checksum": "99b9e1491e88bb327c222074e72f6b46aa3641fb990ecc259c61ae0c13ef998a",
+      "sizeBytes": 55029
+    },
     {
       "id": "bkp_auto_v2_1796277163926",
       "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
@@ -878,7 +924,7 @@
     }
   },
   "securitySecrets": {
-    "tokenSecret": "8ab1f17dfddbd98df22b56cc208f6d6235fc30df7ca3499f74cc0348803a7add"
+    "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 10
+  "syncVersion": 20
 }
