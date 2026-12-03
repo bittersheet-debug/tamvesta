@@ -527,7 +527,7 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T09:25:36.571Z",
+      "createdAt": "2026-12-03T09:25:36.487Z",
       "updatedAt": "2026-12-03T09:25:36.571Z",
       "isLocked": false,
       "isDeleted": false
@@ -557,10 +557,47 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T09:25:36.571Z",
+      "createdAt": "2026-12-03T09:25:36.487Z",
       "updatedAt": "2026-12-03T09:25:36.571Z",
       "isLocked": false,
       "isDeleted": false
+    },
+    {
+      "id": "stu_dab6b402-dfd",
+      "username": "kimel",
+      "name": "Alvaro Pratama Herlen",
+      "role": "siswa",
+      "gender": "Laki-laki",
+      "kelas": "Kelas 8",
+      "passwordHash": "$2b$12$8AXthfwuYeON428TMVF/O.4h5LOiXpE5.QsxHAp26wnGweqEe8s1y",
+      "salt": "bcrypt",
+      "tokenVersion": 0,
+      "mustChangePassword": false,
+      "isActive": true,
+      "isVerified": true,
+      "verified": true,
+      "verifiedAt": "2026-12-03T09:27:47.859Z",
+      "verifiedBy": "Administrator Tamansiswa Batam",
+      "badges": [
+        "blue"
+      ],
+      "badgeType": "blue",
+      "isPermanent": true,
+      "securityMigratedV2": true,
+      "registrationStatus": "approved",
+      "tsidNumber": "TSID-2026-740937",
+      "tsidIssuedAt": "2026-12-03T09:27:47.859Z",
+      "tsidIssuedBy": "Administrator Tamansiswa Batam",
+      "tsidStatus": "active",
+      "tsidVersion": 1,
+      "qrToken": "TAMVESTA:TSID:stu_dab6b402-dfd:TSID-2026-740937:v1:87a5316b1b5d37cf",
+      "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Alvaro%20Pratama%20Herlen&backgroundColor=0284c7",
+      "createdAt": "2026-12-03T09:27:47.859Z",
+      "updatedAt": "2026-12-03T09:27:47.859Z",
+      "isOfficial": true,
+      "isCustom": true,
+      "source": "admin",
+      "isDemo": false
     }
   ],
   "subjects": [],
@@ -655,16 +692,58 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-03T09:25:42.775Z"
+      "updatedAt": "2026-12-03T09:25:37.301Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BCUJjjFGegcERy_l15ZWkhm7Ma8xiCip1ZDkPaKB3dYc1fOIIhETBT3GOhHBJ5ttskYqftEGj4507FhOYzEPyCQ",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgX0ibZRDuZ/7JoHFU\n9ZNQqoHGchS8xn40aTXOQYFTcMyhRANCAAQlCY4xRnoHBEcv5deWVpIZuzGvMYgo\nqdWQ5D2igd3WHNXziCIREwU9xjoRwSebbbJGKn7RBo+OdOxYTmMxD8gk\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BAUcCUHRIiN0VEYyhh6sOXJz_uv_VxonDFx7Irnx25WF8YjNoOjxuo99xbmsfsF_TPhLsUKTW9ToEvTM9PPkFQQ",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgz1eUCtsJ+gGgFtDY\nc39MbGlc9ySZBWhNXGzUGvPP/rOhRANCAAQFHAlB0SIjdFRGMoYerDlyc/7r/1ca\nJwxceyK58duVhfGIzaDo8bqPfcW5rH7Bf0z4S7FCk1vU6BL0zPTz5BUE\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
+    {
+      "id": "notif_1796290068299_pvhnd",
+      "title": "AKUN BARU DITAMBAHKAN",
+      "message": "Admin lain (Administrator Tamansiswa Batam) telah menambahkan akun baru ke sistem TAMVESTA: Alvaro Pratama Herlen (@kimel • Role: Siswa).",
+      "type": "admin_account_event",
+      "isImportant": true,
+      "linkType": "students",
+      "linkId": "stu_dab6b402-dfd",
+      "targetRole": "admin",
+      "targetRoles": [
+        "admin"
+      ],
+      "excludeUserId": "user_admin_tamansiswa",
+      "excludeDeviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "dedupeKey": "admin_acct:created:stu_dab6b402-dfd:created_once",
+      "actorId": "user_admin_tamansiswa",
+      "actorName": "Administrator Tamansiswa Batam",
+      "statusLabel": "Status: Berhasil ditambahkan.",
+      "metadata": {
+        "action": "created",
+        "targetUserId": "stu_dab6b402-dfd",
+        "targetUsername": "kimel",
+        "targetName": "Alvaro Pratama Herlen",
+        "targetRole": "siswa"
+      },
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-03T09:27:48.299Z"
+    },
+    {
+      "id": "notif_1796290068258_e5q72",
+      "title": "🎓 Akun & TSID Digital Aktif",
+      "message": "Selamat datang Alvaro Pratama Herlen! Kartu Tanda Siswa Digital (TSID: TSID-2026-740937) Anda telah resmi diterbitkan dengan status terverifikasi.",
+      "type": "system",
+      "isImportant": false,
+      "linkType": "tsid",
+      "linkId": "stu_dab6b402-dfd",
+      "targetUserId": "stu_dab6b402-dfd",
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-03T09:27:48.258Z"
+    },
     {
       "id": "notif_1796281472265_oub7q",
       "title": "⚠️ Login dari Perangkat Baru Terdeteksi",
@@ -744,6 +823,16 @@
   "gameRooms": [],
   "refreshSignals": [
     {
+      "id": "sig_1796290068296_zttz",
+      "userId": "stu_dab6b402-dfd",
+      "userName": "Alvaro Pratama Herlen",
+      "userUsername": "kimel",
+      "userKelas": "Kelas 8",
+      "timestamp": "2026-12-03T09:27:48.264Z",
+      "formattedTime": "09.27.48 WIB",
+      "status": "received"
+    },
+    {
       "id": "sig_1794044519462_c63l",
       "userKelas": "-",
       "timestamp": "2026-11-07T09:41:59.462Z",
@@ -779,8 +868,8 @@
       "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T09:25:42.775Z",
-      "lastActive": "2026-12-03T09:25:37.751Z",
+      "lastActivityAt": "2026-12-03T09:27:47.738Z",
+      "lastActive": "2026-12-03T09:26:43.499Z",
       "createdAt": "2026-12-03T05:54:51.311Z"
     },
     {
@@ -852,6 +941,16 @@
     }
   ],
   "activityLogs": [
+    {
+      "type": "account_created",
+      "title": "Pembuatan Akun Siswa & Penerbitan TSID",
+      "description": "Akun Siswa @kimel (Alvaro Pratama Herlen - Kelas 8) & TSID TSID-2026-740937 berhasil diterbitkan oleh Administrator Tamansiswa Batam (Centang Biru Otomatis).",
+      "userId": "stu_dab6b402-dfd",
+      "userName": "Alvaro Pratama Herlen",
+      "userRole": "siswa",
+      "id": "log_1796290068256_xtpz",
+      "timestamp": "2026-12-03T09:27:48.256Z"
+    },
     {
       "type": "account_deleted",
       "title": "Penghapusan Sementara Akun (Soft Delete)",
@@ -1511,6 +1610,22 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "account",
+      "action": "account_created",
+      "severity": "info",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "TAMANSISWA",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "stu_dab6b402-dfd",
+      "targetUsername": "kimel",
+      "summary": "Akun siswa @kimel dibuat oleh Administrator (verified=true)",
+      "details": "TSID: TSID-2026-740937, Kelas: Kelas 8",
+      "id": "audit_1796290068258_f842c4",
+      "timestamp": "2026-12-03T09:27:48.258Z",
+      "integrityHash": "f3073e0cbde5d636c1767e4281b977bb3d6af5906aa9e7f98e216aa2cb482358"
+    },
     {
       "category": "auth",
       "action": "login_success",
@@ -2690,5 +2805,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 350
+  "syncVersion": 395
 }
