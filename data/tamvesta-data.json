@@ -466,19 +466,25 @@
       "qrToken": "TAMVESTA:STUDENT:stu_1793384638396_vxd3b:400314a3d6cf6e60",
       "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Kheisya%20Nachua%20Billa&backgroundColor=0284c7",
       "createdAt": "2026-10-30T18:23:58.396Z",
-      "updatedAt": "2026-10-31T07:57:50.805Z",
+      "updatedAt": "2026-12-03T07:04:54.912Z",
       "isOfficial": true,
       "isCustom": true,
       "source": "admin",
       "isDemo": false,
       "tokenVersion": 0,
-      "isVerified": false,
-      "verified": false,
+      "isVerified": true,
+      "verified": true,
       "tsidNumber": "TSID-2026-265732",
       "tsidIssuedAt": "2026-10-30T18:23:58.396Z",
       "tsidIssuedBy": "Administrasi TAMVESTA",
       "tsidVersion": 1,
-      "tsidStatus": "active"
+      "tsidStatus": "active",
+      "badgeType": "blue",
+      "verifiedAt": "2026-12-03T07:04:54.912Z",
+      "verifiedBy": "Administrator Tamansiswa Batam",
+      "badges": [
+        "blue"
+      ]
     },
     {
       "id": "user_support_helpdesk",
@@ -759,7 +765,7 @@
       "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T07:04:42.054Z",
+      "lastActivityAt": "2026-12-03T07:04:54.912Z",
       "lastActive": "2026-12-03T07:04:38.121Z",
       "createdAt": "2026-12-03T07:04:32.263Z"
     },
@@ -1004,6 +1010,21 @@
   ],
   "securityAuditLogs": [
     {
+      "category": "verification",
+      "action": "verification_granted",
+      "severity": "info",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "TAMANSISWA",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "stu_1793384638396_vxd3b",
+      "targetUsername": "key",
+      "summary": "Centang Biru diberikan kepada @key",
+      "id": "audit_1796281494912_6a7e46",
+      "timestamp": "2026-12-03T07:04:54.912Z",
+      "integrityHash": "305a33aff2ea0dcbbbc5a9e2f0de9e04380e9c51591067c0fb883972b18a3b23"
+    },
+    {
       "category": "auth",
       "action": "login_success",
       "severity": "info",
@@ -1224,5 +1245,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 46
+  "syncVersion": 49
 }
