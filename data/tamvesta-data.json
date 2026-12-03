@@ -2040,20 +2040,20 @@
       "createdAt": "2026-12-01T02:07:24.578Z"
     },
     {
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceName": "Android (Chrome)",
       "id": "sess_1796275076502_z3c1e",
       "userId": "user_admin_tamansiswa",
       "username": "TAMANSISWA",
       "userName": "Administrator Tamansiswa Batam",
       "userRole": "admin",
       "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
-      "deviceName": "Android (Chrome)",
-      "deviceType": "mobile",
-      "os": "Android",
-      "browser": "Chrome",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActive": "2026-12-03T05:17:56.503Z",
-      "lastActivityAt": "2026-12-03T05:17:56.502Z",
+      "lastActivityAt": "2026-12-03T05:18:00.142Z",
+      "lastActive": "2026-12-03T05:18:00.000Z",
       "createdAt": "2026-11-30T00:10:47.514Z"
     },
     {
@@ -2894,5 +2894,5 @@
   "securitySecrets": {
     "tokenSecret": "c8eef302ae9c911a5fdc79450b9abc9f392b48355402acefc8da09ab3864b6a4"
   },
-  "syncVersion": 2588
+  "syncVersion": 2590
 }
