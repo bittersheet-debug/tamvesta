@@ -507,34 +507,30 @@
       "role": "support",
       "jabatan": "Layanan Bantuan Akun & Keamanan Password",
       "isSupportHelpdesk": true,
-      "passwordHash": "$2b$12$yP5p31YyRSPI2C3mzQlbF./MYbAS7ywCzauCL/w69DYkirOFpJ4P.",
+      "passwordHash": "$2b$12$Wpr8cpS2e1/mnwa/KhbqDu0HkHO/S61rLuiGydhp2dQp8btMPIBOu",
       "salt": "bcrypt",
-      "tokenVersion": 5,
+      "tokenVersion": 0,
       "mustChangePassword": false,
-      "passwordChanged": false,
+      "passwordChanged": true,
       "isActive": true,
       "isVerified": true,
       "verified": true,
-      "verifiedAt": "2026-12-03T07:04:41.723Z",
+      "verifiedAt": "2026-12-03T07:24:08.184Z",
       "verifiedBy": "System Initialization",
       "isPermanent": true,
       "badgeType": "dt",
       "badges": [
-        "dt",
-        "blue"
+        "blue",
+        "dt"
       ],
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T07:04:39.038Z",
-      "updatedAt": "2026-12-03T07:07:18.127Z",
+      "createdAt": "2026-12-03T07:24:08.184Z",
+      "updatedAt": "2026-12-03T07:24:08.184Z",
       "isLocked": false,
-      "isDeleted": false,
-      "passwordUpdatedAt": "2026-12-03T07:07:18.127Z",
-      "failedLoginCount": 5,
-      "lastFailedLoginAt": "2026-12-03T07:12:55.995Z",
-      "lockedUntil": "2026-12-03T07:27:55.995Z"
+      "isDeleted": false
     },
     {
       "id": "user_osis_tamansiswa",
@@ -542,15 +538,15 @@
       "name": "OSIS Perguruan Tamansiswa Batam",
       "role": "osis",
       "jabatan": "Pengurus OSIS Terverifikasi",
-      "passwordHash": "$2b$12$fUCQBKzFMYvp.9134kQjTOwcaQJhv10mHU8TbFN90ZcGdn1byTbcy",
+      "passwordHash": "$2b$12$WDYaHuFmpeSRJCcGuO170uraBqid/Fnpkw8IgCANmzQeYPMD7Ohya",
       "salt": "bcrypt",
-      "tokenVersion": 3,
+      "tokenVersion": 0,
       "mustChangePassword": false,
-      "passwordChanged": false,
+      "passwordChanged": true,
       "isActive": true,
       "isVerified": true,
       "verified": true,
-      "verifiedAt": "2026-12-03T07:04:41.870Z",
+      "verifiedAt": "2026-12-03T07:24:08.184Z",
       "verifiedBy": "System Initialization",
       "isPermanent": true,
       "badgeType": "blue",
@@ -561,11 +557,10 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T07:04:39.038Z",
-      "updatedAt": "2026-12-03T07:14:11.668Z",
+      "createdAt": "2026-12-03T07:24:08.184Z",
+      "updatedAt": "2026-12-03T07:24:08.184Z",
       "isLocked": false,
-      "isDeleted": false,
-      "passwordUpdatedAt": "2026-12-03T07:14:11.668Z"
+      "isDeleted": false
     }
   ],
   "subjects": [],
@@ -653,20 +648,11 @@
   ],
   "stories": [],
   "highlights": [],
-  "musicLibraries": [
-    {
-      "userId": "user_admin_tamansiswa",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-12-03T07:04:39.287Z"
-    }
-  ],
+  "musicLibraries": [],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BAyKPdneTCl68g1x3Srrae_X9uc2bRwvgzqbyTiqaj1Nvu0zt5vu0TYtl7fhw5vk7-74_8JvRUY61sxT_vtZtlI",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgL6eX6UktRPFNn2/0\nfcww60tNFmLisbR52ayFPpj/CXahRANCAAQMij3Z3kwpevINcd0q62nv1/bnNm0c\nL4M6m8k4qmo9Tb7tM7eb7tE2LZe34cOb5O/u+P/Cb0VGOtbMU/77WbZS\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BFdFR_H2JylMXQiu6ZL1hvtS_Zi6kwA24Z_410L78nBeRCKq-4f4yPtc9P9mjh5GEREouYDtTzpkXrzDG9lWNYc",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgJrIjssUP3tjJ/M7m\nV44rKIYQD04wLdykB6bNRHYSTmqhRANCAARXRUfx9icpTF0IrumS9Yb7Uv2YupMA\nNuGf+NdC+/JwXkQiqvuH+Mj7XPT/Zo4eRhERKLmA7U86ZF68wxvZVjWH\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -973,6 +959,21 @@
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
   "loginHistory": [
+    {
+      "id": "lh_1796282669116_8e73b5",
+      "username": "joelx",
+      "status": "failed",
+      "reason": "Username tidak terdaftar",
+      "ipAddress": "103.196.179.131",
+      "userAgent": "Mozilla/5.0 (Linux; Android 11; CPH2239 Build/RP1A.200720.011; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/157.0.8103.50 Mobile Safari/537.36",
+      "deviceName": "Android (Chrome)",
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceId": "dev_b0795a3a-632e-449d-bae5-5c580eaf3934",
+      "isSuspicious": false,
+      "timestamp": "2026-12-03T07:24:29.115Z"
+    },
     {
       "id": "lh_1796282007778_1c6946",
       "userId": "user_admin_tamansiswa",
@@ -1283,6 +1284,22 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "auth",
+      "action": "login_failed",
+      "severity": "warning",
+      "actorId": "unknown",
+      "actorUsername": "joelx",
+      "actorName": "joelx",
+      "actorRole": "unknown",
+      "targetUsername": "joelx",
+      "summary": "Percobaan login ditolak (failed) untuk \"joelx\": Username tidak terdaftar",
+      "ipAddress": "103.196.179.131",
+      "deviceInfo": "Android (Chrome)",
+      "id": "audit_1796282669116_a81179",
+      "timestamp": "2026-12-03T07:24:29.116Z",
+      "integrityHash": "a6ebe25c87da9110fdb3db8b5ca7d0002f95a902d50cbf8d5f069be12fed14c8"
+    },
     {
       "category": "security",
       "action": "temp_password_set",
@@ -1971,6 +1988,25 @@
   ],
   "securityBackups": [
     {
+      "id": "bkp_auto_v2_1796282648186",
+      "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
+      "trigger": "auto_migration",
+      "createdBy": "SYSTEM MIGRATION",
+      "createdAt": "2026-12-03T07:24:08.184Z",
+      "userCount": 23,
+      "recordCounts": {
+        "users": 23,
+        "posts": 2,
+        "stories": 0,
+        "announcements": 0,
+        "quizzes": 0,
+        "attendanceRecords": 0,
+        "auditLogs": 0
+      },
+      "sha256Checksum": "6fcfc2cdb6f9e600abe5f902240f19a011e1b1c885f19c86f512f984c8897715",
+      "sizeBytes": 55029
+    },
+    {
       "id": "bkp_auto_v2_1796281481872",
       "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
       "trigger": "auto_migration",
@@ -2140,25 +2176,6 @@
       },
       "sha256Checksum": "cb961e2588c8134318df06819cb12c938066c774c37686164a865d817627f4f0",
       "sizeBytes": 55029
-    },
-    {
-      "id": "bkp_auto_v2_1796281481705",
-      "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
-      "trigger": "auto_migration",
-      "createdBy": "SYSTEM MIGRATION",
-      "createdAt": "2026-12-03T07:04:41.702Z",
-      "userCount": 23,
-      "recordCounts": {
-        "users": 23,
-        "posts": 2,
-        "stories": 0,
-        "announcements": 0,
-        "quizzes": 0,
-        "attendanceRecords": 0,
-        "auditLogs": 0
-      },
-      "sha256Checksum": "b98971aa6a16a71608f13298603bfdbf334b3ff3b0e8ff1e439471db1079fba9",
-      "sizeBytes": 55029
     }
   ],
   "systemSecuritySettings": {
@@ -2186,5 +2203,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 228
+  "syncVersion": 233
 }
