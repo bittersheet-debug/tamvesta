@@ -490,9 +490,9 @@
       "tsidIssuedBy": "Administrasi TAMVESTA",
       "tsidVersion": 1,
       "tsidStatus": "inactive",
+      "badgeType": "blue",
       "verifiedAt": "2026-12-03T07:04:54.912Z",
       "verifiedBy": "Administrator Tamansiswa Batam",
-      "badgeType": "blue",
       "badges": [
         "blue"
       ],
@@ -527,11 +527,13 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T07:04:41.716Z",
+      "createdAt": "2026-12-03T07:00:02.441Z",
       "updatedAt": "2026-12-03T07:07:18.127Z",
       "isLocked": false,
       "isDeleted": false,
-      "passwordUpdatedAt": "2026-12-03T07:07:18.127Z"
+      "passwordUpdatedAt": "2026-12-03T07:07:18.127Z",
+      "failedLoginCount": 1,
+      "lastFailedLoginAt": "2026-12-03T07:07:42.359Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -558,7 +560,7 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T07:04:41.716Z",
+      "createdAt": "2026-12-03T07:00:02.441Z",
       "updatedAt": "2026-12-03T07:04:41.778Z",
       "isLocked": false,
       "isDeleted": false
@@ -656,13 +658,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-03T07:07:12.563Z"
+      "updatedAt": "2026-12-03T07:04:45.753Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BIlT-FVFgFmPvUURkH9kFGA7nPGvbLEjVY71TqWq3yeLfQ7SZ5GOEDY-I5ZR3OWS4CDXSeZCBad8R359TPaTNGA",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgAvtiybApCLCfM5eg\ntpCFdw7PzXTJ+DiUUp1GRSba1RuhRANCAASJU/hVRYBZj71FEZB/ZBRgO5zxr2yx\nI1WO9U6lqt8ni30O0meRjhA2PiOWUdzlkuAg10nmQgWnfEd+fUz2kzRg\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BAECKXax-qJGrExZ95QxF4KWgmiNvq05Vs19CnXGvv2pARQSbMJ6BOWbzVePsZNOJYOkLOtcm83rPfM_Khi3EjE",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgD0JqTPDd74SvLIHE\n4biBzVTYFAqlT/60I9u9X7fGvJqhRANCAAQBAil2sfqiRqxMWfeUMReCloJojb6t\nOVbNfQp1xr79qQEUEmzCegTlm81Xj7GTTiWDpCzrXJvN6z3zPyoYtxIx\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -935,6 +937,24 @@
   "hasSeededDefaultNotifications": true,
   "loginHistory": [
     {
+      "id": "lh_1796281662359_db93d3",
+      "userId": "user_support_helpdesk",
+      "username": "Support",
+      "name": "Support Bantuan Akun TAMVESTA",
+      "role": "support",
+      "status": "failed",
+      "reason": "Password tidak sesuai",
+      "ipAddress": "103.124.196.131",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "deviceName": "Windows (Chrome)",
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
+      "isSuspicious": false,
+      "timestamp": "2026-12-03T07:07:42.359Z"
+    },
+    {
       "id": "lh_1796281472267_c6aeac",
       "userId": "user_admin_tamansiswa",
       "username": "TAMANSISWA",
@@ -1050,6 +1070,23 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "auth",
+      "action": "login_failed",
+      "severity": "warning",
+      "actorId": "user_support_helpdesk",
+      "actorUsername": "Support",
+      "actorName": "Support Bantuan Akun TAMVESTA",
+      "actorRole": "support",
+      "targetUserId": "user_support_helpdesk",
+      "targetUsername": "Support",
+      "summary": "Percobaan login ditolak (failed) untuk \"support\": Password tidak sesuai",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Windows (Chrome)",
+      "id": "audit_1796281662359_790cb9",
+      "timestamp": "2026-12-03T07:07:42.359Z",
+      "integrityHash": "6b5ed3f5e2ebe68b02796018fe43ff1dc166187ea9b2391a46b45dbccf488dea"
+    },
     {
       "category": "auth",
       "action": "logout",
@@ -1649,5 +1686,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 146
+  "syncVersion": 149
 }
