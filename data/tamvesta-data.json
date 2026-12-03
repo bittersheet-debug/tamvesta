@@ -535,7 +535,7 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T09:34:53.419Z",
+      "createdAt": "2026-12-03T09:25:36.430Z",
       "updatedAt": "2026-12-03T09:34:53.419Z",
       "isLocked": false,
       "isDeleted": false
@@ -565,7 +565,7 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T09:34:53.419Z",
+      "createdAt": "2026-12-03T09:25:36.430Z",
       "updatedAt": "2026-12-03T09:34:53.419Z",
       "isLocked": false,
       "isDeleted": false
@@ -577,8 +577,6 @@
       "role": "siswa",
       "gender": "Laki-laki",
       "kelas": "Kelas 8",
-      "phone": "0895410591097",
-      "email": "paro.pratama.herlenn@gmail.com",
       "passwordHash": "$2b$12$8AXthfwuYeON428TMVF/O.4h5LOiXpE5.QsxHAp26wnGweqEe8s1y",
       "salt": "bcrypt",
       "tokenVersion": 0,
@@ -609,11 +607,12 @@
       "isCustom": true,
       "source": "admin",
       "isDemo": false,
-      "isDeveloper": false,
       "failedLoginCount": 0,
       "lastLoginAt": "2026-12-03T09:28:43.569Z",
       "lastLoginIp": "103.124.196.131",
-      "lastLoginDevice": "Android (Chrome)"
+      "lastLoginDevice": "Android (Chrome)",
+      "phone": "0895410591097",
+      "email": "paro.pratama.herlenn@gmail.com"
     },
     {
       "id": "stu_91a3b662-b2f",
@@ -725,6 +724,43 @@
       "isCustom": true,
       "source": "admin",
       "isDemo": false
+    },
+    {
+      "id": "stu_245c4da4-1cc",
+      "username": "antongantengbangets",
+      "name": "Antonius Rafael Valencia Sinaga",
+      "role": "siswa",
+      "gender": "Laki-laki",
+      "kelas": "Kelas 8",
+      "passwordHash": "$2b$12$UqZ8u6dyzJVRu5/7s1zrteJnl..wFP99NfOJ9cED9vBDCtuZwiNXS",
+      "salt": "bcrypt",
+      "tokenVersion": 0,
+      "mustChangePassword": false,
+      "isActive": true,
+      "isVerified": true,
+      "verified": true,
+      "verifiedAt": "2026-12-03T09:39:31.742Z",
+      "verifiedBy": "Administrator Tamansiswa Batam",
+      "badges": [
+        "blue"
+      ],
+      "badgeType": "blue",
+      "isPermanent": true,
+      "securityMigratedV2": true,
+      "registrationStatus": "approved",
+      "tsidNumber": "TSID-2026-540160",
+      "tsidIssuedAt": "2026-12-03T09:39:31.742Z",
+      "tsidIssuedBy": "Administrator Tamansiswa Batam",
+      "tsidStatus": "active",
+      "tsidVersion": 1,
+      "qrToken": "TAMVESTA:TSID:stu_245c4da4-1cc:TSID-2026-540160:v1:4b366a005a53719f",
+      "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Antonius%20Rafael%20Valencia%20Sinaga&backgroundColor=0284c7",
+      "createdAt": "2026-12-03T09:39:31.742Z",
+      "updatedAt": "2026-12-03T09:39:31.742Z",
+      "isOfficial": true,
+      "isCustom": true,
+      "source": "admin",
+      "isDemo": false
     }
   ],
   "subjects": [],
@@ -814,21 +850,71 @@
   "highlights": [],
   "musicLibraries": [
     {
+      "userId": "stu_dab6b402-dfd",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-03T09:33:00.279Z"
+    },
+    {
       "userId": "user_admin_tamansiswa",
       "favoriteIds": [],
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-03T09:39:12.500Z"
+      "updatedAt": "2026-12-03T09:36:03.968Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BLUNpgNfcNRFaF3BAF5V9m2nPtTbY5okui_B9Df2FgznL6LuzSc1w9vynxQ2aNsz9vUlET1AJxKWNNys0ThmlL0",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgVdrPl4qjJ1RgkU6O\nWEuiFjmW0UfQFv0lwmvtRDlTq2KhRANCAAS1DaYDX3DURWhdwQBeVfZtpz7U22Oa\nJLovwfQ39hYM5y+i7s0nNcPb8p8UNmjbM/b1JRE9QCcSljTcrNE4ZpS9\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BI94fzuihA0MGgl7oUeYWohP-ny90Dnk8Qvf3w7iVy-9rXoTxQOhGMiANb5tIFw3bAIknkAyAyPMacKrEy7TIXA",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgkU34TqsQLhEg7bgp\nAHD/73x6ldSp/S2gQZ+EfPoDSHShRANCAASPeH87ooQNDBoJe6FHmFqIT/p8vdA5\n5PEL398O4lcvva16E8UDoRjIgDW+bSBcN2wCJJ5AMgMjzGnCqxMu0yFw\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
+    {
+      "id": "notif_1796290772117_64s3z",
+      "title": "AKUN BARU DITAMBAHKAN",
+      "message": "Admin lain (Administrator Tamansiswa Batam) telah menambahkan akun baru ke sistem TAMVESTA: Antonius Rafael Valencia Sinaga (@antongantengbangets • Role: Siswa).",
+      "type": "admin_account_event",
+      "isImportant": true,
+      "linkType": "students",
+      "linkId": "stu_245c4da4-1cc",
+      "targetRole": "admin",
+      "targetRoles": [
+        "admin"
+      ],
+      "excludeUserId": "user_admin_tamansiswa",
+      "excludeDeviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "dedupeKey": "admin_acct:created:stu_245c4da4-1cc:created_once",
+      "actorId": "user_admin_tamansiswa",
+      "actorName": "Administrator Tamansiswa Batam",
+      "statusLabel": "Status: Berhasil ditambahkan.",
+      "metadata": {
+        "action": "created",
+        "targetUserId": "stu_245c4da4-1cc",
+        "targetUsername": "antongantengbangets",
+        "targetName": "Antonius Rafael Valencia Sinaga",
+        "targetRole": "siswa"
+      },
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-03T09:39:32.117Z"
+    },
+    {
+      "id": "notif_1796290772112_4g97i",
+      "title": "🎓 Akun & TSID Digital Aktif",
+      "message": "Selamat datang Antonius Rafael Valencia Sinaga! Kartu Tanda Siswa Digital (TSID: TSID-2026-540160) Anda telah resmi diterbitkan dengan status terverifikasi.",
+      "type": "system",
+      "isImportant": false,
+      "linkType": "tsid",
+      "linkId": "stu_245c4da4-1cc",
+      "targetUserId": "stu_245c4da4-1cc",
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-03T09:39:32.112Z"
+    },
     {
       "id": "notif_1796290721525_zrv53",
       "title": "AKUN BARU DITAMBAHKAN",
@@ -1118,6 +1204,46 @@
   "gameRooms": [],
   "refreshSignals": [
     {
+      "id": "sig_1796290772115_v30x",
+      "userId": "stu_245c4da4-1cc",
+      "userName": "Antonius Rafael Valencia Sinaga",
+      "userUsername": "antongantengbangets",
+      "userKelas": "Kelas 8",
+      "timestamp": "2026-12-03T09:39:32.114Z",
+      "formattedTime": "09.39.32 WIB",
+      "status": "received"
+    },
+    {
+      "id": "sig_1796290721523_0upc",
+      "userId": "stu_727872c7-adc",
+      "userName": "Ibrahim Al Asrhy",
+      "userUsername": "al510",
+      "userKelas": "Kelas 9",
+      "timestamp": "2026-12-03T09:38:41.522Z",
+      "formattedTime": "09.38.41 WIB",
+      "status": "received"
+    },
+    {
+      "id": "sig_1796290661291_mg78",
+      "userId": "user_admin_tamansiswa",
+      "userName": "Administrator Tamansiswa Batam",
+      "userUsername": "TAMANSISWA",
+      "userKelas": "-",
+      "timestamp": "2026-12-03T09:37:41.291Z",
+      "formattedTime": "09.37.41 WIB",
+      "status": "received"
+    },
+    {
+      "id": "sig_1796290613463_cx1a",
+      "userId": "user_admin_tamansiswa",
+      "userName": "Administrator Tamansiswa Batam",
+      "userUsername": "TAMANSISWA",
+      "userKelas": "-",
+      "timestamp": "2026-12-03T09:36:53.437Z",
+      "formattedTime": "09.36.53 WIB",
+      "status": "received"
+    },
+    {
       "id": "sig_1794044519462_c63l",
       "userKelas": "-",
       "timestamp": "2026-11-07T09:41:59.462Z",
@@ -1205,7 +1331,7 @@
       "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T09:39:12.500Z",
+      "lastActivityAt": "2026-12-03T09:39:32.123Z",
       "lastActive": "2026-12-03T09:38:45.488Z",
       "createdAt": "2026-12-03T09:33:41.441Z"
     }
@@ -1261,6 +1387,16 @@
     }
   ],
   "activityLogs": [
+    {
+      "type": "account_created",
+      "title": "Pembuatan Akun Siswa & Penerbitan TSID",
+      "description": "Akun Siswa @antongantengbangets (Antonius Rafael Valencia Sinaga - Kelas 8) & TSID TSID-2026-540160 berhasil diterbitkan oleh Administrator Tamansiswa Batam (Centang Biru Otomatis).",
+      "userId": "stu_245c4da4-1cc",
+      "userName": "Antonius Rafael Valencia Sinaga",
+      "userRole": "siswa",
+      "id": "log_1796290772110_kflf",
+      "timestamp": "2026-12-03T09:39:32.110Z"
+    },
     {
       "type": "account_created",
       "title": "Pembuatan Akun Siswa & Penerbitan TSID",
@@ -2000,6 +2136,22 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "account",
+      "action": "account_created",
+      "severity": "info",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "TAMANSISWA",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "stu_245c4da4-1cc",
+      "targetUsername": "antongantengbangets",
+      "summary": "Akun siswa @antongantengbangets dibuat oleh Administrator (verified=true)",
+      "details": "TSID: TSID-2026-540160, Kelas: Kelas 8",
+      "id": "audit_1796290772112_58b6eb",
+      "timestamp": "2026-12-03T09:39:32.112Z",
+      "integrityHash": "bb0037ffacf8d2c0cb2276a3a32eb8f207dbfcc1fca67dfee1e5ffdc0066f748"
+    },
     {
       "category": "account",
       "action": "account_created",
@@ -3325,5 +3477,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 650
+  "syncVersion": 668
 }
