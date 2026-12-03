@@ -579,7 +579,8 @@
       "verifiedAt": "2026-12-03T09:27:47.859Z",
       "verifiedBy": "Administrator Tamansiswa Batam",
       "badges": [
-        "blue"
+        "blue",
+        "dt"
       ],
       "badgeType": "blue",
       "isPermanent": true,
@@ -593,11 +594,12 @@
       "qrToken": "TAMVESTA:TSID:stu_dab6b402-dfd:TSID-2026-740937:v1:87a5316b1b5d37cf",
       "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Alvaro%20Pratama%20Herlen&backgroundColor=0284c7",
       "createdAt": "2026-12-03T09:27:47.859Z",
-      "updatedAt": "2026-12-03T09:27:47.859Z",
+      "updatedAt": "2026-12-03T09:28:05.941Z",
       "isOfficial": true,
       "isCustom": true,
       "source": "admin",
-      "isDemo": false
+      "isDemo": false,
+      "isDeveloper": false
     }
   ],
   "subjects": [],
@@ -951,6 +953,16 @@
     }
   ],
   "activityLogs": [
+    {
+      "type": "admin_action",
+      "title": "Pembaruan Badge Verifikasi Akun",
+      "description": "Badge akun @kimel (Alvaro Pratama Herlen) diubah menjadi [blue, dt] oleh Administrator Tamansiswa Batam.",
+      "userId": "user_admin_tamansiswa",
+      "userName": "Administrator Tamansiswa Batam",
+      "userRole": "admin",
+      "id": "log_1796290085941_5ibd",
+      "timestamp": "2026-12-03T09:28:05.941Z"
+    },
     {
       "type": "account_created",
       "title": "Pembuatan Akun Siswa & Penerbitan TSID",
@@ -1620,6 +1632,21 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "verification",
+      "action": "verification_granted",
+      "severity": "info",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "Administrator Tamansiswa Batam",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "stu_dab6b402-dfd",
+      "targetUsername": "kimel",
+      "summary": "Status verifikasi/lencana @kimel diubah menjadi [blue, dt]",
+      "id": "audit_1796290085941_8096c5",
+      "timestamp": "2026-12-03T09:28:05.941Z",
+      "integrityHash": "049bd47c6c2355b438afc5e63537476057094370e35282dd2c2decb885bb2e61"
+    },
     {
       "category": "account",
       "action": "account_created",
@@ -2815,5 +2842,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 398
+  "syncVersion": 403
 }
