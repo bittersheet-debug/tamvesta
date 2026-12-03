@@ -507,9 +507,9 @@
       "role": "support",
       "jabatan": "Layanan Bantuan Akun & Keamanan Password",
       "isSupportHelpdesk": true,
-      "passwordHash": "$2b$12$zyuZ9l35COtcUo8rHCplt.nz7vH18Lcz6K.34BjkHmRLt2WxsqjHG",
+      "passwordHash": "$2b$12$1P8WYD3gGlqMEFUhqkTj9.BzcZXiKb7bZuv8iwT/um81flmOiIE3q",
       "salt": "bcrypt",
-      "tokenVersion": 1,
+      "tokenVersion": 2,
       "mustChangePassword": false,
       "passwordChanged": false,
       "isActive": true,
@@ -528,10 +528,10 @@
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
       "createdAt": "2026-12-03T07:00:02.441Z",
-      "updatedAt": "2026-12-03T07:06:57.582Z",
+      "updatedAt": "2026-12-03T07:07:11.348Z",
       "isLocked": false,
       "isDeleted": false,
-      "passwordUpdatedAt": "2026-12-03T07:06:57.582Z"
+      "passwordUpdatedAt": "2026-12-03T07:07:11.348Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -780,7 +780,7 @@
       "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T07:07:07.993Z",
+      "lastActivityAt": "2026-12-03T07:07:11.359Z",
       "lastActive": "2026-12-03T07:06:09.312Z",
       "createdAt": "2026-12-03T07:04:32.263Z"
     },
@@ -1065,6 +1065,22 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "security",
+      "action": "temp_password_set",
+      "severity": "warning",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "Administrator Tamansiswa Batam",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "user_support_helpdesk",
+      "targetUsername": "Support",
+      "summary": "Password sementara diterbitkan untuk @Support",
+      "details": "Wajib diganti saat login berikutnya.",
+      "id": "audit_1796281631350_bd470b",
+      "timestamp": "2026-12-03T07:07:11.350Z",
+      "integrityHash": "f69a91eada6d96e408f4a23df282b8fa0de9dfdff6a9eeb358fee70287a97a46"
+    },
     {
       "category": "security",
       "action": "temp_password_set",
@@ -1484,5 +1500,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 122
+  "syncVersion": 126
 }
