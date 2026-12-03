@@ -523,7 +523,7 @@
       "isActive": true,
       "isVerified": true,
       "verified": true,
-      "verifiedAt": "2026-12-03T11:21:53.127Z",
+      "verifiedAt": "2026-12-03T14:41:46.037Z",
       "verifiedBy": "System Initialization",
       "isPermanent": true,
       "badgeType": "dt",
@@ -535,8 +535,8 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T11:21:14.605Z",
-      "updatedAt": "2026-12-03T11:21:53.127Z",
+      "createdAt": "2026-12-03T14:41:46.037Z",
+      "updatedAt": "2026-12-03T14:41:46.037Z",
       "isLocked": false,
       "isDeleted": false
     },
@@ -554,7 +554,7 @@
       "isActive": true,
       "isVerified": true,
       "verified": true,
-      "verifiedAt": "2026-12-03T11:21:53.127Z",
+      "verifiedAt": "2026-12-03T14:41:46.037Z",
       "verifiedBy": "System Initialization",
       "isPermanent": true,
       "badgeType": "blue",
@@ -565,8 +565,8 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T11:21:14.605Z",
-      "updatedAt": "2026-12-03T11:21:53.127Z",
+      "createdAt": "2026-12-03T14:41:46.037Z",
+      "updatedAt": "2026-12-03T14:41:46.037Z",
       "isLocked": false,
       "isDeleted": false
     },
@@ -894,18 +894,18 @@
   "highlights": [],
   "musicLibraries": [
     {
-      "userId": "stu_91a3b662-b2f",
+      "userId": "user_admin_tamansiswa",
       "favoriteIds": [],
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-03T11:21:19.478Z"
+      "updatedAt": "2026-12-03T14:41:46.597Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BDh-ZsqV9DoiV2XeSnm8OXvN-et-IIbcefk6cjOQMK97vnNm2z4TuL4GEZ7jlJhRDDMEHl2nB9gKeuEUOshRW6o",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgIp/T/Kewx0gBN5IE\nDTxRKmRAxY3T1UY19pmIz/CGceGhRANCAAQ4fmbKlfQ6Ildl3kp5vDl7zfnrfiCG\n3Hn5OnIzkDCve75zZts+E7i+BhGe45SYUQwzBB5dpwfYCnrhFDrIUVuq\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BHJ4IcJBvs-ZzjvWrL4BKtf-DfzmEYRoFsHi488jYpP9muD2p7uWujeOdfW4AZ4hdqnhi2Lur5hrV3JCoE3bDpg",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQge5+5ZhP46c/HWAmC\n8UTaMWrWgxfAyge19IWM22mq34yhRANCAARyeCHCQb7Pmc471qy+ASrX/g385hGE\naBbB4uPPI2KT/Zrg9qe7lro3jnX1uAGeIXap4Yti7q+Ya1dyQqBN2w6Y\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1386,8 +1386,8 @@
       "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T10:57:34.801Z",
-      "lastActive": "2026-12-03T10:57:34.801Z",
+      "lastActivityAt": "2026-12-03T14:41:46.595Z",
+      "lastActive": "2026-12-03T14:41:46.595Z",
       "createdAt": "2026-12-03T09:33:41.441Z"
     }
   ],
@@ -3378,6 +3378,25 @@
   ],
   "securityBackups": [
     {
+      "id": "bkp_auto_v2_1796308906040",
+      "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
+      "trigger": "auto_migration",
+      "createdBy": "SYSTEM MIGRATION",
+      "createdAt": "2026-12-03T14:41:46.037Z",
+      "userCount": 23,
+      "recordCounts": {
+        "users": 23,
+        "posts": 2,
+        "stories": 0,
+        "announcements": 0,
+        "quizzes": 0,
+        "attendanceRecords": 0,
+        "auditLogs": 0
+      },
+      "sha256Checksum": "a2853bb04e4b2ad98662e77b33a72edb458a6464bbc2503f61c89bc6702fc817",
+      "sizeBytes": 55029
+    },
+    {
       "id": "bkp_auto_v2_1796296913130",
       "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
       "trigger": "auto_migration",
@@ -3547,25 +3566,6 @@
       },
       "sha256Checksum": "52da68c52baf39c0755222a157786a19ea00adebc180589a1db35bd11ad163b4",
       "sizeBytes": 55029
-    },
-    {
-      "id": "bkp_auto_v2_1796289936574",
-      "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
-      "trigger": "auto_migration",
-      "createdBy": "SYSTEM MIGRATION",
-      "createdAt": "2026-12-03T09:25:36.571Z",
-      "userCount": 23,
-      "recordCounts": {
-        "users": 23,
-        "posts": 2,
-        "stories": 0,
-        "announcements": 0,
-        "quizzes": 0,
-        "attendanceRecords": 0,
-        "auditLogs": 0
-      },
-      "sha256Checksum": "d036e60a3bc0f803fed627b5ed08fe24ed562772f6107c0879fc4907e3b2deb3",
-      "sizeBytes": 55029
     }
   ],
   "systemSecuritySettings": {
@@ -3593,5 +3593,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 795
+  "syncVersion": 798
 }
