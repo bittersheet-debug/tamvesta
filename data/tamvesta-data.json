@@ -511,14 +511,15 @@
       "mustChangePassword": false,
       "passwordChanged": true,
       "isActive": true,
-      "isVerified": false,
-      "verified": false,
+      "isVerified": true,
+      "verified": true,
       "verifiedAt": "2026-12-03T07:04:41.723Z",
       "verifiedBy": "System Initialization",
       "isPermanent": true,
       "badgeType": "dt",
       "badges": [
-        "dt"
+        "dt",
+        "blue"
       ],
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
@@ -776,7 +777,7 @@
       "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T07:06:52.705Z",
+      "lastActivityAt": "2026-12-03T07:06:53.693Z",
       "lastActive": "2026-12-03T07:06:09.312Z",
       "createdAt": "2026-12-03T07:04:32.263Z"
     },
@@ -1410,5 +1411,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 109
+  "syncVersion": 110
 }
