@@ -527,7 +527,7 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T09:25:36.418Z",
+      "createdAt": "2026-12-03T09:25:36.571Z",
       "updatedAt": "2026-12-03T09:25:36.571Z",
       "isLocked": false,
       "isDeleted": false
@@ -557,7 +557,7 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T09:25:36.418Z",
+      "createdAt": "2026-12-03T09:25:36.571Z",
       "updatedAt": "2026-12-03T09:25:36.571Z",
       "isLocked": false,
       "isDeleted": false
@@ -694,18 +694,26 @@
   "highlights": [],
   "musicLibraries": [
     {
+      "userId": "user_admin_tamansiswa",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-03T09:25:42.775Z"
+    },
+    {
       "userId": "stu_dab6b402-dfd",
       "favoriteIds": [],
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-03T09:30:33.087Z"
+      "updatedAt": "2026-12-03T09:30:32.390Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BD9EFN9Bw300mzdrTiU52dAScw6nF9TrxWQeZrpqCnHqWKD-0ZW7lUgMRweHRpM0OWDxZ7fW0LAdra1qP6UBrqE",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgDUANqdcEtnbKuY3F\nsEUoJoHKTiTtdLkXlcqAYXxaAOGhRANCAAQ/RBTfQcN9NJs3a04lOdnQEnMOpxfU\n68VkHma6agpx6lig/tGVu5VIDEcHh0aTNDlg8We31tCwHa2taj+lAa6h\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BCUJjjFGegcERy_l15ZWkhm7Ma8xiCip1ZDkPaKB3dYc1fOIIhETBT3GOhHBJ5ttskYqftEGj4507FhOYzEPyCQ",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgX0ibZRDuZ/7JoHFU\n9ZNQqoHGchS8xn40aTXOQYFTcMyhRANCAAQlCY4xRnoHBEcv5deWVpIZuzGvMYgo\nqdWQ5D2igd3WHNXziCIREwU9xjoRwSebbbJGKn7RBo+OdOxYTmMxD8gk\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -829,6 +837,16 @@
   "tuMonthlyReports": [],
   "gameRooms": [],
   "refreshSignals": [
+    {
+      "id": "sig_1796290323721_dimr",
+      "userId": "stu_dab6b402-dfd",
+      "userName": "Alvaro Pratama Herlen",
+      "userUsername": "kimel",
+      "userKelas": "Kelas 8",
+      "timestamp": "2026-12-03T09:32:03.693Z",
+      "formattedTime": "09.32.03 WIB",
+      "status": "received"
+    },
     {
       "id": "sig_1794044519462_c63l",
       "userKelas": "-",
@@ -2880,5 +2898,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 442
+  "syncVersion": 467
 }
