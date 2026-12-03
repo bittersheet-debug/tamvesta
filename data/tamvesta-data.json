@@ -649,7 +649,16 @@
   ],
   "stories": [],
   "highlights": [],
-  "musicLibraries": [],
+  "musicLibraries": [
+    {
+      "userId": "user_admin_tamansiswa",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-03T07:11:23.740Z"
+    }
+  ],
   "pushSubscriptions": [],
   "vapidKeys": {
     "publicKey": "BCefuTbUQOHMyER89mWFg7zlo92lP5pz0nHEjIXGWcAnrh3aPeLk09leKUqRD34Hi74psz4YWYtn8bKIa1bG1qs",
@@ -772,7 +781,7 @@
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
       "lastActive": "2026-12-03T07:11:20.107Z",
-      "lastActivityAt": "2026-12-03T07:11:20.107Z",
+      "lastActivityAt": "2026-12-03T07:11:23.740Z",
       "createdAt": "2026-12-03T07:04:32.263Z"
     },
     {
@@ -1644,5 +1653,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 146
+  "syncVersion": 147
 }
