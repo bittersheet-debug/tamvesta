@@ -16,6 +16,7 @@ import {
   Fingerprint,
   X,
   UserCheck,
+  ExternalLink,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext.tsx';
 import { api } from '../lib/api.ts';
@@ -28,6 +29,66 @@ interface LoginProps {
 }
 
 const SAVED_USERNAME_KEY = 'tamvesta_last_username_v1';
+const ADMIN_WHATSAPP_DISPLAY = '085185739546';
+const ADMIN_WHATSAPP_HREF =
+  'https://wa.me/6285185739546?text=Halo%20Administrasi%20Perguruan%20Tamansiswa%20Batam%2C%20saya%20memerlukan%20bantuan%20akses%20akun%20TAMVESTA.';
+
+const WhatsAppIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+    className={className}
+  >
+    <path d="M12.032 2c-5.514 0-9.998 4.484-9.998 9.998 0 1.76.46 3.479 1.335 4.994L2 22l5.134-1.346a9.96 9.96 0 0 0 4.898 1.278h.004c5.513 0 9.997-4.484 9.997-9.998S17.546 2 12.032 2zm5.822 14.212c-.246.692-1.43 1.324-1.99 1.404-.508.074-1.15.105-1.855-.118-.428-.136-.978-.318-1.685-.622-2.966-1.28-4.902-4.274-5.05-4.47-.147-.197-1.205-1.602-1.205-3.056s.763-2.168 1.034-2.464c.27-.296.59-.37.788-.37.196 0 .394.002.566.01.182.008.426-.07.667.51.246.592.838 2.044.912 2.192.074.148.123.32.025.517-.099.197-.148.32-.296.493-.147.173-.31.386-.443.518-.148.148-.302.308-.13.604.173.296.768 1.267 1.65 2.052 1.134 1.01 2.09 1.324 2.386 1.472.295.148.468.123.64-.074.173-.197.74-.862.937-1.158.197-.296.394-.247.665-.148.271.098 1.725.813 2.02.96.296.149.493.223.567.346.074.124.074.716-.172 1.408z" />
+  </svg>
+);
+
+/** Official access information card rendered below the login form and in help modal. */
+const OfficialAccessNotice: React.FC = () => (
+  <div className="rounded-2xl bg-gradient-to-br from-[#F4F9FF] via-[#E3F2FD]/75 to-white border border-[#90CAF9]/70 p-3.5 sm:p-4 shadow-xs space-y-2.5">
+    <div className="flex items-center gap-2">
+      <div className="w-7 h-7 rounded-xl bg-white border border-[#90CAF9]/70 flex items-center justify-center shadow-2xs shrink-0">
+        <ShieldCheck className="w-4 h-4 text-[#1677db]" />
+      </div>
+      <h3 className="text-[13px] sm:text-sm font-extrabold text-[#0D47A1] tracking-tight leading-snug">
+        Akses Terdaftar
+      </h3>
+    </div>
+
+    <div className="space-y-1.5 text-[11px] sm:text-xs text-slate-600 leading-relaxed">
+      <p>
+        Akun siswa, OSIS, dan staf dikelola resmi oleh Administrasi Perguruan Tamansiswa Batam.
+      </p>
+      <p>
+        Lupa sandi? atau pendaftaran Hubungi akun Administrasi.
+      </p>
+    </div>
+
+    <div className="pt-2 border-t border-[#90CAF9]/45 flex flex-col gap-1.5">
+      <span className="text-[11px] font-bold text-[#0D47A1]">
+        Kontak Administrasi:
+      </span>
+      <a
+        href={ADMIN_WHATSAPP_HREF}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="w-full inline-flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-white hover:bg-[#E3F2FD] active:scale-[0.99] border border-[#90CAF9]/80 text-[#0D47A1] transition shadow-2xs group"
+        aria-label={`Hubungi WhatsApp Administrasi ${ADMIN_WHATSAPP_DISPLAY}`}
+      >
+        <span className="inline-flex items-center gap-2 min-w-0">
+          <span className="w-6 h-6 rounded-lg bg-[#25D366]/15 text-[#128C7E] flex items-center justify-center shrink-0">
+            <WhatsAppIcon className="w-4 h-4" />
+          </span>
+          <span className="text-xs font-extrabold tracking-tight truncate">
+            WhatsApp: {ADMIN_WHATSAPP_DISPLAY}
+          </span>
+        </span>
+        <ExternalLink className="w-3.5 h-3.5 text-[#2196F3] shrink-0 group-hover:translate-x-0.5 transition-transform" />
+      </a>
+    </div>
+  </div>
+);
 
 export const Login: React.FC<LoginProps> = ({ onOpenRegistrationPortal, initialUsername }) => {
   const { login, loginNotice, setLoginNotice } = useAuth();
@@ -329,7 +390,7 @@ export const Login: React.FC<LoginProps> = ({ onOpenRegistrationPortal, initialU
           onClick={() => !loading && setShowLoginSheet(false)}
         >
           <div
-            className="w-full sm:max-w-md bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-100 p-6 sm:p-7 space-y-4 animate-in slide-in-from-bottom-4 duration-200"
+            className="w-full sm:max-w-md max-h-[92dvh] overflow-y-auto bg-white rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-100 p-5 sm:p-7 space-y-4 animate-in slide-in-from-bottom-4 duration-200"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Mobile Sheet Handle */}
@@ -455,12 +516,7 @@ export const Login: React.FC<LoginProps> = ({ onOpenRegistrationPortal, initialU
             </form>
 
             <div className="pt-2 border-t border-slate-100">
-              <div className="flex items-start gap-2.5 p-3 bg-slate-50 border border-slate-200/80 rounded-xl text-slate-600 text-[11px] leading-relaxed">
-                <ShieldCheck className="w-4 h-4 text-[#1677db] shrink-0 mt-0.5" />
-                <span>
-                  <strong>Akses Terdaftar:</strong> Akun siswa, OSIS, dan staf dikelola resmi oleh Administrasi Perguruan Tamansiswa Batam. Lupa sandi? Hubungi akun <strong>Support</strong> atau Administrasi.
-                </span>
-              </div>
+              <OfficialAccessNotice />
             </div>
           </div>
         </div>
@@ -503,13 +559,8 @@ export const Login: React.FC<LoginProps> = ({ onOpenRegistrationPortal, initialU
             )}
 
             {infoSheet === 'help' && (
-              <div className="space-y-3 text-xs text-slate-600 leading-relaxed">
-                <p>
-                  • <strong>Siswa / Guru / Staf / OSIS:</strong> Gunakan username dan password yang telah didaftarkan oleh Admin Administrasi.
-                </p>
-                <p>
-                  • <strong>Lupa Password:</strong> Hubungi petugas <strong>Support Bantuan Akun</strong> atau Administrasi sekolah dengan menyiapkan identitas siswa / nomor TSID untuk verifikasi reset password.
-                </p>
+              <div className="space-y-3">
+                <OfficialAccessNotice />
               </div>
             )}
 
