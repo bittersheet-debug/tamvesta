@@ -434,23 +434,26 @@
       "passwordHash": "f0320e943d32c0d49dcf3c55e6edd0e447d112500bd4c07f29197cff525b3f3af1868539b22bf795490c4ac903669192196ab89d859fbd517eb304b02f31b1b7",
       "salt": "f3813b9374025ad1f3cfa7d2e9eafc8c",
       "mustChangePassword": false,
-      "isActive": true,
+      "isActive": false,
       "qrToken": "TAMVESTA:STUDENT:stu_1793384582080_7ddbl:afdc378c15556f3f",
       "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Ibrahim%20Al%20Ashry&backgroundColor=0284c7",
       "createdAt": "2026-10-30T18:23:02.080Z",
-      "updatedAt": "2026-10-31T07:57:50.805Z",
+      "updatedAt": "2026-12-03T07:05:14.532Z",
       "isOfficial": true,
       "isCustom": true,
       "source": "admin",
       "isDemo": false,
       "isVerified": true,
-      "tokenVersion": 0,
+      "tokenVersion": 1,
       "verified": true,
       "tsidNumber": "TSID-2026-288694",
       "tsidIssuedAt": "2026-10-30T18:23:02.080Z",
       "tsidIssuedBy": "Administrasi TAMVESTA",
       "tsidVersion": 1,
-      "tsidStatus": "active"
+      "tsidStatus": "inactive",
+      "isDeleted": true,
+      "deletedAt": "2026-12-03T07:05:14.532Z",
+      "deletedBy": "Administrator Tamansiswa Batam"
     },
     {
       "id": "stu_1793384638396_vxd3b",
@@ -844,6 +847,16 @@
     {
       "type": "account_deleted",
       "title": "Penghapusan Sementara Akun (Soft Delete)",
+      "description": "Akun @aldongker (Ibrahim Al Ashry) dipindahkan ke Arsip Pemulihan oleh Administrator Tamansiswa Batam.",
+      "userId": "user_admin_tamansiswa",
+      "userName": "Administrator Tamansiswa Batam",
+      "userRole": "admin",
+      "id": "log_1796281514532_kg9d",
+      "timestamp": "2026-12-03T07:05:14.532Z"
+    },
+    {
+      "type": "account_deleted",
+      "title": "Penghapusan Sementara Akun (Soft Delete)",
       "description": "Akun @key (Kheisya Nachua Billa) dipindahkan ke Arsip Pemulihan oleh Administrator Tamansiswa Batam.",
       "userId": "user_admin_tamansiswa",
       "userName": "Administrator Tamansiswa Batam",
@@ -1023,6 +1036,21 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "account",
+      "action": "account_soft_deleted",
+      "severity": "warning",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "TAMANSISWA",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "stu_1793384582080_7ddbl",
+      "targetUsername": "aldongker",
+      "summary": "Akun @aldongker (Ibrahim Al Ashry) dinonaktifkan/hapus sementara (Soft Delete)",
+      "id": "audit_1796281514532_482614",
+      "timestamp": "2026-12-03T07:05:14.532Z",
+      "integrityHash": "f260949a6a19c2f8b5b052aac973f9d7fba157957e0d19154ab9f0c602f0d9bb"
+    },
     {
       "category": "account",
       "action": "account_soft_deleted",
@@ -1274,5 +1302,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 58
+  "syncVersion": 65
 }
