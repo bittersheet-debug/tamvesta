@@ -532,8 +532,9 @@
       "isLocked": false,
       "isDeleted": false,
       "passwordUpdatedAt": "2026-12-03T07:07:18.127Z",
-      "failedLoginCount": 4,
-      "lastFailedLoginAt": "2026-12-03T07:12:38.577Z"
+      "failedLoginCount": 5,
+      "lastFailedLoginAt": "2026-12-03T07:12:55.995Z",
+      "lockedUntil": "2026-12-03T07:27:55.995Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -955,6 +956,25 @@
   "hasSeededDefaultNotifications": true,
   "loginHistory": [
     {
+      "id": "lh_1796281975997_8fe852",
+      "userId": "user_support_helpdesk",
+      "username": "Support",
+      "name": "Support Bantuan Akun TAMVESTA",
+      "role": "support",
+      "status": "failed",
+      "reason": "Password tidak sesuai",
+      "ipAddress": "103.124.196.131",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "deviceName": "Windows (Chrome)",
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
+      "isSuspicious": true,
+      "suspiciousReason": "5x percobaan login gagal berulang dalam 15 menit",
+      "timestamp": "2026-12-03T07:12:55.995Z"
+    },
+    {
       "id": "lh_1796281958577_ab3d89",
       "userId": "user_support_helpdesk",
       "username": "Support",
@@ -1182,6 +1202,19 @@
   ],
   "suspiciousActivities": [
     {
+      "id": "susp_1796281975995_33ead2",
+      "type": "brute_force",
+      "severity": "high",
+      "userId": "user_support_helpdesk",
+      "username": "Support",
+      "title": "Indikasi Brute-Force / Login Gagal Berulang",
+      "description": "Terjadi 5 percobaan gagal beruntun untuk akun @Support dari IP 103.124.196.131 (Windows (Chrome)).",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Windows (Chrome)",
+      "status": "open",
+      "timestamp": "2026-12-03T07:12:55.995Z"
+    },
+    {
       "id": "susp_1796281472264_19b106",
       "type": "new_device",
       "severity": "high",
@@ -1196,6 +1229,41 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "auth",
+      "action": "login_failed",
+      "severity": "critical",
+      "actorId": "user_support_helpdesk",
+      "actorUsername": "Support",
+      "actorName": "Support Bantuan Akun TAMVESTA",
+      "actorRole": "support",
+      "targetUserId": "user_support_helpdesk",
+      "targetUsername": "Support",
+      "summary": "Percobaan login ditolak (failed) untuk \"support\": Password tidak sesuai",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Windows (Chrome)",
+      "id": "audit_1796281975997_d4d64d",
+      "timestamp": "2026-12-03T07:12:55.997Z",
+      "integrityHash": "1e3941cd9b3603f48d1a767bdc684db32ae35230395c655f80bca94e947deec9"
+    },
+    {
+      "category": "security",
+      "action": "suspicious_detected",
+      "severity": "critical",
+      "actorId": "user_support_helpdesk",
+      "actorUsername": "Support",
+      "actorName": "Support Bantuan Akun TAMVESTA",
+      "actorRole": "support",
+      "targetUserId": "user_support_helpdesk",
+      "targetUsername": "Support",
+      "summary": "Indikasi Brute-Force / Login Gagal Berulang",
+      "details": "Terjadi 5 percobaan gagal beruntun untuk akun @Support dari IP 103.124.196.131 (Windows (Chrome)).",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Windows (Chrome)",
+      "id": "audit_1796281975995_f23dd9",
+      "timestamp": "2026-12-03T07:12:55.995Z",
+      "integrityHash": "b05b13ae990b2a9601ce8451af67ade20686a0819d35e24143dbfcf67e079a8e"
+    },
     {
       "category": "auth",
       "action": "login_failed",
@@ -1950,5 +2018,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 191
+  "syncVersion": 195
 }
