@@ -462,29 +462,32 @@
       "passwordHash": "404c06180ed54bcfcd3ddce181f0a16a02695e2c12a1fceccd150be2f235ab4926a7b82d0b08630bf970a118d5380a695493cb6715e9a8967391b3b45f414a53",
       "salt": "99840d995c8357114413a18d4e2e8dd0",
       "mustChangePassword": false,
-      "isActive": true,
+      "isActive": false,
       "qrToken": "TAMVESTA:STUDENT:stu_1793384638396_vxd3b:400314a3d6cf6e60",
       "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Kheisya%20Nachua%20Billa&backgroundColor=0284c7",
       "createdAt": "2026-10-30T18:23:58.396Z",
-      "updatedAt": "2026-12-03T07:04:54.912Z",
+      "updatedAt": "2026-12-03T07:05:07.278Z",
       "isOfficial": true,
       "isCustom": true,
       "source": "admin",
       "isDemo": false,
-      "tokenVersion": 0,
+      "tokenVersion": 1,
       "isVerified": true,
       "verified": true,
       "tsidNumber": "TSID-2026-265732",
       "tsidIssuedAt": "2026-10-30T18:23:58.396Z",
       "tsidIssuedBy": "Administrasi TAMVESTA",
       "tsidVersion": 1,
-      "tsidStatus": "active",
+      "tsidStatus": "inactive",
+      "badgeType": "blue",
       "verifiedAt": "2026-12-03T07:04:54.912Z",
       "verifiedBy": "Administrator Tamansiswa Batam",
-      "badgeType": "blue",
       "badges": [
         "blue"
-      ]
+      ],
+      "isDeleted": true,
+      "deletedAt": "2026-12-03T07:05:07.278Z",
+      "deletedBy": "Administrator Tamansiswa Batam"
     },
     {
       "id": "user_support_helpdesk",
@@ -513,7 +516,7 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T07:04:41.699Z",
+      "createdAt": "2026-12-03T07:00:02.441Z",
       "updatedAt": "2026-12-03T07:04:41.723Z",
       "isLocked": false,
       "isDeleted": false
@@ -543,7 +546,7 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T07:04:41.699Z",
+      "createdAt": "2026-12-03T07:00:02.441Z",
       "updatedAt": "2026-12-03T07:04:41.723Z",
       "isLocked": false,
       "isDeleted": false
@@ -634,11 +637,20 @@
   ],
   "stories": [],
   "highlights": [],
-  "musicLibraries": [],
+  "musicLibraries": [
+    {
+      "userId": "user_admin_tamansiswa",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-03T07:04:45.753Z"
+    }
+  ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BBRohBD4dv7FK-QLoJ9YIH6EqLBUJlWwQONzGmjDv-QbJX6ui0gpBi7dlQMmNP7YeDh6baiGcdQmSNXupbQoXAo",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgTNm3G94CpWdx8nHe\n+VOHqv80dRUIw0hMWft6U1JBTRqhRANCAAQUaIQQ+Hb+xSvkC6CfWCB+hKiwVCZV\nsEDjcxpow7/kGyV+rotIKQYu3ZUDJjT+2Hg4em2ohnHUJkjV7qW0KFwK\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BAECKXax-qJGrExZ95QxF4KWgmiNvq05Vs19CnXGvv2pARQSbMJ6BOWbzVePsZNOJYOkLOtcm83rPfM_Khi3EjE",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgD0JqTPDd74SvLIHE\n4biBzVTYFAqlT/60I9u9X7fGvJqhRANCAAQBAil2sfqiRqxMWfeUMReCloJojb6t\nOVbNfQp1xr79qQEUEmzCegTlm81Xj7GTTiWDpCzrXJvN6z3zPyoYtxIx\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -756,7 +768,7 @@
       "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T07:04:59.297Z",
+      "lastActivityAt": "2026-12-03T07:04:55.926Z",
       "lastActive": "2026-12-03T07:04:38.121Z",
       "createdAt": "2026-12-03T07:04:32.263Z"
     },
@@ -784,51 +796,62 @@
       "name": "Kelas 7A",
       "grade": "7",
       "description": "Kelas 7 Unggulan",
-      "createdAt": "2026-12-03T07:04:42.067Z",
-      "updatedAt": "2026-12-03T07:04:42.067Z"
+      "createdAt": "2026-12-03T07:04:41.981Z",
+      "updatedAt": "2026-12-03T07:04:41.981Z"
     },
     {
       "id": "class_7b",
       "name": "Kelas 7B",
       "grade": "7",
       "description": "Kelas 7 Reguler",
-      "createdAt": "2026-12-03T07:04:42.067Z",
-      "updatedAt": "2026-12-03T07:04:42.067Z"
+      "createdAt": "2026-12-03T07:04:41.981Z",
+      "updatedAt": "2026-12-03T07:04:41.981Z"
     },
     {
       "id": "class_8a",
       "name": "Kelas 8A",
       "grade": "8",
       "description": "Kelas 8 Unggulan",
-      "createdAt": "2026-12-03T07:04:42.067Z",
-      "updatedAt": "2026-12-03T07:04:42.067Z"
+      "createdAt": "2026-12-03T07:04:41.981Z",
+      "updatedAt": "2026-12-03T07:04:41.981Z"
     },
     {
       "id": "class_8b",
       "name": "Kelas 8B",
       "grade": "8",
       "description": "Kelas 8 Reguler",
-      "createdAt": "2026-12-03T07:04:42.067Z",
-      "updatedAt": "2026-12-03T07:04:42.067Z"
+      "createdAt": "2026-12-03T07:04:41.981Z",
+      "updatedAt": "2026-12-03T07:04:41.981Z"
     },
     {
       "id": "class_9a",
       "name": "Kelas 9A",
       "grade": "9",
       "description": "Kelas 9 Persiapan Ujian",
-      "createdAt": "2026-12-03T07:04:42.067Z",
-      "updatedAt": "2026-12-03T07:04:42.067Z"
+      "createdAt": "2026-12-03T07:04:41.981Z",
+      "updatedAt": "2026-12-03T07:04:41.981Z"
     },
     {
       "id": "class_9b",
       "name": "Kelas 9B",
       "grade": "9",
       "description": "Kelas 9 Reguler",
-      "createdAt": "2026-12-03T07:04:42.067Z",
-      "updatedAt": "2026-12-03T07:04:42.067Z"
+      "createdAt": "2026-12-03T07:04:41.981Z",
+      "updatedAt": "2026-12-03T07:04:41.981Z"
     }
   ],
-  "activityLogs": [],
+  "activityLogs": [
+    {
+      "type": "account_deleted",
+      "title": "Penghapusan Sementara Akun (Soft Delete)",
+      "description": "Akun @key (Kheisya Nachua Billa) dipindahkan ke Arsip Pemulihan oleh Administrator Tamansiswa Batam.",
+      "userId": "user_admin_tamansiswa",
+      "userName": "Administrator Tamansiswa Batam",
+      "userRole": "admin",
+      "id": "log_1796281507278_i6xl",
+      "timestamp": "2026-12-03T07:05:07.278Z"
+    }
+  ],
   "deletedUserIds": [
     "siswa.smp7a.001",
     "siswa.smp7a.002",
@@ -1001,6 +1024,21 @@
   ],
   "securityAuditLogs": [
     {
+      "category": "account",
+      "action": "account_soft_deleted",
+      "severity": "warning",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "TAMANSISWA",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "stu_1793384638396_vxd3b",
+      "targetUsername": "key",
+      "summary": "Akun @key (Kheisya Nachua Billa) dinonaktifkan/hapus sementara (Soft Delete)",
+      "id": "audit_1796281507278_103037",
+      "timestamp": "2026-12-03T07:05:07.278Z",
+      "integrityHash": "e5357ebddef3ed0e7e54ac3765554a1b3ad2de91815bd92627cd39d45e3db062"
+    },
+    {
       "category": "verification",
       "action": "verification_granted",
       "severity": "info",
@@ -1154,25 +1192,6 @@
       "sizeBytes": 55029
     },
     {
-      "id": "bkp_auto_v2_1796281481701",
-      "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
-      "trigger": "auto_migration",
-      "createdBy": "SYSTEM MIGRATION",
-      "createdAt": "2026-12-03T07:04:41.699Z",
-      "userCount": 23,
-      "recordCounts": {
-        "users": 23,
-        "posts": 2,
-        "stories": 0,
-        "announcements": 0,
-        "quizzes": 0,
-        "attendanceRecords": 0,
-        "auditLogs": 0
-      },
-      "sha256Checksum": "ad06fb8a701eaed7f53fe060204eca735eb45cfad60a7032cde36ee687fd14d1",
-      "sizeBytes": 55029
-    },
-    {
       "id": "bkp_auto_v2_1796281202444",
       "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
       "trigger": "auto_migration",
@@ -1255,5 +1274,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 53
+  "syncVersion": 58
 }
