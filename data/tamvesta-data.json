@@ -765,7 +765,7 @@
       "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T07:04:54.912Z",
+      "lastActivityAt": "2026-12-03T07:04:55.926Z",
       "lastActive": "2026-12-03T07:04:38.121Z",
       "createdAt": "2026-12-03T07:04:32.263Z"
     },
@@ -1245,5 +1245,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 49
+  "syncVersion": 51
 }
