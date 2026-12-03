@@ -57,10 +57,6 @@ export const Login: React.FC<LoginProps> = ({ onOpenRegistrationPortal, initialU
   const passwordInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    api.syncPublicUsers().catch(() => {});
-  }, []);
-
-  useEffect(() => {
     if (initialUsername) {
       setUsername(initialUsername);
       setShowLoginSheet(true);

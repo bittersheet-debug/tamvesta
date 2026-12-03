@@ -139,6 +139,20 @@ export const OsisDashboard: React.FC = () => {
     }
   };
 
+  const [osisPerms, setOsisPerms] = useState({
+    manageEvents: true,
+    scanAttendance: true,
+    publishAnnouncements: true,
+    viewStudentDirectory: true,
+    exportReports: true,
+  });
+
+  useEffect(() => {
+    api.getOsisPermissions().then((p) => {
+      if (p) setOsisPerms(p);
+    }).catch(() => {});
+  }, []);
+
   const filteredStudents = students.filter((s) => {
     const q = studentSearch.trim().toLowerCase();
     if (!q) return true;
@@ -152,11 +166,11 @@ export const OsisDashboard: React.FC = () => {
 
   const navItems: { id: OsisTab; label: string; icon: any }[] = [
     { id: 'dashboard', label: 'Dashboard OSIS', icon: LayoutDashboard },
-    { id: 'absensi', label: 'Absensi Event', icon: QrCode },
-    { id: 'laporan', label: 'Laporan Absensi', icon: FileSpreadsheet },
+    ...(osisPerms.manageEvents || osisPerms.scanAttendance ? [{ id: 'absensi' as OsisTab, label: 'Absensi Event', icon: QrCode }] : []),
+    ...(osisPerms.exportReports ? [{ id: 'laporan' as OsisTab, label: 'Laporan Absensi', icon: FileSpreadsheet }] : []),
     { id: 'riwayat', label: 'Riwayat Kegiatan', icon: History },
-    { id: 'siswa', label: 'Data Siswa', icon: Users },
-    { id: 'pengumuman', label: 'Pengumuman', icon: Megaphone },
+    ...(osisPerms.viewStudentDirectory ? [{ id: 'siswa' as OsisTab, label: 'Data Siswa', icon: Users }] : []),
+    ...(osisPerms.publishAnnouncements ? [{ id: 'pengumuman' as OsisTab, label: 'Pengumuman', icon: Megaphone }] : []),
     { id: 'notifikasi', label: 'Notifikasi', icon: Bell },
     { id: 'profil', label: 'Profil OSIS', icon: UserIcon },
     { id: 'pengaturan', label: 'Pengaturan Akun', icon: Settings },
@@ -165,34 +179,45 @@ export const OsisDashboard: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-6 py-4 space-y-5">
       {/* Verified OSIS Header Banner */}
-      <div className="bg-gradient-to-r from-emerald-900 via-teal-800 to-slate-900 text-white rounded-3xl p-5 sm:p-6 shadow-xl border border-emerald-500/20 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-gradient-to-r from-[#0B1F3A] via-[#0F2E57] to-sky-900 text-white rounded-3xl p-5 sm:p-6 shadow-xl border border-sky-400/20 flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3.5">
           <img
             src={user?.avatarUrl || '/assets/tamvesta_mascot.jpg'}
             alt="OSIS Tamansiswa Batam"
-            className="w-14 h-14 rounded-2xl object-cover border-2 border-amber-300 shadow-lg bg-white shrink-0"
+            className="w-14 h-14 rounded-2xl object-cover border-2 border-sky-300 shadow-lg bg-white shrink-0"
           />
           <div>
             <div className="flex items-center gap-1.5 flex-wrap">
               <h1 className="text-lg sm:text-xl font-black tracking-tight">{user?.name || 'OSIS Perguruan Tamansiswa Batam'}</h1>
-              <UserBadges user={user} isVerified={true} size="md" />
+              <UserBadges user={user} size="md" />
             </div>
-            <p className="text-xs text-emerald-200 font-semibold">
+            <p className="text-xs text-sky-200 font-semibold">
               @{user?.username} • Portal Resmi OSIS Tamansiswa Batam
             </p>
             <p className="text-[11px] text-slate-300 mt-0.5">
-              Hak Akses: Pengelolaan Event, Absensi QR TSID, Laporan Kehadiran & Pengumuman Kegiatan (Data Siswa Read-Only)
+              Izin Aktif Administrator:{' '}
+              {[
+                osisPerms.manageEvents && 'Acara OSIS',
+                osisPerms.scanAttendance && 'Scan QR',
+                osisPerms.publishAnnouncements && 'Pengumuman',
+                osisPerms.viewStudentDirectory && 'Direktori Siswa',
+                osisPerms.exportReports && 'Laporan CSV',
+              ]
+                .filter(Boolean)
+                .join(' • ') || 'Akses Dasar Saja'}
             </p>
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={() => setActiveTab('absensi')}
-          className="px-4 py-2.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs flex items-center gap-2 shadow-lg transition"
-        >
-          <QrCode className="w-4 h-4" /> Buka Scanner Absensi Event
-        </button>
+        {(osisPerms.manageEvents || osisPerms.scanAttendance) && (
+          <button
+            type="button"
+            onClick={() => setActiveTab('absensi')}
+            className="px-4 py-2.5 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white font-black text-xs flex items-center gap-2 shadow-lg transition"
+          >
+            <QrCode className="w-4 h-4" /> Buka Scanner Absensi Event
+          </button>
+        )}
       </div>
 
       {/* Horizontal Scrollable Menu Navigation */}
@@ -206,10 +231,10 @@ export const OsisDashboard: React.FC = () => {
               type="button"
               onClick={() => setActiveTab(item.id)}
               className={`px-3.5 py-2 rounded-xl text-xs font-black flex items-center gap-1.5 whitespace-nowrap transition ${
-                active ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-600 hover:bg-slate-100'
+                active ? 'bg-[#0B1F3A] text-white shadow-sm' : 'text-slate-600 hover:bg-sky-50 hover:text-sky-700'
               }`}
             >
-              <Icon className="w-3.5 h-3.5" />
+              <Icon className={`w-3.5 h-3.5 ${active ? 'text-sky-300' : 'text-sky-600'}`} />
               <span>{item.label}</span>
             </button>
           );
@@ -290,10 +315,18 @@ export const OsisDashboard: React.FC = () => {
       )}
 
       {/* 2. ABSENSI EVENT (Scanner Lengkap & Manajemen Event) */}
-      {activeTab === 'absensi' && <ScannerPage onBackToDashboard={() => setActiveTab('dashboard')} />}
+      {activeTab === 'absensi' && (
+        osisPerms.manageEvents || osisPerms.scanAttendance ? (
+          <ScannerPage onBackToDashboard={() => setActiveTab('dashboard')} />
+        ) : (
+          <div className="bg-white rounded-3xl p-6 border border-slate-200 text-center text-xs text-slate-600">
+            Akses Scanner & Acara OSIS saat ini dinonaktifkan oleh Administrator.
+          </div>
+        )
+      )}
 
       {/* 3. LAPORAN ABSENSI */}
-      {activeTab === 'laporan' && (
+      {activeTab === 'laporan' && osisPerms.exportReports && (
         <div className="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
             <div>
@@ -541,7 +574,7 @@ export const OsisDashboard: React.FC = () => {
       )}
 
       {/* 6. PENGUMUMAN OSIS */}
-      {activeTab === 'pengumuman' && (
+      {activeTab === 'pengumuman' && osisPerms.publishAnnouncements && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <form onSubmit={handlePublishOsisAnnouncement} className="lg:col-span-5 bg-white rounded-3xl p-5 border border-slate-200 space-y-3 h-fit">
             <h3 className="font-black text-sm text-slate-900 flex items-center gap-1.5">

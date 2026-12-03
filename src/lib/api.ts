@@ -3,7 +3,7 @@ import {
   isDemoStudent,
 } from './offlineStore.ts';
 import { isAppOnline } from './onlineStatus.ts';
-import { getClientDeviceId, getClientSessionId, clearClientSessionId } from './deviceIdentity.ts';
+import { getClientDeviceId, getClientSessionId, setClientSessionId, clearClientSessionId } from './deviceIdentity.ts';
 import type {
   User,
   UserRole,
@@ -47,6 +47,14 @@ import type {
   DeviceSession,
   SchoolClass,
   SchoolActivityLog,
+  LoginHistoryEntry,
+  SuspiciousActivityEntry,
+  SecurityAuditEntry,
+  SecurityBackupRecord,
+  SystemSecuritySettings,
+  SecurityCenterOverview,
+  OsisPermissionsConfig,
+  SupportPermissionsConfig,
 } from '../types/index.ts';
 import {
   createGameRoom,
@@ -189,9 +197,13 @@ async function tryServerRequest<T>(endpoint: string, options: RequestInit = {}):
     const data = await response.json().catch(() => ({}));
     if (!response.ok) {
       if (
-        (response.status === 401 || response.status === 403) &&
+        (response.status === 401 || response.status === 403 || response.status === 423) &&
         typeof window !== 'undefined' &&
-        (data?.code === 'SESSION_REVOKED' || data?.code === 'ACCOUNT_DISABLED' || data?.code === 'INVALID_TOKEN') &&
+        (data?.code === 'SESSION_REVOKED' ||
+          data?.code === 'ACCOUNT_DISABLED' ||
+          data?.code === 'ACCOUNT_LOCKED' ||
+          data?.code === 'SESSION_IDLE_TIMEOUT' ||
+          data?.code === 'INVALID_TOKEN') &&
         !endpoint.includes('/api/auth/login')
       ) {
         window.dispatchEvent(
@@ -203,6 +215,8 @@ async function tryServerRequest<T>(endpoint: string, options: RequestInit = {}):
       const err: any = new Error(data.error || data.message || `Request gagal (${response.status})`);
       err.status = response.status;
       err.code = data?.code;
+      err.retryAfterMinutes = data?.retryAfterMinutes;
+      err.retryAfterSeconds = data?.retryAfterSeconds;
       throw err;
     }
     return data as T;
@@ -213,11 +227,12 @@ async function tryServerRequest<T>(endpoint: string, options: RequestInit = {}):
 }
 
 export const api = {
-  // Pre-sync public users cache (read-only from authoritative server)
+  // Pre-sync directory cache (WAJIB terautentikasi — tidak pernah memanggil tanpa token)
   syncPublicUsers: async (forceRefresh = false) => {
+    if (!getStoredToken()) return null;
     try {
       const endpoint = forceRefresh ? `/api/users/public-sync?_t=${Date.now()}` : '/api/users/public-sync';
-      const syncRes = await tryServerRequest<{ users: User[]; passwordResetRequests?: any[]; deletedUserIds?: string[] }>(endpoint, {
+      const syncRes = await tryServerRequest<{ users: User[]; deletedUserIds?: string[] }>(endpoint, {
         headers: forceRefresh ? { 'Cache-Control': 'no-cache', 'Pragma': 'no-cache' } : undefined,
       });
       if (Array.isArray(syncRes?.deletedUserIds) && syncRes.deletedUserIds.length > 0) {
@@ -226,9 +241,6 @@ export const api = {
       if (Array.isArray(syncRes?.users)) {
         const cleanUsers = syncRes.users.filter((u: any) => !isDemoStudent(u));
         offlineStore.mergeUsersFromServer(cleanUsers);
-        if (Array.isArray(syncRes.passwordResetRequests)) {
-          syncRes.passwordResetRequests.forEach((t: any) => offlineStore.saveTicketDirect(t));
-        }
         return cleanUsers;
       }
     } catch (_) {}
@@ -236,6 +248,7 @@ export const api = {
   },
 
   getPublicUsers: async (): Promise<User[]> => {
+    if (!getStoredToken()) return [];
     try {
       const res = await tryServerRequest<{ users: User[] }>('/api/users/public');
       if (Array.isArray(res?.users)) {
@@ -378,11 +391,18 @@ export const api = {
     };
 
     try {
-      const res = await tryServerRequest<{ token: string; user: User; mustChangePassword: boolean }>('/api/auth/login', {
+      const res = await tryServerRequest<{
+        token: string;
+        sessionId?: string;
+        user: User;
+        mustChangePassword: boolean;
+        sessionIdleMinutes?: number;
+      }>('/api/auth/login', {
         method: 'POST',
         body: JSON.stringify(cleanCredentials),
       });
       setStoredToken(res.token);
+      if (res.sessionId) setClientSessionId(res.sessionId);
       offlineStore.setCurrentUserId(res.user.id);
       offlineStore.syncUserFromServer(res.user);
       return {
@@ -390,7 +410,7 @@ export const api = {
         mustChangePassword: Boolean(res.mustChangePassword ?? res.user?.mustChangePassword),
       };
     } catch (err: any) {
-      if (err?.status === 401 || err?.status === 403 || err?.status === 400) {
+      if ([400, 401, 403, 423, 429].includes(err?.status)) {
         throw err;
       }
       throw new Error(
@@ -401,8 +421,15 @@ export const api = {
     }
   },
 
+  logoutServer: async () => {
+    if (!getStoredToken()) return;
+    try {
+      await tryServerRequest<{ success: boolean }>('/api/auth/logout', { method: 'POST' });
+    } catch (_) {}
+  },
+
   getMe: async () => {
-    const res = await tryServerRequest<{ user: User; mustChangePassword: boolean }>('/api/auth/me');
+    const res = await tryServerRequest<{ user: User; mustChangePassword: boolean; sessionIdleMinutes?: number }>('/api/auth/me');
     offlineStore.setCurrentUserId(res.user.id);
     offlineStore.syncUserFromServer(res.user);
     return res;
@@ -593,8 +620,8 @@ export const api = {
 
   createStudent: async (studentData: Partial<User> & { password?: string }) => {
     const rawPass = (studentData.password || '').trim();
-    if (!rawPass || rawPass.length < 3) {
-      throw new Error('Password wajib diisi minimal 3 karakter.');
+    if (!rawPass || rawPass.length < 12) {
+      throw new Error('Password wajib diisi minimal 12 karakter (kombinasi huruf besar, huruf kecil, dan angka).');
     }
     const res = await tryServerRequest<{ message: string; student: User }>('/api/admin/students', {
       method: 'POST',
@@ -3233,6 +3260,168 @@ export const api = {
     return await tryServerRequest<{ success: boolean; notification: AppNotification }>('/api/push/test', {
       method: 'POST',
     });
+  },
+
+  // -------------------------------------------------------------
+  // TAMVESTA SECURITY & ACCOUNT MANAGEMENT CENTER API
+  // -------------------------------------------------------------
+  getAllAdminUsers: async (includeDeleted = false): Promise<{ users: User[]; deletedUserIds: string[] }> => {
+    return await tryServerRequest<{ users: User[]; deletedUserIds: string[] }>(
+      `/api/admin/users?includeDeleted=${includeDeleted ? 'true' : 'false'}`
+    );
+  },
+
+  setUserVerified: async (userId: string, verified?: boolean) => {
+    const res = await tryServerRequest<{ message: string; isVerified: boolean; verified: boolean; user: User }>(
+      `/api/admin/users/${encodeURIComponent(userId)}/verified`,
+      {
+        method: 'PATCH',
+        body: JSON.stringify(verified !== undefined ? { verified } : {}),
+      }
+    );
+    if (res?.user) offlineStore.syncUserFromServer(res.user);
+    return res;
+  },
+
+  lockUserAccount: async (userId: string, locked: boolean, reason?: string) => {
+    const res = await tryServerRequest<{ message: string; user: User }>(
+      `/api/admin/users/${encodeURIComponent(userId)}/lock`,
+      {
+        method: 'PATCH',
+        body: JSON.stringify({ locked, reason }),
+      }
+    );
+    if (res?.user) offlineStore.syncUserFromServer(res.user);
+    return res;
+  },
+
+  setTemporaryPassword: async (userId: string, newPassword?: string, note?: string) => {
+    return await tryServerRequest<{ message: string; temporaryPassword: string; user: User }>(
+      `/api/admin/users/${encodeURIComponent(userId)}/temporary-password`,
+      {
+        method: 'POST',
+        body: JSON.stringify({ newPassword, note }),
+      }
+    );
+  },
+
+  restoreUserAccount: async (userId: string) => {
+    const res = await tryServerRequest<{ message: string; user: User }>(
+      `/api/admin/users/${encodeURIComponent(userId)}/restore`,
+      { method: 'POST' }
+    );
+    if (res?.user) offlineStore.syncUserFromServer(res.user);
+    return res;
+  },
+
+  softDeleteUserAccount: async (userId: string, permanent = false, reason?: string) => {
+    return await tryServerRequest<{ message: string; user?: User }>(
+      `/api/admin/users/${encodeURIComponent(userId)}?permanent=${permanent ? 'true' : 'false'}`,
+      {
+        method: 'DELETE',
+        body: reason ? JSON.stringify({ reason }) : undefined,
+      }
+    );
+  },
+
+  getSecurityOverview: async (): Promise<SecurityCenterOverview> => {
+    return await tryServerRequest<SecurityCenterOverview>('/api/admin/security/overview');
+  },
+
+  getLoginHistory: async (): Promise<LoginHistoryEntry[]> => {
+    const res = await tryServerRequest<{ history: LoginHistoryEntry[] }>('/api/admin/security/login-history');
+    return Array.isArray(res?.history) ? res.history : [];
+  },
+
+  getSuspiciousActivities: async (): Promise<SuspiciousActivityEntry[]> => {
+    const res = await tryServerRequest<{ alerts: SuspiciousActivityEntry[] }>('/api/admin/security/suspicious');
+    return Array.isArray(res?.alerts) ? res.alerts : [];
+  },
+
+  resolveSuspiciousActivity: async (id: string, status: 'investigating' | 'resolved') => {
+    return await tryServerRequest<{ message: string; alert: SuspiciousActivityEntry }>(
+      `/api/admin/security/suspicious/${encodeURIComponent(id)}`,
+      { method: 'PATCH', body: JSON.stringify({ status }) }
+    );
+  },
+
+  getSecurityAuditLogs: async (): Promise<SecurityAuditEntry[]> => {
+    const res = await tryServerRequest<{ logs: SecurityAuditEntry[] }>('/api/admin/security/audit-logs');
+    return Array.isArray(res?.logs) ? res.logs : [];
+  },
+
+  getSecurityBackups: async (): Promise<SecurityBackupRecord[]> => {
+    const res = await tryServerRequest<{ backups: SecurityBackupRecord[] }>('/api/admin/security/backups');
+    return Array.isArray(res?.backups) ? res.backups : [];
+  },
+
+  createSecurityBackup: async (label?: string) => {
+    return await tryServerRequest<{ message: string; backup: SecurityBackupRecord }>('/api/admin/security/backups', {
+      method: 'POST',
+      body: JSON.stringify({ label }),
+    });
+  },
+
+  downloadSecurityBackup: async (id: string): Promise<string> => {
+    const url = resolveUrl(`/api/admin/security/backups/${encodeURIComponent(id)}/download`);
+    const token = getStoredToken();
+    const res = await fetch(url, {
+      headers: token ? { Authorization: `Bearer ${token}` } : {},
+    });
+    if (!res.ok) throw new Error('Gagal mengunduh file backup database.');
+    return await res.text();
+  },
+
+  restoreSecurityBackup: async (id: string) => {
+    return await tryServerRequest<{ message: string }>(
+      `/api/admin/security/backups/${encodeURIComponent(id)}/restore`,
+      { method: 'POST' }
+    );
+  },
+
+  importSecurityBackup: async (backup: any) => {
+    return await tryServerRequest<{ message: string }>('/api/admin/security/backups/import', {
+      method: 'POST',
+      body: JSON.stringify({ backup }),
+    });
+  },
+
+  getSecuritySettings: async (): Promise<SystemSecuritySettings> => {
+    const res = await tryServerRequest<{ settings: SystemSecuritySettings }>('/api/admin/security/settings');
+    return res.settings;
+  },
+
+  updateSecuritySettings: async (partial: Partial<SystemSecuritySettings>) => {
+    return await tryServerRequest<{ message: string; settings: SystemSecuritySettings }>(
+      '/api/admin/security/settings',
+      { method: 'PUT', body: JSON.stringify(partial) }
+    );
+  },
+
+  supportUnlockStudent: async (userId: string, reason?: string) => {
+    return await tryServerRequest<{ message: string; user: User }>(
+      `/api/support/users/${encodeURIComponent(userId)}/unlock`,
+      { method: 'POST', body: JSON.stringify({ reason }) }
+    );
+  },
+
+  supportGetResetTickets: async (): Promise<PasswordResetRequest[]> => {
+    return await tryServerRequest<PasswordResetRequest[]>('/api/support/password-reset-requests');
+  },
+
+  supportAssistResetTicket: async (id: string, status: 'approved' | 'rejected', note?: string) => {
+    return await tryServerRequest<{ message: string; request: PasswordResetRequest }>(
+      `/api/support/password-reset-requests/${encodeURIComponent(id)}/assist`,
+      { method: 'POST', body: JSON.stringify({ status, note }) }
+    );
+  },
+
+  supportGetPermissions: async (): Promise<SupportPermissionsConfig> => {
+    return await tryServerRequest<SupportPermissionsConfig>('/api/support/permissions');
+  },
+
+  getOsisPermissions: async (): Promise<OsisPermissionsConfig> => {
+    return await tryServerRequest<OsisPermissionsConfig>('/api/osis/permissions');
   },
 };
 

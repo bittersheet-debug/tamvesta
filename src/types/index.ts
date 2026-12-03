@@ -36,8 +36,27 @@ export interface User {
   isActive: boolean;
   isAlumni?: boolean; // Status Siswa: Siswa Aktif vs Alumni
   isVerified?: boolean; // Status Terverifikasi Resmi
+  verified?: boolean; // Alias eksplisit status Centang Biru di DB persisten
+  verifiedAt?: string;
+  verifiedBy?: string;
   isDeveloper?: boolean; // Centang kuning resmi (Developer Resmi TAMVESTA)
   isSupportHelpdesk?: boolean; // Akun Support Bantuan & Pergantian Password (wajib ganti sandi awal)
+  isLocked?: boolean;
+  lockedAt?: string;
+  lockedBy?: string;
+  lockReason?: string;
+  failedLoginCount?: number;
+  lastFailedLoginAt?: string;
+  lockedUntil?: string;
+  isDeleted?: boolean;
+  deletedAt?: string;
+  deletedBy?: string;
+  isPermanent?: boolean;
+  lastLoginAt?: string;
+  lastLoginIp?: string;
+  lastLoginDevice?: string;
+  passwordUpdatedAt?: string;
+  securityMigratedV2?: boolean;
   badgeType?: 'blue' | 'yellow' | 'developer' | 'green' | 'gold' | 'sa' | 'dt'; // Tipe lencana akun
   badges?: UserBadgeCode[]; // Daftar lencana aktif (Centang Biru, Siswa Aktif S.A, Developer Tamvesta D.T)
   followersCountDisplay?: string; // Tampilan pengikut kustom (misal: "1,1M" atau "1.1M")
@@ -943,14 +962,176 @@ export interface DeviceSession {
   username: string;
   userName: string;
   userRole: UserRole;
+  deviceId?: string;
   deviceName?: string;
   deviceType: 'mobile' | 'tablet' | 'desktop';
   os: string;
   browser: string;
   ip?: string;
+  ipAddress?: string;
+  isSuspicious?: boolean;
+  isRevoked?: boolean;
+  revokedAt?: string;
   lastActive: string;
+  lastActivityAt?: string;
   isCurrent?: boolean;
   createdAt: string;
+}
+
+// -------------------------------------------------------------
+// TAMVESTA ULTIMATE SECURITY & ACCOUNT MANAGEMENT SYSTEM TYPES
+// -------------------------------------------------------------
+export interface LoginHistoryEntry {
+  id: string;
+  userId?: string;
+  username: string;
+  name?: string;
+  role?: string;
+  status: 'success' | 'failed' | 'locked' | 'disabled' | 'deleted' | 'rate_limited';
+  reason: string;
+  ipAddress: string;
+  userAgent: string;
+  deviceName: string;
+  deviceType: 'mobile' | 'tablet' | 'desktop';
+  os: string;
+  browser: string;
+  deviceId?: string;
+  isSuspicious?: boolean;
+  suspiciousReason?: string;
+  timestamp: string;
+}
+
+export interface SuspiciousActivityEntry {
+  id: string;
+  type:
+    | 'brute_force'
+    | 'new_device'
+    | 'multi_device_privileged'
+    | 'unauthorized_access'
+    | 'injection_attempt'
+    | 'account_lockout';
+  severity: 'low' | 'medium' | 'high' | 'critical';
+  userId?: string;
+  username?: string;
+  title: string;
+  description: string;
+  ipAddress?: string;
+  deviceInfo?: string;
+  status: 'open' | 'investigating' | 'resolved';
+  resolvedBy?: string;
+  resolvedAt?: string;
+  timestamp: string;
+}
+
+export interface SecurityAuditEntry {
+  id: string;
+  category: 'auth' | 'account' | 'verification' | 'security' | 'backup' | 'role' | 'system';
+  action: string;
+  severity: 'info' | 'warning' | 'critical';
+  actorId: string;
+  actorUsername: string;
+  actorName: string;
+  actorRole: string;
+  targetUserId?: string;
+  targetUsername?: string;
+  summary: string;
+  details?: string;
+  ipAddress?: string;
+  deviceInfo?: string;
+  integrityHash: string;
+  timestamp: string;
+}
+
+export interface SecurityBackupRecord {
+  id: string;
+  label: string;
+  trigger: 'manual' | 'auto_migration' | 'pre_restore';
+  createdBy: string;
+  createdAt: string;
+  userCount: number;
+  recordCounts: {
+    users: number;
+    posts: number;
+    stories: number;
+    announcements: number;
+    quizzes: number;
+    attendanceRecords: number;
+    auditLogs: number;
+  };
+  sha256Checksum: string;
+  sizeBytes: number;
+  snapshotData?: string;
+}
+
+export interface OsisPermissionsConfig {
+  manageEvents: boolean;
+  scanAttendance: boolean;
+  publishAnnouncements: boolean;
+  viewStudentDirectory: boolean;
+  exportReports: boolean;
+}
+
+export interface SupportPermissionsConfig {
+  assistStudentPasswordReset: boolean;
+  unlockStudentAccount: boolean;
+  verifyStudentIdentity: boolean;
+  viewAppReports: boolean;
+}
+
+export interface SystemSecuritySettings {
+  minPasswordLength: number;
+  maxLoginAttempts: number;
+  lockoutMinutes: number;
+  sessionIdleMinutes: number;
+  requireStrongPassword: boolean;
+  autoVerifyAdminCreated: boolean;
+  securitySchemaVersion: number;
+  osisPermissions: OsisPermissionsConfig;
+  supportPermissions: SupportPermissionsConfig;
+  updatedAt?: string;
+  updatedBy?: string;
+}
+
+export interface SecurityCenterOverview {
+  counts: {
+    totalUsers: number;
+    activeUsers: number;
+    verifiedUsers: number;
+    lockedUsers: number;
+    disabledUsers: number;
+    softDeletedUsers: number;
+    suspiciousOpenCount: number;
+    activeSessionsCount: number;
+    loginSuccess24h: number;
+    loginFailed24h: number;
+    auditLogsCount: number;
+    backupsCount: number;
+  };
+  apiStatus: {
+    status: 'healthy' | 'degraded';
+    serverTime: string;
+    rateLimitingActive: boolean;
+    injectionProtectionActive: boolean;
+    passwordHashing: string;
+    minPasswordLength: number;
+    sessionIdleMinutes: number;
+    publicUserDumpDisabled: boolean;
+    envVars: {
+      tokenSecretConfigured: boolean;
+      githubSyncTokenConfigured: boolean;
+      youtubeApiConfigured: boolean;
+    };
+  };
+  dbStatus: {
+    engine: string;
+    persistentPath: string;
+    cloudSyncEnabled: boolean;
+    syncVersion: number;
+    checksumSha256: string;
+    lastBackupAt?: string;
+    totalEntitiesStored: number;
+  };
+  settings: SystemSecuritySettings;
 }
 
 // -------------------------------------------------------------

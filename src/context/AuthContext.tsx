@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import type { User } from '../types/index.ts';
 import { api, getStoredToken, setStoredToken, removeStoredToken } from '../lib/api.ts';
 import { realtimeSync } from '../lib/realtimeSync.ts';
@@ -38,9 +38,11 @@ interface AuthContextType {
   loading: boolean;
   mustChangePassword: boolean;
   loginNotice: string | null;
+  idleWarningSeconds: number | null;
   setLoginNotice: (val: string | null) => void;
   login: (username: string, password: string) => Promise<{ mustChangePassword: boolean }>;
   logout: () => void;
+  extendSession: () => void;
   refreshUser: () => Promise<void>;
   setMustChangePassword: (val: boolean) => void;
 }
@@ -52,6 +54,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [loading, setLoading] = useState(true);
   const [mustChangePassword, setMustChangePassword] = useState(false);
   const [loginNotice, setLoginNotice] = useState<string | null>(null);
+  const [sessionIdleMinutes, setSessionIdleMinutes] = useState<number>(30);
+  const [idleWarningSeconds, setIdleWarningSeconds] = useState<number | null>(null);
+  const lastActivityRef = useRef<number>(Date.now());
 
   const refreshUser = useCallback(async () => {
     const token = getStoredToken();
@@ -67,6 +72,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (res?.user) {
         setUser(res.user);
         setMustChangePassword(!!res.mustChangePassword);
+        if (typeof res.sessionIdleMinutes === 'number' && res.sessionIdleMinutes >= 5) {
+          setSessionIdleMinutes(res.sessionIdleMinutes);
+        }
+        lastActivityRef.current = Date.now();
         realtimeSync.start(token, res.user);
       }
     } catch (err: any) {
@@ -74,8 +83,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (
         err?.status === 401 ||
         err?.status === 403 ||
+        err?.status === 423 ||
         err?.code === 'SESSION_REVOKED' ||
         err?.code === 'ACCOUNT_DISABLED' ||
+        err?.code === 'ACCOUNT_LOCKED' ||
+        err?.code === 'SESSION_IDLE_TIMEOUT' ||
         err?.message?.includes('401') ||
         err?.message?.includes('kadaluarsa')
       ) {
@@ -145,14 +157,25 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const login = async (username: string, password: string) => {
     const res = await api.login({ username, password });
     setStoredToken(res.token);
+    if ((res as any).sessionId) {
+      setClientSessionId((res as any).sessionId);
+    }
+    if (typeof (res as any).sessionIdleMinutes === 'number' && (res as any).sessionIdleMinutes >= 5) {
+      setSessionIdleMinutes((res as any).sessionIdleMinutes);
+    }
+    lastActivityRef.current = Date.now();
+    setIdleWarningSeconds(null);
     setUser(res.user);
     setMustChangePassword(res.mustChangePassword);
     sessionStorage.removeItem('tamvesta_welcome_shown');
     realtimeSync.start(res.token, res.user);
-    // Register device session for Admin multi-device session visibility & revocation
+    // Keep metadata enriched for device monitor
     try {
       const meta = detectDeviceMetadata();
-      const sessRes = await api.recordDeviceSession(meta);
+      const sessRes = await api.recordDeviceSession({
+        ...meta,
+        id: (res as any).sessionId,
+      });
       if (sessRes?.session?.id) {
         setClientSessionId(sessRes.session.id);
       }
@@ -160,13 +183,58 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return { mustChangePassword: res.mustChangePassword };
   };
 
-  const logout = () => {
+  const logout = useCallback(() => {
+    api.logoutServer().catch(() => {});
     realtimeSync.stop();
     removeStoredToken();
     setUser(null);
     setMustChangePassword(false);
+    setIdleWarningSeconds(null);
     sessionStorage.removeItem('tamvesta_welcome_shown');
-  };
+  }, []);
+
+  const extendSession = useCallback(() => {
+    lastActivityRef.current = Date.now();
+    setIdleWarningSeconds(null);
+    api.getMe().catch(() => {});
+  }, []);
+
+  // Automatic Idle Logout Guard (default 30 menit tidak aktif)
+  useEffect(() => {
+    if (!user) {
+      setIdleWarningSeconds(null);
+      return;
+    }
+
+    const markActive = () => {
+      lastActivityRef.current = Date.now();
+      setIdleWarningSeconds(null);
+    };
+
+    const events = ['mousedown', 'keydown', 'touchstart', 'scroll', 'click'];
+    events.forEach((ev) => window.addEventListener(ev, markActive, { passive: true }));
+
+    const idleLimitMs = Math.max(5, sessionIdleMinutes) * 60 * 1000;
+    const warningWindowMs = 90 * 1000;
+
+    const timer = setInterval(() => {
+      const elapsed = Date.now() - lastActivityRef.current;
+      const remaining = idleLimitMs - elapsed;
+      if (remaining <= 0) {
+        logout();
+        setLoginNotice(`Sesi berakhir otomatis karena tidak ada aktivitas selama ${sessionIdleMinutes} menit demi keamanan akun.`);
+      } else if (remaining <= warningWindowMs) {
+        setIdleWarningSeconds(Math.max(1, Math.ceil(remaining / 1000)));
+      } else {
+        setIdleWarningSeconds(null);
+      }
+    }, 5000);
+
+    return () => {
+      clearInterval(timer);
+      events.forEach((ev) => window.removeEventListener(ev, markActive));
+    };
+  }, [user?.id, sessionIdleMinutes, logout]);
 
   return (
     <AuthContext.Provider
@@ -175,9 +243,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         loading,
         mustChangePassword,
         loginNotice,
+        idleWarningSeconds,
         setLoginNotice,
         login,
         logout,
+        extendSession,
         refreshUser,
         setMustChangePassword,
       }}

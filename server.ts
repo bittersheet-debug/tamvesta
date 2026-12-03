@@ -3,7 +3,7 @@ import express from 'express';
 import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { db, hashPassword, verifyPassword, generateRandomQuizToken, getEffectiveBadges, OFFICIAL_STAFF_LIST, OFFICIAL_STUDENT_LIST } from './src/server/db.ts';
+import { db, hashPassword, verifyPassword, verifyPasswordDetailed, generateRandomQuizToken, getEffectiveBadges, OFFICIAL_STAFF_LIST, OFFICIAL_STUDENT_LIST } from './src/server/db.ts';
 import { generateCuratedTrackWav, searchLicensedMusicCatalog } from './src/server/musicCatalog.ts';
 import type { RealtimeEvent } from './src/types/index.ts';
 import {
@@ -13,6 +13,13 @@ import {
   requireRole,
   type AuthenticatedRequest,
 } from './src/server/auth.ts';
+import {
+  securityHeadersMiddleware,
+  createSanitizationMiddleware,
+  createRateLimiter,
+  extractClientContext,
+  validateStrongPassword,
+} from './src/server/security.ts';
 import {
   createGameRoom,
   joinOrReconnectRoom,
@@ -53,16 +60,103 @@ app.use((req, res, next) => {
   next();
 });
 
+app.use(securityHeadersMiddleware);
 app.use(express.json({ limit: '50mb' }));
 app.use(express.urlencoded({ extended: true, limit: '50mb' }));
+app.use(
+  createSanitizationMiddleware((req, field, sample) => {
+    const ctx = extractClientContext(req);
+    try {
+      db.recordSuspiciousAndAudit({
+        type: 'injection_attempt',
+        severity: 'high',
+        title: 'Deteksi Pola Injeksi Berbahaya pada Request',
+        description: `Terdeteksi pola mencurigakan pada ${field} (${req.method} ${req.path}): "${sample}"`,
+        ipAddress: ctx.ipAddress,
+        deviceInfo: ctx.deviceName,
+      });
+    } catch (_) {}
+  })
+);
 
-// Helper to sanitize user object (remove hash, salt, initialPassword, password)
+const authLoginAccountLimiter = createRateLimiter({
+  windowMs: 15 * 60 * 1000,
+  max: 12,
+  keyPrefix: 'login_acct',
+  keyGenerator: (req) => {
+    const ctx = extractClientContext(req);
+    const uname = String((req.body as any)?.username || '').trim().toLowerCase().replace(/^@+/, '');
+    return `${ctx.ipAddress}:${uname || 'anon'}`;
+  },
+  message: 'Terlalu banyak percobaan login pada akun/perangkat ini. Tunggu beberapa menit sebelum mencoba lagi.',
+  onLimitExceeded: (req) => {
+    const ctx = extractClientContext(req);
+    const uname = String((req.body as any)?.username || '').trim();
+    db.recordSuspiciousAndAudit({
+      type: 'brute_force',
+      severity: 'high',
+      username: uname || undefined,
+      title: 'Rate-Limit Login Terlampaui',
+      description: `IP ${ctx.ipAddress} melampaui batas percobaan login cepat untuk "${uname || '-'}".`,
+      ipAddress: ctx.ipAddress,
+      deviceInfo: ctx.deviceName,
+    });
+  },
+});
+
+const publicEndpointLimiter = createRateLimiter({
+  windowMs: 5 * 60 * 1000,
+  max: 60,
+  keyPrefix: 'public_api',
+  message: 'Batas permintaan publik tercapai. Silakan tunggu sebentar.',
+});
+
+const generalApiLimiter = createRateLimiter({
+  windowMs: 5 * 60 * 1000,
+  max: 900,
+  keyPrefix: 'api_global',
+});
+
+app.use('/api/', generalApiLimiter);
+
+// Helper to sanitize user object (never expose hash, salt, initialPassword, password)
 function sanitizeUser(user: any) {
   if (!user) return null;
-  const { passwordHash, salt, initialPassword, password, ...safeUser } = user;
+  const { passwordHash, salt, initialPassword, password, securitySecrets, ...safeUser } = user;
+  const verifiedState = Boolean(user.isVerified);
   return {
     ...safeUser,
+    isVerified: verifiedState,
+    verified: verifiedState,
     badges: getEffectiveBadges(user),
+  };
+}
+
+// Lightweight directory projection for non-admin social lookups (strips NISN, email, phone, address, secrets)
+function sanitizeDirectoryUser(user: any) {
+  if (!user) return null;
+  const verifiedState = Boolean(user.isVerified);
+  return {
+    id: user.id,
+    username: user.username,
+    name: user.name,
+    role: user.role,
+    kelas: user.kelas,
+    jabatan: user.jabatan,
+    avatarUrl: user.avatarUrl,
+    bio: user.bio,
+    isActive: user.isActive,
+    isAlumni: user.isAlumni,
+    isVerified: verifiedState,
+    verified: verifiedState,
+    isDeveloper: user.isDeveloper,
+    badgeType: user.badgeType,
+    badges: getEffectiveBadges(user),
+    tsidNumber: user.tsidNumber,
+    tsidStatus: user.tsidStatus,
+    followersCountDisplay: user.followersCountDisplay,
+    followers: user.followers,
+    following: user.following,
   };
 }
 
@@ -167,27 +261,26 @@ app.get('/api/realtime/events', authMiddleware, async (req: AuthenticatedRequest
 });
 
 // -------------------------------------------------------------
-// Public user sync — APK baru download semua akun aktif (tanpa hash/salt/password)
-// Digunakan HP siswa yang baru install untuk dapat akun yang sudah dibuat admin
-const handlePublicUserSync = async (_req: any, res: any) => {
+// Authenticated Directory Sync — endpoint /api/users/public-sync & /api/users/public
+// WAJIB login (tidak lagi terbuka untuk publik anonim demi melindungi data siswa & staf)
+const handleAuthenticatedDirectorySync = async (req: AuthenticatedRequest, res: any) => {
   try {
     await db.reloadFromGitHub();
   } catch (_) {}
   try {
     const allUsers = db.getAllUsers();
+    const isAdminOrSupport = req.user?.role === 'admin' || req.user?.role === 'support';
     const safeUsers = allUsers
-      .filter((u: any) => u.isActive !== false)
-      .map((u: any) => sanitizeUser(u));
-    const tickets = db.getPasswordResetRequests() || [];
-    const safeTickets = tickets.map(({ newPasswordHash, newSalt, newPassword, ...rest }: any) => rest);
+      .filter((u: any) => u.isActive !== false && !u.isDeleted)
+      .map((u: any) => (isAdminOrSupport ? sanitizeUser(u) : sanitizeDirectoryUser(u)));
     const deletedUserIds = db.getDeletedUserIds();
-    return res.json({ users: safeUsers, count: safeUsers.length, passwordResetRequests: safeTickets, deletedUserIds });
+    return res.json({ users: safeUsers, count: safeUsers.length, deletedUserIds });
   } catch (err) {
-    return res.status(500).json({ error: 'Gagal mengambil data users' });
+    return res.status(500).json({ error: 'Gagal mengambil data direktori pengguna' });
   }
 };
-app.get('/api/users/public-sync', handlePublicUserSync);
-app.get('/api/users/public', handlePublicUserSync);
+app.get('/api/users/public-sync', authMiddleware, handleAuthenticatedDirectorySync);
+app.get('/api/users/public', authMiddleware, handleAuthenticatedDirectorySync);
 
 // -------------------------------------------------------------
 // Endpoint Unduh Langsung APK Android
@@ -354,13 +447,14 @@ app.post('/api/auth/register', async (_req, res) => {
 });
 
 // POST /api/auth/register-portal (Website / Portal Pendaftaran Siswa Baru Khusus PPDB - Menunggu ACC)
-app.post('/api/auth/register-portal', async (req, res) => {
+app.post('/api/auth/register-portal', publicEndpointLimiter, async (req, res) => {
   const { name, username, password, confirmPassword, gender, kelas, nisn, phone, parentName, birthPlaceDate, address } = req.body;
   if (!name || !name.trim()) return res.status(400).json({ error: 'Nama lengkap calon siswa wajib diisi.' });
   if (!gender || (gender !== 'Laki-laki' && gender !== 'Perempuan')) return res.status(400).json({ error: 'Pilih jenis kelamin (Laki-laki / Perempuan).' });
   if (!kelas || !kelas.trim()) return res.status(400).json({ error: 'Pilih jenjang/kelas yang diinginkan.' });
   if (!username || !username.trim()) return res.status(400).json({ error: 'Username akun wajib diisi.' });
-  if (!password || password.length < 6) return res.status(400).json({ error: 'Password minimal 6 karakter demi keamanan.' });
+  const pwCheck = validateStrongPassword(password || '', db.getSystemSecuritySettings().minPasswordLength || 12);
+  if (!pwCheck.valid) return res.status(400).json({ error: pwCheck.error });
   if (confirmPassword && password !== confirmPassword) return res.status(400).json({ error: 'Password dan konfirmasi password tidak cocok.' });
 
   const result = db.createPortalRegistration({
@@ -393,26 +487,24 @@ app.post('/api/auth/register-portal', async (req, res) => {
   });
 });
 
-// GET /api/public/registration-status/:query (Live Status Pendaftaran Siswa)
-app.get('/api/public/registration-status/:query', (req, res) => {
+// GET /api/public/registration-status/:query (Live Status Pendaftaran Siswa - Data Disamarkan)
+app.get('/api/public/registration-status/:query', publicEndpointLimiter, (req, res) => {
   const query = (req.params.query || '').trim().toLowerCase().replace(/^@+/, '');
   if (!query) {
-    return res.status(400).json({ error: 'Masukkan Nomor Registrasi, Username, atau Nomor WhatsApp untuk cek status.' });
+    return res.status(400).json({ error: 'Masukkan Nomor Registrasi atau Username untuk cek status.' });
   }
 
   const match = db.getAllStudents().find((u) => {
     if (u.role !== 'siswa') return false;
     const regNum = (u.registrationNumber || '').toLowerCase();
     const uname = (u.username || '').toLowerCase().replace(/^@+/, '');
-    const phone = (u.phone || '').replace(/[^0-9]/g, '');
-    const cleanQ = query.replace(/[^0-9]/g, '');
-    return regNum === query || uname === query || (cleanQ.length >= 7 && phone.includes(cleanQ));
+    return regNum === query || uname === query;
   });
 
   if (!match) {
     return res.json({
       found: false,
-      message: 'Data pendaftaran tidak ditemukan. Mohon pastikan Nomor Registrasi, Username, atau No HP sudah benar.',
+      message: 'Data pendaftaran tidak ditemukan. Mohon pastikan Nomor Registrasi atau Username sudah benar.',
     });
   }
 
@@ -422,13 +514,10 @@ app.get('/api/public/registration-status/:query', (req, res) => {
     found: true,
     user: {
       name: match.name,
-      username: match.username,
       registrationNumber: match.registrationNumber || '-',
       kelas: match.kelas,
-      gender: match.gender,
       registeredAt: match.registeredAt || match.createdAt,
       approvedAt: match.approvedAt,
-      approvedBy: match.approvedBy,
       status,
       isActive: match.isActive,
     },
@@ -436,7 +525,7 @@ app.get('/api/public/registration-status/:query', (req, res) => {
 });
 
 // POST /api/auth/login
-app.post('/api/auth/login', async (req, res) => {
+app.post('/api/auth/login', authLoginAccountLimiter, async (req, res) => {
   const { username, password, role: expectedRole } = req.body;
   if (!username || !password) {
     return res.status(400).json({ error: 'Username dan password wajib diisi.' });
@@ -445,25 +534,89 @@ app.post('/api/auth/login', async (req, res) => {
   const rawUsername = String(username).trim();
   const cleanUsername = rawUsername.toLowerCase().replace(/^@+/, '');
   const rawPassword = String(password).trim();
+  const ctx = extractClientContext(req);
 
   // Ensure multi-lambda Vercel deployments always load the latest GitHub DB snapshot before login checks
   await db.reloadFromGitHub(true).catch(() => {});
 
-  if (db.isUserDeleted(cleanUsername)) {
-    return res.status(401).json({ error: 'Akun ini telah dihapus dari sistem oleh Administrator.' });
+  const user = db.findUserByUsername(cleanUsername, true) || db.findUserByUsername(rawUsername, true);
+
+  if (db.isUserDeleted(cleanUsername) || user?.isDeleted) {
+    db.recordLoginOutcome({
+      user,
+      usernameAttempt: rawUsername,
+      status: 'deleted',
+      reason: 'Akun dihapus / dinonaktifkan sementara oleh Administrator',
+      ...ctx,
+    });
+    try { await db.saveAsync(); } catch (_) {}
+    return res.status(403).json({ error: 'Akun ini telah dinonaktifkan atau dihapus dari sistem oleh Administrator.' });
   }
 
-  const user = db.findUserByUsername(cleanUsername) || db.findUserByUsername(rawUsername);
-
   if (!user) {
+    db.recordLoginOutcome({
+      usernameAttempt: rawUsername,
+      status: 'failed',
+      reason: 'Username tidak terdaftar',
+      ...ctx,
+    });
+    try { await db.saveAsync(); } catch (_) {}
     return res.status(401).json({ error: 'Username atau password tidak terdaftar di sistem TAMVESTA.' });
   }
 
+  if (user.isLocked) {
+    db.recordLoginOutcome({
+      user,
+      usernameAttempt: rawUsername,
+      status: 'locked',
+      reason: user.lockReason || 'Akun dikunci oleh Administrator',
+      ...ctx,
+    });
+    try { await db.saveAsync(); } catch (_) {}
+    return res.status(423).json({
+      error: `Akun Anda sedang dikunci oleh Administrator${user.lockReason ? `: ${user.lockReason}` : '.'} Hubungi Administrator atau Support.`,
+      code: 'ACCOUNT_LOCKED',
+    });
+  }
+
+  if (user.lockedUntil && new Date(user.lockedUntil).getTime() > Date.now()) {
+    const minsLeft = Math.max(1, Math.ceil((new Date(user.lockedUntil).getTime() - Date.now()) / 60000));
+    db.recordLoginOutcome({
+      user,
+      usernameAttempt: rawUsername,
+      status: 'locked',
+      reason: `Terkunci sementara karena gagal login berulang (${minsLeft} menit tersisa)`,
+      ...ctx,
+    });
+    try { await db.saveAsync(); } catch (_) {}
+    return res.status(423).json({
+      error: `Akun terkunci sementara karena percobaan login gagal berulang. Coba lagi dalam ${minsLeft} menit atau hubungi Administrator/Support.`,
+      code: 'TEMP_LOCKED',
+      retryAfterMinutes: minsLeft,
+    });
+  }
+
   if (expectedRole && user.role !== expectedRole) {
+    db.recordLoginOutcome({
+      user,
+      usernameAttempt: rawUsername,
+      status: 'failed',
+      reason: `Role tidak cocok (terdaftar: ${user.role}, diminta: ${expectedRole})`,
+      ...ctx,
+    });
+    try { await db.saveAsync(); } catch (_) {}
     return res.status(403).json({ error: `Role pengguna tidak sesuai. Akun ini terdaftar sebagai ${user.role}.` });
   }
 
   if (!user.isActive) {
+    db.recordLoginOutcome({
+      user,
+      usernameAttempt: rawUsername,
+      status: 'disabled',
+      reason: `Akun nonaktif (${user.registrationStatus || 'disabled'})`,
+      ...ctx,
+    });
+    try { await db.saveAsync(); } catch (_) {}
     if (user.registrationStatus === 'pending') {
       return res.status(403).json({
         error: `Pendaftaran akun Anda (${user.name || user.username}) dengan Nomor Registrasi ${user.registrationNumber || '-'} sedang MENUNGGU PERSETUJUAN (ACC) dari Admin / Tata Usaha (TU) Tamansiswa Batam. Silakan tunggu verifikasi sebelum masuk.`,
@@ -482,22 +635,64 @@ app.post('/api/auth/login', async (req, res) => {
     });
   }
 
-  const isValid = verifyPassword(rawPassword, user.passwordHash, user.salt);
-  if (!isValid) {
+  const pwCheck = verifyPasswordDetailed(rawPassword, user.passwordHash, user.salt);
+  if (!pwCheck.valid) {
+    const outcome = db.recordLoginOutcome({
+      user,
+      usernameAttempt: rawUsername,
+      status: 'failed',
+      reason: 'Password tidak sesuai',
+      ...ctx,
+    });
+    try { await db.saveAsync(); } catch (_) {}
+    if (outcome.triggeredLockout) {
+      const mins = db.getSystemSecuritySettings().lockoutMinutes || 15;
+      return res.status(423).json({
+        error: `Terlalu banyak percobaan login gagal. Akun/sesi dikunci sementara selama ${mins} menit dan aktivitas mencurigakan telah dicatat.`,
+        code: 'BRUTE_FORCE_LOCKED',
+      });
+    }
     return res.status(401).json({ error: 'Username atau password tidak sesuai.' });
   }
 
-  // Upgrade hash lawas (10k iterasi) ke pbkdf2v2 (100k iterasi) secara transparan saat login
-  if (user.passwordHash && !user.passwordHash.startsWith('pbkdf2v2$')) {
+  // Upgrade hash lawas (PBKDF2) ke bcrypt (cost 12) secara transparan saat login
+  if (pwCheck.needsRehash) {
     const upgraded = hashPassword(rawPassword);
     user.passwordHash = upgraded.hash;
     user.salt = upgraded.salt;
     delete (user as any).password;
     delete (user as any).initialPassword;
-    try {
-      await db.saveAsync();
-    } catch (_) {}
   }
+
+  const deviceSession = db.recordDeviceSession({
+    id: `sess_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`,
+    userId: user.id,
+    username: user.username,
+    userName: user.name,
+    userRole: user.role,
+    deviceId: ctx.deviceId,
+    deviceName: ctx.deviceName,
+    deviceType: ctx.deviceType,
+    os: ctx.os,
+    browser: ctx.browser,
+    ip: ctx.ipAddress,
+    ipAddress: ctx.ipAddress,
+    lastActive: new Date().toISOString(),
+    lastActivityAt: new Date().toISOString(),
+    createdAt: new Date().toISOString(),
+  });
+
+  db.recordLoginOutcome({
+    user,
+    usernameAttempt: rawUsername,
+    status: 'success',
+    reason: 'Login terverifikasi',
+    ...ctx,
+  });
+
+  try {
+    await db.saveAsync();
+  } catch (_) {}
 
   const token = createSessionToken(user.id, user.tokenVersion ?? 0);
   const mustChange = Boolean(user.mustChangePassword);
@@ -505,9 +700,35 @@ app.post('/api/auth/login', async (req, res) => {
   if (sanitized) sanitized.mustChangePassword = mustChange;
   return res.json({
     token,
+    sessionId: deviceSession.id,
     user: sanitized,
     mustChangePassword: mustChange,
+    sessionIdleMinutes: db.getSystemSecuritySettings().sessionIdleMinutes || 30,
   });
+});
+
+// POST /api/auth/logout
+app.post('/api/auth/logout', authMiddleware, async (req: AuthenticatedRequest, res) => {
+  const ctx = extractClientContext(req);
+  if (req.sessionId) {
+    db.deleteDeviceSession(req.sessionId, req.user!.id);
+  }
+  db.recordSecurityAudit({
+    category: 'auth',
+    action: 'logout',
+    severity: 'info',
+    actorId: req.user!.id,
+    actorUsername: req.user!.username,
+    actorName: req.user!.name,
+    actorRole: req.user!.role,
+    targetUserId: req.user!.id,
+    targetUsername: req.user!.username,
+    summary: `Logout akun @${req.user!.username} selesai`,
+    ipAddress: ctx.ipAddress,
+    deviceInfo: ctx.deviceName,
+  });
+  try { await db.saveAsync(); } catch (_) {}
+  return res.json({ success: true, message: 'Berhasil keluar dengan aman.' });
 });
 
 // GET /api/auth/me - Sinkronkan profil akun terbaru & validasi status aktif
@@ -515,9 +736,12 @@ app.get('/api/auth/me', authMiddleware, async (req: AuthenticatedRequest, res) =
   try {
     await db.reloadFromGitHub();
   } catch (_) {}
-  const freshUser = req.user?.id ? db.findUserById(req.user.id) : null;
-  if (!freshUser || db.isUserDeleted(req.user!.id)) {
+  const freshUser = req.user?.id ? db.findUserById(req.user.id, true) : null;
+  if (!freshUser || freshUser.isDeleted || db.isUserDeleted(req.user!.id)) {
     return res.status(401).json({ error: 'Akun telah dihapus.', code: 'SESSION_REVOKED' });
+  }
+  if (freshUser.isLocked) {
+    return res.status(423).json({ error: 'Akun sedang dikunci oleh Administrator.', code: 'ACCOUNT_LOCKED' });
   }
   if (!freshUser.isActive) {
     return res.status(403).json({ error: 'Akun dinonaktifkan oleh Admin.', code: 'ACCOUNT_DISABLED' });
@@ -528,6 +752,7 @@ app.get('/api/auth/me', authMiddleware, async (req: AuthenticatedRequest, res) =
   return res.json({
     user: sanitized,
     mustChangePassword: mustChange,
+    sessionIdleMinutes: db.getSystemSecuritySettings().sessionIdleMinutes || 30,
     dbVersion: db.getSyncVersion(),
   });
 });
@@ -589,8 +814,9 @@ app.put('/api/auth/username', authMiddleware, async (req: AuthenticatedRequest, 
 // POST /api/auth/password-reset-request (Permintaan reset/ganti sandi siswa)
 app.post('/api/auth/password-reset-request', authMiddleware, async (req: AuthenticatedRequest, res) => {
   const { newPassword, confirmPassword, reason } = req.body;
-  if (!newPassword || newPassword.length < 6) {
-    return res.status(400).json({ error: 'Password baru minimal 6 karakter.' });
+  const pwCheck = validateStrongPassword(newPassword || '', db.getSystemSecuritySettings().minPasswordLength || 12);
+  if (!pwCheck.valid) {
+    return res.status(400).json({ error: pwCheck.error });
   }
   if (confirmPassword && newPassword !== confirmPassword) {
     return res.status(400).json({ error: 'Password baru dan konfirmasi password tidak cocok.' });
@@ -639,12 +865,12 @@ app.post('/api/student/tickets/sync-multiple', authMiddleware, async (req: Authe
   return res.json({ message: 'Tiket berhasil disinkronkan', ...result });
 });
 
-// GET /api/admin/password-reset-requests (Admin only)
+// GET /api/admin/password-reset-requests (Admin & Kepsek — tanpa hash/password)
 app.get('/api/admin/password-reset-requests', authMiddleware, requireRole(['admin', 'kepala_sekolah']), async (req, res) => {
   try {
     await db.reloadFromGitHub();
   } catch (_) {}
-  const requests = db.getPasswordResetRequests();
+  const requests = db.getPasswordResetRequests().map(({ newPasswordHash: _h, newSalt: _s, newPassword: _p, ...safe }: any) => safe);
   return res.json(requests);
 });
 
@@ -685,8 +911,8 @@ app.post('/api/admin/password-reset-requests/:id/process', authMiddleware, requi
 // 2. ADMIN: STUDENT REGISTRATION & MANAGEMENT
 // -------------------------------------------------------------
 
-// GET /api/users/deleted-ids (Daftar ID/username yang dihapus permanen untuk sinkronisasi multi-device)
-app.get('/api/users/deleted-ids', (_req, res) => {
+// GET /api/users/deleted-ids (Hanya untuk klien terautentikasi)
+app.get('/api/users/deleted-ids', authMiddleware, (_req, res) => {
   return res.json({ deletedUserIds: db.getDeletedUserIds() });
 });
 
@@ -695,7 +921,8 @@ app.get('/api/admin/students', authMiddleware, requireRole(['admin', 'kepala_sek
   try {
     await db.reloadFromGitHub();
   } catch (_) {}
-  const students = db.getAllStudents();
+  const includeDeleted = req.query.includeDeleted === 'true';
+  const students = db.getAllStudents(includeDeleted);
   const deletedUserIds = db.getDeletedUserIds();
   res.setHeader('X-Deleted-User-Ids', JSON.stringify(deletedUserIds));
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate');
@@ -732,12 +959,19 @@ app.post('/api/admin/sync-local-users', authMiddleware, requireRole(['admin']), 
   }
 });
 
-// POST /api/admin/sync-local-tickets (Sinkronisasi tiket sandi antar perangkat)
-app.post('/api/admin/sync-local-tickets', authMiddleware, async (req, res) => {
+// POST /api/admin/sync-local-tickets (Sinkronisasi tiket sandi antar perangkat milik pengguna / Admin)
+app.post('/api/admin/sync-local-tickets', authMiddleware, async (req: AuthenticatedRequest, res) => {
   try {
     const { tickets } = req.body;
     if (Array.isArray(tickets) && tickets.length > 0) {
-      const result = db.syncMultipleTickets(tickets);
+      const scopedTickets =
+        req.user?.role === 'admin'
+          ? tickets
+          : tickets.filter((t: any) => t && t.userId === req.user?.id);
+      if (scopedTickets.length === 0) {
+        return res.json({ success: true, message: 'Tidak ada tiket milik akun ini untuk disinkronkan', count: 0 });
+      }
+      const result = db.syncMultipleTickets(scopedTickets);
       try { await db.saveAsync(); } catch (_) {}
       return res.json({ success: true, message: 'Sinkronisasi tiket antar perangkat berhasil', ...result });
     }
@@ -750,7 +984,8 @@ app.post('/api/admin/sync-local-tickets', authMiddleware, async (req, res) => {
 // Unified Admin Users Endpoints (Siswa, Guru, Admin, TU, Kepsek, Satpam, Panitia, Support)
 app.get('/api/admin/users', authMiddleware, requireRole(['admin', 'kepala_sekolah']), async (req, res) => {
   try { await db.reloadFromGitHub(); } catch (_) {}
-  const users = db.getAllUsers().map(sanitizeUser);
+  const includeDeleted = req.query.includeDeleted === 'true';
+  const users = db.getAllUsers(includeDeleted).map(sanitizeUser);
   const deletedUserIds = db.getDeletedUserIds();
   res.setHeader('X-Deleted-User-Ids', JSON.stringify(deletedUserIds));
   return res.json({ users, deletedUserIds, dbVersion: db.getSyncVersion() });
@@ -758,7 +993,7 @@ app.get('/api/admin/users', authMiddleware, requireRole(['admin', 'kepala_sekola
 
 app.post('/api/admin/users', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
   await db.reloadFromGitHub(true).catch(() => {});
-  const { name, username, password, role, gender, kelas, jabatan, email, phone, isActive } = req.body;
+  const { name, username, password, role, gender, kelas, jabatan, email, phone, isActive, mustChangePassword } = req.body;
   const result = db.createUserByAdmin({
     name,
     username,
@@ -770,7 +1005,9 @@ app.post('/api/admin/users', authMiddleware, requireRole(['admin']), async (req:
     email,
     phone,
     isActive,
+    mustChangePassword,
     issuedBy: req.user?.name || 'Admin Administrasi',
+    actor: req.user ? { id: req.user.id, username: req.user.username, name: req.user.name, role: req.user.role } : undefined,
   });
 
   if (!result.success || !result.user) {
@@ -800,7 +1037,7 @@ app.post('/api/admin/users', authMiddleware, requireRole(['admin']), async (req:
   } catch (_) {}
 
   return res.status(201).json({
-    message: `Akun ${result.user.name} (@${result.user.username}) berhasil ditambahkan dan tersinkron ke seluruh perangkat.`,
+    message: `Akun ${result.user.name} (@${result.user.username}) berhasil ditambahkan (Centang Biru Otomatis) dan tersinkron ke seluruh perangkat.`,
     user: sanitizeUser(result.user),
   });
 });
@@ -830,6 +1067,18 @@ app.patch('/api/admin/users/:id/toggle-active', authMiddleware, requireRole(['ad
   if (!result.success || !result.user) {
     return res.status(400).json({ error: result.error });
   }
+  db.recordSecurityAudit({
+    category: 'account',
+    action: result.isActive ? 'account_enabled' : 'account_disabled',
+    severity: result.isActive ? 'info' : 'warning',
+    actorId: req.user!.id,
+    actorUsername: req.user!.username,
+    actorName: req.user!.name,
+    actorRole: req.user!.role,
+    targetUserId: result.user.id,
+    targetUsername: result.user.username,
+    summary: `Status akun @${result.user.username} diubah menjadi ${result.isActive ? 'AKTIF' : 'NONAKTIF'} oleh ${req.user!.name}`,
+  });
   db.notifyAdminsAccountActivity({
     action: 'status_changed',
     targetUser: result.user,
@@ -845,23 +1094,128 @@ app.patch('/api/admin/users/:id/toggle-active', authMiddleware, requireRole(['ad
   });
 });
 
+// PATCH /api/admin/users/:id/lock (Kunci / Buka Kunci Akun)
+app.patch('/api/admin/users/:id/lock', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
+  await db.reloadFromGitHub(true).catch(() => {});
+  const { id } = req.params;
+  const { locked, reason } = req.body;
+  const target = db.findUserById(id, true);
+  if (!target) return res.status(404).json({ error: 'Akun tidak ditemukan.' });
+  const nextLocked = locked !== undefined ? Boolean(locked) : !Boolean(target.isLocked);
+  const result = db.lockUserAccount(id, nextLocked, reason, {
+    id: req.user!.id,
+    username: req.user!.username,
+    name: req.user!.name,
+    role: req.user!.role,
+  });
+  if (!result.success || !result.user) {
+    return res.status(400).json({ error: result.error });
+  }
+  emitSyncUpdate('users', 'status_changed', id, req.deviceId, { isLocked: nextLocked });
+  try { await db.saveAsync(); } catch (_) {}
+  return res.json({
+    message: nextLocked ? `Akun @${result.user.username} berhasil dikunci.` : `Kunci akun @${result.user.username} berhasil dibuka kembali.`,
+    user: sanitizeUser(result.user),
+  });
+});
+
+// POST /api/admin/users/:id/temporary-password (Atur Password Sementara - Wajib Ganti Saat Login)
+app.post('/api/admin/users/:id/temporary-password', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
+  await db.reloadFromGitHub(true).catch(() => {});
+  const { id } = req.params;
+  const { newPassword, password, note } = req.body;
+  const { generateTemporaryPassword } = await import('./src/server/security.ts');
+  const chosenPassword = (newPassword || password || '').trim() || generateTemporaryPassword(14);
+  const result = db.resetUserPassword(
+    id,
+    chosenPassword,
+    { id: req.user!.id, name: req.user!.name, role: req.user!.role },
+    note || 'Password sementara diterbitkan oleh Administrator (wajib ganti saat login)',
+    true
+  );
+  if (!result.success) {
+    return res.status(400).json({ error: result.error });
+  }
+  emitSyncUpdate('users', 'updated', id, req.deviceId);
+  try { await db.saveAsync(); } catch (_) {}
+  return res.json({
+    message: 'Password sementara berhasil diatur. Pengguna wajib mengganti sandi saat login berikutnya.',
+    temporaryPassword: chosenPassword,
+    user: sanitizeUser(db.findUserById(id)),
+  });
+});
+
+// POST /api/admin/users/:id/restore (Pulihkan Akun dari Soft Delete)
+app.post('/api/admin/users/:id/restore', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
+  await db.reloadFromGitHub(true).catch(() => {});
+  const { id } = req.params;
+  const result = db.restoreUserAccount(id, {
+    id: req.user!.id,
+    username: req.user!.username,
+    name: req.user!.name,
+    role: req.user!.role,
+  });
+  if (!result.success || !result.user) {
+    return res.status(404).json({ error: result.error || 'Akun tidak ditemukan di arsip.' });
+  }
+  emitSyncUpdate('users', 'updated', id, req.deviceId);
+  try { await db.saveAsync(); } catch (_) {}
+  return res.json({
+    message: `Akun @${result.user.username} berhasil dipulihkan dan diaktifkan kembali.`,
+    user: sanitizeUser(result.user),
+  });
+});
+
 app.delete('/api/admin/users/:id', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
   await db.reloadFromGitHub(true).catch(() => {});
   const { id } = req.params;
+  const isPermanent = req.query.permanent === 'true';
   try {
-    const removal = db.deleteUserAccount(id);
-    if (!removal.deleted) return res.status(404).json({ error: 'Akun tidak ditemukan.' });
-    if (removal.removedUser) {
-      db.notifyAdminsAccountActivity({
-        action: 'deleted',
-        targetUser: removal.removedUser,
-        actor: req.user,
-        actorDeviceId: req.deviceId,
-      });
+    if (isPermanent) {
+      const targetUser = db.findUserById(id, true);
+      const removal = db.deleteUserAccount(id);
+      if (!removal.deleted) return res.status(404).json({ error: 'Akun tidak ditemukan.' });
+      if (targetUser) {
+        db.recordSecurityAudit({
+          category: 'account',
+          action: 'account_permanently_deleted',
+          severity: 'critical',
+          actorId: req.user!.id,
+          actorUsername: req.user!.username,
+          actorName: req.user!.name,
+          actorRole: req.user!.role,
+          targetUserId: targetUser.id,
+          targetUsername: targetUser.username,
+          summary: `Akun @${targetUser.username} (${targetUser.name}) dihapus permanen`,
+        });
+      }
+      if (removal.removedUser) {
+        db.notifyAdminsAccountActivity({
+          action: 'deleted',
+          targetUser: removal.removedUser,
+          actor: req.user,
+          actorDeviceId: req.deviceId,
+        });
+      }
+      emitSyncUpdate('users', 'deleted', id, req.deviceId);
+      try { await db.saveAsync(); } catch (_) {}
+      return res.json({ message: 'Akun berhasil dihapus secara permanen dari database.' });
+    }
+
+    const soft = db.softDeleteUserAccount(
+      id,
+      { id: req.user!.id, username: req.user!.username, name: req.user!.name, role: req.user!.role },
+      typeof req.body?.reason === 'string' ? req.body.reason : undefined
+    );
+    if (!soft.success || !soft.user) {
+      return res.status(soft.error?.includes('tidak ditemukan') ? 404 : 400).json({ error: soft.error });
     }
     emitSyncUpdate('users', 'deleted', id, req.deviceId);
     try { await db.saveAsync(); } catch (_) {}
-    return res.json({ message: 'Akun berhasil dihapus secara permanen dari database.' });
+    return res.json({
+      message: `Akun @${soft.user.username} berhasil dinonaktifkan (Soft Delete) dan dapat dipulihkan dari Security Center.`,
+      user: sanitizeUser(soft.user),
+    });
   } catch (err: any) {
     return res.status(400).json({ error: err?.message || 'Gagal menghapus akun.' });
   }
@@ -869,7 +1223,7 @@ app.delete('/api/admin/users/:id', authMiddleware, requireRole(['admin']), async
 
 app.post('/api/admin/students', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
   await db.reloadFromGitHub(true).catch(() => {});
-  const { name, username, password, gender, kelas, nisn, phone, email } = req.body;
+  const { name, username, password, gender, kelas, nisn, phone, email, mustChangePassword } = req.body;
   const result = db.createStudent({
     name,
     username,
@@ -879,7 +1233,9 @@ app.post('/api/admin/students', authMiddleware, requireRole(['admin']), async (r
     nisn,
     phone,
     email,
+    mustChangePassword,
     issuedBy: req.user?.name || 'Admin Administrasi',
+    actor: req.user ? { id: req.user.id, username: req.user.username, name: req.user.name, role: req.user.role } : undefined,
   });
 
   if (!result.success || !result.user) {
@@ -910,7 +1266,7 @@ app.post('/api/admin/students', authMiddleware, requireRole(['admin']), async (r
   } catch (_) {}
 
   return res.status(201).json({
-    message: 'Akun siswa berhasil didaftarkan!',
+    message: 'Akun siswa berhasil didaftarkan (Centang Biru Otomatis)!',
     student: sanitizeUser(result.user),
   });
 });
@@ -1026,22 +1382,35 @@ app.put('/api/admin/students/:id', authMiddleware, requireRole(['admin']), async
 app.delete('/api/admin/students/:id', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
   await db.reloadFromGitHub(true).catch(() => {});
   const { id } = req.params;
+  const isPermanent = req.query.permanent === 'true';
   try {
-    const removal = db.deleteUserAccount(id);
-    if (!removal.deleted) return res.status(404).json({ error: 'Siswa tidak ditemukan.' });
-    if (removal.removedUser) {
-      db.notifyAdminsAccountActivity({
-        action: 'deleted',
-        targetUser: removal.removedUser,
-        actor: req.user,
-        actorDeviceId: req.deviceId,
-      });
+    if (isPermanent) {
+      const removal = db.deleteUserAccount(id);
+      if (!removal.deleted) return res.status(404).json({ error: 'Siswa tidak ditemukan.' });
+      if (removal.removedUser) {
+        db.notifyAdminsAccountActivity({
+          action: 'deleted',
+          targetUser: removal.removedUser,
+          actor: req.user,
+          actorDeviceId: req.deviceId,
+        });
+      }
+      emitSyncUpdate('users', 'deleted', id, req.deviceId);
+      try {
+        await db.saveAsync();
+      } catch (_) {}
+      return res.json({ message: 'Akun siswa berhasil dihapus secara permanen.' });
     }
+    const soft = db.softDeleteUserAccount(id, {
+      id: req.user!.id,
+      username: req.user!.username,
+      name: req.user!.name,
+      role: req.user!.role,
+    });
+    if (!soft.success) return res.status(404).json({ error: soft.error || 'Siswa tidak ditemukan.' });
     emitSyncUpdate('users', 'deleted', id, req.deviceId);
-    try {
-      await db.saveAsync();
-    } catch (_) {}
-    return res.json({ message: 'Akun siswa berhasil dihapus secara permanen.' });
+    try { await db.saveAsync(); } catch (_) {}
+    return res.json({ message: 'Akun siswa berhasil dinonaktifkan (Soft Delete) & dapat dipulihkan oleh Admin.' });
   } catch (err: any) {
     return res.status(400).json({ error: err?.message || 'Gagal menghapus siswa.' });
   }
@@ -1182,7 +1551,7 @@ app.get('/api/admin/analytics', authMiddleware, requireRole(['admin', 'kepala_se
 });
 
 // -------------------------------------------------------------
-// 2C. SUPPORT BANTUAN AKUN & KEAMANAN PASSWORD
+// 2C. SUPPORT BANTUAN AKUN & KEAMANAN PASSWORD (STRICT RBAC)
 // -------------------------------------------------------------
 app.get('/api/support/users', authMiddleware, requireRole(['support', 'admin']), (req, res) => {
   const q = String(req.query.q || '').trim().toLowerCase();
@@ -1192,7 +1561,15 @@ app.get('/api/support/users', authMiddleware, requireRole(['support', 'admin']),
   return res.json(users);
 });
 
+app.get('/api/support/permissions', authMiddleware, requireRole(['support', 'admin']), (_req, res) => {
+  return res.json(db.getSystemSecuritySettings().supportPermissions);
+});
+
 app.post('/api/support/verify-identity', authMiddleware, requireRole(['support', 'admin']), async (req: AuthenticatedRequest, res) => {
+  const perms = db.getSystemSecuritySettings().supportPermissions;
+  if (req.user?.role === 'support' && !perms.verifyStudentIdentity) {
+    return res.status(403).json({ error: 'Izin verifikasi identitas untuk Support sedang dinonaktifkan oleh Administrator.' });
+  }
   const { query, tsidNumber, kelas, emailOrPhone } = req.body;
   if (!query) {
     return res.status(400).json({ error: 'Username / Nama / ID akun wajib diisi.' });
@@ -1210,9 +1587,30 @@ app.post('/api/support/verify-identity', authMiddleware, requireRole(['support',
 
 app.post('/api/support/reset-password', authMiddleware, requireRole(['support', 'admin']), async (req: AuthenticatedRequest, res) => {
   await db.reloadFromGitHub(true).catch(() => {});
+  const perms = db.getSystemSecuritySettings().supportPermissions;
+  if (req.user?.role === 'support' && !perms.assistStudentPasswordReset) {
+    return res.status(403).json({ error: 'Izin reset password oleh Support sedang dinonaktifkan Administrator.' });
+  }
   const { userId, newPassword, note } = req.body;
   if (!userId || !newPassword) {
     return res.status(400).json({ error: 'ID akun dan password baru wajib diisi.' });
+  }
+  const targetUser = db.findUserById(userId);
+  if (req.user?.role === 'support' && targetUser && targetUser.role !== 'siswa') {
+    const ctx = extractClientContext(req);
+    db.recordSuspiciousAndAudit({
+      type: 'unauthorized_access',
+      severity: 'high',
+      userId: req.user.id,
+      username: req.user.username,
+      actorName: req.user.name,
+      actorRole: req.user.role,
+      title: 'Upaya Support Mereset Akun Non-Siswa',
+      description: `Support @${req.user.username} mencoba mereset sandi akun ${targetUser.role} (@${targetUser.username}).`,
+      ipAddress: ctx.ipAddress,
+      deviceInfo: ctx.deviceName,
+    });
+    return res.status(403).json({ error: 'Support hanya diizinkan membantu reset sandi akun siswa dan tidak dapat mengubah akun Admin atau Staf.' });
   }
   const result = db.resetUserPassword(
     userId,
@@ -1225,11 +1623,64 @@ app.post('/api/support/reset-password', authMiddleware, requireRole(['support', 
   }
   emitSyncUpdate('users', 'updated', userId, req.deviceId);
   try { await db.saveAsync(); } catch (_) {}
-  return res.json({ message: 'Password berhasil direset dengan hashing aman dan notifikasi keamanan telah dikirim ke pengguna.' });
+  return res.json({ message: 'Password berhasil direset dengan hashing bcrypt dan notifikasi keamanan telah dikirim ke pengguna.' });
+});
+
+app.post('/api/support/users/:id/unlock', authMiddleware, requireRole(['support', 'admin']), async (req: AuthenticatedRequest, res) => {
+  await db.reloadFromGitHub(true).catch(() => {});
+  const perms = db.getSystemSecuritySettings().supportPermissions;
+  if (req.user?.role === 'support' && !perms.unlockStudentAccount) {
+    return res.status(403).json({ error: 'Izin membuka kunci akun oleh Support sedang dinonaktifkan Administrator.' });
+  }
+  const targetUser = db.findUserById(req.params.id, true);
+  if (!targetUser) return res.status(404).json({ error: 'Akun pengguna tidak ditemukan.' });
+  if (req.user?.role === 'support' && targetUser.role !== 'siswa') {
+    return res.status(403).json({ error: 'Support hanya dapat membantu membuka kunci akun siswa.' });
+  }
+  const result = db.lockUserAccount(
+    req.params.id,
+    false,
+    req.body?.reason || 'Pemulihan buka kunci akun siswa oleh Tim Support',
+    { id: req.user!.id, username: req.user!.username, name: req.user!.name, role: req.user!.role }
+  );
+  if (!result.success) return res.status(400).json({ error: result.error });
+  emitSyncUpdate('users', 'status_changed', req.params.id, req.deviceId);
+  try { await db.saveAsync(); } catch (_) {}
+  return res.json({ message: `Kunci akun siswa @${targetUser.username} berhasil dibuka kembali.`, user: sanitizeUser(result.user) });
 });
 
 app.get('/api/support/password-logs', authMiddleware, requireRole(['support', 'admin']), (_req, res) => {
   return res.json(db.getPasswordChangeLogs());
+});
+
+app.get('/api/support/password-reset-requests', authMiddleware, requireRole(['support', 'admin']), (_req, res) => {
+  const requests = db
+    .getPasswordResetRequests()
+    .filter((r) => r.role === 'siswa')
+    .map(({ newPasswordHash: _h, newSalt: _s, newPassword: _p, ...safe }: any) => safe);
+  return res.json(requests);
+});
+
+app.post('/api/support/password-reset-requests/:id/assist', authMiddleware, requireRole(['support', 'admin']), async (req: AuthenticatedRequest, res) => {
+  const perms = db.getSystemSecuritySettings().supportPermissions;
+  if (req.user?.role === 'support' && !perms.assistStudentPasswordReset) {
+    return res.status(403).json({ error: 'Izin bantuan reset sandi oleh Support dinonaktifkan Administrator.' });
+  }
+  const existing = db.getPasswordResetRequests().find((r) => r.id === req.params.id);
+  if (!existing) return res.status(404).json({ error: 'Tiket reset sandi tidak ditemukan.' });
+  if (existing.role !== 'siswa' && req.user?.role === 'support') {
+    return res.status(403).json({ error: 'Support hanya dapat memproses tiket bantuan akun siswa.' });
+  }
+  let { status, note } = req.body;
+  if (status === 'acc') status = 'approved';
+  if (status !== 'approved' && status !== 'rejected') {
+    return res.status(400).json({ error: 'Status harus approved atau rejected.' });
+  }
+  const result = db.processPasswordResetRequest(req.params.id, req.user!, status, note || `Diproses Tim Support (${req.user!.name})`);
+  if (!result.success) return res.status(400).json({ error: result.error });
+  emitSyncUpdate('users', 'updated', existing.userId, req.deviceId);
+  try { await db.saveAsync(); } catch (_) {}
+  return res.json({ message: 'Tiket pemulihan akun siswa berhasil diproses.', request: result.request });
 });
 
 app.post('/api/support/security-alert', authMiddleware, requireRole(['support', 'admin']), async (req: AuthenticatedRequest, res) => {
@@ -1252,8 +1703,110 @@ app.post('/api/support/security-alert', authMiddleware, requireRole(['support', 
   return res.status(201).json({ success: true, notification: notif });
 });
 
+// -------------------------------------------------------------
+// 2D. SECURITY CENTER ENDPOINTS (ADMIN ONLY)
+// -------------------------------------------------------------
+app.get('/api/admin/security/overview', authMiddleware, requireRole(['admin']), async (_req, res) => {
+  try { await db.reloadFromGitHub().catch(() => {}); } catch (_) {}
+  return res.json(db.getSecurityCenterOverview());
+});
+
+app.get('/api/admin/security/login-history', authMiddleware, requireRole(['admin']), (_req, res) => {
+  return res.json({ history: db.getLoginHistory() });
+});
+
+app.get('/api/admin/security/suspicious', authMiddleware, requireRole(['admin']), (_req, res) => {
+  return res.json({ alerts: db.getSuspiciousActivities() });
+});
+
+app.patch('/api/admin/security/suspicious/:id', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
+  const { status } = req.body;
+  if (status !== 'investigating' && status !== 'resolved') {
+    return res.status(400).json({ error: 'Status harus investigating atau resolved.' });
+  }
+  const updated = db.resolveSuspiciousActivity(req.params.id, status, {
+    id: req.user!.id,
+    username: req.user!.username,
+    name: req.user!.name,
+    role: req.user!.role,
+  });
+  if (!updated) return res.status(404).json({ error: 'Laporan aktivitas mencurigakan tidak ditemukan.' });
+  try { await db.saveAsync(); } catch (_) {}
+  return res.json({ message: 'Status aktivitas mencurigakan diperbarui.', alert: updated });
+});
+
+app.get('/api/admin/security/audit-logs', authMiddleware, requireRole(['admin']), (_req, res) => {
+  return res.json({ logs: db.getSecurityAuditLogs() });
+});
+
+app.get('/api/admin/security/backups', authMiddleware, requireRole(['admin']), (_req, res) => {
+  return res.json({ backups: db.listSecurityBackups() });
+});
+
+app.post('/api/admin/security/backups', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
+  const label = (req.body?.label || `Backup Manual (${new Date().toLocaleDateString('id-ID')})`).trim();
+  const created = db.createSecurityBackup(label, 'manual', req.user!.name || req.user!.username);
+  try { await db.saveAsync(); } catch (_) {}
+  const { snapshotData: _omit, ...manifest } = created;
+  return res.status(201).json({ message: 'Snapshot backup database berhasil dibuat.', backup: manifest });
+});
+
+app.get('/api/admin/security/backups/:id/download', authMiddleware, requireRole(['admin']), (req, res) => {
+  const found = db.getSecurityBackupSnapshot(req.params.id);
+  if (!found) return res.status(404).json({ error: 'File backup tidak ditemukan.' });
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.setHeader('Content-Disposition', `attachment; filename="tamvesta-backup-${found.manifest.id}.json"`);
+  return res.send(found.rawJson);
+});
+
+app.post('/api/admin/security/backups/:id/restore', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
+  const result = db.restoreFromSecurityBackup(
+    { backupId: req.params.id },
+    { id: req.user!.id, username: req.user!.username, name: req.user!.name, role: req.user!.role }
+  );
+  if (!result.success) return res.status(400).json({ error: result.error });
+  emitSyncUpdate('system', 'updated', undefined, req.deviceId);
+  try { await db.saveAsync(); } catch (_) {}
+  return res.json({ message: `Data database berhasil dipulihkan (${result.restoredUsersCount} akun).` });
+});
+
+app.post('/api/admin/security/backups/import', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
+  const rawSnapshot = req.body?.backup || req.body;
+  const result = db.restoreFromSecurityBackup(
+    { rawSnapshot },
+    { id: req.user!.id, username: req.user!.username, name: req.user!.name, role: req.user!.role }
+  );
+  if (!result.success) return res.status(400).json({ error: result.error });
+  emitSyncUpdate('system', 'updated', undefined, req.deviceId);
+  try { await db.saveAsync(); } catch (_) {}
+  return res.json({ message: `Backup JSON berhasil diimpor dan dipulihkan (${result.restoredUsersCount} akun).` });
+});
+
+app.get('/api/admin/security/settings', authMiddleware, requireRole(['admin']), (_req, res) => {
+  return res.json({ settings: db.getSystemSecuritySettings() });
+});
+
+app.put('/api/admin/security/settings', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
+  const updated = db.updateSystemSecuritySettings(req.body || {}, {
+    id: req.user!.id,
+    username: req.user!.username,
+    name: req.user!.name,
+    role: req.user!.role,
+  });
+  try { await db.saveAsync(); } catch (_) {}
+  return res.json({ message: 'Pengaturan keamanan & izin akses berhasil disimpan.', settings: updated });
+});
+
+// GET /api/osis/permissions (Cek izin OSIS yang dikonfigurasi Administrator)
+app.get('/api/osis/permissions', authMiddleware, requireRole(['osis', 'admin']), (_req, res) => {
+  return res.json(db.getSystemSecuritySettings().osisPermissions);
+});
+
 // GET /api/osis/students (Data Siswa Read-Only khusus OSIS & Petugas)
-app.get('/api/osis/students', authMiddleware, requireRole(['osis', 'admin', 'panitia', 'guru', 'kepala_sekolah']), (_req, res) => {
+app.get('/api/osis/students', authMiddleware, requireRole(['osis', 'admin', 'panitia', 'guru', 'kepala_sekolah']), (req: AuthenticatedRequest, res) => {
+  if (req.user?.role === 'osis' && !db.getSystemSecuritySettings().osisPermissions.viewStudentDirectory) {
+    return res.status(403).json({ error: 'Akses direktori siswa untuk OSIS sedang dinonaktifkan oleh Administrator.' });
+  }
   const students = db.getAllStudents().map((s) => ({
     id: s.id,
     name: s.name,
@@ -1267,6 +1820,7 @@ app.get('/api/osis/students', authMiddleware, requireRole(['osis', 'admin', 'pan
     avatarUrl: s.avatarUrl,
     badges: getEffectiveBadges(s),
     isVerified: s.isVerified,
+    verified: Boolean(s.isVerified),
   }));
   return res.json(students);
 });
@@ -1282,11 +1836,15 @@ app.get('/api/admin/staff', authMiddleware, requireRole(['admin', 'kepala_sekola
   return res.json(staff.map(sanitizeUser));
 });
 
-// POST /api/admin/staff/:id/reset-initial (Kembalikan ke Password Awal Dokumen)
-app.post('/api/admin/staff/:id/reset-initial', authMiddleware, requireRole(['admin']), async (req, res) => {
+// POST /api/admin/staff/:id/reset-initial (Terbitkan Password Sementara Baru - Wajib Ganti Login)
+app.post('/api/admin/staff/:id/reset-initial', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
   await db.reloadFromGitHub(true).catch(() => {});
   const { id } = req.params;
-  const result = db.resetStaffPasswordToInitial(id);
+  const result = db.resetStaffPasswordToInitial(id, {
+    id: req.user!.id,
+    name: req.user!.name,
+    role: req.user!.role,
+  });
   if (!result.success) {
     return res.status(400).json({ error: result.error });
   }
@@ -1294,8 +1852,8 @@ app.post('/api/admin/staff/:id/reset-initial', authMiddleware, requireRole(['adm
     await db.saveAsync();
   } catch (_) {}
   return res.json({
-    message: `Password berhasil dikembalikan ke password awal (${result.initialPassword}).`,
-    initialPassword: result.initialPassword,
+    message: 'Password sementara baru berhasil dibuat. Salin dan bagikan secara aman kepada pemilik akun (wajib diganti saat login).',
+    temporaryPassword: result.temporaryPassword,
   });
 });
 
@@ -1426,6 +1984,9 @@ app.get('/api/announcements', authMiddleware, async (req, res) => {
 
 // POST /api/announcements (Admin, OSIS & Support Tamvesta)
 app.post('/api/announcements', authMiddleware, requireRole(['admin', 'osis', 'support']), async (req: AuthenticatedRequest, res) => {
+  if (req.user?.role === 'osis' && !db.getSystemSecuritySettings().osisPermissions.publishAnnouncements) {
+    return res.status(403).json({ error: 'Izin publikasi pengumuman untuk OSIS sedang dinonaktifkan Administrator.' });
+  }
   const { title, content, category } = req.body;
   if (!title || !content) {
     return res.status(400).json({ error: 'Judul dan isi pengumuman wajib diisi.' });
@@ -1435,7 +1996,7 @@ app.post('/api/announcements', authMiddleware, requireRole(['admin', 'osis', 'su
   const newAnn = db.addAnnouncement({
     title,
     content,
-    category: category || (isOsis ? 'Kegiatan' : isDev ? 'Pembaruan Sistem' : 'Penting'),
+    category: isOsis ? 'Kegiatan' : (category || (isDev ? 'Pembaruan Sistem' : 'Penting')),
     authorName: req.user?.name || (isOsis ? 'OSIS Tamansiswa Batam' : isDev ? 'Support TAMVESTA' : 'Administrator Tamansiswa'),
     authorRole: isDev ? 'Developer Resmi TAMVESTA' : isOsis ? 'OSIS Tamansiswa Batam' : (req.user?.role === 'admin' ? 'Admin Sekolah' : 'Pihak Sekolah'),
     isPublished: true,
@@ -1447,6 +2008,9 @@ app.post('/api/announcements', authMiddleware, requireRole(['admin', 'osis', 'su
 
 // PUT /api/announcements/:id
 app.put('/api/announcements/:id', authMiddleware, requireRole(['admin', 'osis', 'support']), async (req: AuthenticatedRequest, res) => {
+  if (req.user?.role === 'osis' && !db.getSystemSecuritySettings().osisPermissions.publishAnnouncements) {
+    return res.status(403).json({ error: 'Izin kelola pengumuman OSIS dinonaktifkan Administrator.' });
+  }
   const { id } = req.params;
   const updated = db.updateAnnouncement(id, req.body);
   if (!updated) {
@@ -1459,6 +2023,9 @@ app.put('/api/announcements/:id', authMiddleware, requireRole(['admin', 'osis', 
 
 // DELETE /api/announcements/:id
 app.delete('/api/announcements/:id', authMiddleware, requireRole(['admin', 'osis', 'support']), async (req: AuthenticatedRequest, res) => {
+  if (req.user?.role === 'osis' && !db.getSystemSecuritySettings().osisPermissions.publishAnnouncements) {
+    return res.status(403).json({ error: 'Izin hapus pengumuman OSIS dinonaktifkan Administrator.' });
+  }
   const { id } = req.params;
   const ok = db.deleteAnnouncement(id);
   if (!ok) {
@@ -1486,8 +2053,8 @@ app.get('/api/quizzes', optionalAuthMiddleware, async (req: AuthenticatedRequest
   return res.json(quizzes);
 });
 
-// GET /api/quizzes/participants (Guru & Admin pantau siapa saja yang sudah masuk ujian)
-app.get('/api/quizzes/participants', optionalAuthMiddleware, async (req, res) => {
+// GET /api/quizzes/participants (Guru & Admin pantau siapa saja yang sudah masuk ujian — wajib login)
+app.get('/api/quizzes/participants', authMiddleware, requireRole(['admin', 'guru', 'kepala_sekolah', 'tata_usaha', 'support']), async (req, res) => {
   try {
     await db.reloadFromGitHub();
   } catch (_) {}
@@ -1496,8 +2063,8 @@ app.get('/api/quizzes/participants', optionalAuthMiddleware, async (req, res) =>
   return res.json(participants);
 });
 
-// GET /api/quizzes/violations (Guru & Admin pantau pelanggaran ujian real-time)
-app.get('/api/quizzes/violations', optionalAuthMiddleware, async (req: AuthenticatedRequest, res) => {
+// GET /api/quizzes/violations (Guru & Admin pantau pelanggaran ujian real-time — wajib login)
+app.get('/api/quizzes/violations', authMiddleware, requireRole(['admin', 'guru', 'kepala_sekolah', 'tata_usaha', 'support']), async (req: AuthenticatedRequest, res) => {
   try {
     await db.reloadFromGitHub();
   } catch (_) {}
@@ -1851,6 +2418,9 @@ app.get('/api/attendance/events', authMiddleware, (req, res) => {
 
 // POST /api/attendance/events (Admin, OSIS & Panitia)
 app.post('/api/attendance/events', authMiddleware, requireRole(['admin', 'osis', 'panitia']), async (req: AuthenticatedRequest, res) => {
+  if (req.user?.role === 'osis' && !db.getSystemSecuritySettings().osisPermissions.manageEvents) {
+    return res.status(403).json({ error: 'Izin kelola event OSIS sedang dinonaktifkan oleh Administrator.' });
+  }
   const { name, category, description, location, eventDate, startTime, endTime } = req.body;
   if (!name || !eventDate) {
     return res.status(400).json({ error: 'Nama kegiatan dan tanggal kegiatan wajib diisi.' });
@@ -1877,6 +2447,9 @@ app.post('/api/attendance/events', authMiddleware, requireRole(['admin', 'osis',
 
 // PUT /api/attendance/events/:id (Admin, OSIS & Panitia)
 app.put('/api/attendance/events/:id', authMiddleware, requireRole(['admin', 'osis', 'panitia']), async (req: AuthenticatedRequest, res) => {
+  if (req.user?.role === 'osis' && !db.getSystemSecuritySettings().osisPermissions.manageEvents) {
+    return res.status(403).json({ error: 'Izin kelola event OSIS sedang dinonaktifkan oleh Administrator.' });
+  }
   const updated = db.updateAttendanceEvent(req.params.id, req.body);
   if (!updated) {
     return res.status(404).json({ error: 'Kegiatan tidak ditemukan.' });
@@ -1888,6 +2461,9 @@ app.put('/api/attendance/events/:id', authMiddleware, requireRole(['admin', 'osi
 
 // PATCH /api/attendance/events/:id/toggle-session (Buka / Tutup Sesi)
 app.patch('/api/attendance/events/:id/toggle-session', authMiddleware, requireRole(['admin', 'osis', 'panitia']), async (req: AuthenticatedRequest, res) => {
+  if (req.user?.role === 'osis' && !db.getSystemSecuritySettings().osisPermissions.manageEvents) {
+    return res.status(403).json({ error: 'Izin kelola event OSIS sedang dinonaktifkan oleh Administrator.' });
+  }
   const { id } = req.params;
   const result = db.toggleEventSession(id);
   if (!result.success) {
@@ -1903,6 +2479,9 @@ app.patch('/api/attendance/events/:id/toggle-session', authMiddleware, requireRo
 
 // DELETE /api/attendance/events/:id
 app.delete('/api/attendance/events/:id', authMiddleware, requireRole(['admin', 'osis', 'panitia']), async (req: AuthenticatedRequest, res) => {
+  if (req.user?.role === 'osis' && !db.getSystemSecuritySettings().osisPermissions.manageEvents) {
+    return res.status(403).json({ error: 'Izin kelola event OSIS sedang dinonaktifkan oleh Administrator.' });
+  }
   const { id } = req.params;
   const ok = db.deleteAttendanceEvent(id);
   if (!ok) {
@@ -1915,6 +2494,9 @@ app.delete('/api/attendance/events/:id', authMiddleware, requireRole(['admin', '
 
 // POST /api/attendance/scan (OSIS, Panitia, Admin, Guru QR Scanner Webhook)
 app.post('/api/attendance/scan', authMiddleware, requireRole(['admin', 'osis', 'panitia', 'guru']), async (req: AuthenticatedRequest, res) => {
+  if (req.user?.role === 'osis' && !db.getSystemSecuritySettings().osisPermissions.scanAttendance) {
+    return res.status(403).json({ error: 'Izin pemindaian QR absensi untuk OSIS sedang dinonaktifkan Administrator.' });
+  }
   const { qrData, eventId, isManualEntry, allowCorrection, correctionReason } = req.body;
   if (!qrData || !eventId) {
     return res.status(400).json({
@@ -1977,7 +2559,10 @@ app.get('/api/attendance/scan-logs', authMiddleware, requireRole(['admin', 'osis
 });
 
 // GET /api/attendance/export/:eventId (Unduh Laporan CSV)
-app.get('/api/attendance/export/:eventId', authMiddleware, requireRole(['admin', 'osis', 'panitia', 'kepala_sekolah', 'guru']), (req, res) => {
+app.get('/api/attendance/export/:eventId', authMiddleware, requireRole(['admin', 'osis', 'panitia', 'kepala_sekolah', 'guru']), (req: AuthenticatedRequest, res) => {
+  if (req.user?.role === 'osis' && !db.getSystemSecuritySettings().osisPermissions.exportReports) {
+    return res.status(403).json({ error: 'Izin ekspor laporan absensi untuk OSIS sedang dinonaktifkan Administrator.' });
+  }
   const { eventId } = req.params;
   const event = db.findEventById(eventId);
   if (!event) {
@@ -2873,21 +3458,32 @@ app.put('/api/admin/teachers/:id', authMiddleware, requireRole(['admin']), async
 app.delete('/api/admin/teachers/:id', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
   try {
     await db.reloadFromGitHub(true).catch(() => {});
-    const removal = db.deleteUserAccount(req.params.id);
-    if (!removal.deleted) return res.status(404).json({ error: 'Akun guru tidak ditemukan' });
-    if (removal.removedUser) {
-      db.notifyAdminsAccountActivity({
-        action: 'deleted',
-        targetUser: removal.removedUser,
-        actor: req.user,
-        actorDeviceId: req.deviceId,
-      });
+    const isPermanent = req.query.permanent === 'true';
+    if (isPermanent) {
+      const removal = db.deleteUserAccount(req.params.id);
+      if (!removal.deleted) return res.status(404).json({ error: 'Akun guru tidak ditemukan' });
+      if (removal.removedUser) {
+        db.notifyAdminsAccountActivity({
+          action: 'deleted',
+          targetUser: removal.removedUser,
+          actor: req.user,
+          actorDeviceId: req.deviceId,
+        });
+      }
+      emitSyncUpdate('users', 'deleted', req.params.id, req.deviceId);
+      try { await db.saveAsync(); } catch (_) {}
+      return res.json({ message: 'Akun berhasil dihapus secara permanen dari sistem' });
     }
+    const soft = db.softDeleteUserAccount(req.params.id, {
+      id: req.user!.id,
+      username: req.user!.username,
+      name: req.user!.name,
+      role: req.user!.role,
+    });
+    if (!soft.success) return res.status(404).json({ error: soft.error || 'Akun tidak ditemukan' });
     emitSyncUpdate('users', 'deleted', req.params.id, req.deviceId);
-    try {
-      await db.saveAsync();
-    } catch (_) {}
-    return res.json({ message: 'Akun berhasil dihapus secara permanen dari sistem' });
+    try { await db.saveAsync(); } catch (_) {}
+    return res.json({ message: 'Akun berhasil dinonaktifkan (Soft Delete) & dapat dipulihkan dari Security Center.' });
   } catch (e: any) {
     return res.status(400).json({ error: e.message || 'Gagal menghapus akun' });
   }
@@ -2895,12 +3491,23 @@ app.delete('/api/admin/teachers/:id', authMiddleware, requireRole(['admin']), as
 
 app.patch('/api/admin/users/:id/verified', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
   try {
-    const result = db.toggleVerifiedBadge(req.params.id);
+    const explicitVerified = req.body && typeof req.body.verified === 'boolean' ? req.body.verified : undefined;
+    const result = db.toggleVerifiedBadge(req.params.id, explicitVerified, {
+      id: req.user!.id,
+      username: req.user!.username,
+      name: req.user!.name,
+      role: req.user!.role,
+    });
     emitSyncUpdate('users', 'updated', req.params.id, req.deviceId);
     try {
       await db.saveAsync();
     } catch (_) {}
-    return res.json({ message: 'Status centang verifikasi berhasil diubah', isVerified: result.isVerified });
+    return res.json({
+      message: result.isVerified ? 'Centang biru verifikasi aktif untuk akun ini.' : 'Status centang verifikasi akun telah dicabut.',
+      isVerified: result.isVerified,
+      verified: result.verified,
+      user: sanitizeUser(result.user),
+    });
   } catch (e: any) {
     return res.status(400).json({ error: e.message });
   }
@@ -2990,12 +3597,17 @@ app.get('/api/devices/me', authMiddleware, (req: AuthenticatedRequest, res) => {
 
 app.post('/api/devices/session', authMiddleware, async (req: AuthenticatedRequest, res) => {
   try {
+    const ctx = extractClientContext(req);
     const session = db.recordDeviceSession({
       ...req.body,
       userId: req.user!.id,
       username: req.user!.username,
       userName: req.user!.name,
       userRole: req.user!.role,
+      deviceId: ctx.deviceId || req.body?.deviceId,
+      ip: ctx.ipAddress,
+      ipAddress: ctx.ipAddress,
+      lastActivityAt: new Date().toISOString(),
     });
     emitSyncUpdate('devices', 'updated', session.id, req.deviceId);
     try {
@@ -3018,7 +3630,7 @@ app.delete('/api/devices/:id', authMiddleware, async (req: AuthenticatedRequest,
   return res.json({ message: 'Sesi perangkat berhasil dihentikan.' });
 });
 
-app.get('/api/admin/devices', authMiddleware, requireRole(['admin', 'support']), (req, res) => {
+app.get('/api/admin/devices', authMiddleware, requireRole(['admin']), (req, res) => {
   const sessions = db.getAllDeviceSessions();
   return res.json({ sessions });
 });
@@ -4440,8 +5052,7 @@ async function setupVite() {
   });
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`[TAMVESTA] Server running at http://0.0.0.0:${PORT}`);
-    console.log(`[TAMVESTA] Admin Username: TAMANSISWA | Password: TAMVESTA123`);
+    console.log(`[TAMVESTA] Server running securely at http://0.0.0.0:${PORT}`);
   });
 }
 

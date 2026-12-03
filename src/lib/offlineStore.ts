@@ -439,59 +439,13 @@ function saveDB(data: StandaloneDB) {
 }
 
 function getStoredPasswords(): Record<string, string> {
-  let map: Record<string, string> = {};
-  try {
-    const raw = localStorage.getItem(PASSWORDS_KEY);
-    if (raw) map = JSON.parse(raw);
-  } catch (_) {}
-
-  const defaults: Record<string, string> = {
-    'TAMANSISWA': 'TAMVESTA123',
-    'bambang.kepsek': 'Tamvesta!B2601',
-    'titus.yayasan': 'Tamvesta!T2602',
-    'margaretha.h': 'Tamvesta!M2603',
-    'margaretha': 'Tamvesta!M2603',
-    'bambang.operator': 'Tamvesta!B2604',
-    'haliza.tu': 'Tamvesta!H2605',
-    'haliza.admin': 'Tamvesta!H2605',
-    'haliza': 'Tamvesta!H2605',
-    'tata.usaha': 'Tamvesta!H2605',
-    'maidarlis': 'Tamvesta!M2606',
-    'fatimah': 'Tamvesta!F2607',
-    'endang.daryanti': 'Tamvesta!E2608',
-    'kristina.manurung': 'Tamvesta!K2609',
-    'nia.damayanti': 'Tamvesta!N2610',
-    'nelly.silitonga': 'Tamvesta!N2611',
-    'dina.nurziana': 'Tamvesta!D2612',
-    'nur.aini': 'Tamvesta!N2613',
-    'siska.permatasari': 'Tamvesta!S2614',
-    'risky': 'Tamvesta!R2615',
-    'masni': 'Tamvesta!M2616',
-    'angga.satpam': 'Tamvesta!A2617',
-    'Tamvesta': 'TAMVESTATAMSIS',
-    'tamvesta': 'TAMVESTATAMSIS',
-  };
-
-  if (Array.isArray((defaultData as any).users)) {
-    (defaultData as any).users.forEach((u: any) => {
-      if (u.username && u.initialPassword) {
-        defaults[u.username] = u.initialPassword;
-        defaults[u.username.toLowerCase()] = u.initialPassword;
-      }
-    });
-  }
-
-  return { ...defaults, ...map };
+  return {};
 }
 
-function savePassword(username: string, pass: string) {
-  const map = getStoredPasswords();
-  const clean = username.trim().toLowerCase().replace(/^@+/, '');
-  map[username] = pass;
-  map[username.toLowerCase()] = pass;
-  map[clean] = pass;
-  map[`@${clean}`] = pass;
-  localStorage.setItem(PASSWORDS_KEY, JSON.stringify(map));
+function savePassword(_username: string, _pass: string) {
+  try {
+    localStorage.removeItem(PASSWORDS_KEY);
+  } catch (_) {}
 }
 
 export const offlineStore = {
@@ -664,33 +618,18 @@ export const offlineStore = {
     ) {
       const kepsek = db.users.find((u) => (u.username || '').toLowerCase() === 'bambang.kepsek');
       const operator = db.users.find((u) => (u.username || '').toLowerCase() === 'bambang.operator');
-      if (candidatePassword) {
-        const pLower = candidatePassword.trim().toLowerCase();
-        if (operator && (pLower === 'tamvesta!b2604' || pLower === (operator.password || '').toLowerCase() || pLower === (operator.initialPassword || '').toLowerCase())) {
-          return operator;
-        }
-        if (kepsek) return kepsek;
-      }
       if (term.includes('operator') || term.includes('dapodik')) return operator || kepsek;
       return kepsek || operator;
     }
 
-    // 0.5 Support TAMVESTA / Developer Official Account
+    // 0.5 Support TAMVESTA
     if (
       ['support', 'tamvesta', 'developer', 'cs', 'bantuan', 'support.tamvesta'].includes(term) ||
       alphaNumericTerm === 'support' ||
       alphaNumericTerm === 'tamvesta'
     ) {
-      const support = db.users.find((u) => u.role === 'support' || (u.username || '').toLowerCase() === 'tamvesta');
-      const admin = db.users.find((u) => u.username === 'TAMANSISWA' || u.role === 'admin');
-      if (candidatePassword) {
-        const pUpper = candidatePassword.trim().toUpperCase();
-        if (pUpper === 'TAMVESTATAMSIS' && support) return support;
-        if (pUpper === 'TAMVESTA123' && admin) return admin;
-      }
-      if (term === 'tamvesta' || term === 'support' || alphaNumericTerm === 'tamvesta' || alphaNumericTerm === 'support') {
-        if (support) return support;
-      }
+      const support = db.users.find((u) => (u.username || '').toLowerCase() === term || u.role === 'support');
+      if (support) return support;
     }
 
     // 1. Admin Aliases (TAMANSISWA)
@@ -794,96 +733,8 @@ export const offlineStore = {
     return found || null;
   },
 
-  login(credentials: { username: string; password: string }) {
-    const inputPass = credentials.password.trim();
-    const cleanUsername = (credentials.username || '').toLowerCase().trim().replace(/^@+/, '');
-
-    // Cek apakah akun berstatus pending ACC atau nonaktif
-    const db = loadDB();
-    const pendingCandidate = db.users.find(
-      (u) => (u.username || '').toLowerCase().replace(/^@+/, '') === cleanUsername && u.isActive === false
-    );
-    if (pendingCandidate) {
-      if (pendingCandidate.registrationStatus === 'pending') {
-        throw new Error(
-          `Pendaftaran akun Anda (${pendingCandidate.name}) dengan No. Registrasi ${pendingCandidate.registrationNumber || '-'} sedang MENUNGGU PERSETUJUAN (ACC) dari Admin / Tata Usaha (TU) Tamansiswa Batam. Mohon tunggu verifikasi sekolah.`
-        );
-      }
-      if (pendingCandidate.registrationStatus === 'rejected') {
-        throw new Error(
-          'Pendaftaran akun Anda belum dapat disetujui oleh pihak sekolah. Silakan hubungi bagian Tata Usaha Perguruan Tamansiswa Batam.'
-        );
-      }
-      throw new Error('Akun Anda dinonaktifkan oleh Administrator. Silakan hubungi bagian tata usaha sekolah.');
-    }
-
-    const user = this.findUser(credentials.username, inputPass);
-
-    if (!user) {
-      throw new Error('Username atau kata sandi tidak valid');
-    }
-
-    const passwords = getStoredPasswords();
-    const userCleanUsername = (user.username || '').toLowerCase().replace(/^@+/, '');
-    const userStoredPass = passwords[userCleanUsername] || passwords[user.username] || passwords[`@${userCleanUsername}`] || (user as any).password;
-    const isPasswordChanged = Boolean((user as any).passwordChanged);
-
-    let isMatch = false;
-    if (isPasswordChanged) {
-      // Hanya sandi yang baru diubah yang berlaku
-      const changedPass = userStoredPass || passwords[userCleanUsername] || passwords[user.username];
-      if (changedPass && (changedPass === inputPass || changedPass.toLowerCase() === inputPass.toLowerCase())) {
-        isMatch = true;
-      }
-    } else {
-      const candidatePasswords = [
-        userStoredPass,
-        user.initialPassword,
-        (user as any).password,
-        passwords[user.username],
-        passwords[user.username.toLowerCase()],
-        passwords[cleanUsername],
-        passwords[`@${cleanUsername}`],
-        // Sandi awal resmi dokumen staf & admin
-        (user.role === 'admin' || user.username === 'TAMANSISWA') ? 'TAMVESTA123' : null,
-        (user.role === 'admin' || user.username === 'TAMANSISWA') ? 'TAMANSISWA' : null,
-        user.username === 'bambang.kepsek' ? 'Tamvesta!B2601' : null,
-        user.username === 'titus.yayasan' ? 'Tamvesta!T2602' : null,
-        (user.username === 'margaretha.h' || (user.name || '').toLowerCase().includes('margaretha')) ? 'Tamvesta!M2603' : null,
-        user.username === 'bambang.operator' ? 'Tamvesta!B2604' : null,
-        user.role === 'tata_usaha' || user.username === 'haliza.tu' ? 'Tamvesta!H2605' : null,
-        user.username === 'maidarlis' ? 'Tamvesta!M2606' : null,
-        user.username === 'fatimah' ? 'Tamvesta!F2607' : null,
-        user.username === 'endang.daryanti' ? 'Tamvesta!E2608' : null,
-        user.username === 'kristina.manurung' ? 'Tamvesta!K2609' : null,
-        user.username === 'nia.damayanti' ? 'Tamvesta!N2610' : null,
-        user.username === 'nelly.silitonga' ? 'Tamvesta!N2611' : null,
-        user.username === 'dina.nurziana' ? 'Tamvesta!D2612' : null,
-        user.username === 'nur.aini' ? 'Tamvesta!N2613' : null,
-        user.username === 'siska.permatasari' ? 'Tamvesta!S2614' : null,
-        user.username === 'risky' ? 'Tamvesta!R2615' : null,
-        user.username === 'masni' ? 'Tamvesta!M2616' : null,
-        user.username === 'angga.satpam' ? 'Tamvesta!A2617' : null,
-        (user.role === 'support' || user.username.toLowerCase() === 'tamvesta') ? 'TAMVESTATAMSIS' : null,
-      ].filter(Boolean);
-
-      isMatch = candidatePasswords.some((p) => {
-        if (!p) return false;
-        const pTrim = String(p).trim();
-        return pTrim === inputPass || pTrim.toLowerCase() === inputPass.toLowerCase();
-      }) || ((user.role === 'admin' || user.username === 'TAMANSISWA') && (inputPass.toLowerCase() === 'tamvesta123' || inputPass.toUpperCase() === 'TAMANSISWA'));
-    }
-
-    if (!isMatch) {
-      throw new Error('Username atau kata sandi tidak valid');
-    }
-
-    this.setCurrentUserId(user.id);
-    const token = 'offline_token_' + user.id;
-    // Do not force password change: students can login directly and forever with password set by admin
-    const mustChange = false;
-    const cleanUser = { ...user, mustChangePassword: false };
-    return { token, user: cleanUser, mustChangePassword: false };
+  login(_credentials: { username: string; password: string }): { token: string; user: User; mustChangePassword: boolean } {
+    throw new Error('Autentikasi membutuhkan koneksi aktif ke server keamanan TAMVESTA.');
   },
 
   getMe() {
@@ -969,29 +820,8 @@ export const offlineStore = {
     return { message: 'Username berhasil diperbarui', user: target, token: 'offline_token_' + target.id };
   },
 
-  changePassword(oldPass: string, newPass: string) {
-    const user = this.getCurrentUser();
-    if (!user) throw new Error('Pengguna tidak ditemukan');
-
-    const passwords = getStoredPasswords();
-    const currentPass = passwords[user.username] || passwords[user.username.toLowerCase()] || user.initialPassword || (user as any).password || (user.role === 'admin' ? 'TAMVESTA123' : '');
-
-    if (oldPass !== currentPass) {
-      throw new Error('Kata sandi saat ini salah');
-    }
-    if (newPass.length < 6) {
-      throw new Error('Kata sandi baru minimal 6 karakter');
-    }
-
-    savePassword(user.username, newPass);
-    const db = loadDB();
-    const target = db.users.find((u) => u.id === user.id);
-    if (target) {
-      target.mustChangePassword = false;
-      saveDB(db);
-    }
-
-    return { message: 'Kata sandi berhasil diubah', user: target || user };
+  changePassword(_oldPass: string, _newPass: string): { message: string; user: User } {
+    throw new Error('Penggantian password harus dilakukan saat terhubung ke server TAMVESTA.');
   },
 
   resetStudentPassword(studentId: string, newPass: string) {
@@ -2572,28 +2402,26 @@ export const offlineStore = {
     const existing = db.users.find((u) => u.username.toLowerCase() === data.username.toLowerCase());
     if (existing) throw new Error('Username guru sudah digunakan.');
 
-    const initialPassword = data.password?.trim() || ('Tamvesta!G' + Math.floor(1000 + Math.random() * 9000));
     const newTeacher: User = {
       id: `user_teacher_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
       username: data.username.trim().toLowerCase(),
       name: data.name.trim(),
       role: 'guru',
       jabatan: data.jabatan || 'Guru Mata Pelajaran',
-      initialPassword,
       passwordHash: '',
       salt: '',
-      mustChangePassword: false,
+      mustChangePassword: true,
       isActive: true,
       isVerified: true,
-      badgeType: 'green',
+      verified: true,
+      badgeType: 'blue',
+      badges: ['blue'],
       email: data.email,
       phone: data.phone,
       qrToken: `TAMVESTA:TEACHER:${data.username}`,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
-
-    savePassword(newTeacher.username, initialPassword);
 
     // Remove from deletedUserIds
     (db as any).deletedUserIds = ((db as any).deletedUserIds || []).filter(
@@ -2611,27 +2439,26 @@ export const offlineStore = {
     const existing = db.users.find((u) => u.username.toLowerCase() === cleanU);
     if (existing) throw new Error(`Username @${cleanU} sudah digunakan.`);
 
-    const initialPassword = data.password?.trim() || ('Tamvesta!' + Math.floor(1000 + Math.random() * 9000));
     const newStaff: User = {
       id: `user_staff_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
       username: cleanU,
       name: data.name.trim(),
       role: data.role || 'tata_usaha',
       jabatan: data.jabatan || (data.role === 'admin' ? 'Administrator' : data.role === 'kepala_sekolah' ? 'Kepala Sekolah' : 'Staf Tata Usaha'),
-      initialPassword,
-      password: initialPassword,
       passwordHash: '',
       salt: '',
-      mustChangePassword: false,
+      mustChangePassword: true,
       isActive: true,
+      isVerified: true,
+      verified: true,
+      badges: ['blue'],
+      badgeType: 'blue',
       email: data.email,
       phone: data.phone,
       qrToken: `TAMVESTA:STAFF:${cleanU}`,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
     };
-
-    savePassword(newStaff.username, initialPassword);
 
     (db as any).deletedUserIds = ((db as any).deletedUserIds || []).filter(
       (dId: string) => dId !== newStaff.id && dId !== newStaff.username && dId !== `@${newStaff.username}`

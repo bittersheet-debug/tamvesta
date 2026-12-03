@@ -97,8 +97,10 @@ import { UserBadges, resolveBadgeList } from '../../components/VerifiedBadge.tsx
 import { NotificationBroadcastPanel } from '../../components/NotificationBroadcastPanel.tsx';
 import { ConfirmDeleteModal } from '../../components/ConfirmDeleteModal.tsx';
 import { useToast } from '../../context/ToastContext.tsx';
+import { SecurityCenterTab } from './SecurityCenterTab.tsx';
 
 type AdminTab =
+  | 'security_center'
   | 'overview'
   | 'students'
   | 'contacts'
@@ -389,9 +391,9 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
       .replace(/[^a-z0-9]/g, '.')
       .replace(/\.+/g, '.')
       .replace(/^\.|\.$/g, '');
-    const randNum = Math.floor(100 + Math.random() * 900);
+    const randNum = Math.floor(1000 + Math.random() * 9000);
     const generatedUsername = `guru.${cleanName || 'baru'}`;
-    const generatedPassword = `Tamvesta!${randNum}`;
+    const generatedPassword = `Tamvesta#${randNum}Ab`;
 
     setNewTeacherForm((prev) => ({
       ...prev,
@@ -421,18 +423,20 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
   };
 
   const handleToggleVerified = async (userId: string) => {
-    // Jangan toggle jika user adalah guru/staf (centang biru permanen)
-    const targetStaff = staffList.find((s) => s.id === userId);
-    if (targetStaff && targetStaff.role !== 'siswa') return;
     try {
       const res = await api.toggleVerifiedBadge(userId);
+      const nextVerified = Boolean(res.isVerified);
       setStudents((prev) =>
-        prev.map((s) => (s.id === userId ? { ...s, isVerified: res.isVerified } : s))
+        prev.map((s) =>
+          s.id === userId ? { ...s, isVerified: nextVerified, verified: nextVerified, badges: nextVerified ? ['blue'] : [] } : s
+        )
       );
       setStaffList((prev) =>
-        prev.map((s) => (s.id === userId ? { ...s, isVerified: res.isVerified } : s))
+        prev.map((s) =>
+          s.id === userId ? { ...s, isVerified: nextVerified, verified: nextVerified, badges: nextVerified ? ['blue'] : [] } : s
+        )
       );
-      showSuccess('Verifikasi Diperbarui', `Centang verifikasi kini ${res.isVerified ? 'Aktif' : 'Nonaktif'}.`);
+      showSuccess('Verifikasi Diperbarui', `Centang biru kini ${nextVerified ? 'Aktif' : 'Dicabut'}.`);
       // Kirim sinyal sinkronisasi ke seluruh aplikasi & perangkat
       notifyMultiDeviceSync();
     } catch (err: any) {
@@ -762,11 +766,14 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
     setStaffActionError(null);
     try {
       const res = await api.resetStaffPasswordToInitial(staffUser.id);
-      setStaffActionSuccess(res.message);
+      const pwNotice = res.initialPassword
+        ? ` Password sementara sekali-lihat: ${res.initialPassword} (wajib ganti saat login).`
+        : '';
+      setStaffActionSuccess(`${res.message}${pwNotice}`);
       const updatedStaff = await api.getStaff();
       setStaffList(updatedStaff);
     } catch (err: any) {
-      setStaffActionError(err.message || 'Gagal mereset password.');
+      setStaffActionError(err.message || 'Gagal menerbitkan password sementara.');
     }
   };
 
@@ -865,20 +872,27 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
 
     const staffRowsHtml = staffList
       .map((staff, idx) => {
-        const displayPass =
-          staff.initialPassword ||
-          (staff.username === 'TAMANSISWA' ? 'TAMVESTA123' : 'Tamvesta!1234');
+        const verifiedLabel =
+          staff.verified !== false && staff.isVerified !== false
+            ? 'Centang Biru'
+            : 'Belum Terverifikasi';
         const roleName =
           staff.role === 'admin'
             ? 'Administrator Sistem'
+            : staff.role === 'support'
+            ? 'Support Helpdesk'
+            : staff.role === 'osis'
+            ? 'Pengurus OSIS'
             : staff.role === 'kepala_sekolah'
             ? 'Kepala Sekolah / Yayasan'
             : staff.role === 'panitia'
             ? 'Staf / Tenaga Kependidikan'
             : 'Dewan Guru Pengampu';
-        const statusText = staff.isVerified
-          ? 'Terverifikasi (Centang Biru)'
-          : 'Akun Aktif (Siap Login)';
+        const statusText = staff.isLocked
+          ? 'Terkunci'
+          : staff.isActive === false
+          ? 'Nonaktif'
+          : 'Akun Aktif';
 
         return `
           <tr style="background-color: ${idx % 2 === 0 ? '#ffffff' : '#f8fafc'};">
@@ -886,8 +900,8 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
             <td style="border: 1px solid #cbd5e1; padding: 10px 12px; font-weight: bold; color: #0f172a; font-size: 10.5pt;">${staff.name}</td>
             <td style="border: 1px solid #cbd5e1; padding: 10px 12px; color: #334155; font-size: 10pt;">${staff.jabatan || roleName}</td>
             <td style="border: 1px solid #cbd5e1; padding: 10px 12px; color: #1e293b; font-size: 10pt;">${roleName}</td>
-            <td style="border: 1px solid #cbd5e1; padding: 10px 12px; font-family: 'Consolas', 'Courier New', monospace; font-weight: bold; color: #065f46; background-color: #ecfdf5; text-align: center; font-size: 10.5pt;">${staff.username}</td>
-            <td style="border: 1px solid #cbd5e1; padding: 10px 12px; font-family: 'Consolas', 'Courier New', monospace; font-weight: bold; color: #1e3a8a; background-color: #eff6ff; text-align: center; font-size: 10.5pt;">${displayPass}</td>
+            <td style="border: 1px solid #cbd5e1; padding: 10px 12px; font-family: 'Consolas', 'Courier New', monospace; font-weight: bold; color: #0b1f3a; background-color: #f0f9ff; text-align: center; font-size: 10.5pt;">${staff.username}</td>
+            <td style="border: 1px solid #cbd5e1; padding: 10px 12px; font-weight: bold; color: #0284c7; background-color: #eff6ff; text-align: center; font-size: 9.5pt;">${verifiedLabel}</td>
             <td style="border: 1px solid #cbd5e1; padding: 10px 8px; text-align: center; color: #047857; font-weight: bold; font-size: 9.5pt;">${statusText}</td>
           </tr>
         `;
@@ -1020,12 +1034,12 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
           <thead>
             <tr>
               <th style="width: 5%;">No</th>
-              <th style="width: 25%;">Nama Lengkap</th>
-              <th style="width: 18%;">Jabatan / Tugas</th>
+              <th style="width: 26%;">Nama Lengkap</th>
+              <th style="width: 20%;">Jabatan / Tugas</th>
               <th style="width: 15%;">Hak Akses (Role)</th>
-              <th style="width: 14%;">Username</th>
-              <th style="width: 13%;">Password Awal</th>
-              <th style="width: 10%;">Status</th>
+              <th style="width: 15%;">Username</th>
+              <th style="width: 10%;">Verifikasi</th>
+              <th style="width: 9%;">Status</th>
             </tr>
           </thead>
           <tbody>
@@ -1034,11 +1048,11 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
         </table>
 
         <div class="footer-notice">
-          <strong>PEMBERITAHUAN PENTING & KEBIJAKAN KERAHASIAAN:</strong>
+          <strong>PEMBERITAHUAN PENTING & KEBIJAKAN KEAMANAN AKUN:</strong>
           <ol style="margin: 6px 0 0 0; padding-left: 20px;">
-            <li>Dokumen ini bersifat <strong>RAHASIA (CONFIDENTIAL)</strong> dan hanya diperuntukkan bagi internal dewan guru serta tenaga kependidikan Perguruan Tamansiswa Batam.</li>
-            <li>Kredensial (Username dan Password) di atas digunakan untuk masuk ke aplikasi TAMVESTA (Web & Android).</li>
-            <li>Akun guru dan tenaga kependidikan tidak diwajibkan mengganti kata sandi secara paksa demi kemudahan operasional sekolah.</li>
+            <li>Dokumen ini bersifat <strong>RAHASIA (CONFIDENTIAL)</strong> dan hanya memuat daftar username resmi internal dewan guru serta tenaga kependidikan Perguruan Tamansiswa Batam.</li>
+            <li>Demi keamanan sesuai kebijakan bcrypt & enkripsi, password tidak pernah dicetak dalam dokumen. Password awal/sementara hanya dibagikan secara pribadi oleh Administrator.</li>
+            <li>Pengguna wajib mengganti kata sandi pada saat login pertama kali dan menjaga kerahasiaan akun TAMVESTA.</li>
             <li>Dilarang keras menyebarluaskan dokumen ini kepada pihak luar tanpa persetujuan tertulis dari Pimpinan Perguruan Tamansiswa Batam.</li>
           </ol>
         </div>
@@ -1439,6 +1453,10 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
     if (!resettingStudent || !resetNewPassword) return;
     setResetSuccess(null);
     setResetError(null);
+    if (resetNewPassword.trim().length < 12) {
+      setResetError('Password baru wajib minimal 12 karakter (kombinasi huruf besar, huruf kecil, dan angka).');
+      return;
+    }
 
     try {
       const res = await api.resetStudentPassword(resettingStudent.id, resetNewPassword);
@@ -1846,6 +1864,17 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
 
           <button
             type="button"
+            onClick={() => setActiveTab('security_center')}
+            className="flex items-center gap-2 px-3.5 py-2.5 bg-[#0B1F3A] hover:bg-sky-900 text-sky-200 border border-sky-400/40 rounded-2xl font-black text-xs shadow-lg transition active:scale-95"
+            title="Buka TAMVESTA Security & Account Center"
+          >
+            <ShieldCheck className="w-4 h-4 text-sky-400" />
+            <span className="hidden sm:inline">Security Center</span>
+            <span className="sm:hidden">Keamanan</span>
+          </button>
+
+          <button
+            type="button"
             onClick={onOpenScanner}
             className="flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-black text-xs shadow-lg shadow-emerald-600/30 transition active:scale-95 group"
           >
@@ -1881,6 +1910,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
             </div>
             <div className="flex-1 overflow-y-auto p-3 space-y-1.5">
               {[
+                { id: 'security_center' as AdminTab, label: 'Security Center', icon: ShieldCheck },
                 { id: 'overview' as AdminTab, label: 'Dashboard Utama', icon: LayoutDashboard },
                 { id: 'students' as AdminTab, label: `Akun Siswa (${students.length})`, icon: Users },
                 { id: 'staff' as AdminTab, label: `Guru & Staf (${staffList.length})`, icon: GraduationCap },
@@ -1955,6 +1985,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
 
           <nav className="space-y-1 max-h-[calc(100vh-11rem)] overflow-y-auto no-scrollbar">
             {[
+              { id: 'security_center' as AdminTab, label: 'Security Center', icon: ShieldCheck },
               { id: 'overview' as AdminTab, label: 'Dashboard', icon: LayoutDashboard },
               { id: 'students' as AdminTab, label: 'Akun Siswa', icon: Users, count: students.length },
               { id: 'staff' as AdminTab, label: 'Guru & Staf', icon: GraduationCap, count: staffList.length },
@@ -1983,7 +2014,9 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                   title={item.label}
                   className={`w-full flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
                     isActive
-                      ? item.id === 'notifications'
+                      ? item.id === 'security_center'
+                        ? 'bg-[#0B1F3A] text-sky-200 border border-sky-400/40 shadow-xs'
+                        : item.id === 'notifications'
                         ? 'bg-amber-600 text-white shadow-xs'
                         : item.id === 'support_tickets'
                         ? 'bg-indigo-600 text-white shadow-xs'
@@ -2110,6 +2143,11 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                 ))}
               </div>
             </div>
+          )}
+
+          {/* TAB -1: SECURITY & ACCOUNT CENTER */}
+          {activeTab === 'security_center' && (
+            <SecurityCenterTab onUsersUpdated={loadAllData} />
           )}
 
           {/* TAB 0: DASHBOARD SEKOLAH */}
@@ -2300,16 +2338,16 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                 {/* 5. Password */}
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    5. Password (Min. 3 Karakter) *
+                    5. Password Awal (Min. 12 Karakter: Huruf Besar, Kecil & Angka) *
                   </label>
                   <input
                     type="password"
                     value={newStudentPassword}
                     onChange={(e) => setNewStudentPassword(e.target.value)}
                     required
-                    minLength={3}
-                    placeholder="Masukkan password akun (boleh sama dgn username)"
-                    className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium"
+                    minLength={12}
+                    placeholder="Min. 12 karakter (wajib diganti siswa saat login)"
+                    className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 font-medium"
                   />
                 </div>
               </div>
@@ -3170,28 +3208,28 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
         </div>
       )}
 
-      {/* TAB 2: DAFTAR USERNAME & PASSWORD AWAL GURU DAN STAF */}
+      {/* TAB 2: DAFTAR AKUN & HAK AKSES GURU DAN STAF */}
       {activeTab === 'staff' && (
         <div className="space-y-6 animate-in fade-in duration-200">
           {/* Official Document Banner */}
-          <div className="bg-gradient-to-r from-emerald-800 via-teal-800 to-cyan-950 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-80 h-80 bg-white/5 rounded-full blur-2xl pointer-events-none" />
+          <div className="bg-gradient-to-r from-[#0B1F3A] via-[#0F2E57] to-sky-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+            <div className="absolute top-0 right-0 w-80 h-80 bg-sky-400/10 rounded-full blur-2xl pointer-events-none" />
             <div className="relative z-10 space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm text-xs font-bold text-emerald-200 border border-white/15">
-                <GraduationCap className="w-4 h-4 text-amber-300" />
-                <span>TAMVESTA • DAFTAR USERNAME & PASSWORD AWAL</span>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm text-xs font-bold text-sky-200 border border-white/15">
+                <GraduationCap className="w-4 h-4 text-sky-300" />
+                <span>TAMVESTA • MANAJEMEN AKUN GURU & TENAGA KEPENDIDIKAN</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
                 Akun Guru & Tenaga Kependidikan
               </h2>
-              <p className="text-xs sm:text-sm text-teal-100 max-w-2xl leading-relaxed">
-                Dokumen internal — untuk distribusi akun kepada guru, kepala sekolah, dan staf Tamansiswa Batam.
-                Seluruh 17 akun di bawah telah terdaftar dan aktif di sistem TAMVESTA sehingga guru dan staf dapat langsung login.
+              <p className="text-xs sm:text-sm text-sky-100 max-w-2xl leading-relaxed">
+                Direktori akun resmi guru, kepala sekolah, OSIS, support, dan staf Tamansiswa Batam.
+                Setiap akun terproteksi enkripsi bcrypt dan memperoleh Centang Biru otomatis.
               </p>
               <div className="pt-1 flex flex-wrap items-center gap-2 text-xs">
-                <span className="px-3 py-1 rounded-xl bg-amber-400/20 border border-amber-300/30 text-amber-200 font-semibold flex items-center gap-1.5">
-                  <Shield className="w-3.5 h-3.5 text-amber-300" />
-                  Guru & Staf menggunakan akun resmi tanpa kewajiban ganti password paksa
+                <span className="px-3 py-1 rounded-xl bg-sky-400/20 border border-sky-300/30 text-sky-100 font-semibold flex items-center gap-1.5">
+                  <Shield className="w-3.5 h-3.5 text-sky-300" />
+                  Password di-hash penuh & wajib diganti saat login perdana untuk keamanan
                 </span>
               </div>
             </div>
@@ -3265,13 +3303,13 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
               <div>
                 <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
-                  <span>Daftar Kredensial Resmi Guru & Staf</span>
+                  <span>Daftar Akun Resmi Guru & Staf</span>
                   <span className="px-2 py-0.5 rounded-full text-[10px] bg-slate-100 text-slate-700 font-bold font-mono">
                     {filteredStaff.length} Akun
                   </span>
                 </h3>
                 <p className="text-xs text-slate-500">
-                  Username dan password awal sesuai surat keputusan distribusi akun internal TAMVESTA
+                  Direktori internal terproteksi enkripsi bcrypt — kelola verifikasi centang biru & reset sandi sementara
                 </p>
               </div>
 
@@ -3338,7 +3376,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                     <th className="p-3.5">Nama</th>
                     <th className="p-3.5">Jabatan</th>
                     <th className="p-3.5">Username</th>
-                    <th className="p-3.5">Password Awal</th>
+                    <th className="p-3.5">Keamanan Sandi</th>
                     <th className="p-3.5 text-center">Centang Biru</th>
                     <th className="p-3.5">Role Akses</th>
                     <th className="p-3.5 text-center">Status</th>
@@ -3354,13 +3392,13 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                     </tr>
                   ) : (
                     filteredStaff.map((staff, idx) => {
-                      const isRevealed = !!revealedPasswords[staff.id];
-                      const displayPass = staff.initialPassword || (staff.username === 'TAMANSISWA' ? 'TAMVESTA123' : 'Tamvesta!1234');
                       const roleBadgeStyles: Record<string, string> = {
                         admin: 'bg-rose-100 text-rose-800 border-rose-200',
                         guru: 'bg-indigo-100 text-indigo-800 border-indigo-200',
                         kepala_sekolah: 'bg-purple-100 text-purple-800 border-purple-200',
                         panitia: 'bg-amber-100 text-amber-800 border-amber-200',
+                        support: 'bg-sky-100 text-sky-800 border-sky-200',
+                        osis: 'bg-blue-100 text-blue-800 border-blue-200',
                         siswa: 'bg-emerald-100 text-emerald-800 border-emerald-200',
                       };
 
@@ -3372,10 +3410,12 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                           <td className="p-3.5">
                             <div className="font-bold text-slate-900 flex items-center gap-1.5">
                               <span>{staff.name}</span>
-                              {staff.isVerified && <UserBadges user={staff} size="xs" />}
+                              {staff.verified !== false && staff.isVerified !== false && (
+                                <UserBadges user={staff} size="xs" />
+                              )}
                             </div>
                             {staff.username === 'TAMANSISWA' && (
-                              <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-1.5 py-0.2 rounded">
+                              <span className="text-[10px] text-sky-800 font-bold bg-sky-50 px-1.5 py-0.2 rounded">
                                 Akun Admin Utama
                               </span>
                             )}
@@ -3402,47 +3442,43 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                             </div>
                           </td>
                           <td className="p-3.5">
-                            <div className="flex items-center gap-1.5">
-                              <span className="font-mono font-bold text-slate-800 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
-                                {isRevealed ? displayPass : '••••••••••••'}
+                            <div className="flex flex-wrap items-center gap-1">
+                              <span className="font-mono text-[10px] font-bold text-[#0B1F3A] bg-sky-50 px-2 py-0.5 rounded border border-sky-200">
+                                bcrypt Protected
                               </span>
-                              <button
-                                onClick={() =>
-                                  setRevealedPasswords((prev) => ({
-                                    ...prev,
-                                    [staff.id]: !prev[staff.id],
-                                  }))
-                                }
-                                className="p-1 hover:bg-slate-200 text-slate-400 hover:text-slate-700 rounded transition"
-                                title={isRevealed ? 'Sembunyikan Password' : 'Lihat Password'}
-                              >
-                                {isRevealed ? (
-                                  <EyeOff className="w-3.5 h-3.5" />
-                                ) : (
-                                  <Eye className="w-3.5 h-3.5" />
-                                )}
-                              </button>
-                              <button
-                                onClick={() => copyToClipboard(displayPass, `pass_${staff.id}`)}
-                                className="p-1 hover:bg-slate-200 text-slate-400 hover:text-slate-700 rounded transition"
-                                title="Salin Password"
-                              >
-                                {copiedStaffKey === `pass_${staff.id}` ? (
-                                  <Check className="w-3.5 h-3.5 text-emerald-600" />
-                                ) : (
-                                  <Copy className="w-3.5 h-3.5" />
-                                )}
-                              </button>
+                              {staff.mustChangePassword && (
+                                <span className="text-[10px] font-bold text-amber-800 bg-amber-50 px-2 py-0.5 rounded border border-amber-200">
+                                  Wajib Ganti Sandi
+                                </span>
+                              )}
                             </div>
                           </td>
                           <td className="p-3.5 text-center">
-                            <span
-                              className="p-1.5 rounded-lg border inline-flex items-center gap-1 text-[11px] font-bold bg-blue-50 text-blue-700 border-blue-200 cursor-default"
-                              title="Guru & Staf Terverifikasi Permanen (Centang Biru Resmi)"
+                            <button
+                              type="button"
+                              onClick={() => handleToggleVerified(staff.id)}
+                              className={`p-1.5 rounded-lg border inline-flex items-center gap-1 text-[11px] font-bold transition ${
+                                staff.verified !== false && staff.isVerified !== false
+                                  ? 'bg-sky-50 text-sky-700 border-sky-200 hover:bg-sky-100'
+                                  : 'bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100'
+                              }`}
+                              title={
+                                staff.verified !== false && staff.isVerified !== false
+                                  ? 'Klik untuk mencabut Centang Biru'
+                                  : 'Klik untuk memberikan Centang Biru'
+                              }
                             >
-                              <ShieldCheck className="w-3.5 h-3.5 text-blue-600 fill-blue-600" />
-                              <span className="text-[10px]">Centang Biru</span>
-                            </span>
+                              <ShieldCheck
+                                className={`w-3.5 h-3.5 ${
+                                  staff.verified !== false && staff.isVerified !== false
+                                    ? 'text-sky-600 fill-sky-600'
+                                    : 'text-slate-400'
+                                }`}
+                              />
+                              <span className="text-[10px]">
+                                {staff.verified !== false && staff.isVerified !== false ? 'Centang Biru' : 'Cabut'}
+                              </span>
+                            </button>
                           </td>
                           <td className="p-3.5">
                             <span
@@ -3456,18 +3492,18 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                           <td className="p-3.5 text-center">
                             <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
                               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-                              Aktif
+                              {staff.isLocked ? 'Terkunci' : staff.isActive === false ? 'Nonaktif' : 'Aktif'}
                             </span>
                           </td>
                           <td className="p-3.5 text-right">
                             <div className="flex items-center justify-end gap-1.5">
                               <button
                                 onClick={() => {
-                                  const text = `Akun TAMVESTA Tamansiswa Batam:\nNama: ${staff.name}\nJabatan: ${staff.jabatan || '-'}\nUsername: ${staff.username}\nPassword: ${displayPass}`;
+                                  const text = `Akun TAMVESTA Tamansiswa Batam:\nNama: ${staff.name}\nJabatan: ${staff.jabatan || '-'}\nUsername: ${staff.username}\nStatus: Terverifikasi`;
                                   copyToClipboard(text, `full_${staff.id}`);
                                 }}
                                 className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-[11px] font-bold transition flex items-center gap-1"
-                                title="Salin Kredensial Lengkap"
+                                title="Salin Informasi Akun"
                               >
                                 {copiedStaffKey === `full_${staff.id}` ? (
                                   <>
@@ -3477,7 +3513,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                                 ) : (
                                   <>
                                     <Copy className="w-3.5 h-3.5" />
-                                    <span>Salin Akun</span>
+                                    <span>Salin Info</span>
                                   </>
                                 )}
                               </button>
@@ -3507,9 +3543,9 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                                   <button
                                     onClick={() => handleResetStaffToInitial(staff)}
                                     className="px-2.5 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-lg text-[11px] font-bold transition"
-                                    title="Kembalikan password akun ini ke password awal resmi"
+                                    title="Terbitkan password sementara baru (sekali lihat & wajib ganti)"
                                   >
-                                    Reset ke Awal
+                                    Sandi Sementara
                                   </button>
 
                                   <button
@@ -4305,16 +4341,16 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
             <form onSubmit={handleResetPasswordSubmit} className="space-y-4">
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Password Baru Siswa (Min. 3 Karakter)
+                  Password Baru Siswa (Min. 12 Karakter: Huruf Besar, Kecil & Angka)
                 </label>
                 <input
                   type="password"
                   value={resetNewPassword}
                   onChange={(e) => setResetNewPassword(e.target.value)}
                   required
-                  minLength={3}
-                  placeholder="Masukkan password reset"
-                  className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 font-medium"
+                  minLength={12}
+                  placeholder="Min. 12 karakter"
+                  className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500/20 font-medium"
                 />
               </div>
 
@@ -5273,9 +5309,10 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">Password Baru (Opsional, Min. 3 Karakter)</label>
+                <label className="block font-bold text-slate-700 mb-1">Password Baru (Opsional, Min. 12 Karakter)</label>
                 <input
                   type="password"
+                  minLength={12}
                   value={editTeacherForm.password}
                   onChange={(e) => setEditTeacherForm({ ...editTeacherForm, password: e.target.value })}
                   placeholder="Kosongkan jika tidak ingin mengganti password"
@@ -5403,14 +5440,14 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                 </div>
 
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">Password Awal (Min. 3 Karakter) *</label>
+                  <label className="block font-bold text-slate-700 mb-1">Password Awal (Min. 12 Karakter) *</label>
                   <input
                     type="text"
                     required
-                    minLength={3}
+                    minLength={12}
                     value={newTeacherForm.password}
                     onChange={(e) => setNewTeacherForm({ ...newTeacherForm, password: e.target.value })}
-                    placeholder="Password awal (boleh sama dgn username)"
+                    placeholder="Min. 12 karakter (Huruf besar, kecil & angka)"
                     className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-mono text-slate-900 font-bold"
                   />
                 </div>
@@ -5560,9 +5597,10 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">Password Baru (Opsional, Min. 3 Karakter)</label>
+                <label className="block font-bold text-slate-700 mb-1">Password Baru (Opsional, Min. 12 Karakter)</label>
                 <input
                   type="password"
+                  minLength={12}
                   value={editTeacherForm.password}
                   onChange={(e) => setEditTeacherForm({ ...editTeacherForm, password: e.target.value })}
                   placeholder="Kosongkan jika tidak ingin mengganti password"

@@ -147,9 +147,12 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
     setResetLoading(true);
     try {
       const res = await api.resetStaffToInitialPassword(resettingTeacher.id);
-      const msg = res.message || `Password ${resettingTeacher.name} berhasil direset ke password awal.`;
+      const pwNotice = res.initialPassword
+        ? ` Password sementara sekali-lihat: ${res.initialPassword} (wajib diganti saat login).`
+        : '';
+      const msg = `${res.message || `Password ${resettingTeacher.name} berhasil direset.`}${pwNotice}`;
       setActionSuccess(msg);
-      showSuccess('Kata Sandi Direset', msg);
+      showSuccess('Password Sementara Diterbitkan', msg);
       setResettingTeacher(null);
       await loadAllData();
       setTimeout(() => setActionSuccess(null), 4000);
@@ -523,7 +526,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
                     <th className="p-3.5">Nama Guru</th>
                     <th className="p-3.5">Jabatan / Mapel</th>
                     <th className="p-3.5">Username</th>
-                    <th className="p-3.5">Password Awal</th>
+                    <th className="p-3.5">Keamanan Sandi</th>
                     <th className="p-3.5 text-center">Centang Biru</th>
                     <th className="p-3.5 text-center">Status</th>
                     <th className="p-3.5 text-right">Aksi Pimpinan</th>
@@ -538,16 +541,13 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
                     </tr>
                   ) : (
                     filteredTeachers.map((tch, idx) => {
-                      const isRevealed = !!revealedPasswords[tch.id];
-                      const displayPass = tch.initialPassword || 'GuruTamvesta123';
-
                       return (
                         <tr key={tch.id} className="hover:bg-slate-50/70 transition">
                           <td className="p-3.5 text-center font-bold text-slate-400">{idx + 1}</td>
                           <td className="p-3.5">
                             <div className="font-bold text-slate-900 flex items-center gap-1.5">
                               <span>{tch.name}</span>
-                              {tch.isVerified && (
+                              {tch.verified !== false && tch.isVerified !== false && (
                                 <span className="inline-flex items-center text-blue-600" title="Akun Resmi Terverifikasi">
                                   <ShieldCheck className="w-4 h-4 fill-blue-600 text-white" />
                                 </span>
@@ -564,23 +564,9 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
                             </code>
                           </td>
                           <td className="p-3.5">
-                            <div className="flex items-center gap-1.5">
-                              <span className="font-mono font-bold text-slate-800 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">
-                                {isRevealed ? displayPass : '••••••••••••'}
-                              </span>
-                              <button
-                                onClick={() =>
-                                  setRevealedPasswords((prev) => ({
-                                    ...prev,
-                                    [tch.id]: !prev[tch.id],
-                                  }))
-                                }
-                                className="p-1 hover:bg-slate-200 text-slate-400 hover:text-slate-700 rounded transition"
-                                title={isRevealed ? 'Sembunyikan' : 'Lihat'}
-                              >
-                                {isRevealed ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                              </button>
-                            </div>
+                            <span className="font-mono text-[10px] font-bold text-[#0B1F3A] bg-sky-50 px-2 py-0.5 rounded border border-sky-200">
+                              bcrypt Protected
+                            </span>
                           </td>
                           <td className="p-3.5 text-center">
                             {tch.role === 'guru' ? (
@@ -1182,8 +1168,8 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
 
       <ConfirmDeleteModal
         isOpen={Boolean(resettingTeacher)}
-        title="Reset Kata Sandi Guru"
-        message={`Apakah Anda yakin ingin mereset kata sandi ${resettingTeacher?.name || ''} ke password awal resmi sistem?`}
+        title="Terbitkan Password Sementara Baru"
+        message={`Apakah Anda yakin ingin menerbitkan password sementara baru (wajib diganti saat login) untuk ${resettingTeacher?.name || ''}?`}
         itemName={resettingTeacher?.name}
         confirmLabel="Reset Password"
         cancelLabel="Batal"

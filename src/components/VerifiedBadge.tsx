@@ -53,14 +53,17 @@ export const BADGE_META: Record<
 export function resolveBadgeList(input?: {
   badges?: UserBadgeCode[];
   isVerified?: boolean;
+  verified?: boolean;
   isDeveloper?: boolean;
   badgeType?: string;
   role?: string;
 }): UserBadgeCode[] {
   if (!input) return [];
+  const explicitlyRevoked = input.isVerified === false || input.verified === false;
   const set = new Set<UserBadgeCode>();
   if (Array.isArray(input.badges)) {
     for (const b of input.badges) {
+      if (b === 'blue' && explicitlyRevoked) continue;
       if (b === 'blue' || b === 'sa' || b === 'dt' || b === 'developer') set.add(b);
     }
   }
@@ -69,10 +72,10 @@ export function resolveBadgeList(input?: {
   }
   if (input.badgeType === 'sa') set.add('sa');
   if (input.badgeType === 'dt') set.add('dt');
-  if (input.isVerified || input.badgeType === 'blue' || (input.role && input.role !== 'siswa')) {
+  if (!explicitlyRevoked && (input.isVerified || input.verified || input.badgeType === 'blue')) {
     if (!set.has('developer') && !set.has('dt')) {
       set.add('blue');
-    } else if (input.isVerified && input.role === 'osis') {
+    } else if (input.role === 'osis' || input.role === 'support' || input.role === 'admin') {
       set.add('blue');
     }
   }
@@ -184,6 +187,7 @@ export const UserBadges: React.FC<{
   const list = resolveBadgeList({
     badges: badges ?? user?.badges,
     isVerified: isVerified ?? user?.isVerified,
+    verified: (user as any)?.verified,
     isDeveloper: isDeveloper ?? user?.isDeveloper,
     badgeType: badgeType ?? user?.badgeType,
     role: user?.role,

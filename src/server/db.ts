@@ -52,12 +52,63 @@ import type {
   SchoolClass,
   SchoolActivityLog,
   RealtimeEvent,
+  LoginHistoryEntry,
+  SuspiciousActivityEntry,
+  SecurityAuditEntry,
+  SecurityBackupRecord,
+  SystemSecuritySettings,
+  SecurityCenterOverview,
 } from '../types/index.ts';
 import {
   generateVapidKeys,
   sendWebPushNotification,
   type VapidKeyPair,
 } from './webPush.ts';
+import {
+  hashPasswordSecure,
+  verifyPasswordSecure,
+  validateStrongPassword,
+  generateTemporaryPassword,
+} from './security.ts';
+
+// Precomputed cost-12 bcrypt hashes for initial bootstrap accounts (no plaintext secrets in source code)
+const BOOTSTRAP_HASHES = {
+  TAMANSISWA: process.env.TAMVESTA_INIT_ADMIN_PASSWORD
+    ? hashPasswordSecure(process.env.TAMVESTA_INIT_ADMIN_PASSWORD).hash
+    : '$2b$12$u25GE5a86DAMmKSovam5OOwy58.iv2p0apLRb6sh7ZpvVAte2HB/e',
+  SUPPORT: process.env.TAMVESTA_INIT_SUPPORT_PASSWORD
+    ? hashPasswordSecure(process.env.TAMVESTA_INIT_SUPPORT_PASSWORD).hash
+    : '$2b$12$Wpr8cpS2e1/mnwa/KhbqDu0HkHO/S61rLuiGydhp2dQp8btMPIBOu',
+  OSIS: process.env.TAMVESTA_INIT_OSIS_PASSWORD
+    ? hashPasswordSecure(process.env.TAMVESTA_INIT_OSIS_PASSWORD).hash
+    : '$2b$12$WDYaHuFmpeSRJCcGuO170uraBqid/Fnpkw8IgCANmzQeYPMD7Ohya',
+  DEVSUP: '$2b$12$aTcti.CtkXHD/guqf99ICO.nh8zXaYSJXbVEe0AQk7WNAUkC7tTfS',
+};
+
+export function getDefaultSecuritySettings(): SystemSecuritySettings {
+  return {
+    minPasswordLength: 12,
+    maxLoginAttempts: 5,
+    lockoutMinutes: 15,
+    sessionIdleMinutes: 30,
+    requireStrongPassword: true,
+    autoVerifyAdminCreated: true,
+    securitySchemaVersion: 2,
+    osisPermissions: {
+      manageEvents: true,
+      scanAttendance: true,
+      publishAnnouncements: true,
+      viewStudentDirectory: true,
+      exportReports: true,
+    },
+    supportPermissions: {
+      assistStudentPasswordReset: true,
+      unlockStudentAccount: true,
+      verifyStudentIdentity: true,
+      viewAppReports: true,
+    },
+  };
+}
 
 const DEFAULT_DATA_FILE = path.resolve(process.cwd(), 'data', 'tamvesta-data.json');
 const CUSTOM_DATA_DIR = process.env.TAMVESTA_DATA_DIR ? path.resolve(process.env.TAMVESTA_DATA_DIR) : null;
@@ -147,37 +198,24 @@ export interface DatabaseSchema {
   musicLibraries?: MusicUserLibrary[];
   pushSubscriptions?: PushSubscriptionRecord[];
   vapidKeys?: VapidKeyPair;
+  loginHistory?: LoginHistoryEntry[];
+  suspiciousActivities?: SuspiciousActivityEntry[];
+  securityAuditLogs?: SecurityAuditEntry[];
+  securityBackups?: SecurityBackupRecord[];
+  systemSecuritySettings?: SystemSecuritySettings;
+  securitySecrets?: { tokenSecret?: string };
 }
 
-export function hashPassword(password: string, salt?: string): { hash: string; salt: string } {
-  const chosenSalt = salt || crypto.randomBytes(16).toString('hex');
-  const pTrim = (password || '').trim();
-  const hashHex = crypto.pbkdf2Sync(pTrim, chosenSalt, 100000, 64, 'sha512').toString('hex');
-  return { hash: `pbkdf2v2$${hashHex}`, salt: chosenSalt };
+export function hashPassword(password: string, _salt?: string): { hash: string; salt: string } {
+  return hashPasswordSecure(password);
 }
 
 export function verifyPassword(password: string, hash?: string, salt?: string): boolean {
-  const pTrim = (password || '').trim();
-  if (!pTrim || !hash || !salt) {
-    return false;
-  }
-  try {
-    let expectedHex = hash;
-    let iterations = 10000;
-    if (hash.startsWith('pbkdf2v2$')) {
-      expectedHex = hash.slice('pbkdf2v2$'.length);
-      iterations = 100000;
-    }
-    const derivedHex = crypto.pbkdf2Sync(pTrim, salt, iterations, 64, 'sha512').toString('hex');
-    const buf1 = Buffer.from(expectedHex, 'hex');
-    const buf2 = Buffer.from(derivedHex, 'hex');
-    if (buf1.length > 0 && buf1.length === buf2.length && crypto.timingSafeEqual(buf1, buf2)) {
-      return true;
-    }
-  } catch {
-    return false;
-  }
-  return false;
+  return verifyPasswordSecure(password, hash, salt).valid;
+}
+
+export function verifyPasswordDetailed(password: string, hash?: string, salt?: string): { valid: boolean; needsRehash: boolean } {
+  return verifyPasswordSecure(password, hash, salt);
 }
 
 export function generateQrToken(userId: string, username: string): string {
@@ -216,13 +254,15 @@ export function generateTsidQrToken(userId: string, username: string, tsidNumber
 
 export function getEffectiveBadges(user?: Partial<User> | null): UserBadgeCode[] {
   if (!user) return [];
+  const explicitlyRevoked = user.isVerified === false || user.verified === false;
   const set = new Set<UserBadgeCode>();
   if (Array.isArray(user.badges)) {
     for (const b of user.badges) {
+      if (b === 'blue' && explicitlyRevoked) continue;
       if (b === 'blue' || b === 'sa' || b === 'dt' || b === 'developer') set.add(b);
     }
   }
-  if (user.isVerified && !set.has('blue')) set.add('blue');
+  if (!explicitlyRevoked && (user.isVerified || user.verified) && !set.has('blue')) set.add('blue');
   if (user.isDeveloper || user.badgeType === 'developer' || user.badgeType === 'yellow' || user.badgeType === 'gold') {
     set.add('developer');
   }
@@ -241,7 +281,6 @@ export interface StaffPreset {
   name: string;
   jabatan: string;
   username: string;
-  initialPassword: string;
   role: UserRole;
 }
 
@@ -250,119 +289,102 @@ export const OFFICIAL_STAFF_LIST: StaffPreset[] = [
     name: 'ST Bambang Sapto Nugroho S.Pd',
     jabatan: 'Kepala Sekolah SMP',
     username: 'bambang.kepsek',
-    initialPassword: 'Tamvesta!B2601',
     role: 'kepala_sekolah',
   },
   {
     name: 'Titus Wahyu Diatmiko',
     jabatan: 'Pemimpin Perguruan Tamansiswa Batam',
     username: 'titus.yayasan',
-    initialPassword: 'Tamvesta!T2602',
     role: 'kepala_sekolah',
   },
   {
     name: 'Margaretha Hendriani',
     jabatan: 'Kepala Sekolah SD',
     username: 'margaretha.h',
-    initialPassword: 'Tamvesta!M2603',
     role: 'kepala_sekolah',
   },
   {
     name: 'Bambang Sapto Nugroho',
     jabatan: 'Operator Dapodik Sekolah',
     username: 'bambang.operator',
-    initialPassword: 'Tamvesta!B2604',
     role: 'admin',
   },
   {
     name: 'Tata Usaha Haliza',
     jabatan: 'Tata Usaha',
     username: 'haliza.tu',
-    initialPassword: 'Tamvesta!H2605',
     role: 'tata_usaha',
   },
   {
     name: 'Maidarlis',
     jabatan: 'Guru',
     username: 'maidarlis',
-    initialPassword: 'Tamvesta!M2606',
     role: 'guru',
   },
   {
     name: 'Fatimah',
     jabatan: 'Guru',
     username: 'fatimah',
-    initialPassword: 'Tamvesta!F2607',
     role: 'guru',
   },
   {
     name: 'Endang Daryanti',
     jabatan: 'Guru',
     username: 'endang.daryanti',
-    initialPassword: 'Tamvesta!E2608',
     role: 'guru',
   },
   {
     name: 'Kristina Andriani Manurung',
     jabatan: 'Guru',
     username: 'kristina.manurung',
-    initialPassword: 'Tamvesta!K2609',
     role: 'guru',
   },
   {
     name: 'Nia Damayanti',
     jabatan: 'Guru',
     username: 'nia.damayanti',
-    initialPassword: 'Tamvesta!N2610',
     role: 'guru',
   },
   {
     name: 'Nelly Silitonga',
     jabatan: 'Guru',
     username: 'nelly.silitonga',
-    initialPassword: 'Tamvesta!N2611',
     role: 'guru',
   },
   {
     name: 'Dina Nurziana',
     jabatan: 'Guru',
     username: 'dina.nurziana',
-    initialPassword: 'Tamvesta!D2612',
     role: 'guru',
   },
   {
     name: 'Ir. Nur Aini',
     jabatan: 'Kepala Sekolah TK, Wakil Kepala Sekolah SD & Guru',
     username: 'nur.aini',
-    initialPassword: 'Tamvesta!N2613',
     role: 'guru',
   },
   {
     name: 'Siska Permatasari',
     jabatan: 'Guru',
     username: 'siska.permatasari',
-    initialPassword: 'Tamvesta!S2614',
     role: 'guru',
   },
   {
     name: 'Risky',
     jabatan: 'Guru',
     username: 'risky',
-    initialPassword: 'Tamvesta!R2615',
     role: 'guru',
   },
   {
     name: 'Masni',
     jabatan: 'Guru',
     username: 'masni',
-    initialPassword: 'Tamvesta!M2616',
     role: 'guru',
   },
   {
     name: 'Angga',
     jabatan: 'Satpam',
     username: 'angga.satpam',
-    initialPassword: 'Tamvesta!A2617',
     role: 'satpam',
   },
 ];
@@ -426,99 +448,121 @@ export function isDemoStudent(u: { id?: string; username?: string; name?: string
 export function getInitialData(): DatabaseSchema {
   const now = new Date().toISOString();
 
-  // 1. Akun Admin Utama (TAMANSISWA)
-  const adminPass = hashPassword('TAMVESTA123');
+  // 1. Akun Admin Utama (TAMANSISWA) — Wajib ganti password saat login pertama
   const adminUser: User = {
     id: 'user_admin_tamansiswa',
     username: 'TAMANSISWA',
     name: 'Administrator Tamansiswa Batam',
     role: 'admin',
     jabatan: 'Administrator Utama TAMVESTA',
-    passwordHash: adminPass.hash,
-    salt: adminPass.salt,
+    passwordHash: BOOTSTRAP_HASHES.TAMANSISWA,
+    salt: 'bcrypt',
     tokenVersion: 0,
-    mustChangePassword: false,
+    mustChangePassword: true,
+    passwordChanged: false,
     isActive: true,
+    isVerified: true,
+    verified: true,
+    verifiedAt: now,
+    verifiedBy: 'System Initialization',
+    badgeType: 'blue',
+    badges: ['blue'],
+    isPermanent: true,
+    securityMigratedV2: true,
     qrToken: generateQrToken('user_admin_tamansiswa', 'TAMANSISWA'),
     createdAt: now,
     updatedAt: now,
   };
 
   // Akun Resmi Developer / Support TAMVESTA
-  const supportPass = hashPassword('TAMVESTATAMSIS');
   const supportUser: User = {
     id: 'user_support_tamvesta',
     username: 'Tamvesta',
     name: 'Support TAMVESTA',
     role: 'support',
     jabatan: 'Developer Resmi TAMVESTA',
-    passwordHash: supportPass.hash,
-    salt: supportPass.salt,
+    passwordHash: BOOTSTRAP_HASHES.DEVSUP,
+    salt: 'bcrypt',
     tokenVersion: 0,
     mustChangePassword: false,
     isActive: true,
     isVerified: true,
+    verified: true,
+    verifiedAt: now,
+    verifiedBy: 'System Initialization',
     isDeveloper: true,
+    isPermanent: true,
     badgeType: 'developer',
     badges: ['developer', 'dt'],
     followersCountDisplay: '1,1M',
     avatarUrl: '/assets/tamvesta_mascot.jpg',
     bio: 'Akun Resmi Developer & Layanan Dukungan Teknis TAMVESTA Perguruan Tamansiswa Batam.',
     qrToken: generateQrToken('user_support_tamvesta', 'Tamvesta'),
+    securityMigratedV2: true,
     createdAt: now,
     updatedAt: now,
   };
 
-  // Akun Resmi Support Bantuan & Pergantian Password (wajib ganti password awal saat login pertama)
-  const helpdeskPass = hashPassword('TAMANSISWA1');
+  // Akun Resmi Support Bantuan & Pemulihan Akun — Wajib ganti password saat login pertama
   const supportHelpdeskUser: User = {
     id: 'user_support_helpdesk',
-    username: 'support',
+    username: 'Support',
     name: 'Support Bantuan Akun TAMVESTA',
     role: 'support',
     jabatan: 'Layanan Bantuan Akun & Keamanan Password',
     isSupportHelpdesk: true,
-    passwordHash: helpdeskPass.hash,
-    salt: helpdeskPass.salt,
+    passwordHash: BOOTSTRAP_HASHES.SUPPORT,
+    salt: 'bcrypt',
     tokenVersion: 0,
     mustChangePassword: true,
+    passwordChanged: false,
     isActive: true,
     isVerified: true,
+    verified: true,
+    verifiedAt: now,
+    verifiedBy: 'System Initialization',
+    isPermanent: true,
     badgeType: 'dt',
-    badges: ['dt'],
+    badges: ['blue', 'dt'],
     avatarUrl: '/assets/tamvesta_mascot.jpg',
     bio: 'Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.',
-    qrToken: generateQrToken('user_support_helpdesk', 'support'),
+    qrToken: generateQrToken('user_support_helpdesk', 'Support'),
+    securityMigratedV2: true,
     createdAt: now,
     updatedAt: now,
   };
 
-  // Akun Resmi Portal OSIS Tamansiswa Batam
-  const osisPass = hashPassword('Salamdanbahagia');
+  // Akun Resmi Portal OSIS Tamansiswa Batam — Wajib ganti password saat login pertama
   const osisUser: User = {
     id: 'user_osis_tamansiswa',
     username: 'osistamsisbatam',
     name: 'OSIS Perguruan Tamansiswa Batam',
     role: 'osis',
     jabatan: 'Pengurus OSIS Terverifikasi',
-    passwordHash: osisPass.hash,
-    salt: osisPass.salt,
+    passwordHash: BOOTSTRAP_HASHES.OSIS,
+    salt: 'bcrypt',
     tokenVersion: 0,
-    mustChangePassword: false,
+    mustChangePassword: true,
+    passwordChanged: false,
     isActive: true,
     isVerified: true,
+    verified: true,
+    verifiedAt: now,
+    verifiedBy: 'System Initialization',
+    isPermanent: true,
     badgeType: 'blue',
     badges: ['blue'],
     avatarUrl: '/assets/tamvesta_mascot.jpg',
     bio: 'Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.',
     qrToken: generateQrToken('user_osis_tamansiswa', 'osistamsisbatam'),
+    securityMigratedV2: true,
     createdAt: now,
     updatedAt: now,
   };
 
-  // 2. Akun Resmi Guru & Staf Tamansiswa Batam (Daftar Akun Awal TAMVESTA)
+  // 2. Akun Resmi Guru & Staf Tamansiswa Batam
   const staffUsers: User[] = OFFICIAL_STAFF_LIST.map((staff) => {
-    const pass = hashPassword(staff.initialPassword);
+    const pass = hashPassword(generateTemporaryPassword(14));
     const id = `user_staff_${staff.username.replace(/[^a-zA-Z0-9_]/g, '_')}`;
     return {
       id,
@@ -529,11 +573,17 @@ export function getInitialData(): DatabaseSchema {
       passwordHash: pass.hash,
       salt: pass.salt,
       tokenVersion: 0,
-      mustChangePassword: false,
+      mustChangePassword: true,
       isActive: true,
       isVerified: true,
+      verified: true,
+      verifiedAt: now,
+      verifiedBy: 'Administrator Utama',
+      isPermanent: true,
       badgeType: staff.role === 'support' ? 'developer' : 'blue',
+      badges: staff.role === 'support' ? ['blue', 'dt'] : ['blue'],
       qrToken: generateQrToken(id, staff.username),
+      securityMigratedV2: true,
       createdAt: now,
       updatedAt: now,
     };
@@ -557,12 +607,18 @@ export function getInitialData(): DatabaseSchema {
       tokenVersion: 0,
       mustChangePassword: false,
       isActive: true,
+      isVerified: true,
+      verified: true,
+      badges: ['blue'],
+      badgeType: 'blue',
+      isPermanent: true,
       tsidNumber,
       tsidIssuedAt: now,
       tsidIssuedBy: 'Administrasi TAMVESTA',
       tsidStatus: 'active',
       tsidVersion: 1,
       qrToken: generateTsidQrToken(id, student.username, tsidNumber, 1),
+      securityMigratedV2: true,
       createdAt: now,
       updatedAt: now,
     });
@@ -627,6 +683,12 @@ export function getInitialData(): DatabaseSchema {
     appReports: [],
     quizViolations: [],
     quizParticipants: [],
+    loginHistory: [],
+    suspiciousActivities: [],
+    securityAuditLogs: [],
+    securityBackups: [],
+    systemSecuritySettings: getDefaultSecuritySettings(),
+    securitySecrets: {},
   };
 }
 
@@ -934,11 +996,31 @@ class DatabaseManager {
               if (ghUser.gender) existing.gender = ghUser.gender;
               if (ghUser.isActive !== undefined) existing.isActive = ghUser.isActive;
               if (ghUser.isVerified !== undefined) existing.isVerified = ghUser.isVerified;
+              if (ghUser.verified !== undefined) existing.verified = ghUser.verified;
+              if (ghUser.verifiedAt !== undefined) existing.verifiedAt = ghUser.verifiedAt;
+              if (ghUser.verifiedBy !== undefined) existing.verifiedBy = ghUser.verifiedBy;
               if (ghUser.badgeType !== undefined) existing.badgeType = ghUser.badgeType;
               if (ghUser.badges !== undefined) existing.badges = ghUser.badges;
               if (ghUser.followersCountDisplay !== undefined) existing.followersCountDisplay = ghUser.followersCountDisplay;
               if (ghUser.isSupportHelpdesk !== undefined) existing.isSupportHelpdesk = ghUser.isSupportHelpdesk;
               if (ghUser.mustChangePassword !== undefined) existing.mustChangePassword = ghUser.mustChangePassword;
+              if (ghUser.isLocked !== undefined) existing.isLocked = ghUser.isLocked;
+              if (ghUser.lockedAt !== undefined) existing.lockedAt = ghUser.lockedAt;
+              if (ghUser.lockedBy !== undefined) existing.lockedBy = ghUser.lockedBy;
+              if (ghUser.lockReason !== undefined) existing.lockReason = ghUser.lockReason;
+              if (ghUser.failedLoginCount !== undefined) existing.failedLoginCount = ghUser.failedLoginCount;
+              if (ghUser.lastFailedLoginAt !== undefined) existing.lastFailedLoginAt = ghUser.lastFailedLoginAt;
+              if (ghUser.lockedUntil !== undefined) existing.lockedUntil = ghUser.lockedUntil;
+              if (ghUser.isDeleted !== undefined) existing.isDeleted = ghUser.isDeleted;
+              if (ghUser.deletedAt !== undefined) existing.deletedAt = ghUser.deletedAt;
+              if (ghUser.deletedBy !== undefined) existing.deletedBy = ghUser.deletedBy;
+              if (ghUser.isPermanent !== undefined) existing.isPermanent = ghUser.isPermanent;
+              if (ghUser.lastLoginAt !== undefined) existing.lastLoginAt = ghUser.lastLoginAt;
+              if (ghUser.lastLoginIp !== undefined) existing.lastLoginIp = ghUser.lastLoginIp;
+              if (ghUser.lastLoginDevice !== undefined) existing.lastLoginDevice = ghUser.lastLoginDevice;
+              if (ghUser.passwordUpdatedAt !== undefined) existing.passwordUpdatedAt = ghUser.passwordUpdatedAt;
+              if (ghUser.securityMigratedV2 !== undefined) existing.securityMigratedV2 = ghUser.securityMigratedV2;
+              if (ghUser.username !== undefined) existing.username = ghUser.username;
               if (ghUser.tsidNumber !== undefined) existing.tsidNumber = ghUser.tsidNumber;
               if (ghUser.tsidIssuedAt !== undefined) existing.tsidIssuedAt = ghUser.tsidIssuedAt;
               if (ghUser.tsidIssuedBy !== undefined) existing.tsidIssuedBy = ghUser.tsidIssuedBy;
@@ -956,17 +1038,12 @@ class DatabaseManager {
           }
         });
 
-        // Pastikan seluruh akun Guru, OSIS & Staf (non-siswa) memiliki badge resmi yang konsisten
+        // Sinkronkan status verified & badges secara konsisten tanpa menimpa pencabutan verifikasi oleh Admin
         this.data.users.forEach((u) => {
-          if (u.role && u.role !== 'siswa') {
-            u.isVerified = true;
-            if (!Array.isArray(u.badges) || u.badges.length === 0) {
-              u.badges = u.isSupportHelpdesk ? ['dt'] : (u.role === 'support' || (u as any).isDeveloper ? ['developer', 'dt'] : ['blue']);
-            }
-            if (!u.badgeType) {
-              u.badgeType = u.isSupportHelpdesk ? 'dt' : (u.role === 'support' || (u as any).isDeveloper ? 'developer' : 'blue');
-            }
+          if (u.isVerified === undefined) {
+            u.isVerified = u.role !== 'siswa';
           }
+          u.verified = Boolean(u.isVerified);
         });
       }
 
@@ -1373,6 +1450,74 @@ class DatabaseManager {
           .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())
           .slice(0, 250);
       }
+
+      if (Array.isArray(parsed.loginHistory)) {
+        const lhMap = new Map<string, LoginHistoryEntry>();
+        (this.data.loginHistory || []).forEach((item) => lhMap.set(item.id, item));
+        parsed.loginHistory.forEach((item: LoginHistoryEntry) => {
+          if (item?.id && !lhMap.has(item.id)) lhMap.set(item.id, item);
+        });
+        this.data.loginHistory = Array.from(lhMap.values())
+          .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())
+          .slice(0, 500);
+      }
+
+      if (Array.isArray(parsed.suspiciousActivities)) {
+        const saMap = new Map<string, SuspiciousActivityEntry>();
+        (this.data.suspiciousActivities || []).forEach((item) => saMap.set(item.id, item));
+        parsed.suspiciousActivities.forEach((item: SuspiciousActivityEntry) => {
+          if (!item?.id) return;
+          const ex = saMap.get(item.id);
+          if (!ex || (item.resolvedAt && !ex.resolvedAt)) {
+            saMap.set(item.id, item);
+          }
+        });
+        this.data.suspiciousActivities = Array.from(saMap.values())
+          .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())
+          .slice(0, 300);
+      }
+
+      if (Array.isArray(parsed.securityAuditLogs)) {
+        const alMap = new Map<string, SecurityAuditEntry>();
+        (this.data.securityAuditLogs || []).forEach((item) => alMap.set(item.id, item));
+        parsed.securityAuditLogs.forEach((item: SecurityAuditEntry) => {
+          if (item?.id && !alMap.has(item.id)) alMap.set(item.id, item);
+        });
+        this.data.securityAuditLogs = Array.from(alMap.values())
+          .sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime())
+          .slice(0, 1000);
+      }
+
+      if (Array.isArray(parsed.securityBackups)) {
+        const bkMap = new Map<string, SecurityBackupRecord>();
+        (this.data.securityBackups || []).forEach((item) => bkMap.set(item.id, item));
+        parsed.securityBackups.forEach((item: SecurityBackupRecord) => {
+          if (item?.id && !bkMap.has(item.id)) bkMap.set(item.id, item);
+        });
+        this.data.securityBackups = Array.from(bkMap.values())
+          .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+          .slice(0, 10);
+      }
+
+      if (parsed.systemSecuritySettings) {
+        const pSet = parsed.systemSecuritySettings;
+        const mSet = this.data.systemSecuritySettings || getDefaultSecuritySettings();
+        if (!mSet.updatedAt || (pSet.updatedAt && new Date(pSet.updatedAt).getTime() >= new Date(mSet.updatedAt).getTime())) {
+          this.data.systemSecuritySettings = {
+            ...getDefaultSecuritySettings(),
+            ...pSet,
+            osisPermissions: { ...getDefaultSecuritySettings().osisPermissions, ...(pSet.osisPermissions || {}) },
+            supportPermissions: { ...getDefaultSecuritySettings().supportPermissions, ...(pSet.supportPermissions || {}) },
+          };
+        }
+      }
+
+      if (parsed.securitySecrets?.tokenSecret && !this.data.securitySecrets?.tokenSecret) {
+        this.data.securitySecrets = { tokenSecret: parsed.securitySecrets.tokenSecret };
+      }
+
+      this.applySecurityMigration(this.data);
+
       // Sinkronkan syncVersion agar client multi-instance mendeteksi pembaruan cloud
       if (typeof parsed.syncVersion === 'number' && parsed.syncVersion > (this.data.syncVersion || 1)) {
         this.data.syncVersion = parsed.syncVersion;
@@ -1470,7 +1615,7 @@ class DatabaseManager {
           if (isDeletedUserRef(id) || isDeletedUserRef(staff.username)) return;
           const existing = parsed.users.find((u: User) => u.username.toLowerCase() === staff.username.toLowerCase());
           if (!existing) {
-            const pass = hashPassword(staff.initialPassword);
+            const pass = hashPassword(generateTemporaryPassword(14));
             parsed.users.push({
               id,
               username: staff.username,
@@ -1480,11 +1625,15 @@ class DatabaseManager {
               passwordHash: pass.hash,
               salt: pass.salt,
               tokenVersion: 0,
-              mustChangePassword: false,
+              mustChangePassword: true,
               isActive: true,
               isVerified: true,
+              verified: true,
+              isPermanent: true,
               badgeType: staff.role === 'support' ? 'developer' : 'blue',
+              badges: staff.role === 'support' ? ['blue', 'dt'] : ['blue'],
               qrToken: generateQrToken(id, staff.username),
+              securityMigratedV2: true,
               createdAt: new Date().toISOString(),
               updatedAt: new Date().toISOString(),
             });
@@ -1492,38 +1641,24 @@ class DatabaseManager {
             existing.jabatan = existing.jabatan || staff.jabatan;
             existing.name = existing.name || staff.name;
             existing.role = existing.role || staff.role;
-            if (!existing.passwordHash || !existing.salt) {
-              const pass = hashPassword((existing as any).password || (existing as any).initialPassword || staff.initialPassword);
+            if (!existing.passwordHash) {
+              const legacyVal = (existing as any).password || (existing as any).initialPassword;
+              const pass = hashPassword(legacyVal || generateTemporaryPassword(14));
               existing.passwordHash = pass.hash;
               existing.salt = pass.salt;
+              if (!legacyVal) existing.mustChangePassword = true;
             }
-            existing.mustChangePassword = false;
           }
         });
 
         // Migrasi aman hash sandi & pembersihan sandi plaintext dari penyimpanan disk
         if (parsed.users) {
           parsed.users.forEach((u: any) => {
-            if (u.username === 'TAMANSISWA') {
-              u.mustChangePassword = false;
-              if (!u.passwordHash || !u.salt) {
-                const defaultAdminPass = hashPassword('TAMVESTA123');
-                u.passwordHash = defaultAdminPass.hash;
-                u.salt = defaultAdminPass.salt;
-              }
-            } else if (u.role === 'admin') {
-              u.mustChangePassword = false;
-            }
-            if (u.role && u.role !== 'siswa') {
-              u.isVerified = true;
-              u.badgeType = u.role === 'support' || u.isDeveloper ? 'developer' : 'blue';
-            }
-
             // Jika record lama memiliki plaintext password/initialPassword:
             // pastikan hash cocok atau perbaiki dari password lama sebelum menghapus field plaintext
             const legacyPlain = (u.password || u.initialPassword || '').trim();
             if (legacyPlain) {
-              if (!u.passwordHash || !u.salt || !verifyPassword(legacyPlain, u.passwordHash, u.salt)) {
+              if (!u.passwordHash || !verifyPassword(legacyPlain, u.passwordHash, u.salt)) {
                 const upgraded = hashPassword(legacyPlain);
                 u.passwordHash = upgraded.hash;
                 u.salt = upgraded.salt;
@@ -1535,126 +1670,32 @@ class DatabaseManager {
               if ('initialPassword' in u) delete u.initialPassword;
             }
             if (u.tokenVersion === undefined) u.tokenVersion = 0;
+            if (u.isVerified === undefined) {
+              u.isVerified = u.role && u.role !== 'siswa' ? true : false;
+            }
+            u.verified = Boolean(u.isVerified);
           });
 
-          // Pastikan akun Support TAMVESTA terdaftar & memiliki centang kuning Developer
-          const supportExisting = parsed.users.find((u: User) => u.username.toLowerCase() === 'tamvesta');
-          if (!supportExisting) {
-            const supportPass = hashPassword('TAMVESTATAMSIS');
-            parsed.users.push({
-              id: 'user_support_tamvesta',
-              username: 'Tamvesta',
-              name: 'Support TAMVESTA',
-              role: 'support',
-              jabatan: 'Developer Resmi TAMVESTA',
-              passwordHash: supportPass.hash,
-              salt: supportPass.salt,
-              tokenVersion: 0,
-              mustChangePassword: false,
-              isActive: true,
-              isVerified: true,
-              isDeveloper: true,
-              badgeType: 'developer',
-              followersCountDisplay: '1,1M',
-              avatarUrl: '/assets/tamvesta_mascot.jpg',
-              bio: 'Akun Resmi Developer & Layanan Dukungan Teknis TAMVESTA Perguruan Tamansiswa Batam.',
-              qrToken: generateQrToken('user_support_tamvesta', 'Tamvesta'),
-              createdAt: new Date().toISOString(),
-              updatedAt: new Date().toISOString(),
-            });
-          } else {
-              supportExisting.name = 'Support TAMVESTA';
-              supportExisting.role = 'support';
-              supportExisting.jabatan = 'Developer Resmi TAMVESTA';
-              supportExisting.isVerified = true;
-              supportExisting.isDeveloper = true;
-              supportExisting.badgeType = 'developer';
-              if (!Array.isArray(supportExisting.badges)) supportExisting.badges = ['developer', 'dt'];
-              supportExisting.followersCountDisplay = '1,1M';
-              if (!supportExisting.avatarUrl) supportExisting.avatarUrl = '/assets/tamvesta_mascot.jpg';
-              if (!supportExisting.passwordHash || !supportExisting.salt) {
-                const supportPass = hashPassword('TAMVESTATAMSIS');
-                supportExisting.passwordHash = supportPass.hash;
-                supportExisting.salt = supportPass.salt;
+          // Jalankan migrasi keamanan V2 idempoten (TAMANSISWA, Support, osistamsisbatam, Developer)
+          this.applySecurityMigration(parsed);
+
+          // Auto-terbitkan TSID bagi seluruh siswa lama yang belum memiliki TSID tanpa mengubah data lama
+          parsed.users.forEach((u: User) => {
+            if (u.role === 'siswa') {
+              if (!u.tsidNumber) {
+                u.tsidNumber = generateTsidNumber(parsed.users);
+                u.tsidIssuedAt = u.tsidIssuedAt || u.createdAt || new Date().toISOString();
+                u.tsidIssuedBy = u.tsidIssuedBy || 'Administrasi TAMVESTA';
+                u.tsidVersion = u.tsidVersion || 1;
+                u.tsidStatus = u.isActive ? 'active' : 'inactive';
+                u.qrToken = generateTsidQrToken(u.id, u.username, u.tsidNumber, u.tsidVersion);
+              } else if (!u.qrToken || !u.qrToken.startsWith('TAMVESTA:TSID:')) {
+                u.tsidVersion = u.tsidVersion || 1;
+                u.tsidStatus = u.tsidStatus || (u.isActive ? 'active' : 'inactive');
+                u.qrToken = generateTsidQrToken(u.id, u.username, u.tsidNumber, u.tsidVersion);
               }
             }
-
-            // Pastikan akun Support Bantuan Akun & Pergantian Password (support / TAMANSISWA1) tersedia
-            const helpdeskExisting = parsed.users.find((u: User) => u.username.toLowerCase() === 'support');
-            if (!helpdeskExisting) {
-              const helpdeskPass = hashPassword('TAMANSISWA1');
-              parsed.users.push({
-                id: 'user_support_helpdesk',
-                username: 'support',
-                name: 'Support Bantuan Akun TAMVESTA',
-                role: 'support',
-                jabatan: 'Layanan Bantuan Akun & Keamanan Password',
-                isSupportHelpdesk: true,
-                passwordHash: helpdeskPass.hash,
-                salt: helpdeskPass.salt,
-                tokenVersion: 0,
-                mustChangePassword: true,
-                isActive: true,
-                isVerified: true,
-                badgeType: 'dt',
-                badges: ['dt'],
-                avatarUrl: '/assets/tamvesta_mascot.jpg',
-                bio: 'Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.',
-                qrToken: generateQrToken('user_support_helpdesk', 'support'),
-                createdAt: new Date().toISOString(),
-                updatedAt: new Date().toISOString(),
-              });
-            }
-
-            // Pastikan akun OSIS Perguruan Tamansiswa Batam (osistamsisbatam / Salamdanbahagia) tersedia
-            const osisExisting = parsed.users.find((u: User) => u.username.toLowerCase() === 'osistamsisbatam');
-            if (!osisExisting) {
-              const osisPass = hashPassword('Salamdanbahagia');
-              parsed.users.push({
-                id: 'user_osis_tamansiswa',
-                username: 'osistamsisbatam',
-                name: 'OSIS Perguruan Tamansiswa Batam',
-                role: 'osis',
-                jabatan: 'Pengurus OSIS Terverifikasi',
-                passwordHash: osisPass.hash,
-                salt: osisPass.salt,
-                tokenVersion: 0,
-                mustChangePassword: false,
-                isActive: true,
-                isVerified: true,
-                badgeType: 'blue',
-                badges: ['blue'],
-                avatarUrl: '/assets/tamvesta_mascot.jpg',
-                bio: 'Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.',
-                qrToken: generateQrToken('user_osis_tamansiswa', 'osistamsisbatam'),
-                createdAt: new Date().toISOString(),
-                updatedAt: new Date().toISOString(),
-              });
-            } else {
-              osisExisting.role = 'osis';
-              osisExisting.isVerified = true;
-              if (!Array.isArray(osisExisting.badges) || osisExisting.badges.length === 0) {
-                osisExisting.badges = ['blue'];
-              }
-            }
-
-            // Auto-terbitkan TSID bagi seluruh siswa lama yang belum memiliki TSID tanpa mengubah data lama
-            parsed.users.forEach((u: User) => {
-              if (u.role === 'siswa') {
-                if (!u.tsidNumber) {
-                  u.tsidNumber = generateTsidNumber(parsed.users);
-                  u.tsidIssuedAt = u.tsidIssuedAt || u.createdAt || new Date().toISOString();
-                  u.tsidIssuedBy = u.tsidIssuedBy || 'Administrasi TAMVESTA';
-                  u.tsidVersion = u.tsidVersion || 1;
-                  u.tsidStatus = u.isActive ? 'active' : 'inactive';
-                  u.qrToken = generateTsidQrToken(u.id, u.username, u.tsidNumber, u.tsidVersion);
-                } else if (!u.qrToken || !u.qrToken.startsWith('TAMVESTA:TSID:')) {
-                  u.tsidVersion = u.tsidVersion || 1;
-                  u.tsidStatus = u.tsidStatus || (u.isActive ? 'active' : 'inactive');
-                  u.qrToken = generateTsidQrToken(u.id, u.username, u.tsidNumber, u.tsidVersion);
-                }
-              }
-            });
+          });
         }
 
         // Bersihkan password plaintext dari riwayat tiket sandi lama yang sudah diproses
@@ -1755,6 +1796,23 @@ class DatabaseManager {
           deletedDocumentIds: parsed.deletedDocumentIds || [],
           hasSeededDefaultClasses: parsed.hasSeededDefaultClasses ?? ((parsed.schoolClasses || []).length > 0 || (parsed.deletedClassIds || []).length > 0),
           hasSeededDefaultNotifications: parsed.hasSeededDefaultNotifications ?? ((parsed.notifications || []).length > 0 || (parsed.deletedNotificationIds || []).length > 0),
+          loginHistory: parsed.loginHistory || [],
+          suspiciousActivities: parsed.suspiciousActivities || [],
+          securityAuditLogs: parsed.securityAuditLogs || [],
+          securityBackups: parsed.securityBackups || [],
+          systemSecuritySettings: {
+            ...getDefaultSecuritySettings(),
+            ...(parsed.systemSecuritySettings || {}),
+            osisPermissions: {
+              ...getDefaultSecuritySettings().osisPermissions,
+              ...((parsed.systemSecuritySettings || {}).osisPermissions || {}),
+            },
+            supportPermissions: {
+              ...getDefaultSecuritySettings().supportPermissions,
+              ...((parsed.systemSecuritySettings || {}).supportPermissions || {}),
+            },
+          },
+          securitySecrets: parsed.securitySecrets || {},
         };
       }
     } catch (err) {
@@ -1764,6 +1822,225 @@ class DatabaseManager {
     const initial = getInitialData();
     this.saveDataDirect(initial);
     return initial;
+  }
+
+  /**
+   * Idempotent Security V2 migration:
+   * - Safely upgrades default Administrator (TAMANSISWA), Support (Support), and OSIS (osistamsisbatam) accounts
+   *   once without ever overwriting custom passwords after the user completes first-login change.
+   * - Ensures verified flags & permanent metadata stay consistent without destroying legacy data.
+   */
+  private applySecurityMigration(target: DatabaseSchema) {
+    if (!Array.isArray(target.users)) target.users = [];
+    if (!Array.isArray(target.loginHistory)) target.loginHistory = [];
+    if (!Array.isArray(target.suspiciousActivities)) target.suspiciousActivities = [];
+    if (!Array.isArray(target.securityAuditLogs)) target.securityAuditLogs = [];
+    if (!Array.isArray(target.securityBackups)) target.securityBackups = [];
+    if (!target.systemSecuritySettings) target.systemSecuritySettings = getDefaultSecuritySettings();
+    if (!target.securitySecrets) target.securitySecrets = {};
+
+    const now = new Date().toISOString();
+
+    const needsMigration = !target.users.some((u) => u.username === 'TAMANSISWA' && u.securityMigratedV2)
+      || !target.users.some((u) => u.id === 'user_support_helpdesk' && u.securityMigratedV2)
+      || !target.users.some((u) => u.username.toLowerCase() === 'osistamsisbatam' && u.securityMigratedV2);
+
+    if (needsMigration && target.users.length > 0 && (target.securityBackups || []).length === 0) {
+      try {
+        const snapshotPayload = JSON.stringify({
+          exportedAt: now,
+          users: target.users,
+          schoolClasses: target.schoolClasses || [],
+          announcements: target.announcements || [],
+        });
+        const checksum = crypto.createHash('sha256').update(snapshotPayload).digest('hex');
+        target.securityBackups.unshift({
+          id: `bkp_auto_v2_${Date.now()}`,
+          label: 'Backup Otomatis Pra-Migrasi Sistem Keamanan V2',
+          trigger: 'auto_migration',
+          createdBy: 'SYSTEM MIGRATION',
+          createdAt: now,
+          userCount: target.users.length,
+          recordCounts: {
+            users: target.users.length,
+            posts: (target.posts || []).length,
+            stories: (target.stories || []).length,
+            announcements: (target.announcements || []).length,
+            quizzes: (target.quizzes || []).length,
+            attendanceRecords: (target.attendanceRecords || []).length,
+            auditLogs: (target.securityAuditLogs || []).length,
+          },
+          sha256Checksum: checksum,
+          sizeBytes: Buffer.byteLength(snapshotPayload, 'utf-8'),
+        });
+      } catch (_) {}
+    }
+
+    // 1. Administrator Utama: TAMANSISWA
+    let admin = target.users.find((u) => u.id === 'user_admin_tamansiswa' || u.username.toUpperCase() === 'TAMANSISWA');
+    if (!admin) {
+      admin = {
+        id: 'user_admin_tamansiswa',
+        username: 'TAMANSISWA',
+        name: 'Administrator Tamansiswa Batam',
+        role: 'admin',
+        jabatan: 'Administrator Utama TAMVESTA',
+        passwordHash: BOOTSTRAP_HASHES.TAMANSISWA,
+        salt: 'bcrypt',
+        tokenVersion: 0,
+        mustChangePassword: true,
+        passwordChanged: false,
+        isActive: true,
+        isVerified: true,
+        verified: true,
+        verifiedAt: now,
+        verifiedBy: 'System Initialization',
+        badgeType: 'blue',
+        badges: ['blue'],
+        isPermanent: true,
+        securityMigratedV2: true,
+        qrToken: generateQrToken('user_admin_tamansiswa', 'TAMANSISWA'),
+        createdAt: now,
+        updatedAt: now,
+      };
+      target.users.unshift(admin);
+    } else if (!admin.securityMigratedV2) {
+      admin.username = 'TAMANSISWA';
+      admin.role = 'admin';
+      admin.passwordHash = BOOTSTRAP_HASHES.TAMANSISWA;
+      admin.salt = 'bcrypt';
+      admin.mustChangePassword = true;
+      admin.passwordChanged = false;
+      admin.isActive = true;
+      admin.isLocked = false;
+      admin.isDeleted = false;
+      admin.isVerified = true;
+      admin.verified = true;
+      admin.badges = Array.from(new Set([...(admin.badges || []), 'blue']));
+      admin.badgeType = admin.badgeType || 'blue';
+      admin.isPermanent = true;
+      admin.tokenVersion = (admin.tokenVersion ?? 0) + 1;
+      admin.securityMigratedV2 = true;
+      admin.updatedAt = now;
+    }
+
+    // 2. Support Utama: Support
+    let supportHelpdesk = target.users.find(
+      (u) => u.id === 'user_support_helpdesk' || u.username.toLowerCase() === 'support'
+    );
+    if (!supportHelpdesk) {
+      supportHelpdesk = {
+        id: 'user_support_helpdesk',
+        username: 'Support',
+        name: 'Support Bantuan Akun TAMVESTA',
+        role: 'support',
+        jabatan: 'Layanan Bantuan Akun & Keamanan Password',
+        isSupportHelpdesk: true,
+        passwordHash: BOOTSTRAP_HASHES.SUPPORT,
+        salt: 'bcrypt',
+        tokenVersion: 0,
+        mustChangePassword: true,
+        passwordChanged: false,
+        isActive: true,
+        isVerified: true,
+        verified: true,
+        verifiedAt: now,
+        verifiedBy: 'System Initialization',
+        isPermanent: true,
+        badgeType: 'dt',
+        badges: ['blue', 'dt'],
+        avatarUrl: '/assets/tamvesta_mascot.jpg',
+        bio: 'Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.',
+        qrToken: generateQrToken('user_support_helpdesk', 'Support'),
+        securityMigratedV2: true,
+        createdAt: now,
+        updatedAt: now,
+      };
+      target.users.push(supportHelpdesk);
+    } else if (!supportHelpdesk.securityMigratedV2) {
+      supportHelpdesk.username = 'Support';
+      supportHelpdesk.role = 'support';
+      supportHelpdesk.isSupportHelpdesk = true;
+      supportHelpdesk.passwordHash = BOOTSTRAP_HASHES.SUPPORT;
+      supportHelpdesk.salt = 'bcrypt';
+      supportHelpdesk.mustChangePassword = true;
+      supportHelpdesk.passwordChanged = false;
+      supportHelpdesk.isActive = true;
+      supportHelpdesk.isLocked = false;
+      supportHelpdesk.isDeleted = false;
+      supportHelpdesk.isVerified = true;
+      supportHelpdesk.verified = true;
+      supportHelpdesk.badges = Array.from(new Set([...(supportHelpdesk.badges || []), 'blue', 'dt']));
+      supportHelpdesk.badgeType = 'dt';
+      supportHelpdesk.isPermanent = true;
+      supportHelpdesk.tokenVersion = (supportHelpdesk.tokenVersion ?? 0) + 1;
+      supportHelpdesk.securityMigratedV2 = true;
+      supportHelpdesk.updatedAt = now;
+    }
+
+    // 3. OSIS Utama: osistamsisbatam
+    let osisUser = target.users.find(
+      (u) => u.id === 'user_osis_tamansiswa' || u.username.toLowerCase() === 'osistamsisbatam'
+    );
+    if (!osisUser) {
+      osisUser = {
+        id: 'user_osis_tamansiswa',
+        username: 'osistamsisbatam',
+        name: 'OSIS Perguruan Tamansiswa Batam',
+        role: 'osis',
+        jabatan: 'Pengurus OSIS Terverifikasi',
+        passwordHash: BOOTSTRAP_HASHES.OSIS,
+        salt: 'bcrypt',
+        tokenVersion: 0,
+        mustChangePassword: true,
+        passwordChanged: false,
+        isActive: true,
+        isVerified: true,
+        verified: true,
+        verifiedAt: now,
+        verifiedBy: 'System Initialization',
+        isPermanent: true,
+        badgeType: 'blue',
+        badges: ['blue'],
+        avatarUrl: '/assets/tamvesta_mascot.jpg',
+        bio: 'Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.',
+        qrToken: generateQrToken('user_osis_tamansiswa', 'osistamsisbatam'),
+        securityMigratedV2: true,
+        createdAt: now,
+        updatedAt: now,
+      };
+      target.users.push(osisUser);
+    } else if (!osisUser.securityMigratedV2) {
+      osisUser.username = 'osistamsisbatam';
+      osisUser.role = 'osis';
+      osisUser.passwordHash = BOOTSTRAP_HASHES.OSIS;
+      osisUser.salt = 'bcrypt';
+      osisUser.mustChangePassword = true;
+      osisUser.passwordChanged = false;
+      osisUser.isActive = true;
+      osisUser.isLocked = false;
+      osisUser.isDeleted = false;
+      osisUser.isVerified = true;
+      osisUser.verified = true;
+      osisUser.badges = Array.from(new Set([...(osisUser.badges || []), 'blue']));
+      osisUser.badgeType = 'blue';
+      osisUser.isPermanent = true;
+      osisUser.tokenVersion = (osisUser.tokenVersion ?? 0) + 1;
+      osisUser.securityMigratedV2 = true;
+      osisUser.updatedAt = now;
+    }
+
+    // 4. Developer Support Tamvesta (opsional pelengkap jika sudah ada atau baru)
+    const devSupport = target.users.find((u) => u.username.toLowerCase() === 'tamvesta');
+    if (devSupport && !devSupport.securityMigratedV2) {
+      devSupport.isVerified = true;
+      devSupport.verified = true;
+      devSupport.isDeveloper = true;
+      devSupport.badges = Array.from(new Set([...(devSupport.badges || []), 'developer', 'dt']));
+      devSupport.badgeType = 'developer';
+      devSupport.isPermanent = true;
+      devSupport.securityMigratedV2 = true;
+    }
   }
 
   public resetToClean(resetUsers = true) {
@@ -1955,14 +2232,16 @@ class DatabaseManager {
   }
 
   // --- Users & Authentication ---
-  public findUserByUsername(username: string, _candidatePassword?: string): User | undefined {
+  public findUserByUsername(username: string, includeDeleted: boolean = false): User | undefined {
     if (!username) return undefined;
     const raw = String(username).trim();
     const term = raw.toLowerCase().replace(/^@+/, '');
     if (!term) return undefined;
 
+    const pool = includeDeleted ? this.data.users : this.data.users.filter((u) => !u.isDeleted);
+
     // 1. Exact username match (case-insensitive, stripped @)
-    const exactMatch = this.data.users.find((u) => {
+    const exactMatch = pool.find((u) => {
       const uName = (u.username || '').trim().toLowerCase().replace(/^@+/, '');
       return uName === term;
     });
@@ -1970,97 +2249,114 @@ class DatabaseManager {
 
     // 2. Unique exact email match
     if (term.includes('@')) {
-      const emailMatches = this.data.users.filter((u) => u.email && u.email.trim().toLowerCase() === term);
+      const emailMatches = pool.filter((u) => u.email && u.email.trim().toLowerCase() === term);
       if (emailMatches.length === 1) return emailMatches[0];
     }
 
     // 3. Explicit legacy alias shortcuts ONLY when unambiguous exact alias
     if (term === 'operator' || term === 'dapodik' || term === 'operator.dapodik') {
-      return this.data.users.find((u) => (u.username || '').toLowerCase() === 'bambang.operator');
+      return pool.find((u) => (u.username || '').toLowerCase() === 'bambang.operator');
     }
     if (term === 'kepsek.smp' || term === 'bambang.smp' || term === 'st.bambang') {
-      return this.data.users.find((u) => (u.username || '').toLowerCase() === 'bambang.kepsek');
+      return pool.find((u) => (u.username || '').toLowerCase() === 'bambang.kepsek');
     }
     if (term === 'kepsek.sd' || term === 'margaretha.sd' || term === 'margaretha.kepsek') {
-      return this.data.users.find((u) => (u.username || '').toLowerCase() === 'margaretha.h');
+      return pool.find((u) => (u.username || '').toLowerCase() === 'margaretha.h');
     }
 
     return undefined;
   }
 
-  public findUserById(id: string): User | undefined {
-    return this.data.users.find((u) => u.id === id);
+  public findUserById(id: string, includeDeleted: boolean = false): User | undefined {
+    return this.data.users.find((u) => u.id === id && (includeDeleted || !u.isDeleted));
   }
 
-  public getAllStudents(): User[] {
+  public getAllStudents(includeDeleted: boolean = false): User[] {
     const deletedList = this.data.deletedUserIds || [];
     return this.data.users
-      .filter((u) => u.role === 'siswa')
+      .filter((u) => u.role === 'siswa' && (includeDeleted || !u.isDeleted))
       .filter((u) => {
         if (isDemoStudent(u)) return false;
-        const un = (u.username || '').toLowerCase();
-        if (deletedList.includes(u.id) || deletedList.includes(u.username) || deletedList.includes(un)) return false;
+        if (!includeDeleted) {
+          const un = (u.username || '').toLowerCase();
+          if (deletedList.includes(u.id) || deletedList.includes(u.username) || deletedList.includes(un)) return false;
+        }
         return true;
       });
   }
 
-  public getAllUsers(): User[] {
+  public getAllUsers(includeDeleted: boolean = false): User[] {
     const deletedList = this.data.deletedUserIds || [];
     return this.data.users.filter((u) => {
+      if (!includeDeleted && u.isDeleted) return false;
       if (isDemoStudent(u)) return false;
-      const un = (u.username || '').toLowerCase();
-      if (deletedList.includes(u.id) || deletedList.includes(u.username) || deletedList.includes(un)) return false;
+      if (!includeDeleted) {
+        const un = (u.username || '').toLowerCase();
+        if (deletedList.includes(u.id) || deletedList.includes(u.username) || deletedList.includes(un)) return false;
+      }
       return true;
     });
   }
 
   public getUsers(): User[] {
-    return this.getAllUsers();
+    return this.getAllUsers(false);
   }
 
-  public getStaffUsers(): User[] {
+  public getStaffUsers(includeDeleted: boolean = false): User[] {
     const deletedList = this.data.deletedUserIds || [];
     return this.data.users
-      .filter((u) => u.role !== 'siswa')
+      .filter((u) => u.role !== 'siswa' && (includeDeleted || !u.isDeleted))
       .filter((u) => {
         if (isDemoStudent(u)) return false;
-        const un = (u.username || '').trim().toLowerCase().replace(/^@+/, '');
-        if (deletedList.includes(u.id) || deletedList.includes(u.username) || deletedList.includes(un)) return false;
-        return true;
-      })
-      .map((u) => {
-        if (u.role && u.role !== 'siswa') {
-          u.isVerified = true;
-          u.badgeType = u.role === 'support' || (u as any).isDeveloper ? 'developer' : 'blue';
+        if (!includeDeleted) {
+          const un = (u.username || '').trim().toLowerCase().replace(/^@+/, '');
+          if (deletedList.includes(u.id) || deletedList.includes(u.username) || deletedList.includes(un)) return false;
         }
-        return u;
+        return true;
       });
   }
 
-  public resetStaffPasswordToInitial(userId: string): { success: boolean; error?: string; initialPassword?: string } {
+  public resetStaffPasswordToInitial(
+    userId: string,
+    actor?: { id: string; name: string; role: UserRole }
+  ): { success: boolean; error?: string; temporaryPassword?: string } {
     const user = this.findUserById(userId);
     if (!user) return { success: false, error: 'Pengguna tidak ditemukan.' };
     if (user.role === 'admin' && user.username === 'TAMANSISWA') {
-      return { success: false, error: 'Password Admin Utama terproteksi dan tidak dapat diubah.' };
+      return { success: false, error: 'Password Admin Utama hanya dapat diganti melalui menu Ganti Password pemilik akun.' };
     }
-    const staffPreset = OFFICIAL_STAFF_LIST.find((s) => s.username.toLowerCase() === user.username.toLowerCase());
-    const resetPass = staffPreset ? staffPreset.initialPassword : `Tamvesta!${Math.floor(1000 + Math.random() * 9000)}`;
+    const resetPass = generateTemporaryPassword(14);
     const pass = hashPassword(resetPass);
     user.passwordHash = pass.hash;
     user.salt = pass.salt;
     delete (user as any).password;
     delete (user as any).initialPassword;
     user.tokenVersion = (user.tokenVersion ?? 0) + 1;
-    user.mustChangePassword = false;
+    user.mustChangePassword = true;
+    user.passwordChanged = false;
+    user.passwordUpdatedAt = new Date().toISOString();
     user.updatedAt = new Date().toISOString();
     this.save();
+    this.recordSecurityAudit({
+      category: 'security',
+      action: 'temp_password_set',
+      severity: 'warning',
+      actorId: actor?.id || 'system_admin',
+      actorUsername: actor?.name || 'Admin',
+      actorName: actor?.name || 'Administrator',
+      actorRole: actor?.role || 'admin',
+      targetUserId: user.id,
+      targetUsername: user.username,
+      summary: `Password sementara diterbitkan untuk @${user.username}`,
+      details: 'Wajib diganti saat login berikutnya.',
+    });
     this.emitRealtimeEvent({
       type: 'sync_update',
       entity: 'users',
       action: 'updated',
       entityId: user.id,
     });
-    return { success: true, initialPassword: resetPass };
+    return { success: true, temporaryPassword: resetPass };
   }
 
   public syncMultipleUsers(incomingUsers: User[]): { added: number; updated: number; users: User[] } {
@@ -2132,35 +2428,43 @@ class DatabaseManager {
     phone?: string;
     email?: string;
     isActive?: boolean;
+    mustChangePassword?: boolean;
     issuedBy?: string;
+    actor?: { id: string; username: string; name: string; role: UserRole };
   }): { success: boolean; user?: User; error?: string } {
     const rawUsername = userData.username || '';
     const cleanUsername = rawUsername.trim().toLowerCase().replace(/^@+/, '');
     if (!cleanUsername || cleanUsername.length < 3) {
       return { success: false, error: 'Username minimal 3 karakter.' };
     }
+    if (!/^[a-z0-9._-]+$/.test(cleanUsername)) {
+      return { success: false, error: 'Username hanya boleh huruf kecil, angka, titik (.), garis bawah (_), atau strip (-).' };
+    }
     if (!userData.name || !userData.name.trim()) {
       return { success: false, error: 'Nama lengkap siswa wajib diisi.' };
     }
-    if (!userData.password || userData.password.trim().length < 3) {
-      return { success: false, error: 'Password minimal 3 karakter.' };
+    const minLen = this.getSystemSecuritySettings().minPasswordLength || 12;
+    const pwCheck = validateStrongPassword(userData.password || '', minLen);
+    if (!pwCheck.valid) {
+      return { success: false, error: pwCheck.error };
     }
 
-    // Check unique username
+    // Check unique username across all active/soft-deleted records
     const exists = this.data.users.find(
-      (u) => (u.username || '').trim().toLowerCase().replace(/^@+/, '') === cleanUsername
+      (u) => !u.isDeleted && (u.username || '').trim().toLowerCase().replace(/^@+/, '') === cleanUsername
     );
     if (exists) {
       return { success: false, error: `Username "${cleanUsername}" sudah terdaftar. Gunakan username lain.` };
     }
 
     const now = new Date().toISOString();
-    const id = `stu_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
+    const id = `stu_${crypto.randomUUID().slice(0, 12)}`;
     const pass = hashPassword(userData.password.trim());
     const tsidNumber = generateTsidNumber(this.data.users);
     const tsidVersion = 1;
     const qrToken = generateTsidQrToken(id, cleanUsername, tsidNumber, tsidVersion);
     const isActiveFlag = userData.isActive !== undefined ? userData.isActive : true;
+    const autoVerified = this.getSystemSecuritySettings().autoVerifyAdminCreated !== false;
 
     // Hapus dari deletedUserIds jika username didaftarkan ulang secara eksplisit oleh Admin
     this.data.deletedUserIds = (this.data.deletedUserIds || []).filter(
@@ -2180,8 +2484,16 @@ class DatabaseManager {
       passwordHash: pass.hash,
       salt: pass.salt,
       tokenVersion: 0,
-      mustChangePassword: false,
+      mustChangePassword: Boolean(userData.mustChangePassword),
       isActive: isActiveFlag,
+      isVerified: autoVerified,
+      verified: autoVerified,
+      verifiedAt: autoVerified ? now : undefined,
+      verifiedBy: autoVerified ? (userData.issuedBy || 'Administrator') : undefined,
+      badges: autoVerified ? ['blue'] : [],
+      badgeType: autoVerified ? 'blue' : undefined,
+      isPermanent: true,
+      securityMigratedV2: true,
       registrationStatus: 'approved',
       tsidNumber,
       tsidIssuedAt: now,
@@ -2203,15 +2515,28 @@ class DatabaseManager {
     this.addActivityLog({
       type: 'account_created',
       title: 'Pembuatan Akun Siswa & Penerbitan TSID',
-      description: `Akun Siswa @${newUser.username} (${newUser.name} - ${newUser.kelas}) & TSID ${tsidNumber} berhasil diterbitkan oleh ${userData.issuedBy || 'Admin Administrasi'}.`,
+      description: `Akun Siswa @${newUser.username} (${newUser.name} - ${newUser.kelas}) & TSID ${tsidNumber} berhasil diterbitkan oleh ${userData.issuedBy || 'Admin Administrasi'} (Centang Biru Otomatis).`,
       userId: newUser.id,
       userName: newUser.name,
       userRole: newUser.role,
     });
+    this.recordSecurityAudit({
+      category: 'account',
+      action: 'account_created',
+      severity: 'info',
+      actorId: userData.actor?.id || 'system_admin',
+      actorUsername: userData.actor?.username || 'TAMANSISWA',
+      actorName: userData.actor?.name || userData.issuedBy || 'Administrator',
+      actorRole: userData.actor?.role || 'admin',
+      targetUserId: newUser.id,
+      targetUsername: newUser.username,
+      summary: `Akun siswa @${newUser.username} dibuat oleh Administrator (verified=${autoVerified})`,
+      details: `TSID: ${tsidNumber}, Kelas: ${newUser.kelas}`,
+    });
     try {
       this.createNotification({
         title: '🎓 Akun & TSID Digital Aktif',
-        message: `Selamat datang ${newUser.name}! Kartu Tanda Siswa Digital (TSID: ${tsidNumber}) Anda telah resmi diterbitkan.`,
+        message: `Selamat datang ${newUser.name}! Kartu Tanda Siswa Digital (TSID: ${tsidNumber}) Anda telah resmi diterbitkan dengan status terverifikasi.`,
         type: 'system',
         linkType: 'tsid',
         linkId: newUser.id,
@@ -2401,19 +2726,37 @@ class DatabaseManager {
       };
     }
 
+    let changedFields: string[] = [];
     if (data.username && data.username.trim().toLowerCase() !== user.username.toLowerCase()) {
       const trimmed = data.username.trim().toLowerCase().replace(/^@+/, '');
       if (trimmed.length < 3) {
         return { success: false, error: 'Username minimal 3 karakter.' };
       }
       const exists = this.data.users.find(
-        (u) => u.id !== user.id && (u.username || '').trim().toLowerCase().replace(/^@+/, '') === trimmed
+        (u) => u.id !== user.id && !u.isDeleted && (u.username || '').trim().toLowerCase().replace(/^@+/, '') === trimmed
       );
       if (exists) {
         return { success: false, conflict: true, error: `Username "${trimmed}" sudah digunakan oleh akun lain.` };
       }
+      const prevUn = user.username;
       user.username = trimmed;
-      user.qrToken = generateQrToken(user.id, trimmed);
+      user.qrToken =
+        user.role === 'siswa' && user.tsidNumber
+          ? generateTsidQrToken(user.id, trimmed, user.tsidNumber, user.tsidVersion || 1)
+          : generateQrToken(user.id, trimmed);
+      changedFields.push(`username:${prevUn}->${trimmed}`);
+      this.recordSecurityAudit({
+        category: 'account',
+        action: 'username_changed',
+        severity: 'warning',
+        actorId: 'admin',
+        actorUsername: 'TAMANSISWA',
+        actorName: 'Administrator',
+        actorRole: 'admin',
+        targetUserId: user.id,
+        targetUsername: trimmed,
+        summary: `Username diubah dari @${prevUn} menjadi @${trimmed}`,
+      });
     }
     if (data.name && data.name.trim()) user.name = data.name.trim();
     if (data.gender) user.gender = data.gender;
@@ -2422,12 +2765,22 @@ class DatabaseManager {
     if (data.email !== undefined) user.email = data.email.trim();
     if (data.bio !== undefined) user.bio = data.bio.trim();
     if (data.jabatan !== undefined) user.jabatan = data.jabatan.trim();
-    if (data.role && user.username !== 'TAMANSISWA') {
+    if (data.role && user.username !== 'TAMANSISWA' && data.role !== user.role) {
+      const prevRole = user.role;
       user.role = data.role;
-      if (data.role !== 'siswa') {
-        user.isVerified = true;
-        user.badgeType = data.role === 'support' ? 'developer' : 'blue';
-      }
+      changedFields.push(`role:${prevRole}->${data.role}`);
+      this.recordSecurityAudit({
+        category: 'role',
+        action: 'role_changed',
+        severity: 'warning',
+        actorId: 'admin',
+        actorUsername: 'TAMANSISWA',
+        actorName: 'Administrator',
+        actorRole: 'admin',
+        targetUserId: user.id,
+        targetUsername: user.username,
+        summary: `Role @${user.username} diubah dari ${prevRole.toUpperCase()} menjadi ${data.role.toUpperCase()}`,
+      });
     }
     if (data.isActive !== undefined && user.username !== 'TAMANSISWA') {
       user.isActive = Boolean(data.isActive);
@@ -2436,8 +2789,10 @@ class DatabaseManager {
       }
     }
     if (data.password !== undefined && data.password.trim().length > 0) {
-      if (data.password.trim().length < 3) {
-        return { success: false, error: 'Password minimal 3 karakter.' };
+      const minLen = this.getSystemSecuritySettings().minPasswordLength || 12;
+      const pwCheck = validateStrongPassword(data.password.trim(), minLen);
+      if (!pwCheck.valid) {
+        return { success: false, error: pwCheck.error };
       }
       const hashed = hashPassword(data.password.trim());
       user.passwordHash = hashed.hash;
@@ -2445,6 +2800,7 @@ class DatabaseManager {
       delete (user as any).password;
       delete (user as any).initialPassword;
       user.passwordChanged = true;
+      user.passwordUpdatedAt = new Date().toISOString();
       user.tokenVersion = (user.tokenVersion ?? 0) + 1;
     }
     user.updatedAt = new Date().toISOString();
@@ -2463,17 +2819,24 @@ class DatabaseManager {
     email?: string;
     phone?: string;
     isActive?: boolean;
+    mustChangePassword?: boolean;
     issuedBy?: string;
+    actor?: { id: string; username: string; name: string; role: UserRole };
   }): { success: boolean; user?: User; error?: string } {
     const cleanUsername = (data.username || '').trim().toLowerCase().replace(/^@+/, '');
     if (!cleanUsername || cleanUsername.length < 3) {
       return { success: false, error: 'Username minimal 3 karakter.' };
     }
+    if (!/^[a-z0-9._-]+$/.test(cleanUsername)) {
+      return { success: false, error: 'Username hanya boleh huruf kecil, angka, titik (.), garis bawah (_), atau strip (-).' };
+    }
     if (!data.name || !data.name.trim()) {
       return { success: false, error: 'Nama lengkap wajib diisi.' };
     }
-    if (!data.password || data.password.trim().length < 3) {
-      return { success: false, error: 'Password minimal 3 karakter.' };
+    const minLen = this.getSystemSecuritySettings().minPasswordLength || 12;
+    const pwCheck = validateStrongPassword(data.password || '', minLen);
+    if (!pwCheck.valid) {
+      return { success: false, error: pwCheck.error };
     }
     const role: UserRole = data.role || 'siswa';
     if (role === 'siswa') {
@@ -2486,22 +2849,25 @@ class DatabaseManager {
         phone: data.phone,
         email: data.email,
         isActive: data.isActive,
+        mustChangePassword: data.mustChangePassword,
         issuedBy: data.issuedBy,
+        actor: data.actor,
       });
     }
     const exists = this.data.users.find(
-      (u) => (u.username || '').trim().toLowerCase().replace(/^@+/, '') === cleanUsername
+      (u) => !u.isDeleted && (u.username || '').trim().toLowerCase().replace(/^@+/, '') === cleanUsername
     );
     if (exists) {
       return { success: false, error: `Username "@${cleanUsername}" sudah digunakan.` };
     }
     const now = new Date().toISOString();
-    const id = `user_${role}_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`;
+    const id = `user_${role}_${crypto.randomUUID().slice(0, 10)}`;
     const pass = hashPassword(data.password.trim());
     this.data.deletedUserIds = (this.data.deletedUserIds || []).filter(
       (did) => did !== id && did.toLowerCase().replace(/^@+/, '') !== cleanUsername
     );
-    const defaultBadges: UserBadgeCode[] = role === 'support' ? ['dt'] : ['blue'];
+    const autoVerified = this.getSystemSecuritySettings().autoVerifyAdminCreated !== false;
+    const defaultBadges: UserBadgeCode[] = role === 'support' ? ['blue', 'dt'] : autoVerified ? ['blue'] : [];
     const newUser: User = {
       id,
       username: cleanUsername,
@@ -2513,12 +2879,17 @@ class DatabaseManager {
       passwordHash: pass.hash,
       salt: pass.salt,
       tokenVersion: 0,
-      mustChangePassword: role === 'support',
+      mustChangePassword: data.mustChangePassword !== undefined ? Boolean(data.mustChangePassword) : role === 'support',
       isSupportHelpdesk: role === 'support',
       isActive: data.isActive !== undefined ? data.isActive : true,
-      isVerified: true,
-      badgeType: role === 'support' ? 'dt' : 'blue',
+      isVerified: autoVerified,
+      verified: autoVerified,
+      verifiedAt: autoVerified ? now : undefined,
+      verifiedBy: autoVerified ? (data.issuedBy || 'Administrator') : undefined,
+      badgeType: role === 'support' ? 'dt' : autoVerified ? 'blue' : undefined,
       badges: defaultBadges,
+      isPermanent: true,
+      securityMigratedV2: true,
       email: data.email?.trim() || undefined,
       phone: data.phone?.trim() || undefined,
       qrToken: generateQrToken(id, cleanUsername),
@@ -2535,6 +2906,19 @@ class DatabaseManager {
       userId: newUser.id,
       userName: newUser.name,
       userRole: newUser.role,
+    });
+    this.recordSecurityAudit({
+      category: 'account',
+      action: 'account_created',
+      severity: 'info',
+      actorId: data.actor?.id || 'system_admin',
+      actorUsername: data.actor?.username || 'TAMANSISWA',
+      actorName: data.actor?.name || data.issuedBy || 'Administrator',
+      actorRole: data.actor?.role || 'admin',
+      targetUserId: newUser.id,
+      targetUsername: newUser.username,
+      summary: `Akun ${role.toUpperCase()} @${newUser.username} dibuat (verified=${autoVerified})`,
+      details: `Jabatan: ${newUser.jabatan}`,
     });
     return { success: true, user: newUser };
   }
@@ -2596,18 +2980,21 @@ class DatabaseManager {
     userId: string,
     newPassword: string,
     actor?: { id: string; name: string; role: UserRole },
-    note?: string
+    note?: string,
+    requireChangeOnLogin: boolean = false
   ): { success: boolean; error?: string } {
     const user = this.findUserById(userId);
     if (!user) return { success: false, error: 'Pengguna tidak ditemukan.' };
-    if (user.username === 'TAMANSISWA') {
-      return { success: false, error: 'Password Admin Utama TAMANSISWA dilindungi dan tidak dapat diubah.' };
+    if (user.username === 'TAMANSISWA' && actor?.id !== user.id) {
+      return { success: false, error: 'Password Admin Utama TAMANSISWA hanya dapat diubah oleh Administrator Utama sendiri.' };
     }
     if (actor?.role === 'support' && user.role !== 'siswa') {
       return { success: false, error: 'Akun Support hanya diizinkan melakukan reset password akun siswa.' };
     }
-    if (!newPassword || newPassword.trim().length < 6) {
-      return { success: false, error: 'Password baru minimal 6 karakter demi keamanan akun.' };
+    const minLen = this.getSystemSecuritySettings().minPasswordLength || 12;
+    const pwCheck = validateStrongPassword(newPassword || '', minLen);
+    if (!pwCheck.valid) {
+      return { success: false, error: pwCheck.error };
     }
     const cleanPass = newPassword.trim();
     const hashed = hashPassword(cleanPass);
@@ -2616,8 +3003,11 @@ class DatabaseManager {
     delete (user as any).password;
     delete (user as any).initialPassword;
     user.tokenVersion = (user.tokenVersion ?? 0) + 1;
-    (user as any).passwordChanged = true;
-    user.mustChangePassword = false;
+    (user as any).passwordChanged = !requireChangeOnLogin;
+    user.mustChangePassword = Boolean(requireChangeOnLogin);
+    user.passwordUpdatedAt = new Date().toISOString();
+    user.failedLoginCount = 0;
+    user.lockedUntil = undefined;
     user.updatedAt = new Date().toISOString();
 
     const actorId = actor?.id || 'system_admin';
@@ -2634,13 +3024,29 @@ class DatabaseManager {
       actorName,
       actorRole,
       action: actionType,
-      note: note || `Reset password oleh ${actorName}`,
+      note: note || (requireChangeOnLogin ? `Password sementara diterbitkan oleh ${actorName}` : `Reset password oleh ${actorName}`),
       securityNotified: true,
+    });
+
+    this.recordSecurityAudit({
+      category: 'security',
+      action: requireChangeOnLogin ? 'temp_password_set' : 'password_reset',
+      severity: 'warning',
+      actorId,
+      actorUsername: actorName,
+      actorName,
+      actorRole,
+      targetUserId: user.id,
+      targetUsername: user.username,
+      summary: requireChangeOnLogin
+        ? `Password sementara disetel untuk @${user.username}`
+        : `Password @${user.username} direset oleh ${actorName}`,
+      details: note || undefined,
     });
 
     this.addActivityLog({
       type: 'admin_action',
-      title: 'Reset Password Akun',
+      title: requireChangeOnLogin ? 'Penerbitan Password Sementara' : 'Reset Password Akun',
       description: `Password untuk @${user.username} (${user.name}) diperbarui oleh ${actorName} (${actorRole}).`,
       userId: actorId,
       userName: actorName,
@@ -2674,17 +3080,16 @@ class DatabaseManager {
   public changePassword(userId: string, oldPassword: string, newPassword: string): { success: boolean; error?: string } {
     const user = this.findUserById(userId);
     if (!user) return { success: false, error: 'Pengguna tidak ditemukan.' };
-    if (user.username === 'TAMANSISWA') {
-      return { success: false, error: 'Password Administrator Utama berstatus tetap dan tidak dapat diubah.' };
-    }
     if (!verifyPassword(oldPassword, user.passwordHash, user.salt)) {
       return { success: false, error: 'Password lama tidak sesuai.' };
     }
-    const cleanNew = newPassword.trim();
-    if (cleanNew.length < 6) {
-      return { success: false, error: 'Password baru minimal 6 karakter.' };
+    const cleanNew = (newPassword || '').trim();
+    const minLen = this.getSystemSecuritySettings().minPasswordLength || 12;
+    const pwCheck = validateStrongPassword(cleanNew, minLen);
+    if (!pwCheck.valid) {
+      return { success: false, error: pwCheck.error };
     }
-    if (cleanNew === oldPassword.trim() || cleanNew === 'TAMANSISWA1') {
+    if (cleanNew === oldPassword.trim()) {
       return { success: false, error: 'Password baru tidak boleh sama dengan password lama atau password bawaan awal.' };
     }
 
@@ -2697,6 +3102,9 @@ class DatabaseManager {
     user.tokenVersion = (user.tokenVersion ?? 0) + 1;
     (user as any).passwordChanged = true;
     user.mustChangePassword = false;
+    user.passwordUpdatedAt = new Date().toISOString();
+    user.failedLoginCount = 0;
+    user.lockedUntil = undefined;
     user.updatedAt = new Date().toISOString();
 
     this.recordPasswordAudit({
@@ -2710,6 +3118,21 @@ class DatabaseManager {
       action: wasInitialMandatory ? 'initial_password_change' : 'user_password_change',
       note: wasInitialMandatory ? 'Pergantian password awal wajib berhasil' : 'Pergantian password mandiri oleh pengguna',
       securityNotified: true,
+    });
+
+    this.recordSecurityAudit({
+      category: 'security',
+      action: 'password_changed',
+      severity: 'info',
+      actorId: user.id,
+      actorUsername: user.username,
+      actorName: user.name,
+      actorRole: user.role,
+      targetUserId: user.id,
+      targetUsername: user.username,
+      summary: wasInitialMandatory
+        ? `Pengguna @${user.username} menyelesaikan penggantian password awal wajib`
+        : `Pengguna @${user.username} memperbarui password keamanan`,
     });
 
     this.addActivityLog({
@@ -2804,14 +3227,21 @@ class DatabaseManager {
     const cleanBadges = Array.from(new Set((badges || []).filter((b): b is UserBadgeCode => allowed.includes(b))));
 
     user.badges = cleanBadges;
-    user.isVerified = cleanBadges.includes('blue') || cleanBadges.length > 0;
-    user.isDeveloper = cleanBadges.includes('developer') || user.isDeveloper;
+    const now = new Date().toISOString();
+    const isNowVerified = cleanBadges.includes('blue') || cleanBadges.length > 0;
+    user.isVerified = isNowVerified;
+    user.verified = isNowVerified;
+    if (isNowVerified) {
+      user.verifiedAt = user.verifiedAt || now;
+      user.verifiedBy = actor.name;
+    }
+    user.isDeveloper = cleanBadges.includes('developer');
     if (cleanBadges.includes('developer')) user.badgeType = 'developer';
     else if (cleanBadges.includes('blue')) user.badgeType = 'blue';
     else if (cleanBadges.includes('sa')) user.badgeType = 'sa';
     else if (cleanBadges.includes('dt')) user.badgeType = 'dt';
     else user.badgeType = undefined;
-    user.updatedAt = new Date().toISOString();
+    user.updatedAt = now;
 
     // Sync denormalized author fields across existing posts, comments & stories
     this.data.posts.forEach((p) => {
@@ -2837,6 +3267,19 @@ class DatabaseManager {
         s.authorBadgeType = user.badgeType;
         s.authorBadges = [...cleanBadges];
       }
+    });
+
+    this.recordSecurityAudit({
+      category: 'verification',
+      action: isNowVerified ? 'verification_granted' : 'verification_revoked',
+      severity: isNowVerified ? 'info' : 'warning',
+      actorId: actor.id,
+      actorUsername: actor.name,
+      actorName: actor.name,
+      actorRole: actor.role,
+      targetUserId: user.id,
+      targetUsername: user.username,
+      summary: `Status verifikasi/lencana @${user.username} diubah menjadi [${cleanBadges.join(', ') || 'Dicabut'}]`,
     });
 
     this.addActivityLog({
@@ -2995,7 +3438,10 @@ class DatabaseManager {
     user.username = trimmed;
     user.lastUsernameChange = new Date().toISOString();
     user.updatedAt = new Date().toISOString();
-    user.qrToken = generateQrToken(user.id, trimmed);
+    user.qrToken =
+      user.role === 'siswa' && user.tsidNumber
+        ? generateTsidQrToken(user.id, trimmed, user.tsidNumber, user.tsidVersion || 1)
+        : generateQrToken(user.id, trimmed);
 
     if (!user.usernameChangeHistory) {
       user.usernameChangeHistory = [];
@@ -3004,6 +3450,19 @@ class DatabaseManager {
       oldUsername,
       newUsername: trimmed,
       changedAt: user.lastUsernameChange,
+    });
+
+    this.recordSecurityAudit({
+      category: 'account',
+      action: 'username_changed',
+      severity: 'info',
+      actorId: user.id,
+      actorUsername: trimmed,
+      actorName: user.name,
+      actorRole: user.role,
+      targetUserId: user.id,
+      targetUsername: trimmed,
+      summary: `Pengguna mengubah username dari @${oldUsername} menjadi @${trimmed}`,
     });
 
     this.save();
@@ -3018,8 +3477,10 @@ class DatabaseManager {
       return { success: false, error: 'Akun Administrator tidak memerlukan pengajuan ganti sandi.' };
     }
 
-    if (!newPassword || newPassword.length < 6) {
-      return { success: false, error: 'Password baru minimal 6 karakter demi keamanan akun.' };
+    const minLen = this.getSystemSecuritySettings().minPasswordLength || 12;
+    const pwCheck = validateStrongPassword(newPassword || '', minLen);
+    if (!pwCheck.valid) {
+      return { success: false, error: pwCheck.error };
     }
 
     // Check for existing pending request
@@ -5447,20 +5908,22 @@ class DatabaseManager {
       throw new Error('Username guru minimal 3 karakter.');
     }
     const existing = this.data.users.find(
-      (u) => (u.username || '').trim().toLowerCase().replace(/^@+/, '') === cleanUsername
+      (u) => !u.isDeleted && (u.username || '').trim().toLowerCase().replace(/^@+/, '') === cleanUsername
     );
     if (existing) throw new Error('Username guru sudah digunakan.');
 
-    const rawPassword = data.password?.trim() || ('Tamvesta!G' + Math.floor(1000 + Math.random() * 9000));
-    if (rawPassword.length < 3) {
-      throw new Error('Password minimal 3 karakter.');
+    const rawPassword = data.password?.trim() || generateTemporaryPassword(14);
+    const minLen = this.getSystemSecuritySettings().minPasswordLength || 12;
+    const pwCheck = validateStrongPassword(rawPassword, minLen);
+    if (!pwCheck.valid) {
+      throw new Error(pwCheck.error || `Password minimal ${minLen} karakter.`);
     }
     const pass = hashPassword(rawPassword);
-    const id = `user_teacher_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`;
+    const id = `user_teacher_${crypto.randomUUID().slice(0, 10)}`;
     this.data.deletedUserIds = (this.data.deletedUserIds || []).filter(
       (did) => did !== id && did.toLowerCase().replace(/^@+/, '') !== cleanUsername
     );
-
+    const now = new Date().toISOString();
     const newTeacher: User = {
       id,
       username: cleanUsername,
@@ -5470,23 +5933,29 @@ class DatabaseManager {
       passwordHash: pass.hash,
       salt: pass.salt,
       tokenVersion: 0,
-      mustChangePassword: false,
+      mustChangePassword: !data.password?.trim(),
       isActive: true,
-      isVerified: true, // Guru otomatis terverifikasi centang biru permanen
-      badgeType: 'blue', // Centang biru resmi untuk Guru & Staf
+      isVerified: true,
+      verified: true,
+      verifiedAt: now,
+      verifiedBy: 'Administrator',
+      badges: ['blue'],
+      badgeType: 'blue',
+      isPermanent: true,
+      securityMigratedV2: true,
       email: data.email?.trim() || undefined,
       phone: data.phone?.trim() || undefined,
       qrToken: generateQrToken(id, cleanUsername),
       avatarUrl: `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(data.name.trim())}&backgroundColor=059669`,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
+      createdAt: now,
+      updatedAt: now,
     };
     this.data.users.unshift(newTeacher);
     this.save();
     this.addActivityLog({
       type: 'account_created',
       title: 'Pembuatan Akun Guru',
-      description: `Akun Guru @${newTeacher.username} (${newTeacher.name}) berhasil dibuat.`,
+      description: `Akun Guru @${newTeacher.username} (${newTeacher.name}) berhasil dibuat (Centang Biru Otomatis).`,
       userId: newTeacher.id,
       userName: newTeacher.name,
       userRole: newTeacher.role,
@@ -5502,7 +5971,7 @@ class DatabaseManager {
     }
     if (data.username && data.username.trim().toLowerCase() !== teacher.username.toLowerCase()) {
       const cleanU = data.username.trim().toLowerCase().replace(/^@+/, '');
-      const dup = this.data.users.find((u) => u.id !== id && u.username.toLowerCase() === cleanU);
+      const dup = this.data.users.find((u) => u.id !== id && !u.isDeleted && u.username.toLowerCase() === cleanU);
       if (dup) throw new Error(`Username @${cleanU} sudah digunakan akun lain.`);
       teacher.username = cleanU;
       teacher.qrToken = generateQrToken(teacher.id, cleanU);
@@ -5513,10 +5982,6 @@ class DatabaseManager {
     if (data.phone !== undefined) teacher.phone = data.phone;
     if (data.role && teacher.username !== 'TAMANSISWA') {
       teacher.role = data.role;
-      if (data.role !== 'siswa') {
-        teacher.isVerified = true;
-        teacher.badgeType = data.role === 'support' ? 'developer' : 'blue';
-      }
     }
     if (data.isActive !== undefined && teacher.username !== 'TAMANSISWA') {
       teacher.isActive = data.isActive;
@@ -5525,17 +5990,23 @@ class DatabaseManager {
       }
     }
     if (data.password !== undefined && data.password.trim().length > 0) {
-      if (data.password.trim().length < 3) {
-        throw new Error('Password baru minimal 3 karakter.');
+      const minLen = this.getSystemSecuritySettings().minPasswordLength || 12;
+      const pwCheck = validateStrongPassword(data.password.trim(), minLen);
+      if (!pwCheck.valid) {
+        throw new Error(pwCheck.error || `Password minimal ${minLen} karakter.`);
       }
       const pass = hashPassword(data.password.trim());
       teacher.passwordHash = pass.hash;
       teacher.salt = pass.salt;
       delete (teacher as any).password;
       delete (teacher as any).initialPassword;
+      teacher.passwordUpdatedAt = new Date().toISOString();
       teacher.tokenVersion = (teacher.tokenVersion ?? 0) + 1;
     }
-    if (data.isVerified !== undefined && teacher.role === 'siswa') teacher.isVerified = data.isVerified;
+    if (data.isVerified !== undefined) {
+      teacher.isVerified = Boolean(data.isVerified);
+      teacher.verified = teacher.isVerified;
+    }
     teacher.updatedAt = new Date().toISOString();
     this.save();
     return teacher;
@@ -5697,45 +6168,70 @@ class DatabaseManager {
     return Array.isArray(this.data.deletedDocumentIds) ? this.data.deletedDocumentIds : [];
   }
 
-  toggleVerifiedBadge(userId: string): { isVerified: boolean; permanent?: boolean } {
-    const user = this.data.users.find((u) => u.id === userId);
+  toggleVerifiedBadge(
+    userId: string,
+    explicitVerified?: boolean,
+    actor?: { id: string; username: string; name: string; role: UserRole }
+  ): { isVerified: boolean; verified: boolean; user: User } {
+    const user = this.data.users.find((u) => u.id === userId && !u.isDeleted);
     if (!user) throw new Error('Pengguna tidak ditemukan.');
 
-    // Seluruh akun Guru & Staf (non-siswa): centang biru PERMANEN — tidak bisa dinonaktifkan
-    if (user.role && user.role !== 'siswa') {
-      const resolvedBadge = user.role === 'support' || (user as any).isDeveloper ? 'developer' : 'blue';
-      user.isVerified = true;
-      user.badgeType = resolvedBadge;
-      if (Array.isArray(this.data.posts)) {
-        this.data.posts.forEach((p) => {
-          if (p.authorId === userId) { p.authorIsVerified = true; p.authorBadgeType = resolvedBadge; }
-        });
-      }
-      if (Array.isArray(this.data.stories)) {
-        this.data.stories.forEach((s) => {
-          if (s.authorId === userId) { s.authorIsVerified = true; s.authorBadgeType = resolvedBadge; }
-        });
-      }
-      this.save();
-      return { isVerified: true, permanent: true };
-    }
+    const nextVerified = explicitVerified !== undefined ? Boolean(explicitVerified) : !Boolean(user.isVerified);
+    const now = new Date().toISOString();
+    user.isVerified = nextVerified;
+    user.verified = nextVerified;
 
-    // Akun lain: toggle biasa
-    user.isVerified = !user.isVerified;
-    if (user.isVerified && !user.badgeType) user.badgeType = 'blue';
-    if (!user.isVerified) user.badgeType = undefined;
+    const currentBadges = new Set<UserBadgeCode>(Array.isArray(user.badges) ? user.badges : []);
+    if (nextVerified) {
+      currentBadges.add('blue');
+      if (!user.badgeType) user.badgeType = 'blue';
+      user.verifiedAt = now;
+      user.verifiedBy = actor?.name || 'Administrator';
+    } else {
+      currentBadges.delete('blue');
+      if (user.badgeType === 'blue') {
+        user.badgeType = currentBadges.has('sa') ? 'sa' : currentBadges.has('dt') ? 'dt' : undefined;
+      }
+    }
+    user.badges = Array.from(currentBadges);
+    user.updatedAt = now;
+
     if (Array.isArray(this.data.posts)) {
       this.data.posts.forEach((p) => {
-        if (p.authorId === userId) p.authorIsVerified = user.isVerified;
+        if (p.authorId === userId) {
+          p.authorIsVerified = user.isVerified;
+          p.authorBadgeType = user.badgeType;
+          p.authorBadges = [...(user.badges || [])];
+        }
       });
     }
     if (Array.isArray(this.data.stories)) {
       this.data.stories.forEach((s) => {
-        if (s.authorId === userId) s.authorIsVerified = user.isVerified;
+        if (s.authorId === userId) {
+          s.authorIsVerified = user.isVerified;
+          s.authorBadgeType = user.badgeType;
+          s.authorBadges = [...(user.badges || [])];
+        }
       });
     }
+
+    this.recordSecurityAudit({
+      category: 'verification',
+      action: nextVerified ? 'verification_granted' : 'verification_revoked',
+      severity: nextVerified ? 'info' : 'warning',
+      actorId: actor?.id || 'system_admin',
+      actorUsername: actor?.username || 'TAMANSISWA',
+      actorName: actor?.name || 'Administrator',
+      actorRole: actor?.role || 'admin',
+      targetUserId: user.id,
+      targetUsername: user.username,
+      summary: nextVerified
+        ? `Centang Biru diberikan kepada @${user.username}`
+        : `Centang Biru dicabut dari @${user.username}`,
+    });
+
     this.save();
-    return { isVerified: user.isVerified };
+    return { isVerified: user.isVerified, verified: user.verified, user };
   }
 
   toggleAlumniStatus(studentId: string): { isAlumni: boolean } {
@@ -6642,45 +7138,56 @@ class DatabaseManager {
     password?: string;
     email?: string;
     phone?: string;
+    mustChangePassword?: boolean;
   }): User {
     const cleanU = (data.username || '').trim().toLowerCase().replace(/^@+/, '');
     if (!cleanU || cleanU.length < 3) {
       throw new Error('Username minimal 3 karakter.');
     }
     const existing = this.data.users.find(
-      (u) => (u.username || '').trim().toLowerCase().replace(/^@+/, '') === cleanU
+      (u) => !u.isDeleted && (u.username || '').trim().toLowerCase().replace(/^@+/, '') === cleanU
     );
     if (existing) throw new Error(`Username @${cleanU} sudah digunakan.`);
 
-    const rawPassword = data.password?.trim() || ('Tamvesta!' + Math.floor(1000 + Math.random() * 9000));
-    if (rawPassword.length < 3) {
-      throw new Error('Password minimal 3 karakter.');
+    const rawPassword = data.password?.trim() || generateTemporaryPassword(14);
+    const minLen = this.getSystemSecuritySettings().minPasswordLength || 12;
+    const pwCheck = validateStrongPassword(rawPassword, minLen);
+    if (!pwCheck.valid) {
+      throw new Error(pwCheck.error || `Password minimal ${minLen} karakter.`);
     }
     const pass = hashPassword(rawPassword);
-    const id = `user_staff_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`;
+    const id = `user_staff_${crypto.randomUUID().slice(0, 10)}`;
     this.data.deletedUserIds = (this.data.deletedUserIds || []).filter(
       (did) => did !== id && did.toLowerCase().replace(/^@+/, '') !== cleanU
     );
-
+    const now = new Date().toISOString();
+    const role = data.role || 'tata_usaha';
     const newStaff: User = {
       id,
       username: cleanU,
       name: data.name.trim(),
-      role: data.role || 'tata_usaha',
-      jabatan: data.jabatan || (data.role === 'admin' ? 'Administrator' : data.role === 'kepala_sekolah' ? 'Kepala Sekolah' : 'Staf Tata Usaha'),
+      role,
+      jabatan: data.jabatan || (role === 'admin' ? 'Administrator' : role === 'kepala_sekolah' ? 'Kepala Sekolah' : 'Staf Tata Usaha'),
       passwordHash: pass.hash,
       salt: pass.salt,
       tokenVersion: 0,
-      mustChangePassword: false,
+      mustChangePassword: data.mustChangePassword !== undefined ? Boolean(data.mustChangePassword) : !data.password?.trim() || role === 'support',
+      isSupportHelpdesk: role === 'support',
       isActive: true,
-      isVerified: (data.role || 'tata_usaha') !== 'siswa' ? true : undefined,
-      badgeType: (data.role || 'tata_usaha') !== 'siswa' ? (data.role === 'support' ? 'developer' : 'blue') : undefined,
+      isVerified: true,
+      verified: true,
+      verifiedAt: now,
+      verifiedBy: 'Administrator',
+      badges: role === 'support' ? ['blue', 'dt'] : ['blue'],
+      badgeType: role === 'support' ? 'dt' : 'blue',
+      isPermanent: true,
+      securityMigratedV2: true,
       email: data.email?.trim() || undefined,
       phone: data.phone?.trim() || undefined,
       qrToken: generateQrToken(id, cleanU),
       avatarUrl: `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(data.name.trim())}&backgroundColor=059669`,
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
+      createdAt: now,
+      updatedAt: now,
     };
     this.data.users.unshift(newStaff);
     this.save();
@@ -6688,7 +7195,7 @@ class DatabaseManager {
     this.addActivityLog({
       type: 'account_created',
       title: 'Pembuatan Akun Staf/Administrasi',
-      description: `Akun ${newStaff.role.toUpperCase()} @${newStaff.username} (${newStaff.name}) berhasil didaftarkan.`,
+      description: `Akun ${newStaff.role.toUpperCase()} @${newStaff.username} (${newStaff.name}) berhasil didaftarkan (Centang Biru Otomatis).`,
       userId: newStaff.id,
       userName: newStaff.name,
       userRole: newStaff.role,
@@ -6950,6 +7457,830 @@ class DatabaseManager {
   getActivityLogs(): SchoolActivityLog[] {
     if (!Array.isArray(this.data.activityLogs)) return [];
     return this.data.activityLogs;
+  }
+
+  // -------------------------------------------------------------
+  // TAMVESTA SECURITY & ACCOUNT MANAGEMENT SYSTEM (V2)
+  // -------------------------------------------------------------
+  public getOrInitTokenSecret(): string {
+    if (!this.data.securitySecrets) this.data.securitySecrets = {};
+    if (!this.data.securitySecrets.tokenSecret) {
+      this.data.securitySecrets.tokenSecret = crypto.randomBytes(32).toString('hex');
+      this.saveDataDirect(this.data);
+    }
+    return this.data.securitySecrets.tokenSecret;
+  }
+
+  public getSystemSecuritySettings(): SystemSecuritySettings {
+    if (!this.data.systemSecuritySettings) {
+      this.data.systemSecuritySettings = getDefaultSecuritySettings();
+    }
+    return this.data.systemSecuritySettings;
+  }
+
+  public updateSystemSecuritySettings(
+    partial: Partial<SystemSecuritySettings>,
+    actor: { id: string; username: string; name: string; role: UserRole }
+  ): SystemSecuritySettings {
+    const current = this.getSystemSecuritySettings();
+    const next: SystemSecuritySettings = {
+      ...current,
+      minPasswordLength: Math.max(12, Math.min(64, Number(partial.minPasswordLength ?? current.minPasswordLength) || 12)),
+      maxLoginAttempts: Math.max(3, Math.min(20, Number(partial.maxLoginAttempts ?? current.maxLoginAttempts) || 5)),
+      lockoutMinutes: Math.max(1, Math.min(1440, Number(partial.lockoutMinutes ?? current.lockoutMinutes) || 15)),
+      sessionIdleMinutes: Math.max(5, Math.min(480, Number(partial.sessionIdleMinutes ?? current.sessionIdleMinutes) || 30)),
+      requireStrongPassword: partial.requireStrongPassword !== undefined ? Boolean(partial.requireStrongPassword) : current.requireStrongPassword,
+      autoVerifyAdminCreated: partial.autoVerifyAdminCreated !== undefined ? Boolean(partial.autoVerifyAdminCreated) : current.autoVerifyAdminCreated,
+      securitySchemaVersion: 2,
+      osisPermissions: {
+        ...current.osisPermissions,
+        ...(partial.osisPermissions || {}),
+      },
+      supportPermissions: {
+        ...current.supportPermissions,
+        ...(partial.supportPermissions || {}),
+      },
+      updatedAt: new Date().toISOString(),
+      updatedBy: actor.name,
+    };
+
+    this.data.systemSecuritySettings = next;
+    this.recordSecurityAudit({
+      category: 'security',
+      action: 'security_settings_changed',
+      severity: 'warning',
+      actorId: actor.id,
+      actorUsername: actor.username,
+      actorName: actor.name,
+      actorRole: actor.role,
+      summary: 'Pengaturan kebijakan keamanan sistem & izin akses diperbarui Administrator',
+      details: `MinPass=${next.minPasswordLength}, MaxAttempt=${next.maxLoginAttempts}, Lockout=${next.lockoutMinutes}m, Idle=${next.sessionIdleMinutes}m`,
+    });
+    this.emitRealtimeEvent({
+      type: 'sync_update',
+      entity: 'system',
+      action: 'updated',
+    });
+    this.save();
+    return next;
+  }
+
+  public recordSecurityAudit(
+    entry: Omit<SecurityAuditEntry, 'id' | 'timestamp' | 'integrityHash'>
+  ): SecurityAuditEntry {
+    if (!Array.isArray(this.data.securityAuditLogs)) {
+      this.data.securityAuditLogs = [];
+    }
+    const prevHash = this.data.securityAuditLogs[0]?.integrityHash || 'GENESIS';
+    const timestamp = new Date().toISOString();
+    const basePayload = {
+      ...entry,
+      id: `audit_${Date.now()}_${crypto.randomBytes(3).toString('hex')}`,
+      timestamp,
+    };
+    const integrityHash = crypto
+      .createHash('sha256')
+      .update(`${prevHash}|${JSON.stringify(basePayload)}`)
+      .digest('hex');
+
+    const fullEntry: SecurityAuditEntry = {
+      ...basePayload,
+      integrityHash,
+    };
+    this.data.securityAuditLogs.unshift(fullEntry);
+    if (this.data.securityAuditLogs.length > 1000) {
+      this.data.securityAuditLogs = this.data.securityAuditLogs.slice(0, 1000);
+    }
+    return fullEntry;
+  }
+
+  public getSecurityAuditLogs(): SecurityAuditEntry[] {
+    return Array.isArray(this.data.securityAuditLogs) ? this.data.securityAuditLogs : [];
+  }
+
+  public recordSuspiciousAndAudit(params: {
+    type: SuspiciousActivityEntry['type'];
+    severity: SuspiciousActivityEntry['severity'];
+    userId?: string;
+    username?: string;
+    actorName?: string;
+    actorRole?: string;
+    title: string;
+    description: string;
+    ipAddress?: string;
+    deviceInfo?: string;
+  }): SuspiciousActivityEntry {
+    if (!Array.isArray(this.data.suspiciousActivities)) {
+      this.data.suspiciousActivities = [];
+    }
+    const now = new Date().toISOString();
+    const alert: SuspiciousActivityEntry = {
+      id: `susp_${Date.now()}_${crypto.randomBytes(3).toString('hex')}`,
+      type: params.type,
+      severity: params.severity,
+      userId: params.userId,
+      username: params.username,
+      title: params.title,
+      description: params.description,
+      ipAddress: params.ipAddress,
+      deviceInfo: params.deviceInfo,
+      status: 'open',
+      timestamp: now,
+    };
+    this.data.suspiciousActivities.unshift(alert);
+    if (this.data.suspiciousActivities.length > 300) {
+      this.data.suspiciousActivities = this.data.suspiciousActivities.slice(0, 300);
+    }
+
+    this.recordSecurityAudit({
+      category: 'security',
+      action: 'suspicious_detected',
+      severity: params.severity === 'critical' || params.severity === 'high' ? 'critical' : 'warning',
+      actorId: params.userId || 'anonymous',
+      actorUsername: params.username || 'anonymous',
+      actorName: params.actorName || params.username || 'Anonim',
+      actorRole: params.actorRole || 'unknown',
+      targetUserId: params.userId,
+      targetUsername: params.username,
+      summary: params.title,
+      details: params.description,
+      ipAddress: params.ipAddress,
+      deviceInfo: params.deviceInfo,
+    });
+
+    this.save();
+    return alert;
+  }
+
+  public getSuspiciousActivities(): SuspiciousActivityEntry[] {
+    return Array.isArray(this.data.suspiciousActivities) ? this.data.suspiciousActivities : [];
+  }
+
+  public resolveSuspiciousActivity(
+    id: string,
+    status: 'investigating' | 'resolved',
+    actor: { id: string; username: string; name: string; role: UserRole }
+  ): SuspiciousActivityEntry | null {
+    if (!Array.isArray(this.data.suspiciousActivities)) return null;
+    const item = this.data.suspiciousActivities.find((s) => s.id === id);
+    if (!item) return null;
+    item.status = status;
+    if (status === 'resolved') {
+      item.resolvedAt = new Date().toISOString();
+      item.resolvedBy = actor.name;
+    }
+    this.recordSecurityAudit({
+      category: 'security',
+      action: 'suspicious_resolved',
+      severity: 'info',
+      actorId: actor.id,
+      actorUsername: actor.username,
+      actorName: actor.name,
+      actorRole: actor.role,
+      targetUserId: item.userId,
+      targetUsername: item.username,
+      summary: `Status aktivitas mencurigakan (${item.title}) diubah ke ${status.toUpperCase()}`,
+    });
+    this.save();
+    return item;
+  }
+
+  public getLoginHistory(): LoginHistoryEntry[] {
+    return Array.isArray(this.data.loginHistory) ? this.data.loginHistory : [];
+  }
+
+  public recordLoginOutcome(params: {
+    user?: User;
+    usernameAttempt: string;
+    status: LoginHistoryEntry['status'];
+    reason: string;
+    ipAddress: string;
+    userAgent: string;
+    deviceType: 'mobile' | 'tablet' | 'desktop';
+    os: string;
+    browser: string;
+    deviceName: string;
+    deviceId?: string;
+  }): { entry: LoginHistoryEntry; triggeredLockout: boolean; suspiciousAlert?: SuspiciousActivityEntry } {
+    if (!Array.isArray(this.data.loginHistory)) this.data.loginHistory = [];
+    const now = new Date().toISOString();
+    const settings = this.getSystemSecuritySettings();
+    let isSuspicious = false;
+    let suspiciousReason: string | undefined;
+    let triggeredLockout = false;
+    let suspiciousAlert: SuspiciousActivityEntry | undefined;
+
+    if (params.user && params.status === 'success') {
+      // Detect unrecognized device/IP compared to previous successful logins
+      const priorSuccesses = this.data.loginHistory.filter(
+        (h) => h.userId === params.user!.id && h.status === 'success'
+      );
+      if (priorSuccesses.length > 0) {
+        const recognized = priorSuccesses.some(
+          (h) => h.os === params.os && h.browser === params.browser && h.ipAddress === params.ipAddress
+        );
+        if (!recognized) {
+          isSuspicious = true;
+          suspiciousReason = `Login dari perangkat/jaringan baru: ${params.deviceName} (${params.ipAddress})`;
+          suspiciousAlert = this.recordSuspiciousAndAudit({
+            type: 'new_device',
+            severity: params.user.role === 'admin' || params.user.role === 'support' ? 'high' : 'medium',
+            userId: params.user.id,
+            username: params.user.username,
+            actorName: params.user.name,
+            actorRole: params.user.role,
+            title: 'Deteksi Login Perangkat Baru',
+            description: `@${params.user.username} masuk dari ${params.deviceName} dengan IP ${params.ipAddress}.`,
+            ipAddress: params.ipAddress,
+            deviceInfo: params.deviceName,
+          });
+          try {
+            this.createNotification({
+              title: '⚠️ Login dari Perangkat Baru Terdeteksi',
+              message: `Akun @${params.user.username} baru saja login melalui ${params.deviceName} (IP: ${params.ipAddress}). Jika bukan Anda, segera ganti kata sandi dan hubungi Administrator.`,
+              type: 'security',
+              isImportant: true,
+              targetUserId: params.user.id,
+            });
+          } catch (_) {}
+        }
+      }
+
+      // Check concurrent multi-device logins on privileged accounts
+      if (['admin', 'support', 'osis'].includes(params.user.role)) {
+        const activeSessions = this.getUserDeviceSessions(params.user.id).filter(
+          (s) => !s.isRevoked && s.ipAddress && s.ipAddress !== params.ipAddress
+        );
+        if (activeSessions.length >= 2) {
+          this.recordSuspiciousAndAudit({
+            type: 'multi_device_privileged',
+            severity: 'high',
+            userId: params.user.id,
+            username: params.user.username,
+            actorName: params.user.name,
+            actorRole: params.user.role,
+            title: 'Aktivitas Multi-IP Akun Istimewa',
+            description: `Akun ${params.user.role.toUpperCase()} @${params.user.username} memiliki sesi aktif dari ${activeSessions.length + 1} alamat IP berbeda.`,
+            ipAddress: params.ipAddress,
+            deviceInfo: params.deviceName,
+          });
+        }
+      }
+
+      params.user.failedLoginCount = 0;
+      params.user.lockedUntil = undefined;
+      params.user.lastLoginAt = now;
+      params.user.lastLoginIp = params.ipAddress;
+      params.user.lastLoginDevice = params.deviceName;
+
+      this.recordSecurityAudit({
+        category: 'auth',
+        action: 'login_success',
+        severity: 'info',
+        actorId: params.user.id,
+        actorUsername: params.user.username,
+        actorName: params.user.name,
+        actorRole: params.user.role,
+        targetUserId: params.user.id,
+        targetUsername: params.user.username,
+        summary: `Login berhasil oleh @${params.user.username} (${params.deviceName})`,
+        ipAddress: params.ipAddress,
+        deviceInfo: params.deviceName,
+      });
+    } else if (params.status !== 'success') {
+      if (params.user && params.status === 'failed') {
+        const prevFailAt = params.user.lastFailedLoginAt ? new Date(params.user.lastFailedLoginAt).getTime() : 0;
+        const windowMs = (settings.lockoutMinutes || 15) * 60 * 1000;
+        const withinWindow = Date.now() - prevFailAt <= windowMs;
+        params.user.failedLoginCount = withinWindow ? (params.user.failedLoginCount || 0) + 1 : 1;
+        params.user.lastFailedLoginAt = now;
+
+        const maxAttempts = settings.maxLoginAttempts || 5;
+        if (params.user.failedLoginCount >= maxAttempts) {
+          triggeredLockout = true;
+          isSuspicious = true;
+          suspiciousReason = `${params.user.failedLoginCount}x percobaan login gagal berulang dalam ${settings.lockoutMinutes} menit`;
+          // Apply temporary lockout cooldown on non-TAMANSISWA accounts; protect TAMANSISWA from remote DoS while alerting admin
+          if (params.user.username !== 'TAMANSISWA') {
+            params.user.lockedUntil = new Date(Date.now() + windowMs).toISOString();
+          }
+          suspiciousAlert = this.recordSuspiciousAndAudit({
+            type: 'brute_force',
+            severity: 'high',
+            userId: params.user.id,
+            username: params.user.username,
+            actorName: params.user.name,
+            actorRole: params.user.role,
+            title: 'Indikasi Brute-Force / Login Gagal Berulang',
+            description: `Terjadi ${params.user.failedLoginCount} percobaan gagal beruntun untuk akun @${params.user.username} dari IP ${params.ipAddress} (${params.deviceName}).`,
+            ipAddress: params.ipAddress,
+            deviceInfo: params.deviceName,
+          });
+        }
+      }
+
+      this.recordSecurityAudit({
+        category: 'auth',
+        action: 'login_failed',
+        severity: isSuspicious ? 'critical' : 'warning',
+        actorId: params.user?.id || 'unknown',
+        actorUsername: params.user?.username || params.usernameAttempt,
+        actorName: params.user?.name || params.usernameAttempt,
+        actorRole: params.user?.role || 'unknown',
+        targetUserId: params.user?.id,
+        targetUsername: params.user?.username || params.usernameAttempt,
+        summary: `Percobaan login ditolak (${params.status}) untuk "${params.usernameAttempt}": ${params.reason}`,
+        ipAddress: params.ipAddress,
+        deviceInfo: params.deviceName,
+      });
+    }
+
+    const entry: LoginHistoryEntry = {
+      id: `lh_${Date.now()}_${crypto.randomBytes(3).toString('hex')}`,
+      userId: params.user?.id,
+      username: params.user?.username || params.usernameAttempt,
+      name: params.user?.name,
+      role: params.user?.role,
+      status: params.status,
+      reason: params.reason,
+      ipAddress: params.ipAddress,
+      userAgent: params.userAgent,
+      deviceName: params.deviceName,
+      deviceType: params.deviceType,
+      os: params.os,
+      browser: params.browser,
+      deviceId: params.deviceId,
+      isSuspicious,
+      suspiciousReason,
+      timestamp: now,
+    };
+
+    this.data.loginHistory.unshift(entry);
+    if (this.data.loginHistory.length > 500) {
+      this.data.loginHistory = this.data.loginHistory.slice(0, 500);
+    }
+
+    this.save();
+    return { entry, triggeredLockout, suspiciousAlert };
+  }
+
+  public lockUserAccount(
+    userId: string,
+    locked: boolean,
+    reason: string | undefined,
+    actor: { id: string; username: string; name: string; role: UserRole }
+  ): { success: boolean; user?: User; error?: string } {
+    const user = this.findUserById(userId, true);
+    if (!user) return { success: false, error: 'Akun tidak ditemukan.' };
+    if (user.username === 'TAMANSISWA' && locked) {
+      return { success: false, error: 'Akun Administrator Utama TAMANSISWA tidak dapat dikunci permanen.' };
+    }
+    if (actor.role === 'support' && (locked || user.role !== 'siswa')) {
+      return { success: false, error: 'Support hanya diizinkan membantu membuka kunci akun siswa atas izin Administrator.' };
+    }
+
+    const now = new Date().toISOString();
+    user.isLocked = locked;
+    user.lockedUntil = locked ? user.lockedUntil : undefined;
+    user.failedLoginCount = locked ? user.failedLoginCount : 0;
+    if (locked) {
+      user.lockedAt = now;
+      user.lockedBy = actor.name;
+      user.lockReason = (reason || 'Dikunci oleh Administrator demi keamanan akun').trim();
+      user.tokenVersion = (user.tokenVersion ?? 0) + 1;
+      if (Array.isArray(this.data.deviceSessions)) {
+        this.data.deviceSessions = this.data.deviceSessions.filter((s) => {
+          if (s.userId === user.id) {
+            this.recordTombstone('deletedDeviceIds', s.id);
+            return false;
+          }
+          return true;
+        });
+      }
+      this.emitRealtimeEvent({
+        type: 'session_revoked',
+        entity: 'users',
+        action: 'status_changed',
+        entityId: user.id,
+        targetUserId: user.id,
+        payload: { reason: `Akun dikunci oleh ${actor.name}: ${user.lockReason}` },
+      });
+    } else {
+      user.lockedAt = undefined;
+      user.lockedBy = undefined;
+      user.lockReason = undefined;
+    }
+    user.updatedAt = now;
+
+    this.recordSecurityAudit({
+      category: 'security',
+      action: locked ? 'account_locked' : 'account_unlocked',
+      severity: locked ? 'warning' : 'info',
+      actorId: actor.id,
+      actorUsername: actor.username,
+      actorName: actor.name,
+      actorRole: actor.role,
+      targetUserId: user.id,
+      targetUsername: user.username,
+      summary: locked
+        ? `Akun @${user.username} dikunci oleh ${actor.name}`
+        : `Kunci akun @${user.username} dibuka kembali oleh ${actor.name}`,
+      details: reason || undefined,
+    });
+
+    this.save();
+    return { success: true, user };
+  }
+
+  public softDeleteUserAccount(
+    userId: string,
+    actor: { id: string; username: string; name: string; role: UserRole },
+    reason?: string
+  ): { success: boolean; user?: User; error?: string } {
+    const user = this.findUserById(userId, true);
+    if (!user) return { success: false, error: 'Akun tidak ditemukan.' };
+    if (user.username === 'TAMANSISWA') {
+      return { success: false, error: 'Akun Administrator Utama TAMANSISWA tidak dapat dihapus.' };
+    }
+    if (user.isDeleted) {
+      return { success: false, error: 'Akun ini sudah berstatus dihapus sementara (Soft Delete).' };
+    }
+
+    const now = new Date().toISOString();
+    user.isDeleted = true;
+    user.isActive = false;
+    user.deletedAt = now;
+    user.deletedBy = actor.name;
+    user.tokenVersion = (user.tokenVersion ?? 0) + 1;
+    if (user.role === 'siswa') {
+      user.tsidStatus = 'inactive';
+    }
+    user.updatedAt = now;
+
+    if (Array.isArray(this.data.deviceSessions)) {
+      this.data.deviceSessions = this.data.deviceSessions.filter((s) => {
+        if (s.userId === user.id) {
+          this.recordTombstone('deletedDeviceIds', s.id);
+          return false;
+        }
+        return true;
+      });
+    }
+
+    this.recordSecurityAudit({
+      category: 'account',
+      action: 'account_soft_deleted',
+      severity: 'warning',
+      actorId: actor.id,
+      actorUsername: actor.username,
+      actorName: actor.name,
+      actorRole: actor.role,
+      targetUserId: user.id,
+      targetUsername: user.username,
+      summary: `Akun @${user.username} (${user.name}) dinonaktifkan/hapus sementara (Soft Delete)`,
+      details: reason || undefined,
+    });
+
+    this.addActivityLog({
+      type: 'account_deleted',
+      title: 'Penghapusan Sementara Akun (Soft Delete)',
+      description: `Akun @${user.username} (${user.name}) dipindahkan ke Arsip Pemulihan oleh ${actor.name}.`,
+      userId: actor.id,
+      userName: actor.name,
+      userRole: actor.role,
+    });
+
+    this.emitRealtimeEvent({
+      type: 'session_revoked',
+      entity: 'users',
+      action: 'deleted',
+      entityId: user.id,
+      targetUserId: user.id,
+      payload: { reason: 'Akun dinonaktifkan oleh Administrator.' },
+    });
+
+    this.save();
+    return { success: true, user };
+  }
+
+  public restoreUserAccount(
+    userId: string,
+    actor: { id: string; username: string; name: string; role: UserRole }
+  ): { success: boolean; user?: User; error?: string } {
+    const user = this.findUserById(userId, true);
+    if (!user) return { success: false, error: 'Data akun di arsip tidak ditemukan.' };
+    const now = new Date().toISOString();
+    user.isDeleted = false;
+    user.deletedAt = undefined;
+    user.deletedBy = undefined;
+    user.isActive = true;
+    user.isLocked = false;
+    user.lockedUntil = undefined;
+    user.failedLoginCount = 0;
+    if (user.role === 'siswa') {
+      user.tsidStatus = 'active';
+    }
+    user.updatedAt = now;
+
+    this.data.deletedUserIds = (this.data.deletedUserIds || []).filter(
+      (did) => did !== user.id && did.toLowerCase() !== (user.username || '').toLowerCase()
+    );
+
+    this.recordSecurityAudit({
+      category: 'account',
+      action: 'account_restored',
+      severity: 'info',
+      actorId: actor.id,
+      actorUsername: actor.username,
+      actorName: actor.name,
+      actorRole: actor.role,
+      targetUserId: user.id,
+      targetUsername: user.username,
+      summary: `Akun @${user.username} (${user.name}) dipulihkan kembali menjadi Aktif`,
+    });
+
+    this.addActivityLog({
+      type: 'account_updated',
+      title: 'Pemulihan Akun Permanen',
+      description: `Akun @${user.username} (${user.name}) dipulihkan kembali oleh ${actor.name}.`,
+      userId: actor.id,
+      userName: actor.name,
+      userRole: actor.role,
+    });
+
+    this.save();
+    return { success: true, user };
+  }
+
+  public checkAndTouchSessionActivity(sessionId: string, userId: string): 'ok' | 'idle_expired' | 'revoked' {
+    if (!Array.isArray(this.data.deviceSessions)) return 'ok';
+    const session = this.data.deviceSessions.find((s) => s.id === sessionId && s.userId === userId);
+    if (!session) return 'ok';
+    if (session.isRevoked) return 'revoked';
+
+    const idleMinutes = this.getSystemSecuritySettings().sessionIdleMinutes || 30;
+    const idleMs = idleMinutes * 60 * 1000;
+    const lastMs = new Date(session.lastActivityAt || session.lastActive || session.createdAt).getTime();
+    if (Number.isFinite(lastMs) && Date.now() - lastMs > idleMs) {
+      session.isRevoked = true;
+      session.revokedAt = new Date().toISOString();
+      this.recordTombstone('deletedDeviceIds', session.id);
+      this.data.deviceSessions = this.data.deviceSessions.filter((s) => s.id !== session.id);
+      this.save();
+      return 'idle_expired';
+    }
+
+    // Touch timestamp cleanly (save throttled every 60 seconds)
+    const nowIso = new Date().toISOString();
+    session.lastActivityAt = nowIso;
+    if (!Number.isFinite(lastMs) || Date.now() - lastMs > 60000) {
+      session.lastActive = nowIso;
+      this.saveDataDirect(this.data, true);
+    }
+    return 'ok';
+  }
+
+  public createSecurityBackup(
+    label: string,
+    trigger: SecurityBackupRecord['trigger'],
+    actorName: string
+  ): SecurityBackupRecord {
+    if (!Array.isArray(this.data.securityBackups)) this.data.securityBackups = [];
+    const now = new Date().toISOString();
+    const id = `bkp_${Date.now()}_${crypto.randomBytes(3).toString('hex')}`;
+
+    const { securityBackups: _omitBackups, securitySecrets: _omitSecrets, ...exportableData } = this.data as any;
+    const snapshotJson = JSON.stringify(
+      {
+        backupId: id,
+        exportedAt: now,
+        schemaVersion: 2,
+        data: exportableData,
+      },
+      null,
+      2
+    );
+
+    const sha256Checksum = crypto.createHash('sha256').update(snapshotJson).digest('hex');
+    const sizeBytes = Buffer.byteLength(snapshotJson, 'utf-8');
+
+    // Write persistent backup file on disk directory
+    try {
+      const backupsDir = path.join(DATA_DIR, 'backups');
+      if (!fs.existsSync(backupsDir)) fs.mkdirSync(backupsDir, { recursive: true });
+      fs.writeFileSync(path.join(backupsDir, `${id}.json`), snapshotJson, 'utf-8');
+    } catch (err) {
+      console.warn('[DB Backup] Local disk write warning:', err);
+    }
+
+    const record: SecurityBackupRecord = {
+      id,
+      label: (label || `Backup Keamanan TAMVESTA`).trim(),
+      trigger,
+      createdBy: actorName,
+      createdAt: now,
+      userCount: this.data.users.length,
+      recordCounts: {
+        users: this.data.users.length,
+        posts: (this.data.posts || []).length,
+        stories: (this.data.stories || []).length,
+        announcements: (this.data.announcements || []).length,
+        quizzes: (this.data.quizzes || []).length,
+        attendanceRecords: (this.data.attendanceRecords || []).length,
+        auditLogs: (this.data.securityAuditLogs || []).length,
+      },
+      sha256Checksum,
+      sizeBytes,
+      snapshotData: sizeBytes <= 1_800_000 ? snapshotJson : undefined,
+    };
+
+    this.data.securityBackups.unshift(record);
+    // Keep up to 10 manifests and only top 3 embedded cloud snapshots so DB stays lean
+    this.data.securityBackups = this.data.securityBackups.slice(0, 10).map((b, idx) =>
+      idx >= 3 ? { ...b, snapshotData: undefined } : b
+    );
+
+    this.recordSecurityAudit({
+      category: 'backup',
+      action: 'backup_created',
+      severity: 'info',
+      actorId: 'system',
+      actorUsername: actorName,
+      actorName,
+      actorRole: 'admin',
+      summary: `Backup database "${record.label}" berhasil dibuat (${record.userCount} akun, ${Math.round(sizeBytes / 1024)} KB)`,
+      details: `SHA-256: ${sha256Checksum.slice(0, 16)}...`,
+    });
+
+    this.save();
+    return record;
+  }
+
+  public listSecurityBackups(): Omit<SecurityBackupRecord, 'snapshotData'>[] {
+    return (Array.isArray(this.data.securityBackups) ? this.data.securityBackups : []).map(
+      ({ snapshotData: _omit, ...manifest }) => ({
+        ...manifest,
+        hasDownloadableSnapshot: Boolean(_omit) || fs.existsSync(path.join(DATA_DIR, 'backups', `${manifest.id}.json`)),
+      } as any)
+    );
+  }
+
+  public getSecurityBackupSnapshot(id: string): { manifest: SecurityBackupRecord; rawJson: string } | null {
+    const manifest = (this.data.securityBackups || []).find((b) => b.id === id);
+    if (!manifest) return null;
+    if (manifest.snapshotData) {
+      return { manifest, rawJson: manifest.snapshotData };
+    }
+    const diskPath = path.join(DATA_DIR, 'backups', `${id}.json`);
+    if (fs.existsSync(diskPath)) {
+      return { manifest, rawJson: fs.readFileSync(diskPath, 'utf-8') };
+    }
+    return null;
+  }
+
+  public restoreFromSecurityBackup(
+    params: { backupId?: string; rawSnapshot?: any },
+    actor: { id: string; username: string; name: string; role: UserRole }
+  ): { success: boolean; restoredUsersCount?: number; error?: string } {
+    try {
+      let parsedData: any = null;
+      let sourceLabel = 'Unggahan Manual';
+
+      if (params.backupId) {
+        const snap = this.getSecurityBackupSnapshot(params.backupId);
+        if (!snap) {
+          return { success: false, error: 'Snapshot backup tidak ditemukan atau sudah kedaluwarsa.' };
+        }
+        const parsed = JSON.parse(snap.rawJson);
+        parsedData = parsed?.data || parsed;
+        sourceLabel = snap.manifest.label;
+      } else if (params.rawSnapshot) {
+        const raw = typeof params.rawSnapshot === 'string' ? JSON.parse(params.rawSnapshot) : params.rawSnapshot;
+        parsedData = raw?.data || raw;
+      }
+
+      if (!parsedData || !Array.isArray(parsedData.users)) {
+        return { success: false, error: 'Format file backup tidak valid (daftar akun tidak ditemukan).' };
+      }
+
+      // Create automatic safety snapshot before restoring
+      this.createSecurityBackup(`Auto-Backup Sebelum Restore (${sourceLabel})`, 'pre_restore', actor.name);
+
+      const currentSecrets = this.data.securitySecrets;
+      const currentBackups = this.data.securityBackups;
+
+      this.data = {
+        ...this.data,
+        ...parsedData,
+        securityBackups: currentBackups,
+        securitySecrets: currentSecrets,
+      };
+      this.applySecurityMigration(this.data);
+
+      this.recordSecurityAudit({
+        category: 'backup',
+        action: 'backup_restored',
+        severity: 'critical',
+        actorId: actor.id,
+        actorUsername: actor.username,
+        actorName: actor.name,
+        actorRole: actor.role,
+        summary: `Database dipulihkan dari backup "${sourceLabel}" (${this.data.users.length} akun)`,
+      });
+
+      this.emitRealtimeEvent({
+        type: 'sync_update',
+        entity: 'system',
+        action: 'updated',
+      });
+      this.save();
+      return { success: true, restoredUsersCount: this.data.users.length };
+    } catch (err: any) {
+      return { success: false, error: err?.message || 'Gagal memulihkan data dari backup.' };
+    }
+  }
+
+  public getSecurityCenterOverview(): SecurityCenterOverview {
+    const allUsers = this.getAllUsers(true);
+    const activeNonDeleted = allUsers.filter((u) => !u.isDeleted);
+    const activeUsers = activeNonDeleted.filter((u) => u.isActive && !u.isLocked);
+    const verifiedUsers = activeNonDeleted.filter((u) => Boolean(u.isVerified));
+    const lockedUsers = activeNonDeleted.filter(
+      (u) => Boolean(u.isLocked) || (u.lockedUntil && new Date(u.lockedUntil).getTime() > Date.now())
+    );
+    const disabledUsers = activeNonDeleted.filter((u) => !u.isActive);
+    const softDeletedUsers = allUsers.filter((u) => Boolean(u.isDeleted));
+    const suspicious = this.getSuspiciousActivities();
+    const suspiciousOpenCount = suspicious.filter((s) => s.status !== 'resolved').length;
+    const activeSessions = this.getAllDeviceSessions().filter((s) => !s.isRevoked);
+
+    const cutoff24h = Date.now() - 24 * 60 * 60 * 1000;
+    const loginHist = this.getLoginHistory();
+    const loginSuccess24h = loginHist.filter(
+      (h) => h.status === 'success' && new Date(h.timestamp).getTime() >= cutoff24h
+    ).length;
+    const loginFailed24h = loginHist.filter(
+      (h) => h.status !== 'success' && new Date(h.timestamp).getTime() >= cutoff24h
+    ).length;
+
+    const settings = this.getSystemSecuritySettings();
+    const backups = this.listSecurityBackups();
+    const dbSerialized = JSON.stringify({
+      usersCount: this.data.users.length,
+      syncVersion: this.data.syncVersion || 1,
+      auditCount: (this.data.securityAuditLogs || []).length,
+    });
+    const checksumSha256 = crypto.createHash('sha256').update(dbSerialized).digest('hex');
+
+    return {
+      counts: {
+        totalUsers: activeNonDeleted.length,
+        activeUsers: activeUsers.length,
+        verifiedUsers: verifiedUsers.length,
+        lockedUsers: lockedUsers.length,
+        disabledUsers: disabledUsers.length,
+        softDeletedUsers: softDeletedUsers.length,
+        suspiciousOpenCount,
+        activeSessionsCount: activeSessions.length,
+        loginSuccess24h,
+        loginFailed24h,
+        auditLogsCount: this.getSecurityAuditLogs().length,
+        backupsCount: backups.length,
+      },
+      apiStatus: {
+        status: 'healthy',
+        serverTime: new Date().toISOString(),
+        rateLimitingActive: true,
+        injectionProtectionActive: true,
+        passwordHashing: 'bcrypt (cost 12) + legacy PBKDF2 auto-upgrade',
+        minPasswordLength: settings.minPasswordLength,
+        sessionIdleMinutes: settings.sessionIdleMinutes,
+        publicUserDumpDisabled: true,
+        envVars: {
+          tokenSecretConfigured: Boolean(process.env.TAMVESTA_TOKEN_SECRET),
+          githubSyncTokenConfigured: Boolean(process.env.GITHUB_TOKEN || process.env.GH_TOKEN),
+          youtubeApiConfigured: Boolean(process.env.YOUTUBE_API_KEY),
+        },
+      },
+      dbStatus: {
+        engine: isGitHubCloudSyncEnabled()
+          ? 'Persistent JSON + Atomic Rename + GitHub Cloud Sync'
+          : 'Persistent Local JSON + Atomic Write',
+        persistentPath: DATA_FILE,
+        cloudSyncEnabled: isGitHubCloudSyncEnabled(),
+        syncVersion: this.data.syncVersion || 1,
+        checksumSha256,
+        lastBackupAt: backups[0]?.createdAt,
+        totalEntitiesStored:
+          this.data.users.length +
+          (this.data.posts || []).length +
+          (this.data.stories || []).length +
+          (this.data.announcements || []).length +
+          (this.data.quizzes || []).length +
+          (this.data.attendanceRecords || []).length,
+      },
+      settings,
+    };
   }
 }
 

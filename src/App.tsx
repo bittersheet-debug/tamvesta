@@ -88,7 +88,7 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundarySta
 }
 
 function AppContent() {
-  const { user, loading, mustChangePassword } = useAuth();
+  const { user, loading, mustChangePassword, idleWarningSeconds, extendSession, logout } = useAuth();
   const [currentView, setCurrentView] = useState<'dashboard' | 'scanner'>('dashboard');
   const [supportMode, setSupportMode] = useState<'helpdesk' | 'feed'>('helpdesk');
   const [loginPrefillUsername, setLoginPrefillUsername] = useState<string>('');
@@ -163,8 +163,36 @@ function AppContent() {
       {/* Offline / Reconnect Status Strip */}
       <OfflineStatusBanner />
 
-      {/* Mandatory Password Change Gate for First Login (Kecuali Akun Admin Utama; Support Helpdesk WAJIB ganti sandi awal!) */}
-      {mustChangePassword && userRole !== 'admin' && (
+      {/* Idle Session Auto-Logout Warning */}
+      {idleWarningSeconds !== null && idleWarningSeconds > 0 && (
+        <div className="fixed bottom-4 right-4 z-[90] max-w-sm bg-[#0B1F3A] text-white border border-sky-400/50 rounded-2xl p-4 shadow-2xl flex items-center justify-between gap-3 animate-in fade-in duration-200">
+          <div className="text-xs leading-snug">
+            <p className="font-black text-sky-300">Peringatan Logout Otomatis</p>
+            <p className="text-slate-200 mt-0.5">
+              Tidak ada aktivitas. Sesi berakhir dalam <span className="font-mono font-bold text-white">{idleWarningSeconds}d</span>.
+            </p>
+          </div>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={extendSession}
+              className="px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs transition cursor-pointer"
+            >
+              Tetap Masuk
+            </button>
+            <button
+              type="button"
+              onClick={logout}
+              className="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition cursor-pointer"
+            >
+              Keluar
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Mandatory Password Change Gate for First Login (Berlaku untuk seluruh role termasuk Administrator, Support, dan OSIS) */}
+      {mustChangePassword && (
         <PasswordChangeModal
           isOpen={true}
           isMandatory={true}
