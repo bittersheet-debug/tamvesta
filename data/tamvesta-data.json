@@ -527,7 +527,7 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T07:04:41.870Z",
+      "createdAt": "2026-12-03T07:04:41.748Z",
       "updatedAt": "2026-12-03T07:07:18.127Z",
       "isLocked": false,
       "isDeleted": false,
@@ -549,7 +549,7 @@
       "isActive": true,
       "isVerified": true,
       "verified": true,
-      "verifiedAt": "2026-12-03T07:04:41.870Z",
+      "verifiedAt": "2026-12-03T07:04:41.857Z",
       "verifiedBy": "System Initialization",
       "isPermanent": true,
       "badgeType": "blue",
@@ -560,8 +560,8 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T07:04:41.870Z",
-      "updatedAt": "2026-12-03T07:04:41.870Z",
+      "createdAt": "2026-12-03T07:04:41.748Z",
+      "updatedAt": "2026-12-03T07:04:41.857Z",
       "isLocked": false,
       "isDeleted": false
     }
@@ -658,13 +658,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-03T07:11:29.480Z"
+      "updatedAt": "2026-12-03T07:11:29.442Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BKRlfgSLQhYjjhYfcbAcjEqwycsl-rCk-MofKsyDWMqUb7OApkSoX3BLtXiQaGL9MbSpBheEGrvangBW9dQzj_g",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgj+nR3UKYXdxZRoH4\n6HfjtAqeUxZi4GGLGLKXcDLV0W2hRANCAASkZX4Ei0IWI44WH3GwHIxKsMnLJfqw\npPjKHyrMg1jKlG+zgKZEqF9wS7V4kGhi/TG0qQYXhBq72p4AVvXUM4/4\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BLrvtVy_ss5P2HOSUkBLcT-xMiMk6IuoUBSOkGwe6mbB-nAXu7EOEfTwmrK35rTswIeQAgQxQzrK9lIckLS2-Y0",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQghLRAjDjfDRw+VfBk\nhhGABxfVbTndpQH6AanJJxGEMrOhRANCAAS677Vcv7LOT9hzklJAS3E/sTIjJOiL\nqFAUjpBsHupmwfpwF7uxDhH08Jqyt+a07MCHkAIEMUM6yvZSHJC0tvmN\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -816,7 +816,7 @@
       "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T07:11:38.121Z",
+      "lastActivityAt": "2026-12-03T07:11:45.080Z",
       "lastActive": "2026-12-03T07:11:23.727Z",
       "createdAt": "2026-12-03T07:04:32.263Z"
     }
@@ -1699,25 +1699,6 @@
   ],
   "securityBackups": [
     {
-      "id": "bkp_auto_v2_1796281481872",
-      "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
-      "trigger": "auto_migration",
-      "createdBy": "SYSTEM MIGRATION",
-      "createdAt": "2026-12-03T07:04:41.870Z",
-      "userCount": 23,
-      "recordCounts": {
-        "users": 23,
-        "posts": 2,
-        "stories": 0,
-        "announcements": 0,
-        "quizzes": 0,
-        "attendanceRecords": 0,
-        "auditLogs": 0
-      },
-      "sha256Checksum": "d5ea8befd0cbc6135a9dda8cbcc768a193a61e46e1290ab7139b03ba922538db",
-      "sizeBytes": 55029
-    },
-    {
       "id": "bkp_auto_v2_1796281481860",
       "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
       "trigger": "auto_migration",
@@ -1791,6 +1772,25 @@
         "auditLogs": 0
       },
       "sha256Checksum": "0418afc7005bdb5d6935836590482b033afa0ecec26f79bfe04fb7d79e2d0e80",
+      "sizeBytes": 55029
+    },
+    {
+      "id": "bkp_auto_v2_1796281481751",
+      "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
+      "trigger": "auto_migration",
+      "createdBy": "SYSTEM MIGRATION",
+      "createdAt": "2026-12-03T07:04:41.748Z",
+      "userCount": 23,
+      "recordCounts": {
+        "users": 23,
+        "posts": 2,
+        "stories": 0,
+        "announcements": 0,
+        "quizzes": 0,
+        "attendanceRecords": 0,
+        "auditLogs": 0
+      },
+      "sha256Checksum": "a204fe901a3b6540be6566f8e98c442115965a82eafc56f52275a57e20442144",
       "sizeBytes": 55029
     },
     {
