@@ -527,7 +527,7 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T09:25:36.571Z",
+      "createdAt": "2026-12-03T09:25:36.378Z",
       "updatedAt": "2026-12-03T09:25:36.571Z",
       "isLocked": false,
       "isDeleted": false
@@ -557,7 +557,7 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T09:25:36.571Z",
+      "createdAt": "2026-12-03T09:25:36.378Z",
       "updatedAt": "2026-12-03T09:25:36.571Z",
       "isLocked": false,
       "isDeleted": false
@@ -694,26 +694,18 @@
   "highlights": [],
   "musicLibraries": [
     {
-      "userId": "user_admin_tamansiswa",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-12-03T09:25:42.775Z"
-    },
-    {
       "userId": "stu_dab6b402-dfd",
       "favoriteIds": [],
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-03T09:30:32.390Z"
+      "updatedAt": "2026-12-03T09:33:03.570Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BCUJjjFGegcERy_l15ZWkhm7Ma8xiCip1ZDkPaKB3dYc1fOIIhETBT3GOhHBJ5ttskYqftEGj4507FhOYzEPyCQ",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgX0ibZRDuZ/7JoHFU\n9ZNQqoHGchS8xn40aTXOQYFTcMyhRANCAAQlCY4xRnoHBEcv5deWVpIZuzGvMYgo\nqdWQ5D2igd3WHNXziCIREwU9xjoRwSebbbJGKn7RBo+OdOxYTmMxD8gk\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BM6wQNj_BUiUuw6M7J2EOoCMhZK9m7Z-7jEuaUePhWnefVJ6SgTmW5LrXkSGH_MmM2Vjw-r64-DW0UPfgI4pHuE",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgpRxvOiRFvsT5HPzk\nXayjDwvuNJeoVYgMXls8KYRTfLKhRANCAATOsEDY/wVIlLsOjOydhDqAjIWSvZu2\nfu4xLmlHj4Vp3n1SekoE5luS615Ehh/zJjNlY8Pq+uPg1tFD34COKR7h\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -838,16 +830,6 @@
   "gameRooms": [],
   "refreshSignals": [
     {
-      "id": "sig_1796290323721_dimr",
-      "userId": "stu_dab6b402-dfd",
-      "userName": "Alvaro Pratama Herlen",
-      "userUsername": "kimel",
-      "userKelas": "Kelas 8",
-      "timestamp": "2026-12-03T09:32:03.693Z",
-      "formattedTime": "09.32.03 WIB",
-      "status": "received"
-    },
-    {
       "id": "sig_1794044519462_c63l",
       "userKelas": "-",
       "timestamp": "2026-11-07T09:41:59.462Z",
@@ -871,24 +853,6 @@
   "schedules": [],
   "deviceSessions": [
     {
-      "id": "sess_1796290371609_zh3a",
-      "deviceName": "itel A6611L",
-      "deviceType": "mobile",
-      "os": "Android",
-      "browser": "Aplikasi TAMVESTA (APK)",
-      "isCurrent": true,
-      "userId": "stu_dab6b402-dfd",
-      "username": "kimel",
-      "userName": "Alvaro Pratama Herlen",
-      "userRole": "siswa",
-      "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
-      "ip": "103.124.196.131",
-      "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T09:32:58.829Z",
-      "lastActive": "2026-12-03T09:32:58.829Z",
-      "createdAt": "2026-12-03T09:32:52.500Z"
-    },
-    {
       "deviceType": "desktop",
       "os": "Windows",
       "browser": "Chrome",
@@ -906,11 +870,12 @@
       "createdAt": "2026-12-03T07:09:40.184Z"
     },
     {
+      "id": "sess_1796290371609_zh3a",
+      "deviceName": "itel A6611L",
       "deviceType": "mobile",
       "os": "Android",
-      "browser": "Chrome",
-      "deviceName": "Android (Chrome)",
-      "id": "sess_1796290123567_71xzp",
+      "browser": "Aplikasi TAMVESTA (APK)",
+      "isCurrent": true,
       "userId": "stu_dab6b402-dfd",
       "username": "kimel",
       "userName": "Alvaro Pratama Herlen",
@@ -918,9 +883,9 @@
       "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T09:33:08.046Z",
-      "lastActive": "2026-12-03T09:31:54.603Z",
-      "createdAt": "2026-12-03T09:28:43.567Z"
+      "lastActivityAt": "2026-12-03T09:32:58.951Z",
+      "lastActive": "2026-12-03T09:32:58.951Z",
+      "createdAt": "2026-12-03T09:32:52.500Z"
     }
   ],
   "schoolClasses": [
@@ -1083,7 +1048,8 @@
     "sess_1796281472262_ev064",
     "sess_1796281880107_wylj5",
     "sess_1796284291616_xynvw",
-    "sess_1796288881486_bd2ew"
+    "sess_1796288881486_bd2ew",
+    "sess_1796290123567_71xzp"
   ],
   "deletedMessageIds": [],
   "deletedNotificationIds": [],
@@ -1672,6 +1638,23 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "auth",
+      "action": "logout",
+      "severity": "info",
+      "actorId": "stu_dab6b402-dfd",
+      "actorUsername": "kimel",
+      "actorName": "Alvaro Pratama Herlen",
+      "actorRole": "siswa",
+      "targetUserId": "stu_dab6b402-dfd",
+      "targetUsername": "kimel",
+      "summary": "Logout akun @kimel selesai",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Android (Chrome)",
+      "id": "audit_1796290390549_d28d91",
+      "timestamp": "2026-12-03T09:33:10.549Z",
+      "integrityHash": "e28f69fd0bdfefdf740c126f420d5471f82f92678f989757f70afcde36453a33"
+    },
     {
       "category": "auth",
       "action": "login_success",
@@ -2796,6 +2779,25 @@
       "sizeBytes": 55029
     },
     {
+      "id": "bkp_auto_v2_1796289936380",
+      "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
+      "trigger": "auto_migration",
+      "createdBy": "SYSTEM MIGRATION",
+      "createdAt": "2026-12-03T09:25:36.378Z",
+      "userCount": 23,
+      "recordCounts": {
+        "users": 23,
+        "posts": 2,
+        "stories": 0,
+        "announcements": 0,
+        "quizzes": 0,
+        "attendanceRecords": 0,
+        "auditLogs": 0
+      },
+      "sha256Checksum": "5f23f85fe8e58bbbce5ba0a639f9c21e409996e53a26d149e319f591b5f44217",
+      "sizeBytes": 55029
+    },
+    {
       "id": "bkp_auto_v2_1796288890964",
       "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
       "trigger": "auto_migration",
@@ -2870,25 +2872,6 @@
       },
       "sha256Checksum": "920a3677d5078b933d71ee328f23165c9c1d225cd4e0767172d3b8b667a676ca",
       "sizeBytes": 55029
-    },
-    {
-      "id": "bkp_auto_v2_1796285754545",
-      "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
-      "trigger": "auto_migration",
-      "createdBy": "SYSTEM MIGRATION",
-      "createdAt": "2026-12-03T08:15:54.542Z",
-      "userCount": 23,
-      "recordCounts": {
-        "users": 23,
-        "posts": 2,
-        "stories": 0,
-        "announcements": 0,
-        "quizzes": 0,
-        "attendanceRecords": 0,
-        "auditLogs": 0
-      },
-      "sha256Checksum": "257461783e032573d5bfde50184cf934bfb8c67b7ca96b842ad7e523e08c5917",
-      "sizeBytes": 55029
     }
   ],
   "systemSecuritySettings": {
@@ -2916,5 +2899,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 509
+  "syncVersion": 512
 }
