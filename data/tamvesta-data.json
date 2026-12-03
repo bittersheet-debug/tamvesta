@@ -393,8 +393,8 @@
       "name": "Support TAMVESTA",
       "role": "support",
       "jabatan": "Developer Resmi TAMVESTA",
-      "passwordHash": "pbkdf2v2$23956095d7848fbc66d274194e39f9e0e934704fef853b93ffa94432e0267145e287899e9de4bdfe8a8b7fff6109a0513a0271a013016a4dd2642545aff91ffc",
-      "salt": "e4e233d84e125927bc38c31e2a538a18",
+      "passwordHash": "06b8c205d31752c9399205643639cf4ed3429a6c04046d4aa373a27d644e40054c0aa2e3d852d014dae5574e3f38f119037dd49163d99b7a38ed9806b11e24f5",
+      "salt": "43968e5d5a129771c001c29f1faa3b0c",
       "mustChangePassword": false,
       "isActive": true,
       "isVerified": true,
@@ -443,7 +443,9 @@
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
       "createdAt": "2026-12-03T05:17:08.949Z",
-      "updatedAt": "2026-12-03T05:17:08.979Z"
+      "updatedAt": "2026-12-03T05:17:08.979Z",
+      "failedLoginCount": 1,
+      "lastFailedLoginAt": "2026-12-03T05:19:04.988Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -2784,6 +2786,24 @@
   "hasSeededDefaultNotifications": true,
   "loginHistory": [
     {
+      "id": "lh_1796275144988_9a94af",
+      "userId": "user_support_helpdesk",
+      "username": "Support",
+      "name": "Support Bantuan Akun TAMVESTA",
+      "role": "support",
+      "status": "failed",
+      "reason": "Password tidak sesuai",
+      "ipAddress": "103.124.196.131",
+      "userAgent": "Mozilla/5.0 (Linux; Android 15; itel A6611L Build/AP3A.240905.015.A2; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/157.0.8103.50 Mobile Safari/537.36",
+      "deviceName": "Android (Chrome)",
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "isSuspicious": false,
+      "timestamp": "2026-12-03T05:19:04.988Z"
+    },
+    {
       "id": "lh_1796275103842_8be4b1",
       "userId": "user_osis_tamansiswa",
       "username": "osistamsisbatam",
@@ -2840,6 +2860,23 @@
   ],
   "suspiciousActivities": [],
   "securityAuditLogs": [
+    {
+      "category": "auth",
+      "action": "login_failed",
+      "severity": "warning",
+      "actorId": "user_support_helpdesk",
+      "actorUsername": "Support",
+      "actorName": "Support Bantuan Akun TAMVESTA",
+      "actorRole": "support",
+      "targetUserId": "user_support_helpdesk",
+      "targetUsername": "Support",
+      "summary": "Percobaan login ditolak (failed) untuk \"support\": Password tidak sesuai",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Android (Chrome)",
+      "id": "audit_1796275144988_d063ac",
+      "timestamp": "2026-12-03T05:19:04.988Z",
+      "integrityHash": "206e7e735ad71ba84d306259145a0d910d939fb756ea3afd66027a9c3a7b62ad"
+    },
     {
       "category": "auth",
       "action": "login_failed",
@@ -2976,5 +3013,5 @@
   "securitySecrets": {
     "tokenSecret": "c8eef302ae9c911a5fdc79450b9abc9f392b48355402acefc8da09ab3864b6a4"
   },
-  "syncVersion": 2595
+  "syncVersion": 2602
 }
