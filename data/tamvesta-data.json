@@ -394,8 +394,8 @@
       "role": "support",
       "jabatan": "Layanan Bantuan Akun & Keamanan Password",
       "isSupportHelpdesk": true,
-      "passwordHash": "pbkdf2v2$cbc2a2947aef352f121b5fd6aa604a8a8303fc1ae712a03e6809a7af53677f0581d343aa5e882011590d0633ce1cd83a33d94b6f738f32030061f94a4e9de7c8",
-      "salt": "944b26d06c1e6242e2e9b703da8a58af",
+      "passwordHash": "pbkdf2v2$8e17516ea117334f485d3bc4226a28ef72e088a1b4c769e8df90715bcb9e770032d76d9f1afaa49a51c783a370639509fc5cd33f7b47defeb628b6d2c42888bf",
+      "salt": "63d67951926152259eb0b031386a8cad",
       "tokenVersion": 0,
       "mustChangePassword": true,
       "isActive": true,
@@ -407,8 +407,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:26605bf6a8df4668",
-      "createdAt": "2026-12-03T03:15:46.455Z",
-      "updatedAt": "2026-12-03T03:15:46.458Z"
+      "createdAt": "2026-12-03T03:16:49.802Z",
+      "updatedAt": "2026-12-03T03:16:49.805Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -416,8 +416,8 @@
       "name": "OSIS Perguruan Tamansiswa Batam",
       "role": "osis",
       "jabatan": "Pengurus OSIS Terverifikasi",
-      "passwordHash": "pbkdf2v2$d1c84612ef5a46bef5727f639d412ae226016b314eb69e24b030260def434278a01e66625b07c786966702588c7369b460d1b95034fc762a64abf5b240119ea8",
-      "salt": "a2f2f17ff8307610571935c8c108d33c",
+      "passwordHash": "pbkdf2v2$0b8e1c52e7bcf28e9a64da4756d74e6cb03dbba00ce5574b8969d82e4da6fda38bd3617f74a6ad4333113b8a92daa91574ab5cc114dd06871f0efda494644dbf",
+      "salt": "397100900f63f9dea4a628972a9c4fce",
       "tokenVersion": 0,
       "mustChangePassword": false,
       "isActive": true,
@@ -429,8 +429,8 @@
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
-      "createdAt": "2026-12-03T03:15:46.529Z",
-      "updatedAt": "2026-12-03T03:15:46.529Z"
+      "createdAt": "2026-12-03T03:16:49.877Z",
+      "updatedAt": "2026-12-03T03:16:49.877Z"
     },
     {
       "id": "stu_1795997545767_gls23",
@@ -890,11 +890,20 @@
   ],
   "stories": [],
   "highlights": [],
-  "musicLibraries": [],
+  "musicLibraries": [
+    {
+      "userId": "stu_1795997852486_910ex",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-03T03:17:33.117Z"
+    }
+  ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BGkgfDnw7sfGxDR3hGCjrov33OjzkK_3glBcyi6Y53JqiWDq6nPrfinCbe8w0Ur-L_T4_aBA3Io2-Kqi8HclzxM",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgGmPQFbO6TYoVpahc\nZAq1RUF9ELVekJy18hhS7cwBneihRANCAARpIHw58O7HxsQ0d4Rgo66L99zo85Cv\n94JQXMoumOdyaolg6upz634pwm3vMNFK/i/0+P2gQNyKNviqovB3Jc8T\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BLvKh8avA13OQFe-65skw7K7oex3hapTW8WswgC7Mxn8XIUz5PIemc6WPYdKdPDBapwwV72wnNdD62Rh9xL_iKc",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgx9TrB9aYGuX6vBMA\n1n828LN8d4yM0oDR795GqfEMCsKhRANCAAS7yofGrwNdzkBXvuubJMOyu6Hsd4Wq\nU1vFrMIAuzMZ/FyFM+TyHpnOlj2HSnTwwWqcMFe9sJzXQ+tkYfcS/4in\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -2036,8 +2045,8 @@
       "username": "kimel",
       "userName": "Alvaro Pratama Herlen",
       "userRole": "siswa",
-      "id": "sess_1796267836780_48zu",
-      "lastActive": "2026-12-03T03:17:16.780Z",
+      "id": "sess_1796177300536_ja8u",
+      "lastActive": "2026-12-02T02:08:20.536Z",
       "createdAt": "2026-11-30T00:30:43.140Z"
     },
     {
@@ -2181,6 +2190,19 @@
       "userRole": "siswa",
       "id": "sess_1796231369448_4x5h",
       "lastActive": "2026-12-02T17:09:29.448Z",
+      "createdAt": "2026-11-30T00:30:43.140Z"
+    },
+    {
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceName": "Android (Chrome)",
+      "userId": "stu_1795997852486_910ex",
+      "username": "kimel",
+      "userName": "Alvaro Pratama Herlen",
+      "userRole": "siswa",
+      "id": "sess_1796267836780_48zu",
+      "lastActive": "2026-12-03T03:17:16.780Z",
       "createdAt": "2026-11-30T00:30:43.140Z"
     }
   ],
@@ -2686,5 +2708,5 @@
   "deletedDocumentIds": [],
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
-  "syncVersion": 2527
+  "syncVersion": 2532
 }
