@@ -488,9 +488,9 @@
       "tsidIssuedBy": "Administrasi TAMVESTA",
       "tsidVersion": 1,
       "tsidStatus": "inactive",
+      "badgeType": "blue",
       "verifiedAt": "2026-12-03T07:04:54.912Z",
       "verifiedBy": "Administrator Tamansiswa Batam",
-      "badgeType": "blue",
       "badges": [
         "blue"
       ],
@@ -505,11 +505,11 @@
       "role": "support",
       "jabatan": "Layanan Bantuan Akun & Keamanan Password",
       "isSupportHelpdesk": true,
-      "passwordHash": "$2b$12$Wpr8cpS2e1/mnwa/KhbqDu0HkHO/S61rLuiGydhp2dQp8btMPIBOu",
+      "passwordHash": "$2b$12$zyuZ9l35COtcUo8rHCplt.nz7vH18Lcz6K.34BjkHmRLt2WxsqjHG",
       "salt": "bcrypt",
-      "tokenVersion": 0,
+      "tokenVersion": 1,
       "mustChangePassword": false,
-      "passwordChanged": true,
+      "passwordChanged": false,
       "isActive": true,
       "isVerified": true,
       "verified": true,
@@ -525,10 +525,11 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T07:04:41.778Z",
-      "updatedAt": "2026-12-03T07:06:52.705Z",
+      "createdAt": "2026-12-03T07:00:02.441Z",
+      "updatedAt": "2026-12-03T07:06:57.582Z",
       "isLocked": false,
-      "isDeleted": false
+      "isDeleted": false,
+      "passwordUpdatedAt": "2026-12-03T07:06:57.582Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -555,7 +556,7 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T07:04:41.778Z",
+      "createdAt": "2026-12-03T07:00:02.441Z",
       "updatedAt": "2026-12-03T07:04:41.778Z",
       "isLocked": false,
       "isDeleted": false
@@ -653,13 +654,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-03T07:06:55.424Z"
+      "updatedAt": "2026-12-03T07:04:45.753Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BPoiS2HYkuggIUt9vDaNY37IdJnOoWpGeATSH9Z5XdAhzU4UHG02BOUXxTgYg0u56VAx_g-lKdubv4FYwhi7Omc",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgq1vkcsADR7cToBVh\neF9rKyHDqSvN5lks+4MU554soDChRANCAAT6Ikth2JLoICFLfbw2jWN+yHSZzqFq\nRngE0h/WeV3QIc1OFBxtNgTlF8U4GINLuelQMf4PpSnbm7+BWMIYuzpn\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BAECKXax-qJGrExZ95QxF4KWgmiNvq05Vs19CnXGvv2pARQSbMJ6BOWbzVePsZNOJYOkLOtcm83rPfM_Khi3EjE",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgD0JqTPDd74SvLIHE\n4biBzVTYFAqlT/60I9u9X7fGvJqhRANCAAQBAil2sfqiRqxMWfeUMReCloJojb6t\nOVbNfQp1xr79qQEUEmzCegTlm81Xj7GTTiWDpCzrXJvN6z3zPyoYtxIx\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1063,6 +1064,22 @@
   ],
   "securityAuditLogs": [
     {
+      "category": "security",
+      "action": "temp_password_set",
+      "severity": "warning",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "Administrator Tamansiswa Batam",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "user_support_helpdesk",
+      "targetUsername": "Support",
+      "summary": "Password sementara diterbitkan untuk @Support",
+      "details": "Wajib diganti saat login berikutnya.",
+      "id": "audit_1796281617583_e4ec26",
+      "timestamp": "2026-12-03T07:06:57.583Z",
+      "integrityHash": "c85d82aefb8db1679a407628c491800718b964d8e33057b76913165896269166"
+    },
+    {
       "category": "verification",
       "action": "verification_revoked",
       "severity": "warning",
@@ -1449,5 +1466,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 113
+  "syncVersion": 116
 }
