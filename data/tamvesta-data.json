@@ -527,7 +527,7 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T08:15:54.492Z",
+      "createdAt": "2026-12-03T08:15:54.542Z",
       "updatedAt": "2026-12-03T08:15:54.542Z",
       "isLocked": false,
       "isDeleted": false
@@ -557,7 +557,7 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T08:15:54.492Z",
+      "createdAt": "2026-12-03T08:15:54.542Z",
       "updatedAt": "2026-12-03T08:15:54.542Z",
       "isLocked": false,
       "isDeleted": false
@@ -648,25 +648,20 @@
   ],
   "stories": [],
   "highlights": [],
-  "musicLibraries": [],
-  "pushSubscriptions": [
+  "musicLibraries": [
     {
-      "id": "push_1796286759902_djcs",
       "userId": "user_admin_tamansiswa",
-      "role": "admin",
-      "endpoint": "https://fcm.googleapis.com/fcm/send/dsViMiE-Jw8:APA91bEgbkNzOD327gWRpLxyQ1F1y7CL3fst65ZUKxumJUmfz66Hktw_DgIGtM_j8JVquXYSe3tLSkpbGB4iv42boonJoS1bb2DzhyRW2reiAQkdrq7jVqcV3Taub8XYheoijNX46VK9",
-      "keys": {
-        "p256dh": "BJ--3PRDcDVIhqF_KfGpxY-b5ywDvnD59o8K5a5tm2jVhK2EwKiCNyc0sWKYrKMqYK86WX9VMcanRJpbD9iC68s",
-        "auth": "hMfvOYRn7xSsJgZmlqtexQ"
-      },
-      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
-      "createdAt": "2026-12-03T08:32:39.902Z",
-      "updatedAt": "2026-12-03T08:32:39.902Z"
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-03T08:15:55.546Z"
     }
   ],
+  "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BHgPVI10EuObJD9_VItAsoXMfV7Kye4rKt2BZDuCJ1Mhq6E7zZ2VsBMXn9RCQXjDvaA6z-szdi6ORA9Ua_sbS20",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgP8H+dnnAxRZQZx78\ngoXYzUnEgl30VeCrVsCN6rqMrTShRANCAAR4D1SNdBLjmyQ/f1SLQLKFzH1eysnu\nKyrdgWQ7gidTIauhO82dlbATF5/UQkF4w72gOs/rM3YujkQPVGv7G0tt\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BMecQ7rmv1WWTvcNWbIPzMSwnaMWI_dMcgBd1Q8Kews5EyWMJCgi558B_GMNgWTzU7hbBXQVFPa_97d0Ua7EMHg",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgj/rYdJey1hd9o4e4\nS114EErekD6FqhUVbHeKEZj1SMOhRANCAATHnEO65r9Vlk73DVmyD8zEsJ2jFiP3\nTHIAXdUPCnsLORMljCQoIuefAfxjDYFk81O4WwV0FRT2v/e3dFGuxDB4\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -787,23 +782,6 @@
       "lastActive": "2026-12-03T05:54:51.311Z",
       "lastActivityAt": "2026-12-03T05:54:51.311Z",
       "createdAt": "2026-12-03T05:54:51.311Z"
-    },
-    {
-      "deviceType": "desktop",
-      "os": "Windows",
-      "browser": "Chrome",
-      "deviceName": "Windows (Chrome)",
-      "id": "sess_1796284291616_xynvw",
-      "userId": "user_admin_tamansiswa",
-      "username": "TAMANSISWA",
-      "userName": "Administrator Tamansiswa Batam",
-      "userRole": "admin",
-      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
-      "ip": "103.124.196.131",
-      "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T08:32:41.933Z",
-      "lastActive": "2026-12-03T08:32:33.213Z",
-      "createdAt": "2026-12-03T07:09:40.184Z"
     },
     {
       "deviceType": "desktop",
@@ -961,7 +939,8 @@
   "deletedClassIds": [],
   "deletedDeviceIds": [
     "sess_1796281472262_ev064",
-    "sess_1796281880107_wylj5"
+    "sess_1796281880107_wylj5",
+    "sess_1796284291616_xynvw"
   ],
   "deletedMessageIds": [],
   "deletedNotificationIds": [],
@@ -1514,6 +1493,23 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "auth",
+      "action": "logout",
+      "severity": "info",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "TAMANSISWA",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "user_admin_tamansiswa",
+      "targetUsername": "TAMANSISWA",
+      "summary": "Logout akun @TAMANSISWA selesai",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Windows (Chrome)",
+      "id": "audit_1796286764467_3a438b",
+      "timestamp": "2026-12-03T08:32:44.467Z",
+      "integrityHash": "0f2ce2ed2f55517869d4f3cc35adadc28333513c9a5dbd6eab3cd2f16498a568"
+    },
     {
       "category": "auth",
       "action": "login_failed",
@@ -2659,5 +2655,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 328
+  "syncVersion": 331
 }
