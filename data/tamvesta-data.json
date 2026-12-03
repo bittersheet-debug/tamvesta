@@ -479,9 +479,9 @@
       "tsidIssuedBy": "Administrasi TAMVESTA",
       "tsidVersion": 1,
       "tsidStatus": "active",
-      "badgeType": "blue",
       "verifiedAt": "2026-12-03T07:04:54.912Z",
       "verifiedBy": "Administrator Tamansiswa Batam",
+      "badgeType": "blue",
       "badges": [
         "blue"
       ]
@@ -513,7 +513,7 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T07:00:02.441Z",
+      "createdAt": "2026-12-03T07:04:41.699Z",
       "updatedAt": "2026-12-03T07:04:41.723Z",
       "isLocked": false,
       "isDeleted": false
@@ -543,7 +543,7 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T07:00:02.441Z",
+      "createdAt": "2026-12-03T07:04:41.699Z",
       "updatedAt": "2026-12-03T07:04:41.723Z",
       "isLocked": false,
       "isDeleted": false
@@ -634,20 +634,11 @@
   ],
   "stories": [],
   "highlights": [],
-  "musicLibraries": [
-    {
-      "userId": "user_admin_tamansiswa",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-12-03T07:04:45.753Z"
-    }
-  ],
+  "musicLibraries": [],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BAECKXax-qJGrExZ95QxF4KWgmiNvq05Vs19CnXGvv2pARQSbMJ6BOWbzVePsZNOJYOkLOtcm83rPfM_Khi3EjE",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgD0JqTPDd74SvLIHE\n4biBzVTYFAqlT/60I9u9X7fGvJqhRANCAAQBAil2sfqiRqxMWfeUMReCloJojb6t\nOVbNfQp1xr79qQEUEmzCegTlm81Xj7GTTiWDpCzrXJvN6z3zPyoYtxIx\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BBRohBD4dv7FK-QLoJ9YIH6EqLBUJlWwQONzGmjDv-QbJX6ui0gpBi7dlQMmNP7YeDh6baiGcdQmSNXupbQoXAo",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgTNm3G94CpWdx8nHe\n+VOHqv80dRUIw0hMWft6U1JBTRqhRANCAAQUaIQQ+Hb+xSvkC6CfWCB+hKiwVCZV\nsEDjcxpow7/kGyV+rotIKQYu3ZUDJjT+2Hg4em2ohnHUJkjV7qW0KFwK\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -765,7 +756,7 @@
       "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T07:04:55.926Z",
+      "lastActivityAt": "2026-12-03T07:04:59.297Z",
       "lastActive": "2026-12-03T07:04:38.121Z",
       "createdAt": "2026-12-03T07:04:32.263Z"
     },
@@ -793,48 +784,48 @@
       "name": "Kelas 7A",
       "grade": "7",
       "description": "Kelas 7 Unggulan",
-      "createdAt": "2026-12-03T07:04:41.981Z",
-      "updatedAt": "2026-12-03T07:04:41.981Z"
+      "createdAt": "2026-12-03T07:04:42.067Z",
+      "updatedAt": "2026-12-03T07:04:42.067Z"
     },
     {
       "id": "class_7b",
       "name": "Kelas 7B",
       "grade": "7",
       "description": "Kelas 7 Reguler",
-      "createdAt": "2026-12-03T07:04:41.981Z",
-      "updatedAt": "2026-12-03T07:04:41.981Z"
+      "createdAt": "2026-12-03T07:04:42.067Z",
+      "updatedAt": "2026-12-03T07:04:42.067Z"
     },
     {
       "id": "class_8a",
       "name": "Kelas 8A",
       "grade": "8",
       "description": "Kelas 8 Unggulan",
-      "createdAt": "2026-12-03T07:04:41.981Z",
-      "updatedAt": "2026-12-03T07:04:41.981Z"
+      "createdAt": "2026-12-03T07:04:42.067Z",
+      "updatedAt": "2026-12-03T07:04:42.067Z"
     },
     {
       "id": "class_8b",
       "name": "Kelas 8B",
       "grade": "8",
       "description": "Kelas 8 Reguler",
-      "createdAt": "2026-12-03T07:04:41.981Z",
-      "updatedAt": "2026-12-03T07:04:41.981Z"
+      "createdAt": "2026-12-03T07:04:42.067Z",
+      "updatedAt": "2026-12-03T07:04:42.067Z"
     },
     {
       "id": "class_9a",
       "name": "Kelas 9A",
       "grade": "9",
       "description": "Kelas 9 Persiapan Ujian",
-      "createdAt": "2026-12-03T07:04:41.981Z",
-      "updatedAt": "2026-12-03T07:04:41.981Z"
+      "createdAt": "2026-12-03T07:04:42.067Z",
+      "updatedAt": "2026-12-03T07:04:42.067Z"
     },
     {
       "id": "class_9b",
       "name": "Kelas 9B",
       "grade": "9",
       "description": "Kelas 9 Reguler",
-      "createdAt": "2026-12-03T07:04:41.981Z",
-      "updatedAt": "2026-12-03T07:04:41.981Z"
+      "createdAt": "2026-12-03T07:04:42.067Z",
+      "updatedAt": "2026-12-03T07:04:42.067Z"
     }
   ],
   "activityLogs": [],
@@ -1163,6 +1154,25 @@
       "sizeBytes": 55029
     },
     {
+      "id": "bkp_auto_v2_1796281481701",
+      "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
+      "trigger": "auto_migration",
+      "createdBy": "SYSTEM MIGRATION",
+      "createdAt": "2026-12-03T07:04:41.699Z",
+      "userCount": 23,
+      "recordCounts": {
+        "users": 23,
+        "posts": 2,
+        "stories": 0,
+        "announcements": 0,
+        "quizzes": 0,
+        "attendanceRecords": 0,
+        "auditLogs": 0
+      },
+      "sha256Checksum": "ad06fb8a701eaed7f53fe060204eca735eb45cfad60a7032cde36ee687fd14d1",
+      "sizeBytes": 55029
+    },
+    {
       "id": "bkp_auto_v2_1796281202444",
       "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
       "trigger": "auto_migration",
@@ -1245,5 +1255,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 51
+  "syncVersion": 53
 }
