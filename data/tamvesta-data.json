@@ -953,6 +953,43 @@
       "isCustom": true,
       "source": "admin",
       "isDemo": false
+    },
+    {
+      "id": "stu_6a08aa4c-a64",
+      "username": "claudine",
+      "name": "Chaterine",
+      "role": "siswa",
+      "gender": "Perempuan",
+      "kelas": "Kelas 8",
+      "passwordHash": "$2b$12$THOsZNJMBkquP2CwhDpTeO7.e7hDretZjB.rPVobf7omOa2SGc2fi",
+      "salt": "bcrypt",
+      "tokenVersion": 0,
+      "mustChangePassword": false,
+      "isActive": true,
+      "isVerified": true,
+      "verified": true,
+      "verifiedAt": "2026-12-03T23:45:56.143Z",
+      "verifiedBy": "Administrator Tamansiswa Batam",
+      "badges": [
+        "blue"
+      ],
+      "badgeType": "blue",
+      "isPermanent": true,
+      "securityMigratedV2": true,
+      "registrationStatus": "approved",
+      "tsidNumber": "TSID-2026-737428",
+      "tsidIssuedAt": "2026-12-03T23:45:56.143Z",
+      "tsidIssuedBy": "Administrator Tamansiswa Batam",
+      "tsidStatus": "active",
+      "tsidVersion": 1,
+      "qrToken": "TAMVESTA:TSID:stu_6a08aa4c-a64:TSID-2026-737428:v1:9086d87185fcce3b",
+      "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Chaterine&backgroundColor=0284c7",
+      "createdAt": "2026-12-03T23:45:56.143Z",
+      "updatedAt": "2026-12-03T23:45:56.143Z",
+      "isOfficial": true,
+      "isCustom": true,
+      "source": "admin",
+      "isDemo": false
     }
   ],
   "subjects": [],
@@ -1057,6 +1094,48 @@
   },
   "notes": [],
   "notifications": [
+    {
+      "id": "notif_1796341556519_htevz",
+      "title": "AKUN BARU DITAMBAHKAN",
+      "message": "Admin lain (Administrator Tamansiswa Batam) telah menambahkan akun baru ke sistem TAMVESTA: Chaterine (@claudine • Role: Siswa).",
+      "type": "admin_account_event",
+      "isImportant": true,
+      "linkType": "students",
+      "linkId": "stu_6a08aa4c-a64",
+      "targetRole": "admin",
+      "targetRoles": [
+        "admin"
+      ],
+      "excludeUserId": "user_admin_tamansiswa",
+      "excludeDeviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "dedupeKey": "admin_acct:created:stu_6a08aa4c-a64:created_once",
+      "actorId": "user_admin_tamansiswa",
+      "actorName": "Administrator Tamansiswa Batam",
+      "statusLabel": "Status: Berhasil ditambahkan.",
+      "metadata": {
+        "action": "created",
+        "targetUserId": "stu_6a08aa4c-a64",
+        "targetUsername": "claudine",
+        "targetName": "Chaterine",
+        "targetRole": "siswa"
+      },
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-03T23:45:56.519Z"
+    },
+    {
+      "id": "notif_1796341556515_72t98",
+      "title": "🎓 Akun & TSID Digital Aktif",
+      "message": "Selamat datang Chaterine! Kartu Tanda Siswa Digital (TSID: TSID-2026-737428) Anda telah resmi diterbitkan dengan status terverifikasi.",
+      "type": "system",
+      "isImportant": false,
+      "linkType": "tsid",
+      "linkId": "stu_6a08aa4c-a64",
+      "targetUserId": "stu_6a08aa4c-a64",
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-03T23:45:56.515Z"
+    },
     {
       "id": "notif_1796341498266_3lxi5",
       "title": "AKUN BARU DITAMBAHKAN",
@@ -1598,6 +1677,16 @@
   "gameRooms": [],
   "refreshSignals": [
     {
+      "id": "sig_1796341556517_qsqj",
+      "userId": "stu_6a08aa4c-a64",
+      "userName": "Chaterine",
+      "userUsername": "claudine",
+      "userKelas": "Kelas 8",
+      "timestamp": "2026-12-03T23:45:56.517Z",
+      "formattedTime": "23.45.56 WIB",
+      "status": "received"
+    },
+    {
       "id": "sig_1796341510814_q5kv",
       "userId": "user_admin_tamansiswa",
       "userName": "Administrator Tamansiswa Batam",
@@ -1838,6 +1927,16 @@
     }
   ],
   "activityLogs": [
+    {
+      "type": "account_created",
+      "title": "Pembuatan Akun Siswa & Penerbitan TSID",
+      "description": "Akun Siswa @claudine (Chaterine - Kelas 8) & TSID TSID-2026-737428 berhasil diterbitkan oleh Administrator Tamansiswa Batam (Centang Biru Otomatis).",
+      "userId": "stu_6a08aa4c-a64",
+      "userName": "Chaterine",
+      "userRole": "siswa",
+      "id": "log_1796341556512_56h9",
+      "timestamp": "2026-12-03T23:45:56.512Z"
+    },
     {
       "type": "account_created",
       "title": "Pembuatan Akun Siswa & Penerbitan TSID",
@@ -2655,6 +2754,22 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "account",
+      "action": "account_created",
+      "severity": "info",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "TAMANSISWA",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "stu_6a08aa4c-a64",
+      "targetUsername": "claudine",
+      "summary": "Akun siswa @claudine dibuat oleh Administrator (verified=true)",
+      "details": "TSID: TSID-2026-737428, Kelas: Kelas 8",
+      "id": "audit_1796341556514_679e28",
+      "timestamp": "2026-12-03T23:45:56.514Z",
+      "integrityHash": "2b3aab6547898634eff50486c2bc6180189a726928b46a038835b6980ae77681"
+    },
     {
       "category": "account",
       "action": "account_created",
@@ -4093,5 +4208,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 931
+  "syncVersion": 950
 }
