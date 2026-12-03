@@ -375,11 +375,11 @@
       "passwordHash": "72b22dbf2916c98ddd64c3a03c64ff37dee932397c458d61858155176b0343e6eb04ae4bba89f4034ef08b2076f0c0cfa1c57c458d3c4b901607d0f533063ac5",
       "salt": "8f3fa1fe2719f8b4f4fc6e37af3c6530",
       "mustChangePassword": false,
-      "isActive": true,
+      "isActive": false,
       "qrToken": "TAMVESTA:STUDENT:stu_1793377010945_uzghx:50e2cbb5a801b0d6",
       "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Rian%20Pratama&backgroundColor=0284c7",
       "createdAt": "2026-10-30T16:16:50.945Z",
-      "updatedAt": "2026-10-30T17:10:19.141Z",
+      "updatedAt": "2026-12-03T07:05:22.661Z",
       "isOfficial": true,
       "isCustom": true,
       "source": "admin",
@@ -387,14 +387,17 @@
       "passwordChanged": true,
       "phone": "494646499",
       "email": "sjkslsksksnn@kimel.com",
-      "tokenVersion": 0,
+      "tokenVersion": 1,
       "isVerified": false,
       "verified": false,
       "tsidNumber": "TSID-2026-299377",
       "tsidIssuedAt": "2026-10-30T16:16:50.945Z",
       "tsidIssuedBy": "Administrasi TAMVESTA",
       "tsidVersion": 1,
-      "tsidStatus": "active"
+      "tsidStatus": "inactive",
+      "isDeleted": true,
+      "deletedAt": "2026-12-03T07:05:22.661Z",
+      "deletedBy": "Administrator Tamansiswa Batam"
     },
     {
       "id": "stu_1793373992097_jv1v1",
@@ -847,6 +850,16 @@
     {
       "type": "account_deleted",
       "title": "Penghapusan Sementara Akun (Soft Delete)",
+      "description": "Akun @siswa.rian.resmi (Rian Pratama) dipindahkan ke Arsip Pemulihan oleh Administrator Tamansiswa Batam.",
+      "userId": "user_admin_tamansiswa",
+      "userName": "Administrator Tamansiswa Batam",
+      "userRole": "admin",
+      "id": "log_1796281522661_28sy",
+      "timestamp": "2026-12-03T07:05:22.661Z"
+    },
+    {
+      "type": "account_deleted",
+      "title": "Penghapusan Sementara Akun (Soft Delete)",
       "description": "Akun @aldongker (Ibrahim Al Ashry) dipindahkan ke Arsip Pemulihan oleh Administrator Tamansiswa Batam.",
       "userId": "user_admin_tamansiswa",
       "userName": "Administrator Tamansiswa Batam",
@@ -1036,6 +1049,21 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "account",
+      "action": "account_soft_deleted",
+      "severity": "warning",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "TAMANSISWA",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "stu_1793377010945_uzghx",
+      "targetUsername": "siswa.rian.resmi",
+      "summary": "Akun @siswa.rian.resmi (Rian Pratama) dinonaktifkan/hapus sementara (Soft Delete)",
+      "id": "audit_1796281522661_df1c01",
+      "timestamp": "2026-12-03T07:05:22.661Z",
+      "integrityHash": "1f446e5850b92f74dab732f7718ddc62f61cdf384752659cf290ce174c1261b0"
+    },
     {
       "category": "account",
       "action": "account_soft_deleted",
@@ -1302,5 +1330,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 65
+  "syncVersion": 70
 }
