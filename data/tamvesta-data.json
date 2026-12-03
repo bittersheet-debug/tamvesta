@@ -884,8 +884,8 @@
       "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T09:32:52.500Z",
-      "lastActive": "2026-12-03T09:32:52.500Z",
+      "lastActivityAt": "2026-12-03T09:32:54.733Z",
+      "lastActive": "2026-12-03T09:32:54.733Z",
       "createdAt": "2026-12-03T09:32:52.500Z"
     },
     {
@@ -918,7 +918,7 @@
       "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T09:32:53.805Z",
+      "lastActivityAt": "2026-12-03T09:32:54.757Z",
       "lastActive": "2026-12-03T09:30:33.085Z",
       "createdAt": "2026-12-03T09:28:43.567Z"
     }
@@ -2916,5 +2916,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 485
+  "syncVersion": 489
 }
