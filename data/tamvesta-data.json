@@ -527,7 +527,7 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T09:25:36.487Z",
+      "createdAt": "2026-12-03T09:25:36.571Z",
       "updatedAt": "2026-12-03T09:25:36.571Z",
       "isLocked": false,
       "isDeleted": false
@@ -557,7 +557,7 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T09:25:36.487Z",
+      "createdAt": "2026-12-03T09:25:36.571Z",
       "updatedAt": "2026-12-03T09:25:36.571Z",
       "isLocked": false,
       "isDeleted": false
@@ -569,8 +569,6 @@
       "role": "siswa",
       "gender": "Laki-laki",
       "kelas": "Kelas 8",
-      "phone": "0895410591097",
-      "email": "paro.pratama.herlenn@gmail.com",
       "passwordHash": "$2b$12$8AXthfwuYeON428TMVF/O.4h5LOiXpE5.QsxHAp26wnGweqEe8s1y",
       "salt": "bcrypt",
       "tokenVersion": 0,
@@ -601,11 +599,12 @@
       "isCustom": true,
       "source": "admin",
       "isDemo": false,
-      "isDeveloper": false,
       "failedLoginCount": 0,
       "lastLoginAt": "2026-12-03T09:28:43.569Z",
       "lastLoginIp": "103.124.196.131",
-      "lastLoginDevice": "Android (Chrome)"
+      "lastLoginDevice": "Android (Chrome)",
+      "phone": "0895410591097",
+      "email": "paro.pratama.herlenn@gmail.com"
     }
   ],
   "subjects": [],
@@ -700,7 +699,7 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-03T09:25:37.301Z"
+      "updatedAt": "2026-12-03T09:25:42.775Z"
     },
     {
       "userId": "stu_dab6b402-dfd",
@@ -708,13 +707,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-03T09:28:48.866Z"
+      "updatedAt": "2026-12-03T09:30:32.390Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BAUcCUHRIiN0VEYyhh6sOXJz_uv_VxonDFx7Irnx25WF8YjNoOjxuo99xbmsfsF_TPhLsUKTW9ToEvTM9PPkFQQ",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgz1eUCtsJ+gGgFtDY\nc39MbGlc9ySZBWhNXGzUGvPP/rOhRANCAAQFHAlB0SIjdFRGMoYerDlyc/7r/1ca\nJwxceyK58duVhfGIzaDo8bqPfcW5rH7Bf0z4S7FCk1vU6BL0zPTz5BUE\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BCUJjjFGegcERy_l15ZWkhm7Ma8xiCip1ZDkPaKB3dYc1fOIIhETBT3GOhHBJ5ttskYqftEGj4507FhOYzEPyCQ",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgX0ibZRDuZ/7JoHFU\n9ZNQqoHGchS8xn40aTXOQYFTcMyhRANCAAQlCY4xRnoHBEcv5deWVpIZuzGvMYgo\nqdWQ5D2igd3WHNXziCIREwU9xjoRwSebbbJGKn7RBo+OdOxYTmMxD8gk\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -839,23 +838,13 @@
   "gameRooms": [],
   "refreshSignals": [
     {
-      "id": "sig_1796290076902_gzpu",
-      "userId": "user_admin_tamansiswa",
-      "userName": "Administrator Tamansiswa Batam",
-      "userUsername": "TAMANSISWA",
-      "userKelas": "-",
-      "timestamp": "2026-12-03T09:27:56.902Z",
-      "formattedTime": "09.27.56 WIB",
-      "status": "received"
-    },
-    {
-      "id": "sig_1796290068296_zttz",
+      "id": "sig_1796290323721_dimr",
       "userId": "stu_dab6b402-dfd",
       "userName": "Alvaro Pratama Herlen",
       "userUsername": "kimel",
       "userKelas": "Kelas 8",
-      "timestamp": "2026-12-03T09:27:48.264Z",
-      "formattedTime": "09.27.48 WIB",
+      "timestamp": "2026-12-03T09:32:03.693Z",
+      "formattedTime": "09.32.03 WIB",
       "status": "received"
     },
     {
@@ -900,23 +889,6 @@
       "createdAt": "2026-12-03T09:32:52.500Z"
     },
     {
-      "deviceType": "mobile",
-      "os": "Android",
-      "browser": "Chrome",
-      "deviceName": "Android (Chrome)",
-      "id": "sess_1796290123567_71xzp",
-      "userId": "stu_dab6b402-dfd",
-      "username": "kimel",
-      "userName": "Alvaro Pratama Herlen",
-      "userRole": "siswa",
-      "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
-      "ip": "103.124.196.131",
-      "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T09:33:08.046Z",
-      "lastActive": "2026-12-03T09:31:54.603Z",
-      "createdAt": "2026-12-03T09:28:43.567Z"
-    },
-    {
       "deviceType": "desktop",
       "os": "Windows",
       "browser": "Chrome",
@@ -932,6 +904,23 @@
       "lastActivityAt": "2026-12-03T07:14:15.591Z",
       "lastActive": "2026-12-03T07:13:31.342Z",
       "createdAt": "2026-12-03T07:09:40.184Z"
+    },
+    {
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceName": "Android (Chrome)",
+      "id": "sess_1796290123567_71xzp",
+      "userId": "stu_dab6b402-dfd",
+      "username": "kimel",
+      "userName": "Alvaro Pratama Herlen",
+      "userRole": "siswa",
+      "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "ip": "103.124.196.131",
+      "ipAddress": "103.124.196.131",
+      "lastActivityAt": "2026-12-03T09:33:08.046Z",
+      "lastActive": "2026-12-03T09:31:54.603Z",
+      "createdAt": "2026-12-03T09:28:43.567Z"
     }
   ],
   "schoolClasses": [
@@ -2927,5 +2916,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 507
+  "syncVersion": 509
 }
