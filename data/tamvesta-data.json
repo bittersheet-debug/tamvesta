@@ -527,7 +527,7 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T09:25:36.487Z",
+      "createdAt": "2026-12-03T09:25:36.430Z",
       "updatedAt": "2026-12-03T09:34:53.377Z",
       "isLocked": false,
       "isDeleted": false
@@ -557,7 +557,7 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T09:25:36.487Z",
+      "createdAt": "2026-12-03T09:25:36.430Z",
       "updatedAt": "2026-12-03T09:34:53.377Z",
       "isLocked": false,
       "isDeleted": false
@@ -569,8 +569,6 @@
       "role": "siswa",
       "gender": "Laki-laki",
       "kelas": "Kelas 8",
-      "phone": "0895410591097",
-      "email": "paro.pratama.herlenn@gmail.com",
       "passwordHash": "$2b$12$8AXthfwuYeON428TMVF/O.4h5LOiXpE5.QsxHAp26wnGweqEe8s1y",
       "salt": "bcrypt",
       "tokenVersion": 0,
@@ -601,11 +599,12 @@
       "isCustom": true,
       "source": "admin",
       "isDemo": false,
-      "isDeveloper": false,
       "failedLoginCount": 0,
       "lastLoginAt": "2026-12-03T09:28:43.569Z",
       "lastLoginIp": "103.124.196.131",
-      "lastLoginDevice": "Android (Chrome)"
+      "lastLoginDevice": "Android (Chrome)",
+      "phone": "0895410591097",
+      "email": "paro.pratama.herlenn@gmail.com"
     },
     {
       "id": "stu_91a3b662-b2f",
@@ -769,26 +768,26 @@
   "highlights": [],
   "musicLibraries": [
     {
-      "userId": "user_admin_tamansiswa",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-12-03T09:25:37.301Z"
-    },
-    {
       "userId": "stu_dab6b402-dfd",
       "favoriteIds": [],
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-03T09:28:48.866Z"
+      "updatedAt": "2026-12-03T09:33:00.279Z"
+    },
+    {
+      "userId": "user_admin_tamansiswa",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-03T09:36:03.968Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BAUcCUHRIiN0VEYyhh6sOXJz_uv_VxonDFx7Irnx25WF8YjNoOjxuo99xbmsfsF_TPhLsUKTW9ToEvTM9PPkFQQ",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgz1eUCtsJ+gGgFtDY\nc39MbGlc9ySZBWhNXGzUGvPP/rOhRANCAAQFHAlB0SIjdFRGMoYerDlyc/7r/1ca\nJwxceyK58duVhfGIzaDo8bqPfcW5rH7Bf0z4S7FCk1vU6BL0zPTz5BUE\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BI94fzuihA0MGgl7oUeYWohP-ny90Dnk8Qvf3w7iVy-9rXoTxQOhGMiANb5tIFw3bAIknkAyAyPMacKrEy7TIXA",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgkU34TqsQLhEg7bgp\nAHD/73x6ldSp/S2gQZ+EfPoDSHShRANCAASPeH87ooQNDBoJe6FHmFqIT/p8vdA5\n5PEL398O4lcvva16E8UDoRjIgDW+bSBcN2wCJJ5AMgMjzGnCqxMu0yFw\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -997,53 +996,13 @@
   "gameRooms": [],
   "refreshSignals": [
     {
-      "id": "sig_1796290604070_wjmr",
-      "userId": "stu_40745c93-f5b",
-      "userName": "Juan Hagata Girsang",
-      "userUsername": "fujimiyaao",
-      "userKelas": "Kelas 9",
-      "timestamp": "2026-12-03T09:36:44.070Z",
-      "formattedTime": "09.36.44 WIB",
-      "status": "received"
-    },
-    {
-      "id": "sig_1796290550199_1m8f",
+      "id": "sig_1796290613463_cx1a",
       "userId": "user_admin_tamansiswa",
       "userName": "Administrator Tamansiswa Batam",
       "userUsername": "TAMANSISWA",
       "userKelas": "-",
-      "timestamp": "2026-12-03T09:35:50.199Z",
-      "formattedTime": "09.35.50 WIB",
-      "status": "received"
-    },
-    {
-      "id": "sig_1796290490935_c11h",
-      "userId": "stu_91a3b662-b2f",
-      "userName": "Joel Arjuna Sihombing",
-      "userUsername": "joelx",
-      "userKelas": "Kelas 7",
-      "timestamp": "2026-12-03T09:34:50.913Z",
-      "formattedTime": "09.34.50 WIB",
-      "status": "received"
-    },
-    {
-      "id": "sig_1796290076902_gzpu",
-      "userId": "user_admin_tamansiswa",
-      "userName": "Administrator Tamansiswa Batam",
-      "userUsername": "TAMANSISWA",
-      "userKelas": "-",
-      "timestamp": "2026-12-03T09:27:56.902Z",
-      "formattedTime": "09.27.56 WIB",
-      "status": "received"
-    },
-    {
-      "id": "sig_1796290068296_zttz",
-      "userId": "stu_dab6b402-dfd",
-      "userName": "Alvaro Pratama Herlen",
-      "userUsername": "kimel",
-      "userKelas": "Kelas 8",
-      "timestamp": "2026-12-03T09:27:48.264Z",
-      "formattedTime": "09.27.48 WIB",
+      "timestamp": "2026-12-03T09:36:53.437Z",
+      "formattedTime": "09.36.53 WIB",
       "status": "received"
     },
     {
@@ -1134,7 +1093,7 @@
       "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T09:36:49.657Z",
+      "lastActivityAt": "2026-12-03T09:36:53.436Z",
       "lastActive": "2026-12-03T09:35:53.215Z",
       "createdAt": "2026-12-03T09:33:41.441Z"
     }
@@ -3202,5 +3161,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 592
+  "syncVersion": 595
 }
