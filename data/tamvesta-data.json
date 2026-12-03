@@ -527,7 +527,7 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T09:25:36.116Z",
+      "createdAt": "2026-12-03T09:25:36.487Z",
       "updatedAt": "2026-12-03T09:25:36.571Z",
       "isLocked": false,
       "isDeleted": false
@@ -557,7 +557,7 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T09:25:36.116Z",
+      "createdAt": "2026-12-03T09:25:36.487Z",
       "updatedAt": "2026-12-03T09:25:36.571Z",
       "isLocked": false,
       "isDeleted": false
@@ -569,6 +569,8 @@
       "role": "siswa",
       "gender": "Laki-laki",
       "kelas": "Kelas 8",
+      "phone": "0895410591097",
+      "email": "paro.pratama.herlenn@gmail.com",
       "passwordHash": "$2b$12$8AXthfwuYeON428TMVF/O.4h5LOiXpE5.QsxHAp26wnGweqEe8s1y",
       "salt": "bcrypt",
       "tokenVersion": 0,
@@ -599,12 +601,48 @@
       "isCustom": true,
       "source": "admin",
       "isDemo": false,
+      "isDeveloper": false,
       "failedLoginCount": 0,
       "lastLoginAt": "2026-12-03T09:28:43.569Z",
       "lastLoginIp": "103.124.196.131",
-      "lastLoginDevice": "Android (Chrome)",
-      "phone": "0895410591097",
-      "email": "paro.pratama.herlenn@gmail.com"
+      "lastLoginDevice": "Android (Chrome)"
+    },
+    {
+      "id": "stu_91a3b662-b2f",
+      "username": "joelx",
+      "name": "Joel Arjuna Sihombing",
+      "role": "siswa",
+      "gender": "Laki-laki",
+      "kelas": "Kelas 7",
+      "passwordHash": "$2b$12$X2jYkbtF2wB4Rj6dnzmEfOa7wgesGPyb9Xm3M9.isdc1yf953XpH.",
+      "salt": "bcrypt",
+      "tokenVersion": 0,
+      "mustChangePassword": false,
+      "isActive": true,
+      "isVerified": true,
+      "verified": true,
+      "verifiedAt": "2026-12-03T09:34:50.510Z",
+      "verifiedBy": "Administrator Tamansiswa Batam",
+      "badges": [
+        "blue"
+      ],
+      "badgeType": "blue",
+      "isPermanent": true,
+      "securityMigratedV2": true,
+      "registrationStatus": "approved",
+      "tsidNumber": "TSID-2026-531276",
+      "tsidIssuedAt": "2026-12-03T09:34:50.510Z",
+      "tsidIssuedBy": "Administrator Tamansiswa Batam",
+      "tsidStatus": "active",
+      "tsidVersion": 1,
+      "qrToken": "TAMVESTA:TSID:stu_91a3b662-b2f:TSID-2026-531276:v1:bf7514bb42e047c3",
+      "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Joel%20Arjuna%20Sihombing&backgroundColor=0284c7",
+      "createdAt": "2026-12-03T09:34:50.510Z",
+      "updatedAt": "2026-12-03T09:34:50.510Z",
+      "isOfficial": true,
+      "isCustom": true,
+      "source": "admin",
+      "isDemo": false
     }
   ],
   "subjects": [],
@@ -692,14 +730,73 @@
   ],
   "stories": [],
   "highlights": [],
-  "musicLibraries": [],
+  "musicLibraries": [
+    {
+      "userId": "user_admin_tamansiswa",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-03T09:25:37.301Z"
+    },
+    {
+      "userId": "stu_dab6b402-dfd",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-03T09:28:48.866Z"
+    }
+  ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BIpeBeDu30btz1Y0Dz9lIVJCC4f2xGHSOtb7fo5wHqaZBod5YymICIvuFbdJzgNMwb0JjklQzirGPb75DADofjE",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgmWv3muqsNZJjlx6M\nghjZhEthJcz7bXu1T73TElWYcXuhRANCAASKXgXg7t9G7c9WNA8/ZSFSQguH9sRh\n0jrW+36OcB6mmQaHeWMpiAiL7hW3Sc4DTMG9CY5JUM4qxj2++QwA6H4x\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BAUcCUHRIiN0VEYyhh6sOXJz_uv_VxonDFx7Irnx25WF8YjNoOjxuo99xbmsfsF_TPhLsUKTW9ToEvTM9PPkFQQ",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgz1eUCtsJ+gGgFtDY\nc39MbGlc9ySZBWhNXGzUGvPP/rOhRANCAAQFHAlB0SIjdFRGMoYerDlyc/7r/1ca\nJwxceyK58duVhfGIzaDo8bqPfcW5rH7Bf0z4S7FCk1vU6BL0zPTz5BUE\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
+    {
+      "id": "notif_1796290490937_flltg",
+      "title": "AKUN BARU DITAMBAHKAN",
+      "message": "Admin lain (Administrator Tamansiswa Batam) telah menambahkan akun baru ke sistem TAMVESTA: Joel Arjuna Sihombing (@joelx • Role: Siswa).",
+      "type": "admin_account_event",
+      "isImportant": true,
+      "linkType": "students",
+      "linkId": "stu_91a3b662-b2f",
+      "targetRole": "admin",
+      "targetRoles": [
+        "admin"
+      ],
+      "excludeUserId": "user_admin_tamansiswa",
+      "excludeDeviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "dedupeKey": "admin_acct:created:stu_91a3b662-b2f:created_once",
+      "actorId": "user_admin_tamansiswa",
+      "actorName": "Administrator Tamansiswa Batam",
+      "statusLabel": "Status: Berhasil ditambahkan.",
+      "metadata": {
+        "action": "created",
+        "targetUserId": "stu_91a3b662-b2f",
+        "targetUsername": "joelx",
+        "targetName": "Joel Arjuna Sihombing",
+        "targetRole": "siswa"
+      },
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-03T09:34:50.937Z"
+    },
+    {
+      "id": "notif_1796290490911_6acoy",
+      "title": "🎓 Akun & TSID Digital Aktif",
+      "message": "Selamat datang Joel Arjuna Sihombing! Kartu Tanda Siswa Digital (TSID: TSID-2026-531276) Anda telah resmi diterbitkan dengan status terverifikasi.",
+      "type": "system",
+      "isImportant": false,
+      "linkType": "tsid",
+      "linkId": "stu_91a3b662-b2f",
+      "targetUserId": "stu_91a3b662-b2f",
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-03T09:34:50.911Z"
+    },
     {
       "id": "notif_1796290068299_pvhnd",
       "title": "AKUN BARU DITAMBAHKAN",
@@ -821,6 +918,36 @@
   "gameRooms": [],
   "refreshSignals": [
     {
+      "id": "sig_1796290490935_c11h",
+      "userId": "stu_91a3b662-b2f",
+      "userName": "Joel Arjuna Sihombing",
+      "userUsername": "joelx",
+      "userKelas": "Kelas 7",
+      "timestamp": "2026-12-03T09:34:50.913Z",
+      "formattedTime": "09.34.50 WIB",
+      "status": "received"
+    },
+    {
+      "id": "sig_1796290076902_gzpu",
+      "userId": "user_admin_tamansiswa",
+      "userName": "Administrator Tamansiswa Batam",
+      "userUsername": "TAMANSISWA",
+      "userKelas": "-",
+      "timestamp": "2026-12-03T09:27:56.902Z",
+      "formattedTime": "09.27.56 WIB",
+      "status": "received"
+    },
+    {
+      "id": "sig_1796290068296_zttz",
+      "userId": "stu_dab6b402-dfd",
+      "userName": "Alvaro Pratama Herlen",
+      "userUsername": "kimel",
+      "userKelas": "Kelas 8",
+      "timestamp": "2026-12-03T09:27:48.264Z",
+      "formattedTime": "09.27.48 WIB",
+      "status": "received"
+    },
+    {
       "id": "sig_1794044519462_c63l",
       "userKelas": "-",
       "timestamp": "2026-11-07T09:41:59.462Z",
@@ -844,6 +971,24 @@
   "schedules": [],
   "deviceSessions": [
     {
+      "id": "sess_1796290371609_zh3a",
+      "deviceName": "itel A6611L",
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Aplikasi TAMVESTA (APK)",
+      "isCurrent": true,
+      "userId": "stu_dab6b402-dfd",
+      "username": "kimel",
+      "userName": "Alvaro Pratama Herlen",
+      "userRole": "siswa",
+      "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "ip": "103.124.196.131",
+      "ipAddress": "103.124.196.131",
+      "lastActivityAt": "2026-12-03T09:32:58.951Z",
+      "lastActive": "2026-12-03T09:32:58.951Z",
+      "createdAt": "2026-12-03T09:32:52.500Z"
+    },
+    {
       "deviceType": "desktop",
       "os": "Windows",
       "browser": "Chrome",
@@ -865,6 +1010,23 @@
       "os": "Android",
       "browser": "Chrome",
       "deviceName": "Android (Chrome)",
+      "id": "sess_1796290417092_s3x1c",
+      "userId": "user_admin_tamansiswa",
+      "username": "TAMANSISWA",
+      "userName": "Administrator Tamansiswa Batam",
+      "userRole": "admin",
+      "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "ip": "103.124.196.131",
+      "ipAddress": "103.124.196.131",
+      "lastActivityAt": "2026-12-03T09:33:41.441Z",
+      "lastActive": "2026-12-03T09:33:41.441Z",
+      "createdAt": "2026-12-03T09:33:41.441Z"
+    },
+    {
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceName": "Android (Chrome)",
       "id": "sess_1796290441098_k5kc1",
       "userId": "user_admin_tamansiswa",
       "username": "TAMANSISWA",
@@ -876,24 +1038,6 @@
       "lastActivityAt": "2026-12-03T09:34:05.235Z",
       "lastActive": "2026-12-03T09:34:05.235Z",
       "createdAt": "2026-12-03T09:33:41.441Z"
-    },
-    {
-      "id": "sess_1796290371609_zh3a",
-      "deviceName": "itel A6611L",
-      "deviceType": "mobile",
-      "os": "Android",
-      "browser": "Aplikasi TAMVESTA (APK)",
-      "isCurrent": true,
-      "userId": "stu_dab6b402-dfd",
-      "username": "kimel",
-      "userName": "Alvaro Pratama Herlen",
-      "userRole": "siswa",
-      "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
-      "ip": "103.124.196.131",
-      "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T09:32:58.951Z",
-      "lastActive": "2026-12-03T09:32:58.951Z",
-      "createdAt": "2026-12-03T09:32:52.500Z"
     }
   ],
   "schoolClasses": [
@@ -947,6 +1091,16 @@
     }
   ],
   "activityLogs": [
+    {
+      "type": "account_created",
+      "title": "Pembuatan Akun Siswa & Penerbitan TSID",
+      "description": "Akun Siswa @joelx (Joel Arjuna Sihombing - Kelas 7) & TSID TSID-2026-531276 berhasil diterbitkan oleh Administrator Tamansiswa Batam (Centang Biru Otomatis).",
+      "userId": "stu_91a3b662-b2f",
+      "userName": "Joel Arjuna Sihombing",
+      "userRole": "siswa",
+      "id": "log_1796290490909_ic0n",
+      "timestamp": "2026-12-03T09:34:50.909Z"
+    },
     {
       "type": "admin_action",
       "title": "Pembaruan Badge Verifikasi Akun",
@@ -1646,6 +1800,22 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "account",
+      "action": "account_created",
+      "severity": "info",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "TAMANSISWA",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "stu_91a3b662-b2f",
+      "targetUsername": "joelx",
+      "summary": "Akun siswa @joelx dibuat oleh Administrator (verified=true)",
+      "details": "TSID: TSID-2026-531276, Kelas: Kelas 7",
+      "id": "audit_1796290490911_9be88a",
+      "timestamp": "2026-12-03T09:34:50.911Z",
+      "integrityHash": "d8fc303b0ea1d48711a9efab61a62c8227bbc05ec6d2289e4452eca5eef0fb2c"
+    },
     {
       "category": "auth",
       "action": "logout",
@@ -2907,5 +3077,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 525
+  "syncVersion": 551
 }
