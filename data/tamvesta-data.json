@@ -890,7 +890,16 @@
   ],
   "stories": [],
   "highlights": [],
-  "musicLibraries": [],
+  "musicLibraries": [
+    {
+      "userId": "stu_91a3b662-b2f",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-03T11:21:19.478Z"
+    }
+  ],
   "pushSubscriptions": [],
   "vapidKeys": {
     "publicKey": "BDh-ZsqV9DoiV2XeSnm8OXvN-et-IIbcefk6cjOQMK97vnNm2z4TuL4GEZ7jlJhRDDMEHl2nB9gKeuEUOshRW6o",
@@ -1307,7 +1316,7 @@
       "ip": "103.196.179.131",
       "ipAddress": "103.196.179.131",
       "lastActive": "2026-12-03T11:21:15.285Z",
-      "lastActivityAt": "2026-12-03T11:21:15.285Z",
+      "lastActivityAt": "2026-12-03T11:21:19.477Z",
       "createdAt": "2026-12-03T11:21:15.285Z"
     },
     {
@@ -3582,5 +3591,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 719
+  "syncVersion": 720
 }
