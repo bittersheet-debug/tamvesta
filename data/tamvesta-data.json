@@ -792,6 +792,21 @@
   "hasSeededDefaultNotifications": true,
   "loginHistory": [
     {
+      "id": "lh_1796277499605_66b3d2",
+      "username": "kimel",
+      "status": "failed",
+      "reason": "Username tidak terdaftar",
+      "ipAddress": "103.124.196.131",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "deviceName": "Windows (Chrome)",
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
+      "isSuspicious": false,
+      "timestamp": "2026-12-03T05:58:19.605Z"
+    },
+    {
       "id": "lh_1796277491938_fb0c6a",
       "username": "kimel",
       "status": "failed",
@@ -827,6 +842,22 @@
   ],
   "suspiciousActivities": [],
   "securityAuditLogs": [
+    {
+      "category": "auth",
+      "action": "login_failed",
+      "severity": "warning",
+      "actorId": "unknown",
+      "actorUsername": "kimel",
+      "actorName": "kimel",
+      "actorRole": "unknown",
+      "targetUsername": "kimel",
+      "summary": "Percobaan login ditolak (failed) untuk \"kimel\": Username tidak terdaftar",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Windows (Chrome)",
+      "id": "audit_1796277499605_8b1c09",
+      "timestamp": "2026-12-03T05:58:19.605Z",
+      "integrityHash": "c037ffaaef8898d229619be356f53fa4fafb15e85e0b1d4bf8858c7f5f1d6351"
+    },
     {
       "category": "auth",
       "action": "login_failed",
@@ -926,5 +957,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 20
+  "syncVersion": 24
 }
