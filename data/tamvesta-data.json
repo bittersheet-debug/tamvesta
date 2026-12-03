@@ -25,9 +25,9 @@
       "isPermanent": true,
       "securityMigratedV2": true,
       "passwordChanged": false,
-      "failedLoginCount": 1,
+      "failedLoginCount": 0,
       "lastFailedLoginAt": "2026-12-03T07:13:17.031Z",
-      "lastLoginAt": "2026-12-03T07:11:20.108Z",
+      "lastLoginAt": "2026-12-03T07:13:27.778Z",
       "lastLoginIp": "103.124.196.131",
       "lastLoginDevice": "Windows (Chrome)"
     },
@@ -788,20 +788,20 @@
       "createdAt": "2026-12-03T05:54:51.311Z"
     },
     {
-      "deviceType": "desktop",
-      "os": "Windows",
-      "browser": "Chrome",
-      "deviceName": "Windows (Chrome)",
-      "id": "sess_1796281780184_2uhsy",
+      "id": "sess_1796282007776_2bno2",
       "userId": "user_admin_tamansiswa",
       "username": "TAMANSISWA",
       "userName": "Administrator Tamansiswa Batam",
       "userRole": "admin",
       "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
+      "deviceName": "Windows (Chrome)",
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T07:09:55.211Z",
-      "lastActive": "2026-12-03T07:09:43.782Z",
+      "lastActive": "2026-12-03T07:13:27.776Z",
+      "lastActivityAt": "2026-12-03T07:13:27.776Z",
       "createdAt": "2026-12-03T07:09:40.184Z"
     }
   ],
@@ -955,6 +955,24 @@
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
   "loginHistory": [
+    {
+      "id": "lh_1796282007778_1c6946",
+      "userId": "user_admin_tamansiswa",
+      "username": "TAMANSISWA",
+      "name": "Administrator Tamansiswa Batam",
+      "role": "admin",
+      "status": "success",
+      "reason": "Login terverifikasi",
+      "ipAddress": "103.124.196.131",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "deviceName": "Windows (Chrome)",
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
+      "isSuspicious": false,
+      "timestamp": "2026-12-03T07:13:27.778Z"
+    },
     {
       "id": "lh_1796281997031_3cbbca",
       "userId": "user_admin_tamansiswa",
@@ -1247,6 +1265,23 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "auth",
+      "action": "login_success",
+      "severity": "info",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "TAMANSISWA",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "user_admin_tamansiswa",
+      "targetUsername": "TAMANSISWA",
+      "summary": "Login berhasil oleh @TAMANSISWA (Windows (Chrome))",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Windows (Chrome)",
+      "id": "audit_1796282007778_fea6a9",
+      "timestamp": "2026-12-03T07:13:27.778Z",
+      "integrityHash": "e131d86e2c4b6ccece184c868f21190eccbe86f260b0a7da0d555f6f270ab557"
+    },
     {
       "category": "auth",
       "action": "login_failed",
@@ -2053,5 +2088,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 198
+  "syncVersion": 202
 }
