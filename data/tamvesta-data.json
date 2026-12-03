@@ -435,18 +435,18 @@
     {
       "id": "stu_1793384582080_7ddbl",
       "username": "aldongker",
-      "name": "Ibrahim Al Ashry",
+      "name": "Ibrahim Al Asrhy",
       "role": "siswa",
       "gender": "Laki-laki",
       "kelas": "Kelas 9",
-      "passwordHash": "f0320e943d32c0d49dcf3c55e6edd0e447d112500bd4c07f29197cff525b3f3af1868539b22bf795490c4ac903669192196ab89d859fbd517eb304b02f31b1b7",
-      "salt": "f3813b9374025ad1f3cfa7d2e9eafc8c",
+      "passwordHash": "$2b$12$aoUS4iiEoNK0QYxuyHBU3.3KOmoQ.RBXil1HRyGffVexwOHrSoRfy",
+      "salt": "bcrypt",
       "mustChangePassword": false,
-      "isActive": false,
-      "qrToken": "TAMVESTA:STUDENT:stu_1793384582080_7ddbl:afdc378c15556f3f",
-      "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Ibrahim%20Al%20Ashry&backgroundColor=0284c7",
+      "isActive": true,
+      "qrToken": "TAMVESTA:TSID:stu_1a5b6f15-2ef:TSID-2026-487290:v1:ed03be899514b81f",
+      "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Ibrahim%20Al%20Asrhy&backgroundColor=0284c7",
       "createdAt": "2026-10-30T18:23:02.080Z",
-      "updatedAt": "2026-12-03T07:05:14.532Z",
+      "updatedAt": "2026-12-03T09:37:32.408Z",
       "isOfficial": true,
       "isCustom": true,
       "source": "admin",
@@ -454,14 +454,22 @@
       "isVerified": true,
       "tokenVersion": 1,
       "verified": true,
-      "tsidNumber": "TSID-2026-288694",
-      "tsidIssuedAt": "2026-10-30T18:23:02.080Z",
-      "tsidIssuedBy": "Administrasi TAMVESTA",
+      "tsidNumber": "TSID-2026-487290",
+      "tsidIssuedAt": "2026-12-03T09:37:32.408Z",
+      "tsidIssuedBy": "Administrator Tamansiswa Batam",
       "tsidVersion": 1,
-      "tsidStatus": "inactive",
+      "tsidStatus": "active",
       "isDeleted": true,
       "deletedAt": "2026-12-03T07:05:14.532Z",
-      "deletedBy": "Administrator Tamansiswa Batam"
+      "deletedBy": "Administrator Tamansiswa Batam",
+      "verifiedAt": "2026-12-03T09:37:32.408Z",
+      "verifiedBy": "Administrator Tamansiswa Batam",
+      "badgeType": "blue",
+      "badges": [
+        "blue"
+      ],
+      "isPermanent": true,
+      "securityMigratedV2": true
     },
     {
       "id": "stu_1793384638396_vxd3b",
@@ -1223,7 +1231,7 @@
       "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T09:37:35.138Z",
+      "lastActivityAt": "2026-12-03T09:36:54.618Z",
       "lastActive": "2026-12-03T09:35:53.215Z",
       "createdAt": "2026-12-03T09:33:41.441Z"
     }
@@ -3317,5 +3325,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 612
+  "syncVersion": 613
 }
