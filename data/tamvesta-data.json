@@ -527,7 +527,7 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T09:25:36.571Z",
+      "createdAt": "2026-12-03T09:25:36.487Z",
       "updatedAt": "2026-12-03T09:25:36.571Z",
       "isLocked": false,
       "isDeleted": false
@@ -557,7 +557,7 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T09:25:36.571Z",
+      "createdAt": "2026-12-03T09:25:36.487Z",
       "updatedAt": "2026-12-03T09:25:36.571Z",
       "isLocked": false,
       "isDeleted": false
@@ -598,7 +598,12 @@
       "isOfficial": true,
       "isCustom": true,
       "source": "admin",
-      "isDemo": false
+      "isDemo": false,
+      "isDeveloper": false,
+      "failedLoginCount": 0,
+      "lastLoginAt": "2026-12-03T09:28:43.569Z",
+      "lastLoginIp": "103.124.196.131",
+      "lastLoginDevice": "Android (Chrome)"
     }
   ],
   "subjects": [],
@@ -693,13 +698,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-03T09:25:42.775Z"
+      "updatedAt": "2026-12-03T09:25:37.301Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BCUJjjFGegcERy_l15ZWkhm7Ma8xiCip1ZDkPaKB3dYc1fOIIhETBT3GOhHBJ5ttskYqftEGj4507FhOYzEPyCQ",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgX0ibZRDuZ/7JoHFU\n9ZNQqoHGchS8xn40aTXOQYFTcMyhRANCAAQlCY4xRnoHBEcv5deWVpIZuzGvMYgo\nqdWQ5D2igd3WHNXziCIREwU9xjoRwSebbbJGKn7RBo+OdOxYTmMxD8gk\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BAUcCUHRIiN0VEYyhh6sOXJz_uv_VxonDFx7Irnx25WF8YjNoOjxuo99xbmsfsF_TPhLsUKTW9ToEvTM9PPkFQQ",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgz1eUCtsJ+gGgFtDY\nc39MbGlc9ySZBWhNXGzUGvPP/rOhRANCAAQFHAlB0SIjdFRGMoYerDlyc/7r/1ca\nJwxceyK58duVhfGIzaDo8bqPfcW5rH7Bf0z4S7FCk1vU6BL0zPTz5BUE\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -824,6 +829,26 @@
   "gameRooms": [],
   "refreshSignals": [
     {
+      "id": "sig_1796290076902_gzpu",
+      "userId": "user_admin_tamansiswa",
+      "userName": "Administrator Tamansiswa Batam",
+      "userUsername": "TAMANSISWA",
+      "userKelas": "-",
+      "timestamp": "2026-12-03T09:27:56.902Z",
+      "formattedTime": "09.27.56 WIB",
+      "status": "received"
+    },
+    {
+      "id": "sig_1796290068296_zttz",
+      "userId": "stu_dab6b402-dfd",
+      "userName": "Alvaro Pratama Herlen",
+      "userUsername": "kimel",
+      "userKelas": "Kelas 8",
+      "timestamp": "2026-12-03T09:27:48.264Z",
+      "formattedTime": "09.27.48 WIB",
+      "status": "received"
+    },
+    {
       "id": "sig_1794044519462_c63l",
       "userKelas": "-",
       "timestamp": "2026-11-07T09:41:59.462Z",
@@ -846,6 +871,23 @@
   "appReports": [],
   "schedules": [],
   "deviceSessions": [
+    {
+      "id": "sess_1796290123567_71xzp",
+      "userId": "stu_dab6b402-dfd",
+      "username": "kimel",
+      "userName": "Alvaro Pratama Herlen",
+      "userRole": "siswa",
+      "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "deviceName": "Android (Chrome)",
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "ip": "103.124.196.131",
+      "ipAddress": "103.124.196.131",
+      "lastActive": "2026-12-03T09:28:43.567Z",
+      "lastActivityAt": "2026-12-03T09:28:43.567Z",
+      "createdAt": "2026-12-03T09:28:43.567Z"
+    },
     {
       "deviceType": "desktop",
       "os": "Windows",
@@ -1036,6 +1078,24 @@
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
   "loginHistory": [
+    {
+      "id": "lh_1796290123570_5cfd1a",
+      "userId": "stu_dab6b402-dfd",
+      "username": "kimel",
+      "name": "Alvaro Pratama Herlen",
+      "role": "siswa",
+      "status": "success",
+      "reason": "Login terverifikasi",
+      "ipAddress": "103.124.196.131",
+      "userAgent": "Mozilla/5.0 (Linux; Android 15; itel A6611L Build/AP3A.240905.015.A2; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/157.0.8103.50 Mobile Safari/537.36",
+      "deviceName": "Android (Chrome)",
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "isSuspicious": false,
+      "timestamp": "2026-12-03T09:28:43.569Z"
+    },
     {
       "id": "lh_1796288881489_746da2",
       "userId": "user_admin_tamansiswa",
@@ -1595,6 +1655,23 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "auth",
+      "action": "login_success",
+      "severity": "info",
+      "actorId": "stu_dab6b402-dfd",
+      "actorUsername": "kimel",
+      "actorName": "Alvaro Pratama Herlen",
+      "actorRole": "siswa",
+      "targetUserId": "stu_dab6b402-dfd",
+      "targetUsername": "kimel",
+      "summary": "Login berhasil oleh @kimel (Android (Chrome))",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Android (Chrome)",
+      "id": "audit_1796290123569_88f1ea",
+      "timestamp": "2026-12-03T09:28:43.569Z",
+      "integrityHash": "b1dd61b9f4312918620a4dc78b24cbdf0f4629315d914c08ab37fc7fced1b991"
+    },
     {
       "category": "auth",
       "action": "logout",
@@ -2822,5 +2899,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 409
+  "syncVersion": 413
 }
