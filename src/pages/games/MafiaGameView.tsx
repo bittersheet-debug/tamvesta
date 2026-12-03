@@ -153,9 +153,9 @@ export const MafiaGameView: React.FC<MafiaGameViewProps> = ({
       case 'doctor':
         return {
           title: 'DOKTER',
-          color: 'text-emerald-500',
-          bg: 'bg-emerald-500/10 border-emerald-500/30',
-          icon: <Heart className="w-8 h-8 text-emerald-500 animate-bounce" />,
+          color: 'text-blue-500',
+          bg: 'bg-blue-500/10 border-blue-500/30',
+          icon: <Heart className="w-8 h-8 text-blue-500 animate-bounce" />,
           desc: 'Tugas: Memilih 1 warga kota setiap malam untuk dilindungi dan disembuhkan dari serangan Mafia.',
           team: 'Tim Warga Kota (Baik)',
         };
@@ -377,7 +377,7 @@ export const MafiaGameView: React.FC<MafiaGameViewProps> = ({
                 </>
               ) : (
                 <>
-                  <Eye className="w-3.5 h-3.5 text-emerald-400" />
+                  <Eye className="w-3.5 h-3.5 text-blue-400" />
                   <span>Tekan untuk Lihat</span>
                 </>
               )}
@@ -472,7 +472,7 @@ export const MafiaGameView: React.FC<MafiaGameViewProps> = ({
                           p.role === 'mafia'
                             ? 'bg-red-950 text-red-400 border border-red-800'
                             : p.role === 'doctor'
-                            ? 'bg-emerald-950 text-emerald-400 border border-emerald-800'
+                            ? 'bg-blue-950 text-blue-400 border border-blue-800'
                             : p.role === 'detective'
                             ? 'bg-sky-950 text-sky-400 border border-sky-800'
                             : 'bg-amber-950 text-amber-400 border border-amber-800'
@@ -540,7 +540,7 @@ export const MafiaGameView: React.FC<MafiaGameViewProps> = ({
                     </span>
                   </div>
                   {hasSubmittedNightAction && (
-                    <span className="text-xs bg-emerald-950 text-emerald-400 px-2 py-0.5 rounded-full border border-emerald-800 font-bold">
+                    <span className="text-xs bg-blue-950 text-blue-400 px-2 py-0.5 rounded-full border border-blue-800 font-bold">
                       Target Terkunci ✓
                     </span>
                   )}
@@ -589,16 +589,16 @@ export const MafiaGameView: React.FC<MafiaGameViewProps> = ({
 
             {/* Doctor Night Action */}
             {isAlive && role === 'doctor' && (
-              <div className="p-4 bg-emerald-950/30 rounded-2xl border border-emerald-900/50 space-y-4">
+              <div className="p-4 bg-blue-950/30 rounded-2xl border border-blue-900/50 space-y-4">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-emerald-400">
+                  <div className="flex items-center gap-2 text-blue-400">
                     <Heart className="w-5 h-5" />
                     <span className="font-black text-sm uppercase tracking-wide">
                       Aksi Rahasia Dokter: Lindungi 1 Pemain
                     </span>
                   </div>
                   {hasSubmittedNightAction && (
-                    <span className="text-xs bg-emerald-950 text-emerald-400 px-2 py-0.5 rounded-full border border-emerald-800 font-bold">
+                    <span className="text-xs bg-blue-950 text-blue-400 px-2 py-0.5 rounded-full border border-blue-800 font-bold">
                       Target Terkunci ✓
                     </span>
                   )}
@@ -612,8 +612,8 @@ export const MafiaGameView: React.FC<MafiaGameViewProps> = ({
                       onClick={() => setSelectedNightTarget(target.id)}
                       className={`p-3 rounded-xl border text-left flex items-center justify-between transition-all ${
                         selectedNightTarget === target.id
-                          ? 'bg-emerald-600/30 border-emerald-500 text-white'
-                          : 'bg-slate-950/60 border-slate-800 text-slate-300 hover:border-emerald-900'
+                          ? 'bg-blue-600/30 border-blue-500 text-white'
+                          : 'bg-slate-950/60 border-slate-800 text-slate-300 hover:border-blue-900'
                       }`}
                     >
                       <div className="flex items-center gap-2.5">
@@ -628,7 +628,7 @@ export const MafiaGameView: React.FC<MafiaGameViewProps> = ({
                         </div>
                       </div>
                       {selectedNightTarget === target.id && (
-                        <Heart className="w-4 h-4 text-emerald-400 animate-pulse" />
+                        <Heart className="w-4 h-4 text-blue-400 animate-pulse" />
                       )}
                     </button>
                   ))}
@@ -637,7 +637,7 @@ export const MafiaGameView: React.FC<MafiaGameViewProps> = ({
                 <button
                   disabled={!selectedNightTarget || hasSubmittedNightAction}
                   onClick={handleNightActionSubmit}
-                  className="w-full py-2.5 bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-bold rounded-xl text-xs transition-all shadow-lg flex items-center justify-center gap-2"
+                  className="w-full py-2.5 bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white font-bold rounded-xl text-xs transition-all shadow-lg flex items-center justify-center gap-2"
                 >
                   <Heart className="w-4 h-4" />
                   <span>{hasSubmittedNightAction ? 'Target Telah Dilindungi' : 'Lindungi Pemain Ini'}</span>
@@ -656,7 +656,7 @@ export const MafiaGameView: React.FC<MafiaGameViewProps> = ({
                     </span>
                   </div>
                   {hasSubmittedNightAction && (
-                    <span className="text-xs bg-emerald-950 text-emerald-400 px-2 py-0.5 rounded-full border border-emerald-800 font-bold">
+                    <span className="text-xs bg-blue-950 text-blue-400 px-2 py-0.5 rounded-full border border-blue-800 font-bold">
                       Pemeriksaan Terkirim ✓
                     </span>
                   )}
@@ -709,7 +709,7 @@ export const MafiaGameView: React.FC<MafiaGameViewProps> = ({
                     </div>
                     <div className="text-sm font-bold text-white">
                       {detectiveResult.targetName} adalah:{' '}
-                      <span className={detectiveResult.isMafia ? 'text-red-400' : 'text-emerald-400'}>
+                      <span className={detectiveResult.isMafia ? 'text-red-400' : 'text-blue-400'}>
                         {detectiveResult.isMafia ? '🔴 ANGGOTA MAFIA!' : '👤 BUKAN MAFIA (Warga Baik)'}
                       </span>
                     </div>
@@ -764,7 +764,7 @@ export const MafiaGameView: React.FC<MafiaGameViewProps> = ({
             {role === 'detective' && detectiveResult && (
               <div className="p-3 bg-sky-950/60 rounded-xl border border-sky-800 max-w-md mx-auto text-xs text-sky-200">
                 🔍 <strong>Catatan Rahasia Detektif:</strong> {detectiveResult.targetName} adalah{' '}
-                <strong className={detectiveResult.isMafia ? 'text-red-400' : 'text-emerald-400'}>
+                <strong className={detectiveResult.isMafia ? 'text-red-400' : 'text-blue-400'}>
                   {detectiveResult.isMafia ? 'MAFIA' : 'BUKAN MAFIA'}
                 </strong>
                 .
@@ -820,7 +820,7 @@ export const MafiaGameView: React.FC<MafiaGameViewProps> = ({
                   </div>
                   <div className="truncate">
                     <div className="font-bold text-xs text-slate-200 truncate">{p.name}</div>
-                    <div className="text-[10px] text-emerald-400 font-semibold">Aktif Diskusi</div>
+                    <div className="text-[10px] text-blue-400 font-semibold">Aktif Diskusi</div>
                   </div>
                 </div>
               ))}
@@ -856,7 +856,7 @@ export const MafiaGameView: React.FC<MafiaGameViewProps> = ({
                 </div>
               </div>
               {hasVoted && (
-                <span className="text-xs bg-emerald-950 text-emerald-400 px-2.5 py-1 rounded-full border border-emerald-800 font-bold">
+                <span className="text-xs bg-blue-950 text-blue-400 px-2.5 py-1 rounded-full border border-blue-800 font-bold">
                   Suara Masuk ✓
                 </span>
               )}

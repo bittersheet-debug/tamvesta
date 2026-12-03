@@ -30,7 +30,7 @@ export const MiniMusicPlayerBar: React.FC<{ onOpenMusicPage?: () => void }> = ({
           : Volume2;
 
   return (
-    <div className="fixed bottom-[72px] sm:bottom-[68px] left-2 right-2 sm:left-1/2 sm:-translate-x-1/2 sm:w-full sm:max-w-2xl z-35 bg-slate-900/95 backdrop-blur-md text-white rounded-2xl border border-violet-500/30 shadow-2xl px-3 py-2">
+    <div className="fixed bottom-[72px] lg:bottom-4 left-2 right-2 lg:left-auto lg:right-6 lg:w-[440px] z-35 bg-[#082B55]/95 backdrop-blur-md text-white rounded-2xl border border-[#64B5F6]/40 shadow-2xl px-3 py-2">
       <div className="flex items-center justify-between gap-2.5">
         <button
           type="button"
@@ -40,17 +40,17 @@ export const MiniMusicPlayerBar: React.FC<{ onOpenMusicPage?: () => void }> = ({
           <img
             src={currentTrack.coverUrl || '/assets/tamvesta_mascot.jpg'}
             alt={currentTrack.title}
-            className="w-10 h-10 rounded-xl object-cover shrink-0 border border-white/15"
+            className="w-10 h-10 rounded-xl object-cover shrink-0 border border-white/20"
           />
           <div className="min-w-0">
             <p className="text-xs font-black truncate flex items-center gap-1">
-              <Music className="w-3 h-3 text-violet-400 shrink-0" />
+              <Music className="w-3 h-3 text-[#64B5F6] shrink-0" />
               <span className="truncate">{currentTrack.title}</span>
             </p>
-            <p className="text-[10px] text-slate-300 truncate flex items-center gap-1.5">
+            <p className="text-[10px] text-[#E3F2FD]/80 truncate flex items-center gap-1.5">
               <span>{currentTrack.artist}</span>
               <span>•</span>
-              <span className="inline-flex items-center gap-0.5 text-emerald-300 font-semibold">
+              <span className="inline-flex items-center gap-0.5 text-[#64B5F6] font-semibold">
                 <DeviceIcon className="w-2.5 h-2.5" />
                 <span className="truncate max-w-[110px]">{activeDevice.label}</span>
               </span>
@@ -73,7 +73,7 @@ export const MiniMusicPlayerBar: React.FC<{ onOpenMusicPage?: () => void }> = ({
           <button
             type="button"
             onClick={togglePlay}
-            className="w-9 h-9 rounded-xl bg-violet-600 hover:bg-violet-500 text-white flex items-center justify-center shadow transition"
+            className="w-9 h-9 rounded-xl bg-[#2196F3] hover:bg-[#1976D2] text-white flex items-center justify-center shadow transition"
             title={isPlaying ? 'Pause' : 'Play'}
           >
             {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
@@ -92,7 +92,7 @@ export const MiniMusicPlayerBar: React.FC<{ onOpenMusicPage?: () => void }> = ({
           max={Math.max(1, Math.floor(duration || currentTrack.durationSec || 180))}
           value={Math.floor(currentTime)}
           onChange={(e) => seekTo(Number(e.target.value))}
-          className="w-full h-1 accent-violet-400 cursor-pointer"
+          className="w-full h-1 accent-[#64B5F6] cursor-pointer"
         />
       </div>
     </div>

@@ -85,10 +85,10 @@ export const LostFoundManagementPanel: React.FC<LostFoundManagementPanelProps> =
     userRole === 'guru'
       ? 'bg-blue-600 text-white'
       : userRole === 'tata_usaha'
-      ? 'bg-emerald-700 text-white'
+      ? 'bg-blue-700 text-white'
       : userRole === 'satpam'
       ? 'bg-amber-600 text-white'
-      : 'bg-purple-700 text-white';
+      : 'bg-sky-700 text-white';
 
   const loadData = async () => {
     try {
@@ -295,9 +295,9 @@ export const LostFoundManagementPanel: React.FC<LostFoundManagementPanelProps> =
           <span className="text-[10px] text-slate-500">Sedang dicari siswa/civitas</span>
         </div>
 
-        <div className="bg-white rounded-2xl p-4 border border-emerald-100 shadow-xs">
-          <span className="text-[10px] font-bold text-emerald-600 block uppercase">Barang Ditemukan</span>
-          <span className="text-2xl font-black text-emerald-600 mt-0.5 block">{totalFound}</span>
+        <div className="bg-white rounded-2xl p-4 border border-blue-100 shadow-xs">
+          <span className="text-[10px] font-bold text-blue-600 block uppercase">Barang Ditemukan</span>
+          <span className="text-2xl font-black text-blue-600 mt-0.5 block">{totalFound}</span>
           <span className="text-[10px] text-slate-500">Disimpan menunggu pemilik</span>
         </div>
 
@@ -330,7 +330,7 @@ export const LostFoundManagementPanel: React.FC<LostFoundManagementPanelProps> =
           <button
             onClick={() => setFilterType('found')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
-              filterType === 'found' ? 'bg-emerald-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+              filterType === 'found' ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
             }`}
           >
             Barang Ditemukan ({totalFound})
@@ -383,7 +383,7 @@ export const LostFoundManagementPanel: React.FC<LostFoundManagementPanelProps> =
                     <div className="flex items-center gap-2 flex-wrap">
                       <span
                         className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-full text-white ${
-                          item.type === 'found' ? 'bg-emerald-600' : 'bg-rose-600'
+                          item.type === 'found' ? 'bg-blue-600' : 'bg-rose-600'
                         }`}
                       >
                         {item.type === 'found' ? 'Ditemukan' : 'Hilang'}
@@ -467,7 +467,7 @@ export const LostFoundManagementPanel: React.FC<LostFoundManagementPanelProps> =
                             <span
                               className={`text-[9px] font-black uppercase px-2 py-0.2 rounded-full ${
                                 claim.status === 'disetujui'
-                                  ? 'bg-emerald-100 text-emerald-800'
+                                  ? 'bg-blue-100 text-blue-800'
                                   : claim.status === 'ditolak'
                                   ? 'bg-rose-100 text-rose-800'
                                   : claim.status === 'barang_telah_dikembalikan'
@@ -608,7 +608,7 @@ export const LostFoundManagementPanel: React.FC<LostFoundManagementPanelProps> =
                 type="button"
                 onClick={() => handleProcessClaim('disetujui')}
                 disabled={isProcessingClaim}
-                className="px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition shadow-xs"
+                className="px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition shadow-xs"
               >
                 Setujui Klaim
               </button>
@@ -619,7 +619,7 @@ export const LostFoundManagementPanel: React.FC<LostFoundManagementPanelProps> =
                 disabled={isProcessingClaim}
                 className="col-span-2 px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition shadow-xs flex items-center justify-center gap-1.5"
               >
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                <CheckCircle2 className="w-4 h-4 text-blue-400" />
                 <span>Catat Serah Terima (Barang Telah Dikembalikan ke Siswa)</span>
               </button>
             </div>
@@ -656,7 +656,7 @@ export const LostFoundManagementPanel: React.FC<LostFoundManagementPanelProps> =
                     onClick={() => setNewItemType('found')}
                     className={`py-2 px-3 rounded-xl font-bold border transition ${
                       newItemType === 'found'
-                        ? 'bg-emerald-600 text-white border-emerald-600'
+                        ? 'bg-blue-600 text-white border-blue-600'
                         : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
                     }`}
                   >

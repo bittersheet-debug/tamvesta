@@ -20,9 +20,9 @@ export const GameRulesModal: React.FC<GameRulesModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in">
       <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
         {/* Header */}
-        <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-slate-900 to-emerald-950 text-white">
+        <div className="p-5 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-slate-900 to-blue-950 text-white">
           <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <div className="w-10 h-10 rounded-2xl bg-blue-500/20 border border-blue-500/30 flex items-center justify-center text-blue-400">
               <HelpCircle className="w-5 h-5" />
             </div>
             <div>
@@ -44,7 +44,7 @@ export const GameRulesModal: React.FC<GameRulesModalProps> = ({
             onClick={() => setActiveTab('spy')}
             className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 ${
               activeTab === 'spy'
-                ? 'bg-emerald-600 text-white shadow-sm'
+                ? 'bg-blue-600 text-white shadow-sm'
                 : 'text-slate-600 hover:bg-slate-200/60'
             }`}
           >
@@ -81,7 +81,7 @@ export const GameRulesModal: React.FC<GameRulesModalProps> = ({
             <div className="space-y-4">
               <div className="space-y-2">
                 <h4 className="font-black text-slate-900 text-base flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-black flex items-center justify-center">1</span>
+                  <span className="w-6 h-6 rounded-lg bg-blue-100 text-blue-800 text-xs font-black flex items-center justify-center">1</span>
                   Tujuan Permainan
                 </h4>
                 <p>
@@ -95,7 +95,7 @@ export const GameRulesModal: React.FC<GameRulesModalProps> = ({
 
               <div className="space-y-2">
                 <h4 className="font-black text-slate-900 text-base flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-black flex items-center justify-center">2</span>
+                  <span className="w-6 h-6 rounded-lg bg-blue-100 text-blue-800 text-xs font-black flex items-center justify-center">2</span>
                   Alur Permainan
                 </h4>
                 <ol className="list-decimal pl-5 space-y-1.5">
@@ -109,7 +109,7 @@ export const GameRulesModal: React.FC<GameRulesModalProps> = ({
 
               <div className="space-y-2">
                 <h4 className="font-black text-slate-900 text-base flex items-center gap-2">
-                  <span className="w-6 h-6 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-black flex items-center justify-center">3</span>
+                  <span className="w-6 h-6 rounded-lg bg-blue-100 text-blue-800 text-xs font-black flex items-center justify-center">3</span>
                   Kondisi Kemenangan
                 </h4>
                 <ul className="list-disc pl-5 space-y-1">
@@ -140,9 +140,9 @@ export const GameRulesModal: React.FC<GameRulesModalProps> = ({
                     <strong className="text-rose-900 block font-bold">🔴 Mafia</strong>
                     <span className="text-rose-700">Bekerja sama secara rahasia memilih satu warga untuk dieliminasi setiap malam hari.</span>
                   </div>
-                  <div className="p-3 bg-teal-50 border border-teal-200 rounded-xl">
-                    <strong className="text-teal-900 block font-bold">💉 Dokter</strong>
-                    <span className="text-teal-700">Memilih satu pemain untuk dilindungi setiap malam. Jika orang yang dilindungi diserang Mafia, ia selamat!</span>
+                  <div className="p-3 bg-sky-50 border border-sky-200 rounded-xl">
+                    <strong className="text-sky-900 block font-bold">💉 Dokter</strong>
+                    <span className="text-sky-700">Memilih satu pemain untuk dilindungi setiap malam. Jika orang yang dilindungi diserang Mafia, ia selamat!</span>
                   </div>
                   <div className="p-3 bg-blue-50 border border-blue-200 rounded-xl">
                     <strong className="text-blue-900 block font-bold">🔍 Detektif</strong>

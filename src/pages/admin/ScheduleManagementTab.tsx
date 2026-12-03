@@ -165,7 +165,7 @@ export const ScheduleManagementTab: React.FC<ScheduleManagementTabProps> = ({
       {/* Header Card */}
       <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 text-xs font-bold text-emerald-700 border border-emerald-200 mb-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-xs font-bold text-blue-700 border border-blue-200 mb-2">
             <Calendar className="w-4 h-4" />
             <span>PORTAL ADMINISTRASI • JADWAL MATA PELAJARAN</span>
           </div>
@@ -179,7 +179,7 @@ export const ScheduleManagementTab: React.FC<ScheduleManagementTabProps> = ({
 
         <button
           onClick={handleOpenAdd}
-          className="px-4 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs font-bold transition shadow-lg shadow-emerald-600/20 flex items-center gap-2 shrink-0 cursor-pointer active:scale-95"
+          className="px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl text-xs font-bold transition shadow-lg shadow-blue-600/20 flex items-center gap-2 shrink-0 cursor-pointer active:scale-95"
         >
           <Upload className="w-4 h-4" />
           <span>Unggah Jadwal Baru</span>
@@ -223,8 +223,8 @@ export const ScheduleManagementTab: React.FC<ScheduleManagementTabProps> = ({
             onClick={() => setGradeFilter('9')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
               gradeFilter === '9'
-                ? 'bg-teal-600 text-white shadow-xs'
-                : 'bg-teal-50 text-teal-800 hover:bg-teal-100'
+                ? 'bg-sky-600 text-white shadow-xs'
+                : 'bg-sky-50 text-sky-800 hover:bg-sky-100'
             }`}
           >
             Kelas 9 ({schedules.filter((s) => s.grade === '9').length})
@@ -281,7 +281,7 @@ export const ScheduleManagementTab: React.FC<ScheduleManagementTabProps> = ({
 
                   <div className="absolute top-3 right-3">
                     {sch.isPublished ? (
-                      <span className="px-2.5 py-1 rounded-xl text-[10px] font-black bg-emerald-500 text-white shadow-sm flex items-center gap-1">
+                      <span className="px-2.5 py-1 rounded-xl text-[10px] font-black bg-blue-500 text-white shadow-sm flex items-center gap-1">
                         <CheckCircle2 className="w-3 h-3" /> Dipublikasikan
                       </span>
                     ) : (
@@ -311,7 +311,7 @@ export const ScheduleManagementTab: React.FC<ScheduleManagementTabProps> = ({
                     setViewingSchedule(sch);
                     setZoomLevel(1);
                   }}
-                  className="text-xs font-bold text-emerald-700 hover:underline flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-bold text-blue-700 hover:underline flex items-center gap-1 cursor-pointer"
                 >
                   <Eye className="w-3.5 h-3.5" />
                   <span>Preview Full</span>
@@ -320,7 +320,7 @@ export const ScheduleManagementTab: React.FC<ScheduleManagementTabProps> = ({
                 <div className="flex items-center gap-1">
                   <button
                     onClick={() => handleOpenEdit(sch)}
-                    className="p-2 text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 rounded-xl transition cursor-pointer"
+                    className="p-2 text-slate-600 hover:text-blue-700 hover:bg-blue-50 rounded-xl transition cursor-pointer"
                     title="Edit & Ganti Foto"
                   >
                     <Edit2 className="w-4 h-4" />
@@ -345,7 +345,7 @@ export const ScheduleManagementTab: React.FC<ScheduleManagementTabProps> = ({
           <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 space-y-4 my-6">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="font-black text-slate-900 text-base flex items-center gap-2">
-                <Calendar className="w-5 h-5 text-emerald-600" />
+                <Calendar className="w-5 h-5 text-blue-600" />
                 <span>{editingSchedule ? 'Edit Jadwal Pelajaran' : 'Unggah Foto Jadwal Pelajaran'}</span>
               </h3>
               <button
@@ -365,7 +365,7 @@ export const ScheduleManagementTab: React.FC<ScheduleManagementTabProps> = ({
                   value={form.title}
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
                   placeholder="Contoh: Jadwal Pelajaran Kelas 7 Semester Genap"
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-emerald-500"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-blue-500"
                 />
               </div>
 
@@ -426,7 +426,7 @@ export const ScheduleManagementTab: React.FC<ScheduleManagementTabProps> = ({
                 ) : (
                   <div
                     onClick={() => fileInputRef.current?.click()}
-                    className="border-2 border-dashed border-slate-300 hover:border-emerald-500 rounded-2xl p-6 text-center cursor-pointer transition bg-slate-50 hover:bg-emerald-50/40 space-y-2"
+                    className="border-2 border-dashed border-slate-300 hover:border-blue-500 rounded-2xl p-6 text-center cursor-pointer transition bg-slate-50 hover:bg-blue-50/40 space-y-2"
                   >
                     <ImageIcon className="w-8 h-8 text-slate-400 mx-auto" />
                     <p className="font-bold text-slate-700">Pilih Foto Jadwal dari Perangkat</p>
@@ -460,7 +460,7 @@ export const ScheduleManagementTab: React.FC<ScheduleManagementTabProps> = ({
                     onChange={(e) => setForm({ ...form, isPublished: e.target.checked })}
                     className="sr-only peer"
                   />
-                  <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-600"></div>
+                  <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-blue-600"></div>
                 </label>
               </div>
 
@@ -475,7 +475,7 @@ export const ScheduleManagementTab: React.FC<ScheduleManagementTabProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold shadow-md transition disabled:opacity-50"
+                  className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold shadow-md transition disabled:opacity-50"
                 >
                   {isSubmitting ? 'Menyimpan...' : 'Simpan & Publikasikan'}
                 </button>

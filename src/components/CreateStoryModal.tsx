@@ -97,7 +97,7 @@ export const CreateStoryModal: React.FC<CreateStoryModalProps> = ({
       <div className="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden flex flex-col my-auto">
         <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-emerald-600" />
+            <Sparkles className="w-4 h-4 text-blue-600" />
             <h3 className="font-black text-sm text-slate-800">Bagikan Cerita (Story)</h3>
           </div>
           <button
@@ -133,8 +133,8 @@ export const CreateStoryModal: React.FC<CreateStoryModalProps> = ({
                 </button>
               </div>
             ) : (
-              <label className="w-full aspect-square max-w-[260px] border-2 border-dashed border-emerald-500/40 hover:border-emerald-500 rounded-3xl bg-emerald-50/40 hover:bg-emerald-50/80 transition flex flex-col items-center justify-center cursor-pointer p-6 text-center space-y-2">
-                <div className="w-12 h-12 rounded-2xl bg-white shadow-xs text-emerald-600 flex items-center justify-center">
+              <label className="w-full aspect-square max-w-[260px] border-2 border-dashed border-blue-500/40 hover:border-blue-500 rounded-3xl bg-blue-50/40 hover:bg-blue-50/80 transition flex flex-col items-center justify-center cursor-pointer p-6 text-center space-y-2">
+                <div className="w-12 h-12 rounded-2xl bg-white shadow-xs text-blue-600 flex items-center justify-center">
                   <Camera className="w-6 h-6" />
                 </div>
                 <div>
@@ -174,7 +174,7 @@ export const CreateStoryModal: React.FC<CreateStoryModalProps> = ({
               onChange={(e) => setCaption(e.target.value)}
               placeholder="Tulis pesan untuk teman-temanmu..."
               maxLength={120}
-              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+              className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/20"
             />
           </div>
 
@@ -182,7 +182,7 @@ export const CreateStoryModal: React.FC<CreateStoryModalProps> = ({
           <div className="grid grid-cols-2 gap-2.5">
             <div>
               <label className="flex items-center gap-1 text-[11px] font-bold text-slate-600 mb-1">
-                <Clock className="w-3.5 h-3.5 text-emerald-600" /> Durasi Tayang
+                <Clock className="w-3.5 h-3.5 text-blue-600" /> Durasi Tayang
               </label>
               <select
                 value={durationSeconds}
@@ -196,7 +196,7 @@ export const CreateStoryModal: React.FC<CreateStoryModalProps> = ({
             </div>
             <div>
               <label className="flex items-center gap-1 text-[11px] font-bold text-slate-600 mb-1">
-                <Clock className="w-3.5 h-3.5 text-teal-600" /> Masa Aktif
+                <Clock className="w-3.5 h-3.5 text-sky-600" /> Masa Aktif
               </label>
               <select
                 value={durationHours}
@@ -228,7 +228,7 @@ export const CreateStoryModal: React.FC<CreateStoryModalProps> = ({
                     onClick={() => setPrivacy(opt.id as any)}
                     className={`py-2 px-2 rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1 transition ${
                       active
-                        ? 'bg-emerald-50 border-emerald-500 text-emerald-800'
+                        ? 'bg-blue-50 border-blue-500 text-blue-800'
                         : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
                     }`}
                   >
@@ -251,7 +251,7 @@ export const CreateStoryModal: React.FC<CreateStoryModalProps> = ({
             <button
               type="submit"
               disabled={loading || !mediaUrl || !isOnline}
-              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-black shadow-md transition disabled:opacity-50 flex items-center gap-2"
+              className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-500 hover:to-sky-500 text-white text-xs font-black shadow-md transition disabled:opacity-50 flex items-center gap-2"
             >
               <Send className="w-3.5 h-3.5" />
               <span>{loading ? 'Mengunggah...' : 'Bagikan Story'}</span>

@@ -47,12 +47,12 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundarySta
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen bg-slate-900 flex flex-col items-center justify-center p-6 text-center text-white">
-          <div className="w-16 h-16 rounded-2xl bg-rose-600/20 text-rose-400 flex items-center justify-center mb-4 border border-rose-500/30">
+        <div className="min-h-screen bg-[#082B55] flex flex-col items-center justify-center p-6 text-center text-white">
+          <div className="w-16 h-16 rounded-2xl bg-[#2196F3]/20 text-[#64B5F6] flex items-center justify-center mb-4 border border-[#64B5F6]/35">
             <School className="w-8 h-8" />
           </div>
           <h2 className="text-xl font-black text-white">Terjadi Kendala Memuat Tampilan</h2>
-          <p className="text-xs text-slate-400 mt-2 max-w-sm">
+          <p className="text-xs text-[#E3F2FD]/80 mt-2 max-w-sm">
             {this.state.error?.message || 'Sistem mendeteksi kendala pada antarmuka pengguna.'}
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
@@ -63,7 +63,7 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundarySta
                 } catch (_) {}
                 window.location.reload();
               }}
-              className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-lg"
+              className="px-5 py-2.5 bg-[#2196F3] hover:bg-[#1976D2] text-white rounded-xl text-xs font-bold shadow-lg"
             >
               Muat Ulang Halaman
             </button>
@@ -75,7 +75,7 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundarySta
                 } catch (_) {}
                 window.location.reload();
               }}
-              className="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-xl text-xs font-bold"
+              className="px-5 py-2.5 bg-white/15 hover:bg-white/25 text-white rounded-xl text-xs font-bold"
             >
               Kembali ke Login
             </button>
@@ -88,19 +88,18 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundarySta
 }
 
 function AppContent() {
-  const { user, loading, mustChangePassword, idleWarningSeconds, extendSession, logout } = useAuth();
-  const [currentView, setCurrentView] = useState<'dashboard' | 'scanner'>('dashboard');
-  const [supportMode, setSupportMode] = useState<'helpdesk' | 'feed'>('helpdesk');
-  const [loginPrefillUsername, setLoginPrefillUsername] = useState<string>('');
-  const [showWelcome, setShowWelcome] = useState<boolean>(() => {
-    try {
-      return sessionStorage.getItem('tamvesta_welcome_shown') !== 'true';
-    } catch (_) {
-      return false;
-    }
-  });
+  const {
+    user,
+    loading,
+    mustChangePassword,
+    justLoggedIn,
+    acknowledgeLoginAnimation,
+    idleWarningSeconds,
+    extendSession,
+    logout,
+  } = useAuth();
+  const [loginPrefillUsername] = useState<string>('');
 
-  // Sinkronisasi otomatis notifikasi pengumuman sekolah & pesan support berkala
   React.useEffect(() => {
     const stopSync = startNotificationSync();
     return () => stopSync();
@@ -108,13 +107,18 @@ function AppContent() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-900 flex flex-col items-center justify-center p-4">
-        <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-emerald-600 via-teal-600 to-emerald-500 flex items-center justify-center text-white shadow-xl shadow-emerald-500/20 animate-bounce">
-          <School className="w-8 h-8 text-amber-300" />
+      <div
+        className="min-h-screen flex flex-col items-center justify-center p-4 text-white"
+        style={{
+          background: 'linear-gradient(155deg, #082B55 0%, #0D47A1 55%, #2196F3 100%)',
+        }}
+      >
+        <div className="w-16 h-16 rounded-2xl bg-white/15 border border-white/30 flex items-center justify-center text-white shadow-xl animate-bounce">
+          <School className="w-8 h-8 text-[#E3F2FD]" />
         </div>
         <h2 className="text-xl font-black text-white mt-4 tracking-tight">TAMVESTA</h2>
-        <p className="text-xs text-emerald-400 font-medium">Perguruan Tamansiswa Batam</p>
-        <p className="text-xs text-slate-500 mt-2">Memuat data sistem sekolah...</p>
+        <p className="text-xs text-[#E3F2FD] font-semibold">Perguruan Tamansiswa Batam</p>
+        <p className="text-xs text-[#64B5F6] mt-2">Memuat sistem TAMVESTA...</p>
       </div>
     );
   }
@@ -122,41 +126,65 @@ function AppContent() {
   if (!user) {
     return (
       <>
-        <Login
-          initialUsername={loginPrefillUsername}
-        />
+        <Login initialUsername={loginPrefillUsername} />
         <AppPermissionModal />
         <InAppNotificationBanner />
       </>
     );
   }
 
-  // Safe normalized user role
-  const userRole = (user.role || 'siswa').toLowerCase();
-
-  // Welcome animation gate right after login
-  if (showWelcome) {
+  // ScratchBook Style Login Success Transition (runs strictly on successful authentication)
+  if (justLoggedIn) {
     return (
       <WelcomeAnimation
-        name={user.name || 'Pengguna'}
+        name={user.name || 'Pengguna TAMVESTA'}
+        username={user.username}
         onFinish={() => {
+          acknowledgeLoginAnimation();
           try {
-            sessionStorage.setItem('tamvesta_welcome_shown', 'true');
+            window.dispatchEvent(new CustomEvent('tamvesta_navigate', { detail: 'beranda' }));
           } catch (_) {}
-          setShowWelcome(false);
         }}
       />
     );
   }
 
+  const userRole = (user.role || 'siswa').toLowerCase();
+
+  const rolePortalLabelMap: Record<string, string> = {
+    admin: 'Admin & Security Center',
+    guru: 'Portal Guru Pengampu',
+    osis: 'Portal OSIS',
+    support: 'Portal Support & Helpdesk',
+    kepala_sekolah: 'Dashboard Kepala Sekolah',
+    tata_usaha: 'Portal Tata Usaha',
+    satpam: 'Pos Satpam Sekolah',
+    panitia: 'Scanner Panitia OSIS',
+  };
+
+  const renderRolePortal =
+    userRole === 'siswa'
+      ? undefined
+      : ({ onOpenScanner, onBackHome }: { onOpenScanner: () => void; onBackHome: () => void }) => {
+          if (userRole === 'admin') return <AdminDashboard onOpenScanner={onOpenScanner} />;
+          if (userRole === 'guru') return <TeacherDashboard onOpenScanner={onOpenScanner} />;
+          if (userRole === 'osis') return <OsisDashboard />;
+          if (userRole === 'support') return <SupportHelpdeskPanel onOpenFeed={onBackHome} />;
+          if (userRole === 'tata_usaha') return <TuDashboard />;
+          if (userRole === 'kepala_sekolah') return <PrincipalDashboard onOpenScanner={onOpenScanner} />;
+          if (userRole === 'satpam') return <SatpamDashboard />;
+          if (userRole === 'panitia') return <ScannerPage onBackToDashboard={onBackHome} />;
+          return null;
+        };
+
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col">
-      {/* Global Navigation */}
+    <div className="min-h-screen bg-[#F4F8FF] text-[#082B55] flex flex-col">
+      {/* Minimalist Top Brand Header (Logo + TAMVESTA + Perguruan Tamansiswa Batam only) */}
       <Navbar
-        currentTab={currentView}
         onNavigate={(tab) => {
-          if (tab === 'scanner') setCurrentView('scanner');
-          else setCurrentView('dashboard');
+          try {
+            window.dispatchEvent(new CustomEvent('tamvesta_navigate', { detail: tab }));
+          } catch (_) {}
         }}
       />
 
@@ -165,18 +193,19 @@ function AppContent() {
 
       {/* Idle Session Auto-Logout Warning */}
       {idleWarningSeconds !== null && idleWarningSeconds > 0 && (
-        <div className="fixed bottom-4 right-4 z-[90] max-w-sm bg-[#0B1F3A] text-white border border-sky-400/50 rounded-2xl p-4 shadow-2xl flex items-center justify-between gap-3 animate-in fade-in duration-200">
+        <div className="fixed bottom-20 lg:bottom-6 right-4 z-[90] max-w-sm bg-[#082B55] text-white border border-[#64B5F6]/50 rounded-2xl p-4 shadow-2xl flex items-center justify-between gap-3 animate-in fade-in duration-200">
           <div className="text-xs leading-snug">
-            <p className="font-black text-sky-300">Peringatan Logout Otomatis</p>
-            <p className="text-slate-200 mt-0.5">
-              Tidak ada aktivitas. Sesi berakhir dalam <span className="font-mono font-bold text-white">{idleWarningSeconds}d</span>.
+            <p className="font-black text-[#64B5F6]">Peringatan Logout Otomatis</p>
+            <p className="text-[#E3F2FD] mt-0.5">
+              Tidak ada aktivitas. Sesi berakhir dalam{' '}
+              <span className="font-mono font-bold text-white">{idleWarningSeconds}d</span>.
             </p>
           </div>
           <div className="flex items-center gap-1.5 shrink-0">
             <button
               type="button"
               onClick={extendSession}
-              className="px-3 py-1.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-black text-xs transition cursor-pointer"
+              className="px-3 py-1.5 rounded-xl bg-[#2196F3] hover:bg-[#64B5F6] text-white font-black text-xs transition cursor-pointer"
             >
               Tetap Masuk
             </button>
@@ -191,93 +220,36 @@ function AppContent() {
         </div>
       )}
 
-      {/* Mandatory Password Change Gate for First Login (Berlaku untuk seluruh role termasuk Administrator, Support, dan OSIS) */}
-      {mustChangePassword && (
-        <PasswordChangeModal
-          isOpen={true}
-          isMandatory={true}
-        />
-      )}
+      {/* Mandatory Password Change Gate for First Login */}
+      {mustChangePassword && <PasswordChangeModal isOpen={true} isMandatory={true} />}
 
-      {/* Main View Router */}
-      <main className="flex-1 pb-12">
-        {currentView === 'scanner' ? (
-          <ScannerPage onBackToDashboard={() => setCurrentView('dashboard')} />
-        ) : (
-          <ErrorBoundary>
-            {userRole === 'admin' && (
-              <AdminDashboard onOpenScanner={() => setCurrentView('scanner')} />
-            )}
-
-            {userRole === 'guru' && (
-              <TeacherDashboard onOpenScanner={() => setCurrentView('scanner')} />
-            )}
-
-            {userRole === 'osis' && <OsisDashboard />}
-
-            {userRole === 'support' && (
-              (user.isSupportHelpdesk || supportMode === 'helpdesk') && user.username.toLowerCase() !== 'tamvesta' ? (
-                <SupportHelpdeskPanel onOpenFeed={() => setSupportMode('feed')} />
-              ) : user.username.toLowerCase() === 'tamvesta' && supportMode === 'helpdesk' && currentView === 'dashboard' ? (
-                <SupportHelpdeskPanel onOpenFeed={() => setSupportMode('feed')} />
-              ) : (
-                <div className="space-y-3">
-                  {user.isSupportHelpdesk && (
-                    <div className="max-w-4xl mx-auto px-4 pt-3 flex justify-end">
-                      <button
-                        type="button"
-                        onClick={() => setSupportMode('helpdesk')}
-                        className="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-black shadow"
-                      >
-                        Kembali ke Portal Support & Keamanan Akun
-                      </button>
-                    </div>
-                  )}
-                  <StudentDashboard />
-                </div>
-              )
-            )}
-
-            {userRole === 'siswa' && <StudentDashboard />}
-
-            {userRole === 'panitia' && (
-              <ScannerPage onBackToDashboard={() => setCurrentView('dashboard')} />
-            )}
-
-            {userRole === 'tata_usaha' && <TuDashboard />}
-
-            {userRole === 'kepala_sekolah' && (
-              <PrincipalDashboard onOpenScanner={() => setCurrentView('scanner')} />
-            )}
-
-            {userRole === 'satpam' && <SatpamDashboard />}
-
-            {!['admin', 'guru', 'siswa', 'osis', 'panitia', 'tata_usaha', 'kepala_sekolah', 'satpam', 'support'].includes(userRole) && (
-              <StudentDashboard />
-            )}
-          </ErrorBoundary>
-        )}
+      {/* Unified 4-Menu Platform Shell */}
+      <main className="flex-1">
+        <ErrorBoundary>
+          <StudentDashboard
+            rolePortalLabel={rolePortalLabelMap[userRole]}
+            renderRolePortal={renderRolePortal}
+            renderScanner={({ onBack }) => <ScannerPage onBackToDashboard={onBack} />}
+          />
+        </ErrorBoundary>
       </main>
 
-      {/* Global App Permission Manager & Onboarding */}
       <AppPermissionModal />
-
-      {/* Floating In-App Real-time Notification Banner */}
       <InAppNotificationBanner />
     </div>
   );
 }
 
-export default function App() {
+export function App() {
   return (
-    <ErrorBoundary>
-      <AuthProvider>
-        <ToastProvider>
-          <MusicPlayerProvider>
-            <AppContent />
-          </MusicPlayerProvider>
-        </ToastProvider>
-      </AuthProvider>
-    </ErrorBoundary>
+    <AuthProvider>
+      <ToastProvider>
+        <MusicPlayerProvider>
+          <AppContent />
+        </MusicPlayerProvider>
+      </ToastProvider>
+    </AuthProvider>
   );
 }
+
+export default App;

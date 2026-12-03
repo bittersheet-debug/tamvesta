@@ -359,7 +359,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
               className={`w-8 h-8 rounded-xl flex items-center justify-center font-black ${
                 isSupport
                   ? 'bg-amber-500 text-slate-900 shadow-sm'
-                  : 'bg-emerald-100 text-emerald-700'
+                  : 'bg-blue-100 text-blue-700'
               }`}
             >
               {isSupport ? <Sparkles className="w-4 h-4 fill-slate-900" /> : '+'}
@@ -420,7 +420,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
               </div>
               <p className="text-xs text-slate-500">
                 @{user?.username} •{' '}
-                <span className={isSupport ? 'text-amber-800 font-bold' : 'text-emerald-700 font-bold'}>
+                <span className={isSupport ? 'text-amber-800 font-bold' : 'text-blue-700 font-bold'}>
                   {isSupport ? 'Developer & Support Resmi TAMVESTA' : (user?.kelas || 'Siswa Tamvesta')}
                 </span>
               </p>
@@ -466,7 +466,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
               type="button"
               onClick={() => setIsPreviewMode(true)}
               className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold flex items-center justify-center gap-1.5 transition ${
-                isPreviewMode ? 'bg-white text-emerald-700 shadow-sm' : 'text-slate-500 hover:text-slate-900'
+                isPreviewMode ? 'bg-white text-blue-700 shadow-sm' : 'text-slate-500 hover:text-slate-900'
               }`}
             >
               <Eye className="w-3.5 h-3.5" />
@@ -490,7 +490,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                       : 'Apa kabar hari ini di Tamansiswa? Bagikan kegiatan belajar, tugas kelompok, pesan motivasi, atau karya terbarumu...'
                   }
                   rows={4}
-                  className="w-full p-3.5 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm text-slate-800 placeholder-slate-400 resize-none bg-slate-50/50"
+                  className="w-full p-3.5 rounded-2xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm text-slate-800 placeholder-slate-400 resize-none bg-slate-50/50"
                   maxLength={1000}
                 />
                 <div className="flex justify-end text-[10px] text-slate-400 mt-1">
@@ -511,11 +511,11 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                     }}
                     className={`flex items-center justify-center gap-1.5 py-3 px-3 rounded-2xl border text-xs font-bold transition ${
                       mediaType === 'photo'
-                        ? 'border-emerald-500 bg-emerald-50 text-emerald-700 ring-2 ring-emerald-400/30'
-                        : 'border-slate-200 hover:border-emerald-300 hover:bg-slate-50 text-slate-700'
+                        ? 'border-blue-500 bg-blue-50 text-blue-700 ring-2 ring-blue-400/30'
+                        : 'border-slate-200 hover:border-blue-300 hover:bg-slate-50 text-slate-700'
                     }`}
                   >
-                    <ImageIcon className="w-4 h-4 text-emerald-600 shrink-0" />
+                    <ImageIcon className="w-4 h-4 text-blue-600 shrink-0" />
                     <span className="truncate">{mediaItems.length > 0 && mediaType === 'photo' ? `Foto (${mediaItems.length}/10)` : 'Foto / Carousel'}</span>
                   </button>
 
@@ -542,11 +542,11 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                     onClick={() => setShowSongPicker((prev) => !prev)}
                     className={`flex items-center justify-center gap-1.5 py-3 px-3 rounded-2xl border text-xs font-bold transition ${
                       selectedSong || showSongPicker
-                        ? 'border-violet-500 bg-violet-50 text-violet-700 ring-2 ring-violet-400/30'
-                        : 'border-slate-200 hover:border-violet-300 hover:bg-slate-50 text-slate-700'
+                        ? 'border-blue-500 bg-blue-50 text-blue-700 ring-2 ring-blue-400/30'
+                        : 'border-slate-200 hover:border-blue-300 hover:bg-slate-50 text-slate-700'
                     }`}
                   >
-                    <Music className="w-4 h-4 text-violet-600 shrink-0" />
+                    <Music className="w-4 h-4 text-blue-600 shrink-0" />
                     <span>Songs</span>
                   </button>
 
@@ -570,10 +570,10 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
 
               {/* Songs Picker Drawer */}
               {showSongPicker && (
-                <div className="p-3.5 rounded-2xl border border-violet-200 bg-violet-50/60 space-y-3">
+                <div className="p-3.5 rounded-2xl border border-blue-200 bg-blue-50/60 space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-black text-violet-900 flex items-center gap-1.5">
-                      <Music className="w-4 h-4 text-violet-600" /> Pilih Musik Resmi TAMVESTA
+                    <span className="text-xs font-black text-blue-900 flex items-center gap-1.5">
+                      <Music className="w-4 h-4 text-blue-600" /> Pilih Musik Resmi TAMVESTA
                     </span>
                     <button
                       type="button"
@@ -593,7 +593,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                       value={songQuery}
                       onChange={(e) => setSongQuery(e.target.value)}
                       placeholder="Cari judul lagu, penyanyi, atau genre..."
-                      className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-violet-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-violet-400"
+                      className="w-full pl-8 pr-3 py-1.5 rounded-xl border border-blue-200 bg-white text-xs focus:outline-none focus:ring-2 focus:ring-blue-400"
                     />
                   </div>
                   <div className="max-h-48 overflow-y-auto space-y-1.5 pr-1">
@@ -609,7 +609,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                           <div
                             key={track.id}
                             className={`flex items-center justify-between gap-2 p-2 rounded-xl border bg-white ${
-                              isSelected ? 'border-violet-500 ring-1 ring-violet-400' : 'border-slate-200'
+                              isSelected ? 'border-blue-500 ring-1 ring-blue-400' : 'border-slate-200'
                             }`}
                           >
                             <div className="flex items-center gap-2.5 min-w-0">
@@ -662,8 +662,8 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                                 }}
                                 className={`px-2.5 py-1 rounded-lg text-[10px] font-black transition ${
                                   isSelected
-                                    ? 'bg-violet-600 text-white'
-                                    : 'bg-violet-100 text-violet-800 hover:bg-violet-200'
+                                    ? 'bg-blue-600 text-white'
+                                    : 'bg-blue-100 text-blue-800 hover:bg-blue-200'
                                 }`}
                               >
                                 {isSelected ? <Check className="w-3.5 h-3.5" /> : 'Pilih'}
@@ -687,22 +687,22 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                 const presets = [30, 45, 60, 90].filter((d) => d < totalDur);
 
                 return (
-                  <div className="p-3.5 rounded-2xl bg-violet-50 border border-violet-200 space-y-2.5">
+                  <div className="p-3.5 rounded-2xl bg-blue-50 border border-blue-200 space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex items-center gap-2.5 min-w-0">
                         <button
                           type="button"
                           onClick={toggleTrimPreview}
-                          className="w-8 h-8 rounded-xl bg-violet-600 hover:bg-violet-700 text-white flex items-center justify-center shrink-0 shadow-xs transition"
+                          className="w-8 h-8 rounded-xl bg-blue-600 hover:bg-blue-700 text-white flex items-center justify-center shrink-0 shadow-xs transition"
                           title={isTrimPreviewPlaying ? 'Hentikan potongan' : 'Dengarkan bagian yang dipotong'}
                         >
                           {isTrimPreviewPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5 ml-0.5" />}
                         </button>
                         <div className="min-w-0">
-                          <p className="text-xs font-black text-violet-950 truncate">
+                          <p className="text-xs font-black text-blue-950 truncate">
                             {selectedSong.title} — {selectedSong.artist}
                           </p>
-                          <p className="text-[10px] text-violet-700 font-semibold">
+                          <p className="text-[10px] text-blue-700 font-semibold">
                             Potongan: {formatMmSs(startSec)} – {formatMmSs(endSec)} ({formatMmSs(clipDur)}) dari total {formatMmSs(totalDur)}
                             {isTrimPreviewPlaying ? ` • Memutar ${formatMmSs(trimPreviewPos)}` : ''}
                           </p>
@@ -722,7 +722,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
 
                     {/* Durasi Potongan Presets (Minimal 30 detik) */}
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="text-[10px] font-bold text-violet-900 mr-1">Durasi Potongan (min. 30s):</span>
+                      <span className="text-[10px] font-bold text-blue-900 mr-1">Durasi Potongan (min. 30s):</span>
                       {presets.map((sec) => (
                         <button
                           key={sec}
@@ -730,8 +730,8 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                           onClick={() => updateSelectedSongTrim(startSec, sec)}
                           className={`px-2 py-0.5 rounded-lg text-[10px] font-black border transition ${
                             clipDur === sec
-                              ? 'bg-violet-600 text-white border-violet-600'
-                              : 'bg-white text-violet-700 border-violet-200 hover:bg-violet-100'
+                              ? 'bg-blue-600 text-white border-blue-600'
+                              : 'bg-white text-blue-700 border-blue-200 hover:bg-blue-100'
                           }`}
                         >
                           {sec}s
@@ -742,8 +742,8 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                         onClick={() => updateSelectedSongTrim(0, totalDur)}
                         className={`px-2 py-0.5 rounded-lg text-[10px] font-black border transition ${
                           clipDur >= totalDur
-                            ? 'bg-violet-600 text-white border-violet-600'
-                            : 'bg-white text-violet-700 border-violet-200 hover:bg-violet-100'
+                            ? 'bg-blue-600 text-white border-blue-600'
+                            : 'bg-white text-blue-700 border-blue-200 hover:bg-blue-100'
                         }`}
                       >
                         Penuh ({formatMmSs(totalDur)})
@@ -752,7 +752,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
 
                     {/* Slider Titik Mulai Potongan */}
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-bold text-violet-800 shrink-0 w-20">Bagian Mulai:</span>
+                      <span className="text-[10px] font-bold text-blue-800 shrink-0 w-20">Bagian Mulai:</span>
                       <input
                         type="range"
                         min={0}
@@ -760,16 +760,16 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                         value={startSec}
                         disabled={totalDur <= clipDur}
                         onChange={(e) => updateSelectedSongTrim(Number(e.target.value), clipDur)}
-                        className="flex-1 accent-violet-600 disabled:opacity-50"
+                        className="flex-1 accent-blue-600 disabled:opacity-50"
                       />
-                      <span className="text-[10px] font-mono font-bold text-violet-900 w-10 text-right">
+                      <span className="text-[10px] font-mono font-bold text-blue-900 w-10 text-right">
                         {formatMmSs(startSec)}
                       </span>
                     </div>
 
                     {/* Slider Panjang Potongan (30s s.d. Durasi Penuh) */}
                     <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-bold text-violet-800 shrink-0 w-20">Panjang Klip:</span>
+                      <span className="text-[10px] font-bold text-blue-800 shrink-0 w-20">Panjang Klip:</span>
                       <input
                         type="range"
                         min={minClip}
@@ -790,7 +790,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
               {previewYoutubeEmbed && (
                 <div className="rounded-xl bg-slate-900 text-white px-3 py-2 text-[11px] font-bold flex items-center justify-between">
                   <span className="flex items-center gap-1.5 truncate">
-                    <Music className="w-3.5 h-3.5 text-violet-300 animate-pulse shrink-0" />
+                    <Music className="w-3.5 h-3.5 text-blue-300 animate-pulse shrink-0" />
                     <span>Memutar audio musik ({formatMmSs(previewYoutubeEmbed.start || 0)}{previewYoutubeEmbed.end ? ` – ${formatMmSs(previewYoutubeEmbed.end)}` : ''})</span>
                   </span>
                   <button
@@ -814,20 +814,20 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="flex items-center gap-1 text-xs font-bold text-slate-700 mb-1">
-                    <MapPin className="w-3.5 h-3.5 text-emerald-600" /> Lokasi (Opsional):
+                    <MapPin className="w-3.5 h-3.5 text-blue-600" /> Lokasi (Opsional):
                   </label>
                   <input
                     type="text"
                     value={location}
                     onChange={(e) => setLocation(e.target.value)}
                     placeholder="Contoh: Perguruan Tamansiswa Batam"
-                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500"
                     maxLength={80}
                   />
                 </div>
                 <div>
                   <label className="flex items-center gap-1 text-xs font-bold text-slate-700 mb-1">
-                    <Lock className="w-3.5 h-3.5 text-emerald-600" /> Privasi Postingan:
+                    <Lock className="w-3.5 h-3.5 text-blue-600" /> Privasi Postingan:
                   </label>
                   <div className="grid grid-cols-3 gap-1.5">
                     {[
@@ -843,7 +843,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                           onClick={() => setPrivacy(opt.id as any)}
                           className={`py-2 px-2 rounded-xl border text-[11px] font-bold flex items-center justify-center gap-1 transition ${
                             privacy === opt.id
-                              ? 'bg-emerald-50 border-emerald-500 text-emerald-800'
+                              ? 'bg-blue-50 border-blue-500 text-blue-800'
                               : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
                           }`}
                         >
@@ -922,7 +922,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                             onClick={() => setPreviewSlideIdx(idx)}
                             alt={`Slide ${idx + 1}`}
                             className={`w-14 h-14 rounded-xl object-cover cursor-pointer border-2 ${
-                              previewSlideIdx === idx ? 'border-emerald-500' : 'border-slate-200 opacity-75'
+                              previewSlideIdx === idx ? 'border-blue-500' : 'border-slate-200 opacity-75'
                             }`}
                           />
                           <button
@@ -963,7 +963,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
               </div>
 
               {selectedSong && (
-                <div className="px-3 py-1.5 rounded-xl bg-violet-50 border border-violet-200 text-violet-800 text-xs font-bold flex items-center justify-between gap-2">
+                <div className="px-3 py-1.5 rounded-xl bg-blue-50 border border-blue-200 text-blue-800 text-xs font-bold flex items-center justify-between gap-2">
                   <div className="flex items-center gap-2 min-w-0">
                     <Music className="w-3.5 h-3.5 shrink-0" />
                     <span className="truncate">{selectedSong.title} — {selectedSong.artist}</span>
@@ -1008,7 +1008,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
                   <Heart className="w-4 h-4 text-rose-500" /> 0 Suka
                 </span>
                 <span className="flex items-center gap-1.5 font-bold">
-                  <MessageCircle className="w-4 h-4 text-emerald-500" /> 0 Komentar
+                  <MessageCircle className="w-4 h-4 text-blue-500" /> 0 Komentar
                 </span>
               </div>
             </div>
@@ -1032,7 +1032,7 @@ export const CreatePostModal: React.FC<CreatePostModalProps> = ({
             className={`px-6 py-2.5 rounded-xl text-xs font-black shadow-lg transition flex items-center gap-2 active:scale-95 disabled:opacity-50 ${
               isSupport
                 ? 'bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-slate-900 shadow-amber-500/25'
-                : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-600/20'
+                : 'bg-blue-600 hover:bg-blue-700 text-white shadow-blue-600/20'
             }`}
           >
             {loading ? (

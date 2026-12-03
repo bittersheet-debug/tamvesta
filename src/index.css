@@ -1,5 +1,14 @@
 @import "tailwindcss";
 
+:root {
+  --tam-blue-primary: #2196F3;
+  --tam-blue-deep: #0D47A1;
+  --tam-blue-light: #E3F2FD;
+  --tam-blue-sky: #64B5F6;
+  --tam-navy: #082B55;
+  --tam-white: #FFFFFF;
+}
+
 @layer base {
   *, *::before, *::after {
     box-sizing: border-box;
@@ -62,6 +71,97 @@
   animation: slideInRight 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+@keyframes scratchLogoAppear {
+  0% {
+    opacity: 0;
+    transform: scale(0.28) rotate(-10deg) translateY(16px);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(1.08) rotate(3deg) translateY(-4px);
+  }
+  78% {
+    transform: scale(0.96) rotate(-1.5deg) translateY(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg) translateY(0);
+  }
+}
+
+@keyframes scratchFloatWiggle {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(1.5deg);
+  }
+}
+
+@keyframes scratchFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes scratchSparkleTwinkle {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(0.75) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18) rotate(18deg);
+  }
+}
+
+@keyframes pageFadeSlide {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-scratch-logo {
+  animation: scratchLogoAppear 0.78s cubic-bezier(0.22, 1.25, 0.36, 1) forwards;
+}
+
+.anim-scratch-float {
+  animation: scratchFloatWiggle 2.2s ease-in-out infinite;
+}
+
+.anim-scratch-text {
+  animation: scratchFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.anim-scratch-sparkle {
+  animation: scratchSparkleTwinkle 1.6s ease-in-out infinite;
+}
+
+.page-transition-enter {
+  animation: pageFadeSlide 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-scratch-logo,
+  .anim-scratch-float,
+  .anim-scratch-text,
+  .anim-scratch-sparkle,
+  .page-transition-enter {
+    animation: none !important;
+    transition: opacity 0.2s ease !important;
+  }
+}
+
 /* Ukuran sedang-jelas untuk input / textarea / select agar terbaca leluasa dan pas */
 input:not([type="checkbox"]):not([type="radio"]),
 select,
@@ -89,7 +189,7 @@ textarea {
     width: 100%;
     margin: 0;
     padding: 20px;
-    border: 2px solid #059669 !important;
+    border: 2px solid #0D47A1 !important;
     box-shadow: none !important;
   }
   .tsid-print-sheet {

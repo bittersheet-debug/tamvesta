@@ -100,7 +100,7 @@ export const GameLobbyView: React.FC<GameLobbyViewProps> = ({
       {/* Top Banner: Room Code & Quick Controls */}
       <div className={`rounded-3xl p-6 sm:p-7 text-white shadow-xl relative overflow-hidden border ${
         isSpy
-          ? 'bg-gradient-to-r from-emerald-900 via-teal-900 to-slate-900 border-emerald-500/30'
+          ? 'bg-gradient-to-r from-blue-900 via-sky-900 to-slate-900 border-blue-500/30'
           : 'bg-gradient-to-r from-slate-950 via-indigo-950 to-slate-900 border-indigo-500/30'
       }`}>
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
@@ -121,7 +121,7 @@ export const GameLobbyView: React.FC<GameLobbyViewProps> = ({
           <div className="flex items-center gap-3">
             <div className="bg-black/40 backdrop-blur-md px-5 py-3 rounded-2xl border border-white/20 text-center">
               <span className="block text-[10px] text-slate-400 font-bold uppercase tracking-widest">KODE ROOM</span>
-              <span className="font-mono text-2xl sm:text-3xl font-black tracking-wider text-emerald-400">
+              <span className="font-mono text-2xl sm:text-3xl font-black tracking-wider text-blue-400">
                 {room.code}
               </span>
             </div>
@@ -132,7 +132,7 @@ export const GameLobbyView: React.FC<GameLobbyViewProps> = ({
                 className="p-2.5 bg-white/10 hover:bg-white/20 text-white rounded-xl transition border border-white/15 active:scale-95 flex items-center gap-1.5 text-xs font-bold"
                 title="Salin Kode Room"
               >
-                {copiedCode ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                {copiedCode ? <Check className="w-4 h-4 text-blue-400" /> : <Copy className="w-4 h-4" />}
                 <span className="hidden sm:inline">{copiedCode ? 'Tersalin' : 'Salin'}</span>
               </button>
               <button
@@ -155,7 +155,7 @@ export const GameLobbyView: React.FC<GameLobbyViewProps> = ({
           <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2">
-                <Users className="w-5 h-5 text-emerald-600" />
+                <Users className="w-5 h-5 text-blue-600" />
                 <h3 className="font-black text-sm text-slate-900">
                   Daftar Pemain ({room.players.length} Orang)
                 </h3>
@@ -172,7 +172,7 @@ export const GameLobbyView: React.FC<GameLobbyViewProps> = ({
                   key={player.id}
                   className={`p-3.5 rounded-2xl border transition-all flex items-center justify-between gap-3 ${
                     player.id === currentPlayer.id
-                      ? 'bg-emerald-50/70 border-emerald-300 shadow-xs ring-2 ring-emerald-500/20'
+                      ? 'bg-blue-50/70 border-blue-300 shadow-xs ring-2 ring-blue-500/20'
                       : 'bg-slate-50 border-slate-200'
                   }`}
                 >
@@ -195,7 +195,7 @@ export const GameLobbyView: React.FC<GameLobbyViewProps> = ({
                           {player.name}
                         </span>
                         {player.id === currentPlayer.id && (
-                          <span className="text-[10px] px-1 py-0.2 rounded bg-emerald-200 text-emerald-800 font-black">
+                          <span className="text-[10px] px-1 py-0.2 rounded bg-blue-200 text-blue-800 font-black">
                             Anda
                           </span>
                         )}
@@ -213,8 +213,8 @@ export const GameLobbyView: React.FC<GameLobbyViewProps> = ({
                         <Crown className="w-3 h-3 text-amber-600" /> Host
                       </span>
                     ) : player.isReady ? (
-                      <span className="px-2.5 py-1 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 border border-emerald-200 flex items-center gap-1 animate-pulse">
-                        <CheckCircle2 className="w-3 h-3 text-emerald-600" /> Siap
+                      <span className="px-2.5 py-1 rounded-full text-[10px] font-black bg-blue-100 text-blue-800 border border-blue-200 flex items-center gap-1 animate-pulse">
+                        <CheckCircle2 className="w-3 h-3 text-blue-600" /> Siap
                       </span>
                     ) : (
                       <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-200 text-slate-600 border border-slate-300">
@@ -231,7 +231,7 @@ export const GameLobbyView: React.FC<GameLobbyViewProps> = ({
               <div className="pt-2 flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-3 rounded-2xl border border-slate-200">
                 <div className="text-xs">
                   <span className="font-bold text-slate-800 flex items-center gap-1.5">
-                    <UserPlus className="w-3.5 h-3.5 text-emerald-600" />
+                    <UserPlus className="w-3.5 h-3.5 text-blue-600" />
                     <span>Mode Latihan / Bot Simulasi</span>
                   </span>
                   <span className="text-[11px] text-slate-500">
@@ -252,7 +252,7 @@ export const GameLobbyView: React.FC<GameLobbyViewProps> = ({
                   <button
                     type="button"
                     onClick={onAddBot}
-                    className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-xs transition flex items-center gap-1"
+                    className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-xs transition flex items-center gap-1"
                   >
                     <UserPlus className="w-3.5 h-3.5" />
                     <span>+ Tambah Bot</span>
@@ -269,7 +269,7 @@ export const GameLobbyView: React.FC<GameLobbyViewProps> = ({
                   className={`w-full py-3 rounded-2xl text-xs font-black transition shadow-md active:scale-95 flex items-center justify-center gap-2 ${
                     currentPlayer.isReady
                       ? 'bg-amber-500 hover:bg-amber-600 text-white'
-                      : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                      : 'bg-blue-600 hover:bg-blue-700 text-white'
                   }`}
                 >
                   <CheckCircle2 className="w-4 h-4" />
@@ -282,7 +282,7 @@ export const GameLobbyView: React.FC<GameLobbyViewProps> = ({
           {/* In-Lobby Live Chat Box */}
           <div className="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-3">
             <h4 className="font-bold text-xs text-slate-700 flex items-center gap-2">
-              <MessageCircle className="w-4 h-4 text-emerald-600" />
+              <MessageCircle className="w-4 h-4 text-blue-600" />
               <span>Ruang Obrolan Lobby</span>
             </h4>
 
@@ -299,7 +299,7 @@ export const GameLobbyView: React.FC<GameLobbyViewProps> = ({
                       msg.isSystem
                         ? 'bg-amber-50/80 text-amber-900 border border-amber-200 font-medium'
                         : msg.senderId === currentPlayer.userId
-                        ? 'bg-emerald-100 text-emerald-900 ml-6 text-right'
+                        ? 'bg-blue-100 text-blue-900 ml-6 text-right'
                         : 'bg-white text-slate-800 mr-6 border border-slate-200'
                     }`}
                   >
@@ -320,12 +320,12 @@ export const GameLobbyView: React.FC<GameLobbyViewProps> = ({
                 value={chatInput}
                 onChange={(e) => setChatInput(e.target.value)}
                 placeholder="Ketik pesan untuk teman di room..."
-                className="flex-1 px-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="flex-1 px-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl font-medium focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
               <button
                 type="submit"
                 disabled={!chatInput.trim()}
-                className="p-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl transition disabled:opacity-40"
+                className="p-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition disabled:opacity-40"
               >
                 <Send className="w-4 h-4" />
               </button>
@@ -338,14 +338,14 @@ export const GameLobbyView: React.FC<GameLobbyViewProps> = ({
           <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm space-y-5">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div className="flex items-center gap-2">
-                <Settings className="w-5 h-5 text-emerald-600" />
+                <Settings className="w-5 h-5 text-blue-600" />
                 <h3 className="font-black text-sm text-slate-900">
                   Pengaturan Permainan {isHost ? '(Host)' : ''}
                 </h3>
               </div>
               <button
                 onClick={onOpenRules}
-                className="text-xs text-emerald-700 hover:text-emerald-800 font-bold flex items-center gap-1"
+                className="text-xs text-blue-700 hover:text-blue-800 font-bold flex items-center gap-1"
               >
                 <HelpCircle className="w-3.5 h-3.5" /> Cara Main
               </button>
@@ -429,7 +429,7 @@ export const GameLobbyView: React.FC<GameLobbyViewProps> = ({
                         spySettings: { ...room.spySettings, allowSpyGuess: e.target.checked },
                       })
                     }
-                    className="w-4 h-4 text-emerald-600 rounded"
+                    className="w-4 h-4 text-blue-600 rounded"
                   />
                 </div>
               </div>
@@ -457,8 +457,8 @@ export const GameLobbyView: React.FC<GameLobbyViewProps> = ({
                     </select>
                   </div>
 
-                  <div className="p-2.5 bg-teal-50 border border-teal-200 rounded-2xl text-center">
-                    <span className="block text-[10px] font-bold text-teal-700 uppercase">Dokter</span>
+                  <div className="p-2.5 bg-sky-50 border border-sky-200 rounded-2xl text-center">
+                    <span className="block text-[10px] font-bold text-sky-700 uppercase">Dokter</span>
                     <select
                       disabled={!isHost}
                       value={room.mafiaSettings.doctorCount}
@@ -467,7 +467,7 @@ export const GameLobbyView: React.FC<GameLobbyViewProps> = ({
                           mafiaSettings: { ...room.mafiaSettings, doctorCount: Number(e.target.value) },
                         })
                       }
-                      className="mt-1 w-full bg-white text-teal-900 font-black text-xs p-1 rounded-lg border border-teal-300"
+                      className="mt-1 w-full bg-white text-sky-900 font-black text-xs p-1 rounded-lg border border-sky-300"
                     >
                       <option value={1}>Ada (1)</option>
                       <option value={0}>Tidak Ada</option>
@@ -539,7 +539,7 @@ export const GameLobbyView: React.FC<GameLobbyViewProps> = ({
                 <button
                   onClick={handleStart}
                   disabled={!canStart || starting}
-                  className="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-2xl font-black text-sm shadow-lg shadow-emerald-600/30 transition active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2"
+                  className="w-full py-3.5 bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-700 hover:to-sky-700 text-white rounded-2xl font-black text-sm shadow-lg shadow-blue-600/30 transition active:scale-95 disabled:opacity-50 flex items-center justify-center gap-2"
                 >
                   <Play className="w-5 h-5 fill-white" />
                   <span>{starting ? 'Memulai Permainan...' : 'Mulai Permainan Sekarang'}</span>

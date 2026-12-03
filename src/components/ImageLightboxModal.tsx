@@ -79,7 +79,7 @@ export const ImageLightboxModal: React.FC<Props> = ({ imageUrl, title, onClose }
           <button
             type="button"
             onClick={handleDownload}
-            className="p-2 hover:bg-white/20 rounded-full transition text-emerald-400"
+            className="p-2 hover:bg-white/20 rounded-full transition text-blue-400"
             title="Unduh Foto"
           >
             <Download className="w-4 h-4" />

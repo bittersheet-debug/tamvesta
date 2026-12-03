@@ -152,7 +152,7 @@ export const PasswordChangeModal: React.FC<Props> = ({ isOpen, isMandatory = fal
               <label className="block text-xs font-bold text-[#0B1F3A]">
                 Password Baru (Minimal 12 karakter)
               </label>
-              <span className={`text-[11px] font-bold ${isStrong ? 'text-emerald-600' : 'text-slate-500'}`}>
+              <span className={`text-[11px] font-bold ${isStrong ? 'text-blue-600' : 'text-slate-500'}`}>
                 {trimmedNew.length}/12+
               </span>
             </div>
@@ -185,7 +185,7 @@ export const PasswordChangeModal: React.FC<Props> = ({ isOpen, isMandatory = fal
                     className={`flex-1 transition-all duration-200 ${
                       passedCount >= step
                         ? passedCount === 4
-                          ? 'bg-emerald-500'
+                          ? 'bg-blue-500'
                           : passedCount >= 3
                           ? 'bg-sky-500'
                           : 'bg-amber-400'
@@ -201,8 +201,8 @@ export const PasswordChangeModal: React.FC<Props> = ({ isOpen, isMandatory = fal
                   { ok: hasLower, text: 'Huruf kecil (a-z)' },
                   { ok: hasDigitOrSymbol, text: 'Angka / Simbol' },
                 ].map((c) => (
-                  <div key={c.text} className={`flex items-center gap-1 font-semibold ${c.ok ? 'text-emerald-700' : 'text-slate-400'}`}>
-                    <Check className={`w-3.5 h-3.5 ${c.ok ? 'text-emerald-600' : 'text-slate-300'}`} />
+                  <div key={c.text} className={`flex items-center gap-1 font-semibold ${c.ok ? 'text-blue-700' : 'text-slate-400'}`}>
+                    <Check className={`w-3.5 h-3.5 ${c.ok ? 'text-blue-600' : 'text-slate-300'}`} />
                     <span>{c.text}</span>
                   </div>
                 ))}

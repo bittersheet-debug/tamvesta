@@ -114,10 +114,10 @@ export const SpyGameView: React.FC<SpyGameViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Game Stage Header */}
-      <div className="bg-gradient-to-r from-emerald-950 via-teal-950 to-slate-900 rounded-3xl p-5 sm:p-6 text-white shadow-xl border border-emerald-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-gradient-to-r from-blue-950 via-blue-950 to-slate-900 rounded-3xl p-5 sm:p-6 text-white shadow-xl border border-blue-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-xs font-bold">
+            <span className="px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-500/30 text-xs font-bold">
               WHO'S THE SPY • PUTARAN {room.round}
             </span>
             <span className="text-xs text-slate-400">Kode: {room.code}</span>
@@ -131,7 +131,7 @@ export const SpyGameView: React.FC<SpyGameViewProps> = ({
             {room.phase === 'spy_guess' && 'Fase Khusus: Tebak Kata Imposter!'}
             {room.phase === 'ended' && 'Permainan Selesai'}
           </h2>
-          <p className="text-xs text-emerald-200/80 mt-0.5">
+          <p className="text-xs text-blue-200/80 mt-0.5">
             Kategori: <strong className="capitalize">{room.categoryUsed || room.spySettings.category}</strong>
           </p>
         </div>
@@ -139,7 +139,7 @@ export const SpyGameView: React.FC<SpyGameViewProps> = ({
         {/* Phase Timer */}
         <div className="flex items-center gap-3">
           {timeLeft > 0 && room.phase !== 'ended' && (
-            <div className="bg-black/50 border border-emerald-500/40 px-4 py-2 rounded-2xl flex items-center gap-2 text-center">
+            <div className="bg-black/50 border border-blue-500/40 px-4 py-2 rounded-2xl flex items-center gap-2 text-center">
               <Clock className="w-5 h-5 text-amber-400 animate-spin" />
               <div>
                 <span className="block text-[9px] uppercase font-bold text-slate-400">Waktu Tersisa</span>
@@ -161,7 +161,7 @@ export const SpyGameView: React.FC<SpyGameViewProps> = ({
       {/* PRIVACY SHIELD CARD (TIRAI PRIVASI KATA RAHASIA) */}
       <div className="bg-gradient-to-b from-slate-900 to-slate-950 rounded-3xl p-6 text-white shadow-xl border border-slate-800 text-center space-y-3 relative overflow-hidden">
         <div className="flex items-center justify-between text-xs text-slate-400 border-b border-slate-800 pb-2">
-          <span className="flex items-center gap-1.5 font-bold text-emerald-400">
+          <span className="flex items-center gap-1.5 font-bold text-blue-400">
             <Shield className="w-4 h-4" /> Tirai Privasi Pemain
           </span>
           <span>Lindungi layar dari teman di sebelahmu!</span>
@@ -170,11 +170,11 @@ export const SpyGameView: React.FC<SpyGameViewProps> = ({
         <div className="py-2">
           <p className="text-xs text-slate-400 font-medium">Kata Rahasia Anda:</p>
           {showSecretWord ? (
-            <div className="my-2 p-4 bg-emerald-500/20 border-2 border-emerald-500 rounded-2xl animate-in zoom-in-95">
-              <span className="text-2xl sm:text-4xl font-black tracking-wider text-emerald-300 drop-shadow">
+            <div className="my-2 p-4 bg-blue-500/20 border-2 border-blue-500 rounded-2xl animate-in zoom-in-95">
+              <span className="text-2xl sm:text-4xl font-black tracking-wider text-blue-300 drop-shadow">
                 "{secretWord}"
               </span>
-              <p className="text-[11px] text-emerald-200/90 mt-1">
+              <p className="text-[11px] text-blue-200/90 mt-1">
                 {isSpy ? '🕵️ Kamu adalah IMPOSTER! Samarkan dirimu.' : '👤 Kamu adalah PEMAIN BIASA. Cari siapa yang aneh!'}
               </p>
             </div>
@@ -189,7 +189,7 @@ export const SpyGameView: React.FC<SpyGameViewProps> = ({
 
           <button
             onClick={() => setShowSecretWord(!showSecretWord)}
-            className="mt-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black shadow-md transition active:scale-95 inline-flex items-center gap-2"
+            className="mt-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-black shadow-md transition active:scale-95 inline-flex items-center gap-2"
           >
             {showSecretWord ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
             <span>{showSecretWord ? 'Sembunyikan Kata' : 'Ketuk untuk Melihat Kata'}</span>
@@ -202,7 +202,7 @@ export const SpyGameView: React.FC<SpyGameViewProps> = ({
       {/* 1. WORD REVEAL PHASE */}
       {room.phase === 'word_reveal' && (
         <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm text-center space-y-4">
-          <div className="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-800 flex items-center justify-center mx-auto">
+          <div className="w-14 h-14 rounded-2xl bg-blue-100 text-blue-800 flex items-center justify-center mx-auto">
             <Search className="w-7 h-7" />
           </div>
           <div>
@@ -214,7 +214,7 @@ export const SpyGameView: React.FC<SpyGameViewProps> = ({
           {isHost && (
             <button
               onClick={() => onAdvancePhase('clues')}
-              className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-black text-xs shadow-md transition active:scale-95 inline-flex items-center gap-2"
+              className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-black text-xs shadow-md transition active:scale-95 inline-flex items-center gap-2"
             >
               <span>Lanjut ke Pemberian Petunjuk</span>
               <ChevronRight className="w-4 h-4" />
@@ -273,7 +273,7 @@ export const SpyGameView: React.FC<SpyGameViewProps> = ({
               </button>
               <button
                 onClick={() => onAdvancePhase('discussion')}
-                className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black transition shadow-sm active:scale-95"
+                className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-black transition shadow-sm active:scale-95"
               >
                 Selesai Beri Clue, Buka Diskusi!
               </button>
@@ -285,7 +285,7 @@ export const SpyGameView: React.FC<SpyGameViewProps> = ({
       {/* 3. DISCUSSION PHASE */}
       {room.phase === 'discussion' && (
         <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-sm text-center space-y-4">
-          <div className="w-14 h-14 rounded-2xl bg-teal-100 text-teal-800 flex items-center justify-center mx-auto">
+          <div className="w-14 h-14 rounded-2xl bg-sky-100 text-sky-800 flex items-center justify-center mx-auto">
             <MessageCircle className="w-7 h-7" />
           </div>
           <div>
@@ -298,7 +298,7 @@ export const SpyGameView: React.FC<SpyGameViewProps> = ({
           {isHost && (
             <button
               onClick={() => onAdvancePhase('voting')}
-              className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-black text-xs shadow-md transition active:scale-95"
+              className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-black text-xs shadow-md transition active:scale-95"
             >
               Mulai Sesi Voting Sekarang 🗳️
             </button>
@@ -371,8 +371,8 @@ export const SpyGameView: React.FC<SpyGameViewProps> = ({
                 Kirim Suara Voting
               </button>
             ) : (
-              <div className="p-3 bg-emerald-50 text-emerald-800 rounded-2xl border border-emerald-200 text-xs font-bold flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+              <div className="p-3 bg-blue-50 text-blue-800 rounded-2xl border border-blue-200 text-xs font-bold flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-blue-600" />
                 <span>Suara Anda telah dicatat! Menunggu pemain lain selesai memilih...</span>
               </div>
             )}
@@ -414,7 +414,7 @@ export const SpyGameView: React.FC<SpyGameViewProps> = ({
             <div className="pt-2">
               <button
                 onClick={() => onAdvancePhase('next_round')}
-                className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-black text-xs shadow-md transition active:scale-95"
+                className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-black text-xs shadow-md transition active:scale-95"
               >
                 Lanjut ke Putaran Berikutnya
               </button>
@@ -479,9 +479,9 @@ export const SpyGameView: React.FC<SpyGameViewProps> = ({
 
           {/* Reveal All Words */}
           <div className="grid grid-cols-2 gap-3 max-w-md mx-auto p-4 bg-slate-50 rounded-2xl border border-slate-200 text-xs">
-            <div className="p-3 bg-emerald-50 border border-emerald-200 rounded-xl">
-              <span className="block text-[10px] font-bold text-emerald-700 uppercase">Kata Pemain Biasa</span>
-              <strong className="text-sm sm:text-base font-black text-emerald-950">"{room.civilianWord}"</strong>
+            <div className="p-3 bg-blue-50 border border-blue-200 rounded-xl">
+              <span className="block text-[10px] font-bold text-blue-700 uppercase">Kata Pemain Biasa</span>
+              <strong className="text-sm sm:text-base font-black text-blue-950">"{room.civilianWord}"</strong>
             </div>
             <div className="p-3 bg-rose-50 border border-rose-200 rounded-xl">
               <span className="block text-[10px] font-bold text-rose-700 uppercase">Kata Imposter</span>
@@ -500,7 +500,7 @@ export const SpyGameView: React.FC<SpyGameViewProps> = ({
                     <span className="text-slate-400 font-mono">(@{p.username})</span>
                   </div>
                   <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-black ${
-                    p.role === 'spy' ? 'bg-rose-100 text-rose-800' : 'bg-emerald-100 text-emerald-800'
+                    p.role === 'spy' ? 'bg-rose-100 text-rose-800' : 'bg-blue-100 text-blue-800'
                   }`}>
                     {p.role === 'spy' ? '🕵️ IMPOSTER' : '👤 PEMAIN BIASA'}
                   </span>
@@ -514,7 +514,7 @@ export const SpyGameView: React.FC<SpyGameViewProps> = ({
             {isHost && (
               <button
                 onClick={onRestartGame}
-                className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-black text-xs shadow-md transition active:scale-95 flex items-center gap-2"
+                className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-black text-xs shadow-md transition active:scale-95 flex items-center gap-2"
               >
                 <RotateCcw className="w-4 h-4" />
                 <span>Main Lagi (Putaran Baru)</span>
@@ -534,13 +534,13 @@ export const SpyGameView: React.FC<SpyGameViewProps> = ({
       {/* In-Game Live Chat Floating / Bottom Box */}
       <div className="bg-white rounded-3xl p-4 border border-slate-200 shadow-sm space-y-2">
         <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-          <MessageCircle className="w-4 h-4 text-emerald-600" />
+          <MessageCircle className="w-4 h-4 text-blue-600" />
           <span>Obrolan Siswa:</span>
         </span>
         <div className="max-h-28 overflow-y-auto space-y-1.5 p-2 bg-slate-50 rounded-xl text-xs">
           {room.chatMessages.slice(-10).map((m) => (
             <div key={m.id} className="text-[11px]">
-              <strong className={m.isSystem ? 'text-amber-800 font-bold' : 'text-emerald-700'}>
+              <strong className={m.isSystem ? 'text-amber-800 font-bold' : 'text-blue-700'}>
                 {m.senderName}:{' '}
               </strong>
               <span className="text-slate-800">{m.text}</span>
@@ -558,7 +558,7 @@ export const SpyGameView: React.FC<SpyGameViewProps> = ({
           <button
             type="submit"
             disabled={!chatInput.trim()}
-            className="p-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl disabled:opacity-40"
+            className="p-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl disabled:opacity-40"
           >
             <Send className="w-3.5 h-3.5" />
           </button>

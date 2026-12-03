@@ -10,6 +10,7 @@ import {
   ShieldCheck,
   Search,
   Upload,
+  ArrowLeft,
 } from 'lucide-react';
 import QRCode from 'qrcode';
 import { Html5QrcodeScanner } from 'html5-qrcode';
@@ -19,7 +20,7 @@ import { UserBadges } from '../../components/VerifiedBadge.tsx';
 import { TsidCard } from '../../components/TsidCard.tsx';
 import { ensurePermissionForFeature } from '../../lib/permissionService.ts';
 
-export const StudentQrPage: React.FC = () => {
+export const StudentQrPage: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
   const { user } = useAuth();
   const [activeTab, setActiveTab] = useState<'my_qr' | 'scanner'>('my_qr');
   const [qrDataUrl, setQrDataUrl] = useState<string>('');
@@ -40,7 +41,7 @@ export const StudentQrPage: React.FC = () => {
         width: 320,
         margin: 2,
         color: {
-          dark: '#064e3b', // Deep emerald
+          dark: '#082B55',
           light: '#ffffff',
         },
       })
@@ -122,15 +123,25 @@ export const StudentQrPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-6 space-y-6 pb-24">
+    <div className="max-w-2xl mx-auto px-4 py-6 space-y-5 pb-24 page-transition-enter">
+      {onBack && (
+        <button
+          type="button"
+          onClick={onBack}
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-white hover:bg-[#E3F2FD] text-[#0D47A1] border border-[#E3F2FD] text-xs font-extrabold shadow-xs transition cursor-pointer"
+        >
+          <ArrowLeft className="w-4 h-4 text-[#2196F3]" />
+          <span>Kembali ke E-TAMVESTA</span>
+        </button>
+      )}
       {/* Top Tabs */}
-      <div className="flex bg-slate-200/80 p-1.5 rounded-2xl">
+      <div className="flex bg-[#E3F2FD]/75 p-1.5 rounded-2xl border border-[#E3F2FD]">
         <button
           onClick={() => setActiveTab('my_qr')}
           className={`flex-1 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition ${
             activeTab === 'my_qr'
-              ? 'bg-white text-emerald-800 shadow-sm'
-              : 'text-slate-600 hover:text-slate-900'
+              ? 'bg-white text-[#0D47A1] shadow-sm'
+              : 'text-[#082B55]/70 hover:text-[#082B55]'
           }`}
         >
           <QrCode className="w-4 h-4" />
@@ -141,8 +152,8 @@ export const StudentQrPage: React.FC = () => {
           onClick={() => setActiveTab('scanner')}
           className={`flex-1 py-2.5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition ${
             activeTab === 'scanner'
-              ? 'bg-white text-emerald-800 shadow-sm'
-              : 'text-slate-600 hover:text-slate-900'
+              ? 'bg-white text-[#0D47A1] shadow-sm'
+              : 'text-[#082B55]/70 hover:text-[#082B55]'
           }`}
         >
           <Camera className="w-4 h-4" />
@@ -163,7 +174,7 @@ export const StudentQrPage: React.FC = () => {
             {/* Header Sekolah */}
             <div className="w-full pb-4 border-b border-slate-100 flex items-center justify-between text-left">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-xl overflow-hidden border border-emerald-500/20 shadow-xs">
+                <div className="w-10 h-10 rounded-xl overflow-hidden border border-blue-500/20 shadow-xs">
                   <img
                     src="/assets/tamvesta_mascot.jpg"
                     alt="Logo"
@@ -174,12 +185,12 @@ export const StudentQrPage: React.FC = () => {
                   <h3 className="font-black text-xs sm:text-sm text-slate-900">
                     TAUTAN PROFIL QR SOSIAL
                   </h3>
-                  <p className="text-[10px] text-emerald-700 font-bold uppercase tracking-wider">
+                  <p className="text-[10px] text-blue-700 font-bold uppercase tracking-wider">
                     Perguruan Tamansiswa Batam
                   </p>
                 </div>
               </div>
-              <span className="px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 text-[10px] font-bold border border-emerald-200">
+              <span className="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 text-[10px] font-bold border border-blue-200">
                 Sosial
               </span>
             </div>
@@ -194,7 +205,7 @@ export const StudentQrPage: React.FC = () => {
             </div>
 
             {/* QR Code Graphic */}
-            <div className="p-3 bg-white rounded-2xl border-2 border-emerald-500/20 shadow-inner">
+            <div className="p-3 bg-white rounded-2xl border-2 border-blue-500/20 shadow-inner">
               {qrDataUrl ? (
                 <img
                   src={qrDataUrl}
@@ -211,7 +222,7 @@ export const StudentQrPage: React.FC = () => {
                 onClick={handleCopyQrLink}
                 className="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center gap-2 transition"
               >
-                {copied ? <Check className="w-4 h-4 text-emerald-600" /> : <Copy className="w-4 h-4" />}
+                {copied ? <Check className="w-4 h-4 text-blue-600" /> : <Copy className="w-4 h-4" />}
                 <span>{copied ? 'Tautan QR Disalin!' : 'Salin Tautan Profil QR'}</span>
               </button>
             </div>
@@ -254,7 +265,7 @@ export const StudentQrPage: React.FC = () => {
                     value={manualInput}
                     onChange={(e) => setManualInput(e.target.value)}
                     placeholder="Ketik username siswa (misal: bintang.siswa)"
-                    className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                    className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                   />
                   <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
                 </div>
@@ -264,7 +275,7 @@ export const StudentQrPage: React.FC = () => {
                       setScannedUsername(manualInput.trim());
                     }
                   }}
-                  className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl transition"
+                  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl transition"
                 >
                   Buka
                 </button>

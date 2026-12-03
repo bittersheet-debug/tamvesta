@@ -131,17 +131,17 @@ export const NotificationBroadcastPanel: React.FC<NotificationBroadcastPanelProp
   return (
     <div className="space-y-6 animate-in fade-in duration-200">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-emerald-800 via-teal-800 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden border border-emerald-700/40">
+      <div className="bg-gradient-to-r from-blue-800 via-sky-800 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden border border-blue-700/40">
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1.5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 rounded-full text-xs font-semibold backdrop-blur-sm text-emerald-200">
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/10 rounded-full text-xs font-semibold backdrop-blur-sm text-blue-200">
               <Megaphone className="w-3.5 h-3.5 text-amber-300" />
               <span>Pusat Siaran & Kontrol Notifikasi TAMVESTA</span>
             </div>
             <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white">
               Kirim Notifikasi ke Siswa & Pengguna
             </h1>
-            <p className="text-xs sm:text-sm text-emerald-100/90 max-w-xl">
+            <p className="text-xs sm:text-sm text-blue-100/90 max-w-xl">
               Buat dan kirimkan pengumuman resmi, info ujian, atau peringatan kedisiplinan langsung ke ponsel siswa (Android & iOS). Notifikasi langsung tampil di Pusat Kontrol siswa secara real-time.
             </p>
           </div>
@@ -161,12 +161,12 @@ export const NotificationBroadcastPanel: React.FC<NotificationBroadcastPanelProp
         <div
           className={`p-4 rounded-2xl text-xs font-bold flex items-center gap-2.5 shadow-sm animate-in fade-in ${
             statusMessage.type === 'success'
-              ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+              ? 'bg-blue-50 text-blue-800 border border-blue-200'
               : 'bg-rose-50 text-rose-800 border border-rose-200'
           }`}
         >
           {statusMessage.type === 'success' ? (
-            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+            <CheckCircle2 className="w-5 h-5 text-blue-600 shrink-0" />
           ) : (
             <AlertTriangle className="w-5 h-5 text-rose-600 shrink-0" />
           )}
@@ -180,7 +180,7 @@ export const NotificationBroadcastPanel: React.FC<NotificationBroadcastPanelProp
         <div className="lg:col-span-5">
           <div className="bg-white rounded-3xl border border-slate-200 p-6 shadow-sm space-y-5 sticky top-20">
             <div className="flex items-center gap-2.5 pb-3 border-b border-slate-100">
-              <div className="w-10 h-10 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center border border-emerald-100">
+              <div className="w-10 h-10 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center border border-blue-100">
                 <Send className="w-5 h-5" />
               </div>
               <div>
@@ -200,7 +200,7 @@ export const NotificationBroadcastPanel: React.FC<NotificationBroadcastPanelProp
                   onChange={(e) => setTitle(e.target.value)}
                   required
                   placeholder="Contoh: 📢 Ujian Susulan Matematika Dimulai"
-                  className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 font-bold text-slate-800"
+                  className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 font-bold text-slate-800"
                 />
               </div>
 
@@ -214,7 +214,7 @@ export const NotificationBroadcastPanel: React.FC<NotificationBroadcastPanelProp
                   required
                   rows={4}
                   placeholder="Tuliskan detail pengumuman atau instruksi untuk siswa..."
-                  className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 font-medium text-slate-800"
+                  className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 font-medium text-slate-800"
                 />
               </div>
 
@@ -282,7 +282,7 @@ export const NotificationBroadcastPanel: React.FC<NotificationBroadcastPanelProp
                   id="notif_important"
                   checked={isImportant}
                   onChange={(e) => setIsImportant(e.target.checked)}
-                  className="rounded text-emerald-600 focus:ring-emerald-500 w-4 h-4"
+                  className="rounded text-blue-600 focus:ring-blue-500 w-4 h-4"
                 />
                 <label htmlFor="notif_important" className="text-xs font-bold text-slate-700 cursor-pointer">
                   Tandai sebagai Notifikasi Penting (Pusat Kontrol Badge Merah)
@@ -292,7 +292,7 @@ export const NotificationBroadcastPanel: React.FC<NotificationBroadcastPanelProp
               <button
                 type="submit"
                 disabled={sending}
-                className="w-full py-3 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white rounded-2xl font-black text-xs shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                className="w-full py-3 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white rounded-2xl font-black text-xs shadow-md shadow-blue-600/20 transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
               >
                 <Send className="w-4 h-4" />
                 <span>{sending ? 'Mengirim Siaran...' : 'Kirim Siaran Notifikasi Sekarang'}</span>
@@ -338,7 +338,7 @@ export const NotificationBroadcastPanel: React.FC<NotificationBroadcastPanelProp
                   <div className="flex items-start justify-between gap-3">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-emerald-50 text-emerald-800 border border-emerald-200">
+                        <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase bg-blue-50 text-blue-800 border border-blue-200">
                           {n.type}
                         </span>
                         {n.isImportant && (
@@ -382,7 +382,7 @@ export const NotificationBroadcastPanel: React.FC<NotificationBroadcastPanelProp
                     </span>
 
                     <span className="font-bold text-slate-600">
-                      Dibaca oleh: <strong className="text-emerald-700">{n.readBy?.length || 0}</strong> pengguna
+                      Dibaca oleh: <strong className="text-blue-700">{n.readBy?.length || 0}</strong> pengguna
                     </span>
                   </div>
                 </div>

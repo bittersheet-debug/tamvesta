@@ -169,7 +169,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
         <div className="overflow-y-auto flex-1 p-5 space-y-6">
           {loading ? (
             <div className="py-16 text-center space-y-3">
-              <div className="w-8 h-8 rounded-full border-2 border-emerald-600 border-t-transparent animate-spin mx-auto" />
+              <div className="w-8 h-8 rounded-full border-2 border-blue-600 border-t-transparent animate-spin mx-auto" />
               <p className="text-xs text-slate-400">Memuat profil pengguna...</p>
             </div>
           ) : !profileUser ? (
@@ -185,8 +185,8 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                   <div
                     className={`w-24 h-24 rounded-3xl overflow-hidden shadow-md bg-slate-100 relative group ${
                       userStories.length > 0
-                        ? 'p-1 bg-gradient-to-tr from-emerald-500 via-teal-400 to-green-500 cursor-pointer ring-2 ring-emerald-400/40'
-                        : 'border-2 border-emerald-500/30 cursor-zoom-in'
+                        ? 'p-1 bg-gradient-to-tr from-blue-500 via-sky-400 to-green-500 cursor-pointer ring-2 ring-blue-400/40'
+                        : 'border-2 border-blue-500/30 cursor-zoom-in'
                     }`}
                     onClick={() => {
                       if (userStories.length > 0) {
@@ -216,7 +216,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                     </div>
                   </div>
                   {userStories.length > 0 && (
-                    <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9px] font-black shadow">
+                    <span className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-blue-600 text-white text-[9px] font-black shadow">
                       Story
                     </span>
                   )}
@@ -228,7 +228,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                       <span>{profileUser.name}</span>
                       <UserBadges user={profileUser} size="md" isDeveloper={isSupportOrDev} />
                     </h2>
-                    <p className="text-xs text-emerald-700 font-semibold flex items-center justify-center sm:justify-start gap-1.5 mt-0.5 flex-wrap">
+                    <p className="text-xs text-blue-700 font-semibold flex items-center justify-center sm:justify-start gap-1.5 mt-0.5 flex-wrap">
                       <span>@{profileUser.username}</span>
                       <span>•</span>
                       {isSupportOrDev ? (
@@ -239,8 +239,8 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                         <span
                           className={`px-1.5 py-0.2 rounded-md text-[10px] font-bold border ${
                             profileUser.isAlumni
-                              ? 'bg-purple-50 text-purple-700 border-purple-200'
-                              : 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                              ? 'bg-sky-50 text-sky-700 border-sky-200'
+                              : 'bg-blue-50 text-blue-800 border-blue-200'
                           }`}
                         >
                           {profileUser.isAlumni
@@ -298,12 +298,12 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                         className={`px-5 py-2 rounded-xl font-bold text-xs flex items-center gap-1.5 transition shadow-sm ${
                           isFollowing
                             ? 'bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-700 border border-slate-200'
-                            : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-emerald-600/20'
+                            : 'bg-blue-600 hover:bg-blue-700 text-white shadow-blue-600/20'
                         }`}
                       >
                         {isFollowing ? (
                           <>
-                            <UserCheck className="w-3.5 h-3.5 text-emerald-600" />
+                            <UserCheck className="w-3.5 h-3.5 text-blue-600" />
                             <span>Mengikuti</span>
                           </>
                         ) : (
@@ -362,7 +362,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                         }}
                         className="flex flex-col items-center gap-1 shrink-0 group"
                       >
-                        <div className="w-14 h-14 rounded-full p-0.5 bg-gradient-to-tr from-emerald-500 to-amber-400">
+                        <div className="w-14 h-14 rounded-full p-0.5 bg-gradient-to-tr from-blue-500 to-amber-400">
                           <img
                             src={hl.coverUrl || '/assets/tamvesta_mascot.jpg'}
                             alt={hl.title}
@@ -408,7 +408,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                           </div>
                         )}
                         {post.music && (
-                          <div className="absolute bottom-2 left-2 z-10 px-1.5 py-0.5 rounded-md bg-violet-600/85 text-white font-bold text-[9px] flex items-center gap-1">
+                          <div className="absolute bottom-2 left-2 z-10 px-1.5 py-0.5 rounded-md bg-blue-600/85 text-white font-bold text-[9px] flex items-center gap-1">
                             <Music className="w-2.5 h-2.5" />
                             <span className="truncate max-w-[70px]">{post.music.title}</span>
                           </div>
@@ -428,7 +428,7 @@ export const UserProfileModal: React.FC<UserProfileModalProps> = ({
                             />
                           )
                         ) : (
-                          <div className="w-full h-full p-3 bg-gradient-to-br from-emerald-50 to-teal-50 flex items-center justify-center text-center">
+                          <div className="w-full h-full p-3 bg-gradient-to-br from-blue-50 to-sky-50 flex items-center justify-center text-center">
                             <p className="text-[11px] text-slate-700 font-medium line-clamp-4">
                               {post.caption}
                             </p>

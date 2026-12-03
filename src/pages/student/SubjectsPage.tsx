@@ -49,32 +49,37 @@ export const SubjectsPage: React.FC<SubjectsPageProps> = ({ onBack }) => {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       {/* Page Header */}
-      <div className="bg-gradient-to-r from-emerald-800 via-teal-800 to-cyan-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-white/5 rounded-full blur-2xl pointer-events-none" />
+      <div
+        className="rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden"
+        style={{
+          background: 'linear-gradient(145deg, #082B55 0%, #0D47A1 58%, #2196F3 100%)',
+        }}
+      >
+        <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-2xl pointer-events-none" />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
             {onBack && (
               <button
                 type="button"
                 onClick={onBack}
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition mb-1"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-white hover:bg-[#E3F2FD] text-[#0D47A1] text-xs font-extrabold transition mb-1 cursor-pointer"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                <span>Kembali ke Beranda</span>
+                <span>Kembali ke E-TAMVESTA</span>
               </button>
             )}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm text-xs font-bold text-emerald-200 border border-white/10">
-              <BookOpen className="w-3.5 h-3.5 text-amber-300" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-bold text-[#E3F2FD] border border-white/20">
+              <BookOpen className="w-3.5 h-3.5 text-[#64B5F6]" />
               <span>KURIKULUM & AKADEMIK SISWA</span>
             </div>
             <h1 className="text-lg sm:text-xl font-bold tracking-tight">Halaman Mata Pelajaran</h1>
-            <p className="text-xs sm:text-sm text-teal-100 max-w-xl">
+            <p className="text-xs sm:text-sm text-[#E3F2FD]/90 max-w-xl">
               Daftar mata pelajaran aktif, modul kurikulum, jadwal pembelajaran, dan guru pengampu Perguruan Tamansiswa Batam.
             </p>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="px-4 py-2 bg-white/10 rounded-2xl text-xs font-bold text-emerald-100 backdrop-blur-sm border border-white/15">
+            <span className="px-4 py-2 bg-white/15 rounded-2xl text-xs font-bold text-white backdrop-blur-sm border border-white/20">
               Total {subjects.length} Mapel
             </span>
           </div>
@@ -89,7 +94,7 @@ export const SubjectsPage: React.FC<SubjectsPageProps> = ({ onBack }) => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari mata pelajaran, kode, atau guru..."
-            className="w-full pl-10 pr-4 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 font-medium text-slate-800"
+            className="w-full pl-10 pr-4 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 font-medium text-slate-800"
           />
           <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
         </div>
@@ -132,7 +137,7 @@ export const SubjectsPage: React.FC<SubjectsPageProps> = ({ onBack }) => {
                 <span className="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-[10px] font-black bg-white/90 text-slate-800 backdrop-blur-sm shadow-xs">
                   {sub.code}
                 </span>
-                <span className="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[10px] font-bold bg-emerald-600 text-white shadow-xs">
+                <span className="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[10px] font-bold bg-blue-600 text-white shadow-xs">
                   {sub.grade}
                 </span>
                 <button
@@ -144,11 +149,11 @@ export const SubjectsPage: React.FC<SubjectsPageProps> = ({ onBack }) => {
                   className="absolute bottom-3 right-3 p-1.5 rounded-xl bg-black/60 hover:bg-black/80 text-white backdrop-blur-sm transition z-10 flex items-center gap-1 text-[10px] font-bold shadow-md hover:scale-105"
                   title="Perbesar Foto Mata Pelajaran"
                 >
-                  <Maximize2 className="w-3.5 h-3.5 text-emerald-400" />
+                  <Maximize2 className="w-3.5 h-3.5 text-blue-400" />
                   <span className="hidden sm:inline">Perbesar</span>
                 </button>
                 <div className="absolute bottom-3 left-3 right-20 text-white">
-                  <h3 className="font-black text-lg line-clamp-1 group-hover:text-emerald-300 transition">
+                  <h3 className="font-black text-lg line-clamp-1 group-hover:text-blue-300 transition">
                     {sub.name}
                   </h3>
                 </div>
@@ -162,7 +167,7 @@ export const SubjectsPage: React.FC<SubjectsPageProps> = ({ onBack }) => {
 
                 <div className="space-y-2 pt-3 border-t border-slate-100 text-xs text-slate-600">
                   <div className="flex items-center gap-2">
-                    <UserIcon className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                    <UserIcon className="w-3.5 h-3.5 text-blue-600 shrink-0" />
                     <span className="font-semibold text-slate-800 truncate">{sub.teacherName}</span>
                   </div>
                   {sub.room && (
@@ -173,7 +178,7 @@ export const SubjectsPage: React.FC<SubjectsPageProps> = ({ onBack }) => {
                   )}
                 </div>
 
-                <div className="pt-2 flex items-center justify-between text-xs font-bold text-emerald-700 group-hover:text-emerald-800">
+                <div className="pt-2 flex items-center justify-between text-xs font-bold text-blue-700 group-hover:text-blue-800">
                   <span>Lihat Detail Pembelajaran</span>
                   <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>
@@ -213,7 +218,7 @@ export const SubjectsPage: React.FC<SubjectsPageProps> = ({ onBack }) => {
                 <X className="w-5 h-5" />
               </button>
               <div className="absolute bottom-4 left-6 right-6 text-white pointer-events-none">
-                <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-emerald-600 text-white uppercase tracking-wider">
+                <span className="px-2.5 py-0.5 rounded text-[10px] font-bold bg-blue-600 text-white uppercase tracking-wider">
                   {selectedSubject.code} • {selectedSubject.grade}
                 </span>
                 <h2 className="text-2xl font-black mt-1">{selectedSubject.name}</h2>

@@ -318,12 +318,12 @@ export const GamesPage: React.FC<GamesPageProps> = ({ onBack }) => {
     if (!room || !currentPlayer) {
       return (
         <div className="min-h-screen bg-slate-950 text-slate-100 p-6 flex flex-col items-center justify-center text-center">
-          <div className="p-4 bg-emerald-500/10 border border-emerald-500/30 rounded-3xl mb-4">
-            <RefreshCw className="w-8 h-8 text-emerald-400 animate-spin" />
+          <div className="p-4 bg-blue-500/10 border border-blue-500/30 rounded-3xl mb-4">
+            <RefreshCw className="w-8 h-8 text-blue-400 animate-spin" />
           </div>
           <h3 className="font-bold text-lg text-white">Menghubungkan ke Room...</h3>
           <p className="text-xs text-slate-400 mt-1 max-w-xs">
-            Menyinkronkan data room <span className="font-mono text-emerald-300 font-bold">{activeRoomCode}</span>.
+            Menyinkronkan data room <span className="font-mono text-blue-300 font-bold">{activeRoomCode}</span>.
           </p>
           <button
             onClick={() => {
@@ -477,7 +477,7 @@ export const GamesPage: React.FC<GamesPageProps> = ({ onBack }) => {
               setRulesTab('spy');
               setShowRulesModal(true);
             }}
-            className="flex items-center gap-1.5 px-3 py-2 bg-emerald-950/60 hover:bg-emerald-900/60 text-emerald-400 rounded-xl border border-emerald-800/60 text-xs font-bold transition-all"
+            className="flex items-center gap-1.5 px-3 py-2 bg-blue-950/60 hover:bg-blue-900/60 text-blue-400 rounded-xl border border-blue-800/60 text-xs font-bold transition-all"
           >
             <HelpCircle className="w-4 h-4" />
             <span>Aturan Sekolah</span>
@@ -485,9 +485,9 @@ export const GamesPage: React.FC<GamesPageProps> = ({ onBack }) => {
         </div>
 
         {/* Hero Branding Header */}
-        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-950 via-slate-900 to-emerald-950 p-6 sm:p-8 border border-slate-800 shadow-2xl">
+        <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-950 via-slate-900 to-blue-950 p-6 sm:p-8 border border-slate-800 shadow-2xl">
           <div className="relative z-10 space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-emerald-500/20 border border-emerald-500/40 rounded-full text-emerald-300 text-xs font-bold">
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-blue-500/20 border border-blue-500/40 rounded-full text-blue-300 text-xs font-bold">
               <Sparkles className="w-3.5 h-3.5 animate-pulse" />
               <span>Menu Permainan Siswa TAMVESTA (Saat Jam Kosong)</span>
             </div>
@@ -500,7 +500,7 @@ export const GamesPage: React.FC<GamesPageProps> = ({ onBack }) => {
           </div>
 
           <div className="absolute right-0 bottom-0 translate-x-8 translate-y-8 opacity-10 pointer-events-none">
-            <Gamepad2 className="w-64 h-64 text-emerald-400" />
+            <Gamepad2 className="w-64 h-64 text-blue-400" />
           </div>
         </div>
 
@@ -533,7 +533,7 @@ export const GamesPage: React.FC<GamesPageProps> = ({ onBack }) => {
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="text-base font-black text-white flex items-center gap-2">
-              <Gamepad2 className="w-5 h-5 text-emerald-400" />
+              <Gamepad2 className="w-5 h-5 text-blue-400" />
               <span>Pilihan 7 Permainan Siswa</span>
             </h3>
             <span className="text-xs text-slate-400 font-bold">Solo • Berdua • Multiplayer</span>
@@ -576,18 +576,18 @@ export const GamesPage: React.FC<GamesPageProps> = ({ onBack }) => {
             </div>
 
             {/* 2. TRUTH OR DARE */}
-            <div className="rounded-3xl bg-slate-900 border border-slate-800 hover:border-purple-500/60 p-5 flex flex-col justify-between transition-all duration-300 shadow-xl group">
+            <div className="rounded-3xl bg-slate-900 border border-slate-800 hover:border-sky-500/60 p-5 flex flex-col justify-between transition-all duration-300 shadow-xl group">
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <div className="w-12 h-12 rounded-2xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center text-purple-400 font-black text-2xl">
+                  <div className="w-12 h-12 rounded-2xl bg-sky-500/10 border border-sky-500/30 flex items-center justify-center text-sky-400 font-black text-2xl">
                     🎲
                   </div>
-                  <span className="text-[10px] font-black uppercase tracking-wider bg-purple-950/80 text-purple-300 px-2.5 py-1 rounded-full border border-purple-800/60">
+                  <span className="text-[10px] font-black uppercase tracking-wider bg-blue-950/80 text-sky-300 px-2.5 py-1 rounded-full border border-sky-800/60">
                     Solo • Berdua • Kelas
                   </span>
                 </div>
                 <div>
-                  <h4 className="text-lg font-black text-white group-hover:text-purple-400 transition-colors">
+                  <h4 className="text-lg font-black text-white group-hover:text-sky-400 transition-colors">
                     2. Truth or Dare
                   </h4>
                   <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
@@ -603,7 +603,7 @@ export const GamesPage: React.FC<GamesPageProps> = ({ onBack }) => {
               <div className="pt-4">
                 <button
                   onClick={() => setActiveSelectedGame('truth_dare')}
-                  className="w-full py-2.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 text-white font-black text-xs rounded-xl shadow-md transition active:scale-98"
+                  className="w-full py-2.5 bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 text-white font-black text-xs rounded-xl shadow-md transition active:scale-98"
                 >
                   Mulai Truth or Dare ➔
                 </button>
@@ -611,18 +611,18 @@ export const GamesPage: React.FC<GamesPageProps> = ({ onBack }) => {
             </div>
 
             {/* 3. ULAR TANGGA */}
-            <div className="rounded-3xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 p-5 flex flex-col justify-between transition-all duration-300 shadow-xl group">
+            <div className="rounded-3xl bg-slate-900 border border-slate-800 hover:border-blue-500/60 p-5 flex flex-col justify-between transition-all duration-300 shadow-xl group">
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-black text-2xl">
+                  <div className="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 font-black text-2xl">
                     🪜
                   </div>
-                  <span className="text-[10px] font-black uppercase tracking-wider bg-emerald-950/80 text-emerald-300 px-2.5 py-1 rounded-full border border-emerald-800/60">
+                  <span className="text-[10px] font-black uppercase tracking-wider bg-blue-950/80 text-blue-300 px-2.5 py-1 rounded-full border border-blue-800/60">
                     Solo Vs Bot • 1 - 4 Pemain
                   </span>
                 </div>
                 <div>
-                  <h4 className="text-lg font-black text-white group-hover:text-emerald-400 transition-colors">
+                  <h4 className="text-lg font-black text-white group-hover:text-blue-400 transition-colors">
                     3. Ular Tangga 100
                   </h4>
                   <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
@@ -638,7 +638,7 @@ export const GamesPage: React.FC<GamesPageProps> = ({ onBack }) => {
               <div className="pt-4">
                 <button
                   onClick={() => setActiveSelectedGame('ular_tangga')}
-                  className="w-full py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 text-white font-black text-xs rounded-xl shadow-md transition active:scale-98"
+                  className="w-full py-2.5 bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-500 text-white font-black text-xs rounded-xl shadow-md transition active:scale-98"
                 >
                   Mulai Ular Tangga ➔
                 </button>
@@ -708,7 +708,7 @@ export const GamesPage: React.FC<GamesPageProps> = ({ onBack }) => {
               <div className="pt-4">
                 <button
                   onClick={() => setActiveSelectedGame('two_truths')}
-                  className="w-full py-2.5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 text-white font-black text-xs rounded-xl shadow-md transition active:scale-98"
+                  className="w-full py-2.5 bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 text-white font-black text-xs rounded-xl shadow-md transition active:scale-98"
                 >
                   Mulai Two Truths & a Lie ➔
                 </button>
@@ -716,18 +716,18 @@ export const GamesPage: React.FC<GamesPageProps> = ({ onBack }) => {
             </div>
 
             {/* 6. WHO'S THE SPY */}
-            <div className="rounded-3xl bg-slate-900 border border-slate-800 hover:border-emerald-500/60 p-5 flex flex-col justify-between transition-all duration-300 shadow-xl group">
+            <div className="rounded-3xl bg-slate-900 border border-slate-800 hover:border-blue-500/60 p-5 flex flex-col justify-between transition-all duration-300 shadow-xl group">
               <div className="space-y-3">
                 <div className="flex items-center justify-between">
-                  <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 font-black text-2xl">
+                  <div className="w-12 h-12 rounded-2xl bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400 font-black text-2xl">
                     <Search className="w-6 h-6" />
                   </div>
-                  <span className="text-[10px] font-black uppercase tracking-wider bg-emerald-950/80 text-emerald-300 px-2.5 py-1 rounded-full border border-emerald-800/60">
+                  <span className="text-[10px] font-black uppercase tracking-wider bg-blue-950/80 text-blue-300 px-2.5 py-1 rounded-full border border-blue-800/60">
                     3 - 10 Pemain • Ruangan
                   </span>
                 </div>
                 <div>
-                  <h4 className="text-lg font-black text-white group-hover:text-emerald-400 transition-colors">
+                  <h4 className="text-lg font-black text-white group-hover:text-blue-400 transition-colors">
                     6. Who's the Spy
                   </h4>
                   <p className="text-xs text-slate-400 mt-1.5 leading-relaxed">
@@ -744,7 +744,7 @@ export const GamesPage: React.FC<GamesPageProps> = ({ onBack }) => {
                 <button
                   disabled={loading}
                   onClick={() => handleCreateRoom('spy')}
-                  className="flex-1 py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 text-white font-black text-xs rounded-xl shadow-md transition active:scale-98 flex items-center justify-center gap-1.5"
+                  className="flex-1 py-2.5 bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-500 text-white font-black text-xs rounded-xl shadow-md transition active:scale-98 flex items-center justify-center gap-1.5"
                 >
                   <PlusCircle className="w-4 h-4" />
                   <span>Buat Room Spy</span>
@@ -836,12 +836,12 @@ export const GamesPage: React.FC<GamesPageProps> = ({ onBack }) => {
                   handleJoinRoom(joinCodeInput);
                 }
               }}
-              className="bg-slate-950 border border-slate-700 rounded-xl px-4 py-2 text-xs font-mono font-black text-white focus:outline-none focus:border-emerald-500 uppercase tracking-widest w-full sm:w-44 text-center"
+              className="bg-slate-950 border border-slate-700 rounded-xl px-4 py-2 text-xs font-mono font-black text-white focus:outline-none focus:border-blue-500 uppercase tracking-widest w-full sm:w-44 text-center"
             />
             <button
               disabled={loading || !joinCodeInput.trim()}
               onClick={() => handleJoinRoom(joinCodeInput)}
-              className="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs rounded-xl transition-all shadow-md active:scale-95 disabled:opacity-50 shrink-0"
+              className="px-5 py-2 bg-blue-600 hover:bg-blue-500 text-white font-black text-xs rounded-xl transition-all shadow-md active:scale-95 disabled:opacity-50 shrink-0"
             >
               Gabung Room
             </button>
@@ -852,7 +852,7 @@ export const GamesPage: React.FC<GamesPageProps> = ({ onBack }) => {
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <Users className="w-4 h-4 text-emerald-400" />
+              <Users className="w-4 h-4 text-blue-400" />
               <h3 className="text-xs uppercase font-extrabold tracking-wider text-slate-300">
                 Room Tersedia ({availableRooms.length})
               </h3>
@@ -885,7 +885,7 @@ export const GamesPage: React.FC<GamesPageProps> = ({ onBack }) => {
                     <div
                       className={`w-10 h-10 rounded-xl flex items-center justify-center font-black text-sm border ${
                         r.gameType === 'spy'
-                          ? 'bg-emerald-950/80 border-emerald-800 text-emerald-400'
+                          ? 'bg-blue-950/80 border-blue-800 text-blue-400'
                           : 'bg-red-950/80 border-red-800 text-red-400'
                       }`}
                     >
@@ -908,7 +908,7 @@ export const GamesPage: React.FC<GamesPageProps> = ({ onBack }) => {
                   <button
                     disabled={loading}
                     onClick={() => handleJoinRoom(r.code)}
-                    className="px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-bold transition shadow"
+                    className="px-3.5 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-bold transition shadow"
                   >
                     Masuk
                   </button>

@@ -46,10 +46,10 @@ export const ActivityLogTab: React.FC<ActivityLogTabProps> = ({ logs, onRefresh 
       return { bg: 'bg-blue-50 text-blue-700 border-blue-200', icon: <UserPlus className="w-3.5 h-3.5" /> };
     }
     if (action.includes('jadwal')) {
-      return { bg: 'bg-emerald-50 text-emerald-700 border-emerald-200', icon: <Calendar className="w-3.5 h-3.5" /> };
+      return { bg: 'bg-blue-50 text-blue-700 border-blue-200', icon: <Calendar className="w-3.5 h-3.5" /> };
     }
     if (action.includes('kelas')) {
-      return { bg: 'bg-purple-50 text-purple-700 border-purple-200', icon: <Layers className="w-3.5 h-3.5" /> };
+      return { bg: 'bg-sky-50 text-sky-700 border-sky-200', icon: <Layers className="w-3.5 h-3.5" /> };
     }
     if (action.includes('pengumuman')) {
       return { bg: 'bg-amber-50 text-amber-700 border-amber-200', icon: <Bell className="w-3.5 h-3.5" /> };
@@ -63,7 +63,7 @@ export const ActivityLogTab: React.FC<ActivityLogTabProps> = ({ logs, onRefresh 
       <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 text-xs font-bold text-slate-700 border border-slate-200 mb-2">
-            <History className="w-4 h-4 text-emerald-600" />
+            <History className="w-4 h-4 text-blue-600" />
             <span>AUDIT TRAIL & LOG AKTIVITAS SEKOLAH</span>
           </div>
           <h2 className="text-xl sm:text-2xl font-black text-slate-900">
@@ -110,8 +110,8 @@ export const ActivityLogTab: React.FC<ActivityLogTabProps> = ({ logs, onRefresh 
             onClick={() => setCategoryFilter('jadwal')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
               categoryFilter === 'jadwal'
-                ? 'bg-emerald-600 text-white shadow-xs'
-                : 'bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
+                ? 'bg-blue-600 text-white shadow-xs'
+                : 'bg-blue-50 text-blue-800 hover:bg-blue-100'
             }`}
           >
             Jadwal Pelajaran
@@ -120,8 +120,8 @@ export const ActivityLogTab: React.FC<ActivityLogTabProps> = ({ logs, onRefresh 
             onClick={() => setCategoryFilter('kelas')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
               categoryFilter === 'kelas'
-                ? 'bg-purple-600 text-white shadow-xs'
-                : 'bg-purple-50 text-purple-800 hover:bg-purple-100'
+                ? 'bg-sky-600 text-white shadow-xs'
+                : 'bg-sky-50 text-sky-800 hover:bg-sky-100'
             }`}
           >
             Manajemen Kelas
@@ -134,7 +134,7 @@ export const ActivityLogTab: React.FC<ActivityLogTabProps> = ({ logs, onRefresh 
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari aktivitas, admin, aksi..."
-            className="w-full pl-9 pr-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 font-medium"
+            className="w-full pl-9 pr-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 font-medium"
           />
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
         </div>

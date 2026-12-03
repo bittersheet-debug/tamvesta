@@ -1805,7 +1805,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
   return (
     <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-5">
       {/* Top Banner */}
-      <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-emerald-950 rounded-3xl p-4 sm:p-7 text-white shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4 border border-slate-700/50">
+      <div className="bg-gradient-to-r from-slate-900 via-slate-800 to-blue-950 rounded-3xl p-4 sm:p-7 text-white shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-4 border border-slate-700/50">
         <div className="flex items-start gap-3">
           <button
             type="button"
@@ -1830,10 +1830,10 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
         </div>
 
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-          <div className="flex items-center gap-2 px-3 py-2 bg-emerald-950/70 border border-emerald-500/40 rounded-2xl text-[11px] font-bold text-emerald-200 backdrop-blur-sm shadow-inner">
-            <span className={`w-2.5 h-2.5 rounded-full ${isSyncingMultiDevice ? 'bg-amber-400 animate-spin' : 'bg-emerald-400 animate-pulse'}`} />
+          <div className="flex items-center gap-2 px-3 py-2 bg-blue-950/70 border border-blue-500/40 rounded-2xl text-[11px] font-bold text-blue-200 backdrop-blur-sm shadow-inner">
+            <span className={`w-2.5 h-2.5 rounded-full ${isSyncingMultiDevice ? 'bg-amber-400 animate-spin' : 'bg-blue-400 animate-pulse'}`} />
             <span className="hidden sm:inline">Sync Multi-Device:</span>
-            <span className="text-emerald-300 font-mono">Aktif ({lastSyncTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })})</span>
+            <span className="text-blue-300 font-mono">Aktif ({lastSyncTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })})</span>
           </div>
 
           <button
@@ -1854,10 +1854,10 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
           <button
             type="button"
             onClick={() => setShowBackupModal(true)}
-            className="flex items-center gap-2 px-3.5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-2xl font-black text-xs shadow-lg shadow-teal-600/30 transition active:scale-95"
+            className="flex items-center gap-2 px-3.5 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-2xl font-black text-xs shadow-lg shadow-sky-600/30 transition active:scale-95"
             title="Unduh backup data absensi dalam format file Excel (.xlsx)"
           >
-            <FileSpreadsheet className="w-4 h-4 text-teal-200" />
+            <FileSpreadsheet className="w-4 h-4 text-sky-200" />
             <span className="hidden sm:inline">Backup Absensi (.xlsx)</span>
             <span className="sm:hidden">Backup</span>
           </button>
@@ -1876,9 +1876,9 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
           <button
             type="button"
             onClick={onOpenScanner}
-            className="flex items-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-black text-xs shadow-lg shadow-emerald-600/30 transition active:scale-95 group"
+            className="flex items-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-black text-xs shadow-lg shadow-blue-600/30 transition active:scale-95 group"
           >
-            <ScanLine className="w-4 h-4 sm:w-5 sm:h-5 text-emerald-200 group-hover:scale-110 transition-transform" />
+            <ScanLine className="w-4 h-4 sm:w-5 sm:h-5 text-blue-200 group-hover:scale-110 transition-transform" />
             <span className="hidden sm:inline">Buka Scanner QR</span>
             <span className="sm:hidden">Scanner</span>
           </button>
@@ -1898,7 +1898,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
             <div className="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-900 text-white">
               <div>
                 <h2 className="font-black text-sm">Menu Admin TAMVESTA</h2>
-                <p className="text-[11px] text-emerald-300">Navigasi Portal Terpadu</p>
+                <p className="text-[11px] text-blue-300">Navigasi Portal Terpadu</p>
               </div>
               <button
                 type="button"
@@ -1940,7 +1940,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                       setMobileMenuOpen(false);
                     }}
                     className={`w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold transition ${
-                      isActive ? 'bg-emerald-600 text-white shadow-sm' : 'text-slate-700 hover:bg-slate-100'
+                      isActive ? 'bg-blue-600 text-white shadow-sm' : 'text-slate-700 hover:bg-slate-100'
                     }`}
                   >
                     <span className="flex items-center gap-2.5 truncate">
@@ -2020,7 +2020,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                         ? 'bg-amber-600 text-white shadow-xs'
                         : item.id === 'support_tickets'
                         ? 'bg-indigo-600 text-white shadow-xs'
-                        : 'bg-emerald-600 text-white shadow-xs'
+                        : 'bg-blue-600 text-white shadow-xs'
                       : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
                   }`}
                 >
@@ -2058,17 +2058,17 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
               <Menu className="w-4 h-4" />
               <span>Menu Portal</span>
             </button>
-            <span className="text-xs font-black text-emerald-700 uppercase tracking-wide truncate px-2">
+            <span className="text-xs font-black text-blue-700 uppercase tracking-wide truncate px-2">
               {activeTab.replace('_', ' ')}
             </span>
           </div>
 
           {/* Dedicated Admin Portal Dashboard Notification Banner / Feed (Admin Only) */}
           {activeTab === 'overview' && adminNotifications.length > 0 && (
-            <div className="bg-white rounded-3xl border border-emerald-200 p-4 sm:p-5 shadow-xs space-y-3">
+            <div className="bg-white rounded-3xl border border-blue-200 p-4 sm:p-5 shadow-xs space-y-3">
               <div className="flex items-center justify-between gap-2 flex-wrap">
                 <div className="flex items-center gap-2">
-                  <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                  <div className="w-9 h-9 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center">
                     <Bell className="w-5 h-5" />
                   </div>
                   <div>
@@ -2090,7 +2090,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                     <button
                       type="button"
                       onClick={handleMarkAllAdminNotifsRead}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 text-[11px] font-bold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-xl transition"
+                      className="inline-flex items-center gap-1 px-3 py-1.5 text-[11px] font-bold text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-xl transition"
                     >
                       <CheckCheck className="w-3.5 h-3.5" />
                       <span>Tandai Semua Dibaca</span>
@@ -2113,24 +2113,24 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                     onClick={() => !notif.isRead && handleMarkAdminNotifRead(notif.id)}
                     className={`p-3 rounded-2xl border transition cursor-pointer flex items-start gap-3 ${
                       !notif.isRead
-                        ? 'bg-emerald-50/75 border-emerald-300 shadow-2xs'
+                        ? 'bg-blue-50/75 border-blue-300 shadow-2xs'
                         : 'bg-slate-50/70 border-slate-200 hover:bg-slate-100/70'
                     }`}
                   >
-                    <div className="w-8 h-8 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
+                    <div className="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0 mt-0.5">
                       <UserPlus className="w-4 h-4" />
                     </div>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-[11px] font-black text-slate-900 truncate">{notif.title}</span>
                         {!notif.isRead && (
-                          <span className="w-2 h-2 rounded-full bg-emerald-600 shrink-0" />
+                          <span className="w-2 h-2 rounded-full bg-blue-600 shrink-0" />
                         )}
                       </div>
                       <p className="text-[11px] text-slate-600 mt-0.5 line-clamp-2">{notif.message}</p>
                       <div className="flex items-center justify-between gap-2 mt-1.5">
                         {notif.statusLabel && (
-                          <span className="text-[10px] font-bold text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-md">
+                          <span className="text-[10px] font-bold text-blue-700 bg-blue-100 px-2 py-0.5 rounded-md">
                             {notif.statusLabel}
                           </span>
                         )}
@@ -2226,7 +2226,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
           <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-sm">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-slate-100 pb-4 mb-6 gap-3">
               <div>
-                <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">
+                <span className="text-xs font-bold text-blue-700 bg-blue-50 px-2.5 py-1 rounded-md">
                   MENU KHUSUS PENDAFTARAN
                 </span>
                 <h2 className="text-xl font-black text-slate-900 mt-1">
@@ -2242,7 +2242,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                 onClick={handleRefreshStudents}
                 disabled={isRefreshingStudents}
                 title="Segarkan data akun siswa dari server / device lain"
-                className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black shadow-sm transition active:scale-95 disabled:opacity-50 cursor-pointer shrink-0"
+                className="self-start sm:self-auto inline-flex items-center gap-1.5 px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-black shadow-sm transition active:scale-95 disabled:opacity-50 cursor-pointer shrink-0"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${isRefreshingStudents ? 'animate-spin' : ''}`} />
                 <span>{isRefreshingStudents ? 'Menyinkronkan...' : 'Segarkan Data Siswa'}</span>
@@ -2250,8 +2250,8 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
             </div>
 
             {studentFormSuccess && (
-              <div className="mb-5 flex items-center gap-2.5 p-4 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-2xl text-xs font-bold">
-                <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+              <div className="mb-5 flex items-center gap-2.5 p-4 bg-blue-50 text-blue-800 border border-blue-200 rounded-2xl text-xs font-bold">
+                <CheckCircle2 className="w-5 h-5 text-blue-600 shrink-0" />
                 <span>{studentFormSuccess}</span>
               </div>
             )}
@@ -2276,7 +2276,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                     onChange={(e) => setNewStudentName(e.target.value)}
                     required
                     placeholder="Contoh: Muhammad Farhan"
-                    className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium"
+                    className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium"
                   />
                 </div>
 
@@ -2289,7 +2289,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                     value={newStudentGender}
                     onChange={(e) => setNewStudentGender(e.target.value as any)}
                     required
-                    className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium"
+                    className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium"
                   >
                     <option value="Laki-laki">Laki-laki</option>
                     <option value="Perempuan">Perempuan</option>
@@ -2305,7 +2305,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                     value={newStudentKelas}
                     onChange={(e) => setNewStudentKelas(e.target.value)}
                     required
-                    className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium"
+                    className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium"
                   >
                     <option value="">Pilih Kelas</option>
                     <option value="Kelas 1">Kelas 1</option>
@@ -2331,7 +2331,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                     onChange={(e) => setNewStudentUsername(e.target.value.toLowerCase().replace(/[^a-z0-9._]/g, ''))}
                     required
                     placeholder="Contoh: farhan.siswa"
-                    className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 font-mono font-bold"
+                    className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 font-mono font-bold"
                   />
                 </div>
 
@@ -2365,7 +2365,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                 <button
                   type="submit"
                   disabled={studentFormLoading}
-                  className="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-xl text-xs font-black shadow-md transition flex items-center gap-2"
+                  className="px-6 py-2.5 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white rounded-xl text-xs font-black shadow-md transition flex items-center gap-2"
                 >
                   <UserPlus className="w-4 h-4" />
                   <span>{studentFormLoading ? 'Menyimpan...' : 'Daftarkan Akun Siswa'}</span>
@@ -2377,10 +2377,10 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
           {/* ------------------------------------------------------------- */}
           {/* 📡 LOG SINYAL REFRESH SISWA (REAL-TIME MONITORING) */}
           {/* ------------------------------------------------------------- */}
-          <div className="bg-gradient-to-r from-slate-900 via-teal-950 to-slate-900 text-white rounded-3xl p-5 sm:p-6 border border-teal-800/60 shadow-xl space-y-4">
+          <div className="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 text-white rounded-3xl p-5 sm:p-6 border border-sky-800/60 shadow-xl space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div className="flex items-center gap-3">
-                <div className="w-11 h-11 rounded-2xl bg-teal-500/20 border border-teal-400/30 flex items-center justify-center text-teal-300 shrink-0">
+                <div className="w-11 h-11 rounded-2xl bg-sky-500/20 border border-sky-400/30 flex items-center justify-center text-sky-300 shrink-0">
                   <Radio className="w-5 h-5 animate-pulse" />
                 </div>
                 <div>
@@ -2388,11 +2388,11 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                     <h4 className="text-sm sm:text-base font-black text-white">
                       📡 Log Sinyal Refresh Siswa (Terhubung Real-Time)
                     </h4>
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-[10px] font-bold">
+                    <span className="px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/40 text-[10px] font-bold">
                       Online • Auto Sync
                     </span>
                   </div>
-                  <p className="text-xs text-teal-200/80 mt-0.5">
+                  <p className="text-xs text-sky-200/80 mt-0.5">
                     Menampilkan konfirmasi aktivitas penekanan tombol Refresh dari dashboard akun siswa.
                   </p>
                 </div>
@@ -2406,7 +2406,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs font-bold transition active:scale-95 disabled:opacity-50"
                   title="Segarkan log sinyal aktivitas refresh dari siswa"
                 >
-                  <RefreshCw className={`w-3.5 h-3.5 ${isFetchingSignals ? 'animate-spin text-emerald-300' : ''}`} />
+                  <RefreshCw className={`w-3.5 h-3.5 ${isFetchingSignals ? 'animate-spin text-blue-300' : ''}`} />
                   <span>{isFetchingSignals ? 'Mengecek...' : 'Segarkan Log Sinyal'}</span>
                 </button>
               </div>
@@ -2414,7 +2414,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
 
             {/* List Sinyal */}
             {refreshSignals.length === 0 ? (
-              <div className="py-6 text-center text-xs text-teal-200/60 border border-teal-800/40 rounded-2xl bg-black/20">
+              <div className="py-6 text-center text-xs text-sky-200/60 border border-sky-800/40 rounded-2xl bg-black/20">
                 Belum ada catatan aktivitas refresh dari siswa hari ini. Sinyal akan langsung muncul di sini ketika siswa menekan tombol Refresh di dashboard.
               </div>
             ) : (
@@ -2425,19 +2425,19 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                     className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 p-3 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition"
                   >
                     <div className="flex items-center gap-3">
-                      <div className="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-400/30 flex items-center justify-center text-emerald-300 font-black text-xs shrink-0">
+                      <div className="w-8 h-8 rounded-xl bg-blue-500/20 border border-blue-400/30 flex items-center justify-center text-blue-300 font-black text-xs shrink-0">
                         {sig.userName ? sig.userName.charAt(0).toUpperCase() : 'S'}
                       </div>
                       <div>
                         <div className="font-bold text-xs sm:text-sm text-white flex items-center gap-2 flex-wrap">
                           <span>{sig.userName}</span>
-                          <span className="text-teal-300 font-mono text-[11px]">@{sig.userUsername}</span>
-                          <span className="px-1.5 py-0.2 rounded-md bg-white/10 text-teal-200 text-[10px] font-bold">
+                          <span className="text-sky-300 font-mono text-[11px]">@{sig.userUsername}</span>
+                          <span className="px-1.5 py-0.2 rounded-md bg-white/10 text-sky-200 text-[10px] font-bold">
                             {sig.userKelas || 'Tamansiswa'}
                           </span>
                         </div>
-                        <div className="text-[10px] text-teal-200/70 flex items-center gap-1.5 mt-0.5">
-                          <Clock className="w-3 h-3 text-teal-300" />
+                        <div className="text-[10px] text-sky-200/70 flex items-center gap-1.5 mt-0.5">
+                          <Clock className="w-3 h-3 text-sky-300" />
                           <span>
                             {new Date(sig.timestamp).toLocaleDateString('id-ID', {
                               day: 'numeric',
@@ -2456,7 +2456,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-1.5 self-start sm:self-auto px-2.5 py-1 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-black shrink-0">
+                    <div className="flex items-center gap-1.5 self-start sm:self-auto px-2.5 py-1 rounded-xl bg-blue-500/20 border border-blue-400/40 text-blue-300 text-[10px] font-black shrink-0">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>Sinyal Diterima Admin (200 OK)</span>
                     </div>
@@ -2479,7 +2479,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                     onClick={handleRefreshStudents}
                     disabled={isRefreshingStudents}
                     title="Segarkan data untuk mengetahui apakah ada penambahan akun siswa baru di device lain"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black shadow-xs transition active:scale-95 disabled:opacity-50 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-black shadow-xs transition active:scale-95 disabled:opacity-50 cursor-pointer"
                   >
                     <RefreshCw className={`w-3.5 h-3.5 ${isRefreshingStudents ? 'animate-spin' : ''}`} />
                     <span>{isRefreshingStudents ? 'Mengecek Server...' : 'Refresh Akun Siswa'}</span>
@@ -2501,7 +2501,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                   onClick={handleRefreshStudents}
                   disabled={isRefreshingStudents}
                   title="Cek apakah ada penambahan atau perubahan akun siswa di device lain"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-700 hover:to-emerald-700 text-white rounded-xl text-xs font-black shadow-xs transition active:scale-95 disabled:opacity-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-gradient-to-r from-sky-600 to-blue-600 hover:from-sky-700 hover:to-blue-700 text-white rounded-xl text-xs font-black shadow-xs transition active:scale-95 disabled:opacity-50 cursor-pointer"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${isRefreshingStudents ? 'animate-spin' : ''}`} />
                   <span>{isRefreshingStudents ? 'Mengecek Device Lain...' : 'Cek Akun Baru di Device Lain'}</span>
@@ -2514,7 +2514,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                     value={studentSearch}
                     onChange={(e) => setStudentSearch(e.target.value)}
                     placeholder="Cari nama / username..."
-                    className="w-full pl-8 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium"
+                    className="w-full pl-8 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium"
                   />
                   <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" />
                 </div>
@@ -2565,15 +2565,15 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
             
 
             {refreshStudentsNotice && (
-              <div className="flex items-center justify-between gap-2 p-3.5 bg-gradient-to-r from-emerald-50 via-teal-50 to-blue-50 border border-emerald-300 text-emerald-900 rounded-2xl text-xs font-bold shadow-xs animate-in fade-in">
+              <div className="flex items-center justify-between gap-2 p-3.5 bg-gradient-to-r from-blue-50 via-sky-50 to-blue-50 border border-blue-300 text-blue-900 rounded-2xl text-xs font-bold shadow-xs animate-in fade-in">
                 <div className="flex items-center gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
                   <span>{refreshStudentsNotice}</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setRefreshStudentsNotice(null)}
-                  className="px-2 py-0.5 hover:bg-emerald-200/60 rounded-lg text-emerald-800 text-[10px] font-bold transition"
+                  className="px-2 py-0.5 hover:bg-blue-200/60 rounded-lg text-blue-800 text-[10px] font-bold transition"
                 >
                   Tutup
                 </button>
@@ -2614,7 +2614,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                             title="Klik untuk melihat profil lengkap & QR siswa"
                           >
                             <div
-                              className="w-8 h-8 rounded-full overflow-hidden bg-slate-100 border border-slate-200 shrink-0 group-hover:ring-2 ring-emerald-500 transition relative cursor-zoom-in"
+                              className="w-8 h-8 rounded-full overflow-hidden bg-slate-100 border border-slate-200 shrink-0 group-hover:ring-2 ring-blue-500 transition relative cursor-zoom-in"
                               onClick={(e) => {
                                 e.stopPropagation();
                                 setLightboxImage({
@@ -2631,21 +2631,21 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                               />
                             </div>
                             <div>
-                              <div className="font-bold text-slate-900 group-hover:text-emerald-700 flex items-center gap-1.5 flex-wrap transition">
+                              <div className="font-bold text-slate-900 group-hover:text-blue-700 flex items-center gap-1.5 flex-wrap transition">
                                 <span>{stu.name}</span>
                                 {stu.isAlumni ? (
-                                  <span className="px-1.5 py-0.2 bg-purple-100 text-purple-800 rounded text-[9px] font-black border border-purple-200">
+                                  <span className="px-1.5 py-0.2 bg-sky-100 text-sky-800 rounded text-[9px] font-black border border-sky-200">
                                     ALUMNI
                                   </span>
                                 ) : (
-                                  <span className="px-1.5 py-0.2 bg-emerald-50 text-emerald-700 rounded text-[9px] font-bold border border-emerald-200">
+                                  <span className="px-1.5 py-0.2 bg-blue-50 text-blue-700 rounded text-[9px] font-bold border border-blue-200">
                                     SISWA
                                   </span>
                                 )}
                                 <UserBadges user={stu} size="xs" />
                               </div>
                               <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
-                                <span className="text-[10px] text-emerald-700 font-mono font-bold bg-emerald-50 px-1 rounded border border-emerald-200">
+                                <span className="text-[10px] text-blue-700 font-mono font-bold bg-blue-50 px-1 rounded border border-blue-200">
                                   {stu.tsidNumber || `ID: ${stu.id}`}
                                 </span>
                                 {stu.followersCountDisplay && (
@@ -2668,7 +2668,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                         <td className="p-3 font-bold text-slate-800">
                           {stu.kelas || '-'}
                         </td>
-                        <td className="p-3 font-mono font-bold text-emerald-800">
+                        <td className="p-3 font-mono font-bold text-blue-800">
                           @{stu.username}
                         </td>
                         <td className="p-3 text-slate-500 text-[11px]">
@@ -2684,7 +2684,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                               onClick={() => handleToggleStudentActive(stu)}
                               className={`px-2.5 py-0.5 rounded-full text-[10px] font-extrabold border transition ${
                                 stu.isActive !== false
-                                  ? 'bg-emerald-50 text-emerald-800 border-emerald-200 hover:bg-emerald-100'
+                                  ? 'bg-blue-50 text-blue-800 border-blue-200 hover:bg-blue-100'
                                   : 'bg-rose-50 text-rose-800 border-rose-200 hover:bg-rose-100'
                               }`}
                               title="Klik untuk mengubah status aktif/nonaktif"
@@ -2699,7 +2699,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                             {stu.registrationStatus === 'pending' && (
                               <button
                                 onClick={() => handleApproveStudent(stu)}
-                                className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold inline-flex items-center gap-1 shadow-xs transition cursor-pointer"
+                                className="px-2.5 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-xs font-bold inline-flex items-center gap-1 shadow-xs transition cursor-pointer"
                                 title="Setujui pendaftaran calon siswa (ACC)"
                               >
                                 <CheckCircle2 className="w-3.5 h-3.5" />
@@ -2723,7 +2723,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                               className="p-1.5 text-slate-600 hover:bg-slate-100 rounded-lg transition"
                               title="Lihat Detail Profil & Kartu QR Siswa"
                             >
-                              <QrCode className="w-3.5 h-3.5 text-emerald-600" />
+                              <QrCode className="w-3.5 h-3.5 text-blue-600" />
                             </button>
 
                             {/* Status Siswa / Alumni Tepat Di Sebelah QR */}
@@ -2731,8 +2731,8 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                               onClick={() => handleToggleAlumni(stu.id)}
                               className={`px-2 py-1 rounded-lg text-[10px] font-black border transition inline-flex items-center gap-1 shadow-2xs ${
                                 stu.isAlumni
-                                  ? 'bg-purple-100 text-purple-800 border-purple-300 hover:bg-purple-200'
-                                  : 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100'
+                                  ? 'bg-sky-100 text-sky-800 border-sky-300 hover:bg-sky-200'
+                                  : 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100'
                               }`}
                               title={
                                 stu.isAlumni
@@ -2798,7 +2798,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                                   showError('Gagal', err?.message || 'Gagal menerbitkan ulang TSID.');
                                 }
                               }}
-                              className="p-1.5 text-emerald-700 hover:bg-emerald-50 rounded-lg transition border border-transparent hover:border-emerald-200"
+                              className="p-1.5 text-blue-700 hover:bg-blue-50 rounded-lg transition border border-transparent hover:border-blue-200"
                               title="Terbitkan Ulang Kartu TSID (QR Baru)"
                             >
                               <CreditCard className="w-3.5 h-3.5" />
@@ -2849,36 +2849,36 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
       {activeTab === 'contacts' && (
         <div className="space-y-6 animate-in fade-in duration-200">
           {/* Official Contact Banner */}
-          <div className="bg-gradient-to-r from-teal-900 via-emerald-800 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden border border-emerald-700/40">
-            <div className="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="bg-gradient-to-r from-sky-900 via-blue-800 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden border border-blue-700/40">
+            <div className="absolute top-0 right-0 w-80 h-80 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
             <div className="relative z-10 space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm text-xs font-bold text-emerald-200 border border-white/15">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm text-xs font-bold text-blue-200 border border-white/15">
                 <Phone className="w-4 h-4 text-amber-300" />
                 <span>DATABASE RESMI • BUKU KONTAK SISWA TAMVESTA</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
                 Buku Kontak & Saluran Komunikasi Siswa
               </h2>
-              <p className="text-xs sm:text-sm text-emerald-100 max-w-3xl leading-relaxed">
+              <p className="text-xs sm:text-sm text-blue-100 max-w-3xl leading-relaxed">
                 Database nomor WhatsApp dan akun Gmail siswa untuk koordinasi sekolah, wali kelas, guru piket, dan notifikasi resmi. Data kontak terisi otomatis saat siswa pertama kali masuk aplikasi atau memperbarui profil mereka.
               </p>
 
               {/* Statistics Chips */}
               <div className="pt-2 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
                 <div className="p-3 bg-white/10 backdrop-blur-md rounded-2xl border border-white/10 text-center">
-                  <span className="block text-[10px] text-emerald-200 font-bold uppercase tracking-wider">Total Siswa</span>
+                  <span className="block text-[10px] text-blue-200 font-bold uppercase tracking-wider">Total Siswa</span>
                   <span className="text-xl font-black text-white">{students.length}</span>
                 </div>
                 <div className="p-3 bg-white/10 backdrop-blur-md rounded-2xl border border-white/10 text-center">
-                  <span className="block text-[10px] text-emerald-200 font-bold uppercase tracking-wider">Kontak Lengkap</span>
-                  <span className="text-xl font-black text-emerald-300">{students.filter((s) => s.phone && s.email).length}</span>
+                  <span className="block text-[10px] text-blue-200 font-bold uppercase tracking-wider">Kontak Lengkap</span>
+                  <span className="text-xl font-black text-blue-300">{students.filter((s) => s.phone && s.email).length}</span>
                 </div>
                 <div className="p-3 bg-white/10 backdrop-blur-md rounded-2xl border border-white/10 text-center">
-                  <span className="block text-[10px] text-emerald-200 font-bold uppercase tracking-wider">Ada WhatsApp</span>
-                  <span className="text-xl font-black text-teal-300">{students.filter((s) => s.phone).length}</span>
+                  <span className="block text-[10px] text-blue-200 font-bold uppercase tracking-wider">Ada WhatsApp</span>
+                  <span className="text-xl font-black text-sky-300">{students.filter((s) => s.phone).length}</span>
                 </div>
                 <div className="p-3 bg-white/10 backdrop-blur-md rounded-2xl border border-white/10 text-center">
-                  <span className="block text-[10px] text-emerald-200 font-bold uppercase tracking-wider">Ada Gmail</span>
+                  <span className="block text-[10px] text-blue-200 font-bold uppercase tracking-wider">Ada Gmail</span>
                   <span className="text-xl font-black text-cyan-300">{students.filter((s) => s.email).length}</span>
                 </div>
                 <div className="p-3 bg-white/10 backdrop-blur-md rounded-2xl border border-white/10 text-center col-span-2 sm:col-span-1">
@@ -2901,7 +2901,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                     value={contactSearch}
                     onChange={(e) => setContactSearch(e.target.value)}
                     placeholder="Cari siswa, username, nomor WA, gmail, kelas..."
-                    className="w-full pl-9 pr-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500 font-medium"
+                    className="w-full pl-9 pr-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium"
                   />
                   {contactSearch && (
                     <button
@@ -2918,7 +2918,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                   <select
                     value={contactKelasFilter}
                     onChange={(e) => setContactKelasFilter(e.target.value)}
-                    className="w-full px-3 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="w-full px-3 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
                   >
                     <option value="all">Semua Kelas</option>
                     {Array.from(new Set(students.map((s) => s.kelas).filter(Boolean))).sort().map((k) => (
@@ -2932,7 +2932,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                   <select
                     value={contactStatusFilter}
                     onChange={(e) => setContactStatusFilter(e.target.value as any)}
-                    className="w-full px-3 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    className="w-full px-3 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
                   >
                     <option value="all">Semua Status Kontak</option>
                     <option value="complete">Lengkap (WA & Gmail)</option>
@@ -2952,23 +2952,23 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                   className="flex items-center gap-1.5 px-3.5 py-2.5 bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 rounded-xl text-xs font-black shadow-xs transition active:scale-95 disabled:opacity-50"
                   title="Segarkan data kontak siswa dari server"
                 >
-                  <RefreshCw className={`w-3.5 h-3.5 text-emerald-600 ${isRefreshingContacts ? 'animate-spin' : ''}`} />
+                  <RefreshCw className={`w-3.5 h-3.5 text-blue-600 ${isRefreshingContacts ? 'animate-spin' : ''}`} />
                   <span>{isRefreshingContacts ? 'Memperbarui...' : 'Segarkan Kontak'}</span>
                 </button>
 
                 <button
                   onClick={handleCopyAllPhones}
-                  className="flex items-center gap-1.5 px-3.5 py-2.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl text-xs font-black transition active:scale-95"
+                  className="flex items-center gap-1.5 px-3.5 py-2.5 bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 rounded-xl text-xs font-black transition active:scale-95"
                   title="Salin seluruh nomor WA siswa yang tampil untuk broadcast WA"
                 >
                   {copiedItem === 'all_phones' ? (
                     <>
-                      <Check className="w-4 h-4 text-emerald-600" />
+                      <Check className="w-4 h-4 text-blue-600" />
                       <span>Tersalin!</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="w-4 h-4 text-emerald-600" />
+                      <Copy className="w-4 h-4 text-blue-600" />
                       <span>Salin Semua Nomor WA</span>
                     </>
                   )}
@@ -2976,10 +2976,10 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
 
                 <button
                   onClick={handleExportContacts}
-                  className="flex items-center gap-1.5 px-3.5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-black shadow-md transition active:scale-95"
+                  className="flex items-center gap-1.5 px-3.5 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-black shadow-md transition active:scale-95"
                   title="Unduh seluruh data kontak siswa ke dalam file Excel"
                 >
-                  <FileSpreadsheet className="w-4 h-4 text-teal-200" />
+                  <FileSpreadsheet className="w-4 h-4 text-sky-200" />
                   <span>Export Kontak (.xlsx)</span>
                 </button>
               </div>
@@ -3023,7 +3023,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                             <div className="flex items-center gap-2.5">
                               {/* Avatar with click to zoom */}
                               <div
-                                className="w-9 h-9 rounded-full overflow-hidden bg-slate-100 border border-slate-200 shrink-0 hover:ring-2 ring-emerald-500 transition relative cursor-zoom-in group shadow-xs"
+                                className="w-9 h-9 rounded-full overflow-hidden bg-slate-100 border border-slate-200 shrink-0 hover:ring-2 ring-blue-500 transition relative cursor-zoom-in group shadow-xs"
                                 onClick={() =>
                                   setLightboxImage({
                                     url: stu.avatarUrl || `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(stu.name)}&backgroundColor=0284c7`,
@@ -3041,7 +3041,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                               <div className="min-w-0">
                                 <div className="flex items-center gap-1.5">
                                   <span
-                                    className="font-bold text-slate-900 hover:text-emerald-700 cursor-pointer transition truncate"
+                                    className="font-bold text-slate-900 hover:text-blue-700 cursor-pointer transition truncate"
                                     onClick={() => setPreviewQrStudent(stu)}
                                     title="Klik untuk membuka kartu profil lengkap"
                                   >
@@ -3049,7 +3049,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                                   </span>
                                   {stu.isVerified && <UserBadges user={stu} size="sm" />}
                                 </div>
-                                <span className="text-[11px] font-mono text-emerald-800">
+                                <span className="text-[11px] font-mono text-blue-800">
                                   @{stu.username}
                                 </span>
                               </div>
@@ -3064,7 +3064,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                             {stu.phone ? (
                               <div className="space-y-1">
                                 <div className="flex items-center gap-1.5 font-bold text-slate-800">
-                                  <Phone className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                                  <Phone className="w-3.5 h-3.5 text-blue-600 shrink-0" />
                                   <span>{stu.phone}</span>
                                 </div>
                                 <div className="flex items-center gap-1.5">
@@ -3072,7 +3072,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                                     href={`https://wa.me/${waPhone}`}
                                     target="_blank"
                                     rel="noreferrer"
-                                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-black transition active:scale-95"
+                                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-black transition active:scale-95"
                                     title="Langsung chat siswa via WhatsApp Web / App"
                                   >
                                     <MessageCircle className="w-3 h-3" />
@@ -3086,8 +3086,8 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                                   >
                                     {copiedItem === `phone_${stu.id}` ? (
                                       <>
-                                        <Check className="w-3 h-3 text-emerald-600" />
-                                        <span className="text-emerald-700">Tersalin</span>
+                                        <Check className="w-3 h-3 text-blue-600" />
+                                        <span className="text-blue-700">Tersalin</span>
                                       </>
                                     ) : (
                                       <>
@@ -3160,12 +3160,12 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                           </td>
                           <td className="p-3 text-center">
                             {stu.phone && stu.email ? (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 border border-emerald-200">
-                                <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-blue-100 text-blue-800 border border-blue-200">
+                                <CheckCircle2 className="w-3 h-3 text-blue-600" />
                                 Lengkap
                               </span>
                             ) : stu.phone ? (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-teal-100 text-teal-800 border border-teal-200">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-black bg-sky-100 text-sky-800 border border-sky-200">
                                 Ada WA
                               </span>
                             ) : stu.email ? (
@@ -3182,10 +3182,10 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                             <div className="flex items-center justify-center gap-1.5">
                               <button
                                 onClick={() => handleOpenEditContact(stu)}
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition"
+                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 text-xs font-bold transition"
                                 title="Perbarui / tambahkan nomor WhatsApp & Gmail siswa"
                               >
-                                <Edit2 className="w-3 h-3 text-emerald-600" />
+                                <Edit2 className="w-3 h-3 text-blue-600" />
                                 <span>Edit</span>
                               </button>
                               <button
@@ -3237,12 +3237,12 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
 
           {/* Alert messages */}
           {staffActionSuccess && (
-            <div className="flex items-center justify-between gap-2 p-4 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-2xl text-xs font-bold animate-in fade-in">
+            <div className="flex items-center justify-between gap-2 p-4 bg-blue-50 text-blue-800 border border-blue-200 rounded-2xl text-xs font-bold animate-in fade-in">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
                 <span>{staffActionSuccess}</span>
               </div>
-              <button onClick={() => setStaffActionSuccess(null)} className="text-emerald-600 hover:text-emerald-900">
+              <button onClick={() => setStaffActionSuccess(null)} className="text-blue-600 hover:text-blue-900">
                 ✕
               </button>
             </div>
@@ -3266,7 +3266,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Total Akun Staf</span>
               <div className="flex items-baseline gap-2 mt-1">
                 <span className="text-2xl font-black text-slate-900">{staffList.length}</span>
-                <span className="text-xs text-emerald-600 font-bold">Siap Login</span>
+                <span className="text-xs text-blue-600 font-bold">Siap Login</span>
               </div>
             </div>
             <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
@@ -3281,7 +3281,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
             <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Pimpinan & Kepala</span>
               <div className="flex items-baseline gap-2 mt-1">
-                <span className="text-2xl font-black text-purple-700">
+                <span className="text-2xl font-black text-sky-700">
                   {staffList.filter((s) => s.role === 'kepala_sekolah').length}
                 </span>
                 <span className="text-xs text-slate-400">Kepsek & Yayasan</span>
@@ -3290,7 +3290,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
             <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Admin & Operasional</span>
               <div className="flex items-baseline gap-2 mt-1">
-                <span className="text-2xl font-black text-emerald-700">
+                <span className="text-2xl font-black text-blue-700">
                   {staffList.filter((s) => s.role === 'admin' || s.role === 'panitia').length}
                 </span>
                 <span className="text-xs text-slate-400">Dapodik & Satpam</span>
@@ -3326,7 +3326,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                     });
                     setShowAddTeacherModal(true);
                   }}
-                  className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm"
+                  className="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm"
                 >
                   <Plus className="w-4 h-4" />
                   <span>Tambah Akun Guru</span>
@@ -3348,7 +3348,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                     value={staffSearch}
                     onChange={(e) => setStaffSearch(e.target.value)}
                     placeholder="Cari nama, jabatan, username..."
-                    className="w-full pl-9 pr-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 font-medium"
+                    className="w-full pl-9 pr-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 font-medium"
                   />
                   <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
                 </div>
@@ -3356,7 +3356,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                 <select
                   value={staffRoleFilter}
                   onChange={(e) => setStaffRoleFilter(e.target.value)}
-                  className="px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 font-medium text-slate-700"
+                  className="px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 font-medium text-slate-700"
                 >
                   <option value="all">Semua Jabatan</option>
                   <option value="guru">Guru Pengampu</option>
@@ -3395,11 +3395,11 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                       const roleBadgeStyles: Record<string, string> = {
                         admin: 'bg-rose-100 text-rose-800 border-rose-200',
                         guru: 'bg-indigo-100 text-indigo-800 border-indigo-200',
-                        kepala_sekolah: 'bg-purple-100 text-purple-800 border-purple-200',
+                        kepala_sekolah: 'bg-sky-100 text-sky-800 border-sky-200',
                         panitia: 'bg-amber-100 text-amber-800 border-amber-200',
                         support: 'bg-sky-100 text-sky-800 border-sky-200',
                         osis: 'bg-blue-100 text-blue-800 border-blue-200',
-                        siswa: 'bg-emerald-100 text-emerald-800 border-emerald-200',
+                        siswa: 'bg-blue-100 text-blue-800 border-blue-200',
                       };
 
                       return (
@@ -3425,7 +3425,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                           </td>
                           <td className="p-3.5">
                             <div className="flex items-center gap-1.5">
-                              <code className="font-mono text-emerald-800 font-bold bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/60">
+                              <code className="font-mono text-blue-800 font-bold bg-blue-50 px-2 py-0.5 rounded border border-blue-200/60">
                                 {staff.username}
                               </code>
                               <button
@@ -3434,7 +3434,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                                 title="Salin Username"
                               >
                                 {copiedStaffKey === `user_${staff.id}` ? (
-                                  <Check className="w-3.5 h-3.5 text-emerald-600" />
+                                  <Check className="w-3.5 h-3.5 text-blue-600" />
                                 ) : (
                                   <Copy className="w-3.5 h-3.5" />
                                 )}
@@ -3490,8 +3490,8 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                             </span>
                           </td>
                           <td className="p-3.5 text-center">
-                            <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                            <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                              <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
                               {staff.isLocked ? 'Terkunci' : staff.isActive === false ? 'Nonaktif' : 'Aktif'}
                             </span>
                           </td>
@@ -3507,7 +3507,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                               >
                                 {copiedStaffKey === `full_${staff.id}` ? (
                                   <>
-                                    <Check className="w-3.5 h-3.5 text-emerald-600" />
+                                    <Check className="w-3.5 h-3.5 text-blue-600" />
                                     <span>Tersalin</span>
                                   </>
                                 ) : (
@@ -3569,7 +3569,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
 
             {/* Document Footer Recommendation */}
             <div className="p-4 bg-slate-50 border border-slate-200/80 rounded-2xl flex items-start gap-3 text-xs text-slate-600">
-              <Shield className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+              <Shield className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
               <div>
                 <strong className="text-slate-900 block font-bold mb-0.5">
                   Rekomendasi Keamanan Distribusi Akun
@@ -3606,7 +3606,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                 });
                 setShowSubjectModal(true);
               }}
-              className="flex items-center gap-1.5 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-xs transition"
+              className="flex items-center gap-1.5 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-xs transition"
             >
               <Plus className="w-4 h-4" />
               <span>Tambah Mapel Baru</span>
@@ -3631,7 +3631,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                     </span>
                     <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
                       <span className="px-2.5 py-1 bg-black/60 backdrop-blur-sm text-white text-[10px] font-bold rounded-lg flex items-center gap-1 shadow">
-                        <Maximize2 className="w-3.5 h-3.5 text-emerald-400" />
+                        <Maximize2 className="w-3.5 h-3.5 text-blue-400" />
                         <span>Perbesar Foto</span>
                       </span>
                     </div>
@@ -3661,7 +3661,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                       });
                       setShowSubjectModal(true);
                     }}
-                    className="p-2 text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 rounded-lg transition"
+                    className="p-2 text-slate-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition"
                     title="Edit Mapel"
                   >
                     <Edit2 className="w-4 h-4" />
@@ -3698,7 +3698,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                 });
                 setShowAnnModal(true);
               }}
-              className="flex items-center gap-1.5 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-xs transition"
+              className="flex items-center gap-1.5 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-xs transition"
             >
               <Plus className="w-4 h-4" />
               <span>Buat Pengumuman Baru</span>
@@ -3762,7 +3762,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
             </div>
             <button
               onClick={() => setShowQuizModal(true)}
-              className="flex items-center gap-1.5 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-xs transition"
+              className="flex items-center gap-1.5 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-xs transition"
             >
               <Plus className="w-4 h-4" />
               <span>Buat Quiz Baru</span>
@@ -3776,7 +3776,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                 className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-3"
               >
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-800">
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-blue-50 text-blue-800">
                     {q.subjectName}
                   </span>
                   <div className="flex items-center gap-1">
@@ -3837,13 +3837,13 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                         <td className="p-3.5 text-center font-mono">
                           {att.correctAnswersCount} / {att.totalQuestions}
                         </td>
-                        <td className="p-3.5 text-center font-black text-emerald-700 text-sm">
+                        <td className="p-3.5 text-center font-black text-blue-700 text-sm">
                           {att.score}
                         </td>
                         <td className="p-3.5 text-center">
                           <span
                             className={`px-2 py-0.5 rounded text-[10px] font-extrabold ${
-                              att.passed ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+                              att.passed ? 'bg-blue-100 text-blue-800' : 'bg-rose-100 text-rose-800'
                             }`}
                           >
                             {att.passed ? 'LULUS' : 'REMEDIAL'}
@@ -3878,7 +3878,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
             <div className="flex items-center gap-2">
               <button
                 onClick={() => setShowEventModal(true)}
-                className="flex items-center gap-1.5 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-xs transition"
+                className="flex items-center gap-1.5 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-xs transition"
               >
                 <Plus className="w-4 h-4" />
                 <span>Buat Kegiatan Baru</span>
@@ -3888,7 +3888,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                 onClick={onOpenScanner}
                 className="flex items-center gap-1.5 px-4 py-2.5 bg-slate-900 hover:bg-black text-white rounded-xl text-xs font-bold shadow-xs transition"
               >
-                <ScanLine className="w-4 h-4 text-emerald-400" />
+                <ScanLine className="w-4 h-4 text-blue-400" />
                 <span>Buka Scanner Laptop</span>
               </button>
             </div>
@@ -3902,14 +3902,14 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
               >
                 <div className="space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
+                    <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200">
                       {ev.category}
                     </span>
                     <button
                       onClick={() => handleToggleEventSession(ev.id)}
                       className={`px-2.5 py-0.5 rounded-full text-[10px] font-black border transition ${
                         ev.isOpen
-                          ? 'bg-emerald-100 text-emerald-800 border-emerald-200'
+                          ? 'bg-blue-100 text-blue-800 border-blue-200'
                           : 'bg-rose-100 text-rose-800 border-rose-200'
                       }`}
                       title="Klik untuk membuka/menutup sesi absensi"
@@ -3930,7 +3930,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                 <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
                   <div className="text-xs">
                     <span className="text-slate-400">Total Hadir: </span>
-                    <strong className="text-emerald-700 text-sm font-black">
+                    <strong className="text-blue-700 text-sm font-black">
                       {ev.totalAttendees || 0} Siswa
                     </strong>
                   </div>
@@ -3939,7 +3939,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                     <a
                       href={api.getExportUrl(ev.id)}
                       download
-                      className="p-2 text-slate-700 hover:text-emerald-700 hover:bg-slate-100 rounded-lg transition"
+                      className="p-2 text-slate-700 hover:text-blue-700 hover:bg-slate-100 rounded-lg transition"
                       title="Unduh Laporan CSV"
                     >
                       <Download className="w-4 h-4" />
@@ -3980,10 +3980,10 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                 type="button"
                 onClick={handleRefreshTickets}
                 disabled={isRefreshingTickets}
-                className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl transition shadow-xs cursor-pointer active:scale-95 disabled:opacity-50"
+                className="flex items-center gap-1.5 px-3.5 py-2 text-xs font-bold bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 rounded-xl transition shadow-xs cursor-pointer active:scale-95 disabled:opacity-50"
                 title="Muat ulang tiket pengaduan masuk"
               >
-                <RefreshCw className={`w-3.5 h-3.5 text-emerald-600 ${isRefreshingTickets ? 'animate-spin' : ''}`} />
+                <RefreshCw className={`w-3.5 h-3.5 text-blue-600 ${isRefreshingTickets ? 'animate-spin' : ''}`} />
                 <span>{isRefreshingTickets ? 'Memperbarui...' : 'Segarkan Pengaduan'}</span>
               </button>
 
@@ -4036,7 +4036,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                           <td className="p-3 font-bold text-slate-900">
                             {tkt.name}
                           </td>
-                          <td className="p-3 font-mono text-emerald-800">
+                          <td className="p-3 font-mono text-blue-800">
                             @{tkt.username}
                           </td>
                           <td className="p-3 text-slate-700">
@@ -4047,7 +4047,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                           </td>
                           <td className="p-3 text-center">
                             <span className={`px-2.5 py-1 rounded-full text-[10px] font-black ${
-                              tkt.status === 'approved' || (tkt.status as string) === 'acc' ? 'bg-emerald-100 text-emerald-800 border border-emerald-300 shadow-xs' :
+                              tkt.status === 'approved' || (tkt.status as string) === 'acc' ? 'bg-blue-100 text-blue-800 border border-blue-300 shadow-xs' :
                               tkt.status === 'rejected' ? 'bg-rose-100 text-rose-800 border border-rose-200' :
                               'bg-amber-100 text-amber-800 border border-amber-200 animate-pulse'
                             }`}>
@@ -4070,7 +4070,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                                   <button
                                     onClick={() => handleApproveTicket(tkt)}
                                     disabled={ticketProcessing}
-                                    className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-[10px] font-black shadow-xs transition active:scale-95 flex items-center gap-1"
+                                    className="px-2.5 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-[10px] font-black shadow-xs transition active:scale-95 flex items-center gap-1"
                                     title="Setujui dan aktifkan kata sandi baru siswa otomatis"
                                   >
                                     <CheckCircle2 className="w-3 h-3" />
@@ -4158,7 +4158,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                           <span
                             className={`px-2 py-0.5 rounded-full text-[10px] font-bold border ${
                               report.status === 'selesai'
-                                ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                                ? 'bg-blue-50 text-blue-700 border-blue-200'
                                 : report.status === 'sedang_ditangani'
                                 ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
                                 : report.status === 'ditolak'
@@ -4328,7 +4328,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
             </p>
 
             {resetSuccess && (
-              <div className="p-3 bg-emerald-50 text-emerald-700 rounded-xl text-xs font-bold">
+              <div className="p-3 bg-blue-50 text-blue-700 rounded-xl text-xs font-bold">
                 {resetSuccess}
               </div>
             )}
@@ -4364,7 +4364,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold"
+                  className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold"
                 >
                   Simpan Password
                 </button>
@@ -4484,7 +4484,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                 <button
                   type="submit"
                   disabled={editStudentLoading}
-                  className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black shadow-xs"
+                  className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-black shadow-xs"
                 >
                   {editStudentLoading ? 'Menyimpan...' : 'Simpan Perubahan'}
                 </button>
@@ -4501,7 +4501,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
                 <h3 className="font-black text-base text-slate-900 flex items-center gap-2">
-                  <Phone className="w-4 h-4 text-emerald-600" />
+                  <Phone className="w-4 h-4 text-blue-600" />
                   <span>Edit Kontak Siswa</span>
                 </h3>
                 <p className="text-xs text-slate-500">Perbarui nomor WhatsApp dan email untuk {editingContactStudent.name}</p>
@@ -4541,7 +4541,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                     value={editContactPhone}
                     onChange={(e) => setEditContactPhone(e.target.value)}
                     placeholder="Contoh: 081234567890"
-                    className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-emerald-500"
+                    className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
                 <p className="text-[10px] text-slate-400 mt-1">Gunakan format 08... atau 62...</p>
@@ -4558,7 +4558,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                     value={editContactEmail}
                     onChange={(e) => setEditContactEmail(e.target.value)}
                     placeholder="Contoh: siswa@gmail.com"
-                    className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-emerald-500"
+                    className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
               </div>
@@ -4574,7 +4574,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                 <button
                   type="submit"
                   disabled={savingContact}
-                  className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black shadow-md transition disabled:opacity-50"
+                  className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-black shadow-md transition disabled:opacity-50"
                 >
                   {savingContact ? 'Menyimpan...' : 'Simpan Kontak'}
                 </button>
@@ -4675,7 +4675,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
                 <h3 className="font-black text-base text-slate-900">Rincian Tiket Sandi</h3>
-                <p className="text-xs font-mono text-emerald-800">{ticketDetailModal.ticketNumber || ticketDetailModal.id}</p>
+                <p className="text-xs font-mono text-blue-800">{ticketDetailModal.ticketNumber || ticketDetailModal.id}</p>
               </div>
               <button
                 onClick={() => setTicketDetailModal(null)}
@@ -4696,7 +4696,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                   <strong>Status Tiket:</strong>{' '}
                   <span className={`px-2 py-0.5 rounded-md text-[11px] font-black ${
                     ticketDetailModal.status === 'approved' || (ticketDetailModal.status as string) === 'acc'
-                      ? 'bg-emerald-100 text-emerald-800 border border-emerald-300'
+                      ? 'bg-blue-100 text-blue-800 border border-blue-300'
                       : ticketDetailModal.status === 'rejected'
                       ? 'bg-rose-100 text-rose-800'
                       : 'bg-amber-100 text-amber-800'
@@ -4814,7 +4814,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                   >
                     <img src={subjectForm.imageUrl} alt="Pratinjau Mapel" className="w-full h-full object-cover group-hover:scale-105 transition" />
                     <span className="absolute bottom-1 right-2 bg-black/60 text-white text-[10px] px-1.5 py-0.5 rounded flex items-center gap-1 shadow">
-                      <Maximize2 className="w-3 h-3 text-emerald-400" />
+                      <Maximize2 className="w-3 h-3 text-blue-400" />
                       <span>Klik untuk perbesar</span>
                     </span>
                   </div>
@@ -4839,7 +4839,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold"
+                  className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold"
                 >
                   Simpan Mata Pelajaran
                 </button>
@@ -4936,7 +4936,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold"
+                  className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold"
                 >
                   Simpan Buku
                 </button>
@@ -4999,7 +4999,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold"
+                  className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold"
                 >
                   Terbitkan Pengumuman
                 </button>
@@ -5104,7 +5104,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold"
+                  className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold"
                 >
                   Buat Kegiatan
                 </button>
@@ -5180,7 +5180,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                   <button
                     type="button"
                     onClick={addQuizQuestion}
-                    className="px-3 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-lg text-xs font-bold transition flex items-center gap-1"
+                    className="px-3 py-1 bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 rounded-lg text-xs font-bold transition flex items-center gap-1"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Tambah Soal</span>
@@ -5234,7 +5234,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                                 updated[qIndex].correctOptionIndex = oIndex;
                                 setQuizForm({ ...quizForm, questions: updated });
                               }}
-                              className="text-emerald-600 focus:ring-emerald-500"
+                              className="text-blue-600 focus:ring-blue-500"
                               title="Tandai sebagai kunci jawaban benar"
                             />
                             <span className="font-bold text-slate-600 w-4">
@@ -5330,7 +5330,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold"
+                  className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold"
                 >
                   Simpan Quiz & Soal
                 </button>
@@ -5375,7 +5375,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                     else if (r === 'osis') setNewTeacherForm((prev) => ({ ...prev, jabatan: 'Pengurus OSIS Terverifikasi' }));
                     else if (r === 'support') setNewTeacherForm((prev) => ({ ...prev, jabatan: 'Tim Support Bantuan Akun' }));
                   }}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 focus:ring-2 focus:ring-blue-500"
                 >
                   <option value="guru">Guru (Pendidik Resmi • Centang Biru Otomatis)</option>
                   <option value="admin">Administrator / Operator Dapodik (Centang Biru Otomatis)</option>
@@ -5396,7 +5396,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                   value={newTeacherForm.name}
                   onChange={(e) => setNewTeacherForm({ ...newTeacherForm, name: e.target.value })}
                   placeholder="Contoh: Budi Santoso, S.Pd."
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-emerald-500"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-blue-500"
                 />
               </div>
 
@@ -5408,7 +5408,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                   value={newTeacherForm.jabatan}
                   onChange={(e) => setNewTeacherForm({ ...newTeacherForm, jabatan: e.target.value })}
                   placeholder="Contoh: Guru Matematika Wajib"
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-medium focus:ring-2 focus:ring-emerald-500"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-medium focus:ring-2 focus:ring-blue-500"
                 />
               </div>
 
@@ -5420,9 +5420,9 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                   <button
                     type="button"
                     onClick={() => handleAutoGenerateTeacherCredentials(newTeacherForm.name, newTeacherForm.jabatan)}
-                    className="px-2.5 py-1 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 rounded-lg text-[10px] font-bold transition flex items-center gap-1"
+                    className="px-2.5 py-1 bg-blue-100 hover:bg-blue-200 text-blue-800 rounded-lg text-[10px] font-bold transition flex items-center gap-1"
                   >
-                    <Sparkles className="w-3 h-3 text-emerald-600" />
+                    <Sparkles className="w-3 h-3 text-blue-600" />
                     <span>Generate Otomatis</span>
                   </button>
                 </div>
@@ -5435,7 +5435,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                     value={newTeacherForm.username}
                     onChange={(e) => setNewTeacherForm({ ...newTeacherForm, username: e.target.value.toLowerCase() })}
                     placeholder="guru.budi"
-                    className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-mono font-bold text-emerald-900"
+                    className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-mono font-bold text-blue-900"
                   />
                 </div>
 
@@ -5487,7 +5487,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                 <button
                   type="submit"
                   disabled={creatingTeacherLoading}
-                  className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-md transition inline-flex items-center gap-1.5 disabled:opacity-50"
+                  className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md transition inline-flex items-center gap-1.5 disabled:opacity-50"
                 >
                   {creatingTeacherLoading && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
                   <span>{creatingTeacherLoading ? 'Menyimpan...' : 'Simpan & Buat Akun'}</span>
@@ -5525,7 +5525,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                   required
                   value={editTeacherForm.name}
                   onChange={(e) => setEditTeacherForm({ ...editTeacherForm, name: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-emerald-500"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-blue-500"
                 />
               </div>
 
@@ -5536,7 +5536,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                   required
                   value={editTeacherForm.jabatan}
                   onChange={(e) => setEditTeacherForm({ ...editTeacherForm, jabatan: e.target.value })}
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-medium focus:ring-2 focus:ring-emerald-500"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-medium focus:ring-2 focus:ring-blue-500"
                 />
               </div>
 
@@ -5618,7 +5618,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-md transition"
+                  className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md transition"
                 >
                   Simpan Perubahan
                 </button>
@@ -5635,7 +5635,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
                 <h3 className="font-black text-slate-900 text-lg flex items-center gap-2">
-                  <FileSpreadsheet className="w-5 h-5 text-teal-600" />
+                  <FileSpreadsheet className="w-5 h-5 text-sky-600" />
                   <span>Backup Absensi Siswa (.xlsx)</span>
                 </h3>
                 <p className="text-xs text-slate-500">
@@ -5651,8 +5651,8 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
             </div>
 
             {/* Privacy Compliance Notice */}
-            <div className="p-3.5 bg-teal-50 border border-teal-200 rounded-2xl text-[11px] text-teal-900 flex items-start gap-2.5">
-              <ShieldCheck className="w-4 h-4 text-teal-700 shrink-0 mt-0.5" />
+            <div className="p-3.5 bg-sky-50 border border-sky-200 rounded-2xl text-[11px] text-sky-900 flex items-start gap-2.5">
+              <ShieldCheck className="w-4 h-4 text-sky-700 shrink-0 mt-0.5" />
               <div>
                 <strong className="block font-bold">Ketentuan Privasi Ekspor Data</strong>
                 <span>
@@ -5662,8 +5662,8 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
             </div>
 
             {backupSuccessMessage && (
-              <div className="p-3.5 bg-emerald-50 border border-emerald-200 rounded-2xl text-xs font-bold text-emerald-800 flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              <div className="p-3.5 bg-blue-50 border border-blue-200 rounded-2xl text-xs font-bold text-blue-800 flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
                 <span>{backupSuccessMessage}</span>
               </div>
             )}
@@ -5753,7 +5753,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                   type="button"
                   disabled={backupExporting}
                   onClick={handleExportExcel}
-                  className="px-5 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-xs font-bold shadow-md transition disabled:opacity-50 flex items-center gap-1.5"
+                  className="px-5 py-2.5 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-bold shadow-md transition disabled:opacity-50 flex items-center gap-1.5"
                 >
                   <Download className="w-4 h-4" />
                   <span>{backupExporting ? 'Mengekspor...' : 'Unduh File Excel (.xlsx)'}</span>
@@ -5839,7 +5839,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
           >
             <div className="p-4 sm:p-5 bg-slate-900 text-white flex items-center justify-between border-b border-slate-800">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-blue-500/20 text-blue-300 flex items-center justify-center">
                   <Bell className="w-5 h-5" />
                 </div>
                 <div>
@@ -5866,7 +5866,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                 <button
                   type="button"
                   onClick={handleMarkAllAdminNotifsRead}
-                  className="inline-flex items-center gap-1 px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-[11px] font-bold transition"
+                  className="inline-flex items-center gap-1 px-3 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-[11px] font-bold transition"
                 >
                   <CheckCheck className="w-3.5 h-3.5" />
                   <span>Tandai Semua Dibaca</span>
@@ -5890,18 +5890,18 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                     onClick={() => !notif.isRead && handleMarkAdminNotifRead(notif.id)}
                     className={`p-3.5 rounded-2xl border transition cursor-pointer flex items-start gap-3 ${
                       !notif.isRead
-                        ? 'bg-emerald-50/75 border-emerald-300'
+                        ? 'bg-blue-50/75 border-blue-300'
                         : 'bg-white border-slate-200 hover:bg-slate-50'
                     }`}
                   >
-                    <div className="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+                    <div className="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0">
                       <UserPlus className="w-4 h-4" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-2">
                         <h4 className="text-xs sm:text-sm font-black text-slate-900">{notif.title}</h4>
                         {!notif.isRead && (
-                          <span className="px-2 py-0.5 rounded-full text-[9px] font-black bg-emerald-600 text-white">
+                          <span className="px-2 py-0.5 rounded-full text-[9px] font-black bg-blue-600 text-white">
                             BARU
                           </span>
                         )}
@@ -5909,7 +5909,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                       <p className="text-xs text-slate-700 mt-1 leading-relaxed">{notif.message}</p>
                       <div className="flex items-center justify-between gap-2 mt-2 flex-wrap">
                         {notif.statusLabel && (
-                          <span className="text-[11px] font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-lg">
+                          <span className="text-[11px] font-bold text-blue-700 bg-blue-100 px-2.5 py-0.5 rounded-lg">
                             {notif.statusLabel}
                           </span>
                         )}
@@ -5968,7 +5968,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                   <label
                     key={item.code}
                     className={`flex items-center justify-between gap-3 p-3 rounded-2xl border cursor-pointer transition ${
-                      checked ? 'bg-emerald-50 border-emerald-500' : 'bg-slate-50 border-slate-200'
+                      checked ? 'bg-blue-50 border-blue-500' : 'bg-slate-50 border-slate-200'
                     }`}
                   >
                     <div className="flex items-center gap-3">
@@ -5980,7 +5980,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                             prev.includes(item.code) ? prev.filter((b) => b !== item.code) : [...prev, item.code]
                           )
                         }
-                        className="w-4 h-4 accent-emerald-600"
+                        className="w-4 h-4 accent-blue-600"
                       />
                       <div>
                         <p className="text-xs font-black text-slate-900">{item.title}</p>
@@ -6017,7 +6017,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                     setSavingBadges(false);
                   }
                 }}
-                className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black"
+                className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black"
               >
                 {savingBadges ? 'Menyimpan...' : 'Simpan Badge'}
               </button>

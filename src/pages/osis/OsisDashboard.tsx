@@ -251,7 +251,7 @@ export const OsisDashboard: React.FC = () => {
             </div>
             <div className="bg-white p-4 rounded-3xl border border-slate-200 shadow-xs">
               <p className="text-[11px] font-bold text-slate-400 uppercase">Total Event OSIS & Sekolah</p>
-              <p className="text-2xl font-black text-emerald-700 mt-1">{events.length}</p>
+              <p className="text-2xl font-black text-blue-700 mt-1">{events.length}</p>
             </div>
             <div className="bg-white p-4 rounded-3xl border border-slate-200 shadow-xs">
               <p className="text-[11px] font-bold text-slate-400 uppercase">Sesi Event Terbuka</p>
@@ -266,7 +266,7 @@ export const OsisDashboard: React.FC = () => {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div className="bg-white rounded-3xl p-5 border border-slate-200 space-y-3">
               <h3 className="font-black text-sm text-slate-900 flex items-center gap-2">
-                <Calendar className="w-4 h-4 text-emerald-600" /> Event Terbaru
+                <Calendar className="w-4 h-4 text-blue-600" /> Event Terbaru
               </h3>
               {events.slice(0, 5).map((ev) => (
                 <div key={ev.id} className="flex items-center justify-between gap-2 p-3 rounded-2xl bg-slate-50 border border-slate-100">
@@ -282,7 +282,7 @@ export const OsisDashboard: React.FC = () => {
                       setSelectedEventId(ev.id);
                       setActiveTab('absensi');
                     }}
-                    className="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-[11px] font-bold"
+                    className="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-[11px] font-bold"
                   >
                     Kelola
                   </button>
@@ -302,7 +302,7 @@ export const OsisDashboard: React.FC = () => {
                   </div>
                   <span
                     className={`px-2 py-0.5 rounded-full text-[10px] font-black shrink-0 ${
-                      log.resultStatus === 'SUCCESS' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'
+                      log.resultStatus === 'SUCCESS' ? 'bg-blue-100 text-blue-800' : 'bg-rose-100 text-rose-700'
                     }`}
                   >
                     {log.resultStatus}
@@ -350,7 +350,7 @@ export const OsisDashboard: React.FC = () => {
                   href={`/api/attendance/export/${encodeURIComponent(selectedEventId)}?token=${encodeURIComponent(localStorage.getItem('tamvesta_auth_token') || '')}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black inline-flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black inline-flex items-center gap-1.5"
                 >
                   <Download className="w-4 h-4" /> Unduh CSV
                 </a>
@@ -361,9 +361,9 @@ export const OsisDashboard: React.FC = () => {
           {reportData && (
             <>
               <div className="grid grid-cols-3 gap-3">
-                <div className="p-3 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
-                  <p className="text-[11px] font-bold text-emerald-700">HADIR</p>
-                  <p className="text-xl font-black text-emerald-900">{reportData.presentCount}</p>
+                <div className="p-3 rounded-2xl bg-blue-50 border border-blue-200 text-center">
+                  <p className="text-[11px] font-bold text-blue-700">HADIR</p>
+                  <p className="text-xl font-black text-blue-900">{reportData.presentCount}</p>
                 </div>
                 <div className="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-center">
                   <p className="text-[11px] font-bold text-amber-700">BELUM HADIR</p>
@@ -416,7 +416,7 @@ export const OsisDashboard: React.FC = () => {
                           <td className="p-3 text-slate-500">{new Date(rec.verifiedAt).toLocaleString('id-ID')}</td>
                           <td className="p-3 text-slate-600">{rec.verifiedBy}</td>
                           <td className="p-3">
-                            <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-black text-[10px] inline-flex items-center gap-1">
+                            <span className="px-2 py-0.5 rounded-full bg-blue-100 text-blue-800 font-black text-[10px] inline-flex items-center gap-1">
                               <CheckCircle2 className="w-3 h-3" /> {rec.status}
                             </span>
                           </td>
@@ -473,7 +473,7 @@ export const OsisDashboard: React.FC = () => {
                       </div>
                       <span
                         className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
-                          log.resultStatus === 'SUCCESS' ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-700'
+                          log.resultStatus === 'SUCCESS' ? 'bg-blue-100 text-blue-800' : 'bg-rose-100 text-rose-700'
                         }`}
                       >
                         {log.resultStatus}
@@ -545,12 +545,12 @@ export const OsisDashboard: React.FC = () => {
                       <UserBadges user={stu} size="xs" />
                     </td>
                     <td className="p-3 font-mono text-slate-600">@{stu.username}</td>
-                    <td className="p-3 font-mono text-emerald-700 font-bold">{stu.tsidNumber || '-'}</td>
+                    <td className="p-3 font-mono text-blue-700 font-bold">{stu.tsidNumber || '-'}</td>
                     <td className="p-3">{stu.kelas || '-'}</td>
                     <td className="p-3">
                       <span
                         className={`px-2 py-0.5 rounded-full text-[10px] font-black ${
-                          stu.isActive ? 'bg-emerald-100 text-emerald-800' : 'bg-rose-100 text-rose-800'
+                          stu.isActive ? 'bg-blue-100 text-blue-800' : 'bg-rose-100 text-rose-800'
                         }`}
                       >
                         {stu.isAlumni ? 'Alumni' : stu.isActive ? 'Siswa Aktif' : 'Nonaktif'}
@@ -560,7 +560,7 @@ export const OsisDashboard: React.FC = () => {
                       <button
                         type="button"
                         onClick={() => setPreviewTsidStudent(stu)}
-                        className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 font-bold text-[11px] inline-flex items-center gap-1"
+                        className="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-blue-100 text-slate-700 hover:text-blue-800 font-bold text-[11px] inline-flex items-center gap-1"
                       >
                         <CreditCard className="w-3.5 h-3.5" /> Lihat TSID
                       </button>
@@ -578,7 +578,7 @@ export const OsisDashboard: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
           <form onSubmit={handlePublishOsisAnnouncement} className="lg:col-span-5 bg-white rounded-3xl p-5 border border-slate-200 space-y-3 h-fit">
             <h3 className="font-black text-sm text-slate-900 flex items-center gap-1.5">
-              <Plus className="w-4 h-4 text-emerald-600" /> Buat Pengumuman Kegiatan OSIS
+              <Plus className="w-4 h-4 text-blue-600" /> Buat Pengumuman Kegiatan OSIS
             </h3>
             <input
               type="text"
@@ -599,7 +599,7 @@ export const OsisDashboard: React.FC = () => {
             <button
               type="submit"
               disabled={annLoading}
-              className="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black flex items-center justify-center gap-1.5"
+              className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black flex items-center justify-center gap-1.5"
             >
               <Send className="w-3.5 h-3.5" /> {annLoading ? 'Mengirim...' : 'Publikasikan Pengumuman'}
             </button>
@@ -612,7 +612,7 @@ export const OsisDashboard: React.FC = () => {
                 <div key={ann.id} className="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 space-y-1">
                   <div className="flex items-center justify-between">
                     <h4 className="font-black text-xs sm:text-sm text-slate-900">{ann.title}</h4>
-                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">{ann.category}</span>
+                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800">{ann.category}</span>
                   </div>
                   <p className="text-xs text-slate-600 whitespace-pre-line">{ann.content}</p>
                   <p className="text-[10px] text-slate-400">
@@ -628,7 +628,7 @@ export const OsisDashboard: React.FC = () => {
       {/* 7. NOTIFIKASI */}
       {activeTab === 'notifikasi' && (
         <div className="bg-white rounded-3xl p-6 border border-slate-200 text-center space-y-3">
-          <Bell className="w-10 h-10 text-emerald-600 mx-auto" />
+          <Bell className="w-10 h-10 text-blue-600 mx-auto" />
           <h3 className="font-black text-base text-slate-900">Pusat Notifikasi OSIS</h3>
           <p className="text-xs text-slate-500 max-w-md mx-auto">
             Lihat seluruh notifikasi terbaru dari sistem, pengumuman sekolah, serta konfirmasi absensi event.
@@ -636,7 +636,7 @@ export const OsisDashboard: React.FC = () => {
           <button
             type="button"
             onClick={() => setIsNotifModalOpen(true)}
-            className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black inline-flex items-center gap-2"
+            className="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black inline-flex items-center gap-2"
           >
             <Eye className="w-4 h-4" /> Buka Kotak Notifikasi
           </button>
@@ -650,7 +650,7 @@ export const OsisDashboard: React.FC = () => {
       {activeTab === 'pengaturan' && (
         <div className="bg-white rounded-3xl p-6 border border-slate-200 space-y-4">
           <h3 className="font-black text-base text-slate-900 flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-emerald-600" /> Pengaturan Akun & Izin Perangkat OSIS
+            <ShieldCheck className="w-5 h-5 text-blue-600" /> Pengaturan Akun & Izin Perangkat OSIS
           </h3>
           <p className="text-xs text-slate-600">
             Kelola izin kamera QR Scanner, notifikasi event real-time, akses file laporan CSV, dan profil akun OSIS Terverifikasi.
@@ -659,7 +659,7 @@ export const OsisDashboard: React.FC = () => {
             <button
               type="button"
               onClick={() => openPermissionManager('camera', 'Scanner QR Absensi OSIS')}
-              className="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black"
+              className="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black"
             >
               Kelola Izin Perangkat (Kamera, Notifikasi & File)
             </button>

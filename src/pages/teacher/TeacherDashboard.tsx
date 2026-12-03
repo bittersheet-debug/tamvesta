@@ -1091,7 +1091,7 @@ export const TeacherDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOp
           {activeTab === 'articles' && (
             <button
               onClick={openCreateArticle}
-              className="flex items-center gap-2 px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-black text-xs sm:text-sm shadow-lg shadow-emerald-600/20 transition active:scale-95"
+              className="flex items-center gap-2 px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-black text-xs sm:text-sm shadow-lg shadow-blue-600/20 transition active:scale-95"
             >
               <Plus className="w-4 h-4" />
               <span>Tulis Artikel Baru</span>
@@ -1114,7 +1114,7 @@ export const TeacherDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOp
                   handleGenerateToken();
                   setShowCreateModal(true);
                 }}
-                className="flex items-center gap-2 px-5 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-black text-xs sm:text-sm shadow-lg shadow-emerald-600/20 transition active:scale-95 cursor-pointer"
+                className="flex items-center gap-2 px-5 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-black text-xs sm:text-sm shadow-lg shadow-blue-600/20 transition active:scale-95 cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
                 <span>+ Buat Quiz & Token Baru</span>
@@ -1127,9 +1127,9 @@ export const TeacherDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOp
                 handleGenerateToken();
                 setShowCreateModal(true);
               }}
-              className="flex items-center gap-2 px-4 py-3 bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30 rounded-2xl font-bold text-xs sm:text-sm transition active:scale-95"
+              className="flex items-center gap-2 px-4 py-3 bg-blue-500/20 hover:bg-blue-500/30 text-blue-300 border border-blue-500/30 rounded-2xl font-bold text-xs sm:text-sm transition active:scale-95"
             >
-              <HelpCircle className="w-4 h-4 text-emerald-400" />
+              <HelpCircle className="w-4 h-4 text-blue-400" />
               <span>+ Buat Quiz</span>
             </button>
           )}
@@ -1138,11 +1138,11 @@ export const TeacherDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOp
             onClick={() => setActiveTab('dm')}
             className={`flex items-center gap-2 px-4 py-3 rounded-2xl font-bold text-xs shadow-md transition ${
               activeTab === 'dm'
-                ? 'bg-emerald-600 text-white shadow-emerald-600/30'
-                : 'bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/30'
+                ? 'bg-blue-600 text-white shadow-blue-600/30'
+                : 'bg-blue-500/20 hover:bg-blue-500/30 text-blue-300 border border-blue-500/30'
             }`}
           >
-            <MessageCircle className="w-4 h-4 text-emerald-300" />
+            <MessageCircle className="w-4 h-4 text-blue-300" />
             <span>Pesan / DM</span>
           </button>
 
@@ -1150,7 +1150,7 @@ export const TeacherDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOp
             onClick={onOpenScanner}
             className="flex items-center gap-2 px-4 py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-2xl font-bold text-xs shadow-md transition"
           >
-            <ScanLine className="w-4 h-4 text-emerald-400" />
+            <ScanLine className="w-4 h-4 text-blue-400" />
             <span>Scan QR Absensi</span>
           </button>
         </div>
@@ -1198,11 +1198,11 @@ export const TeacherDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOp
           onClick={() => setActiveTab('dm')}
           className={`py-3 px-4 border-b-2 transition flex items-center gap-2 whitespace-nowrap ${
             activeTab === 'dm'
-              ? 'border-emerald-600 text-emerald-700 font-black'
+              ? 'border-blue-600 text-blue-700 font-black'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
-          <MessageCircle className="w-4 h-4 text-emerald-600" />
+          <MessageCircle className="w-4 h-4 text-blue-600" />
           <span>Pesan & Direct Message (DM)</span>
         </button>
 
@@ -1221,12 +1221,12 @@ export const TeacherDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOp
 
       {/* Alert Notifications */}
       {globalSuccess && (
-        <div className="flex items-center justify-between gap-2 p-4 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-2xl text-xs font-bold animate-in fade-in">
+        <div className="flex items-center justify-between gap-2 p-4 bg-blue-50 text-blue-800 border border-blue-200 rounded-2xl text-xs font-bold animate-in fade-in">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
             <span>{globalSuccess}</span>
           </div>
-          <button onClick={() => setGlobalSuccess(null)} className="text-emerald-600 hover:text-emerald-900">
+          <button onClick={() => setGlobalSuccess(null)} className="text-blue-600 hover:text-blue-900">
             ✕
           </button>
         </div>
@@ -1344,7 +1344,7 @@ export const TeacherDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOp
                             className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                               art.category === 'Metode Pembelajaran'
                                 ? 'bg-indigo-100 text-indigo-800'
-                                : 'bg-emerald-100 text-emerald-800'
+                                : 'bg-blue-100 text-blue-800'
                             }`}
                           >
                             {art.category}
@@ -1354,7 +1354,7 @@ export const TeacherDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOp
                             onClick={() => handleTogglePublishArticle(art)}
                             className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold border transition ${
                               art.isPublished
-                                ? 'bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100'
+                                ? 'bg-blue-50 text-blue-800 border-blue-300 hover:bg-blue-100'
                                 : 'bg-amber-50 text-amber-800 border-amber-300 hover:bg-amber-100'
                             }`}
                             title="Klik untuk menerbitkan atau menarik draf"
@@ -1433,8 +1433,8 @@ export const TeacherDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOp
 
                 {/* Auto-backup status pill */}
                 <div className="flex items-center gap-2">
-                  <span className="px-3 py-1.5 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center gap-1.5 shadow-2xs">
-                    <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+                  <span className="px-3 py-1.5 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200 flex items-center gap-1.5 shadow-2xs">
+                    <ShieldCheck className="w-3.5 h-3.5 text-blue-600" />
                     <span>Otomatis Ter-backup di Aplikasi</span>
                   </span>
                 </div>
@@ -1570,9 +1570,9 @@ export const TeacherDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOp
                     onClick={handleRefreshAttendanceStudents}
                     disabled={refreshingStudents}
                     title="Segarkan data akun siswa dari server / device lain"
-                    className="px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-2xs active:scale-95 disabled:opacity-50 cursor-pointer"
+                    className="px-3 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-300 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-2xs active:scale-95 disabled:opacity-50 cursor-pointer"
                   >
-                    <RefreshCw className={`w-3.5 h-3.5 text-emerald-600 ${refreshingStudents ? 'animate-spin' : ''}`} />
+                    <RefreshCw className={`w-3.5 h-3.5 text-blue-600 ${refreshingStudents ? 'animate-spin' : ''}`} />
                     <span>{refreshingStudents ? 'Menyinkronkan...' : 'Segarkan Data Siswa'}</span>
                   </button>
 
@@ -1594,7 +1594,7 @@ export const TeacherDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOp
                   {/* Unduh Excel (.xlsx) */}
                   <button
                     onClick={handleExportAttendanceExcel}
-                    className="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-xs"
+                    className="px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-xs"
                     title="Unduh File Absensi Excel (.xlsx)"
                   >
                     <FileSpreadsheet className="w-4 h-4" />
@@ -1662,8 +1662,8 @@ export const TeacherDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOp
 
               {/* Auto Backup Notification */}
               {autoBackupMessage && (
-                <div className="p-3 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-2xl text-xs font-bold flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <div className="p-3 bg-blue-50 text-blue-800 border border-blue-200 rounded-2xl text-xs font-bold flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
                   <span>{autoBackupMessage}</span>
                 </div>
               )}
@@ -1671,8 +1671,8 @@ export const TeacherDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOp
 
             {/* Attendance Success Notification */}
             {attendanceSuccess && (
-              <div className="p-4 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-2xl text-xs font-bold flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              <div className="p-4 bg-blue-50 text-blue-800 border border-blue-200 rounded-2xl text-xs font-bold flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
                 <span>{attendanceSuccess}</span>
               </div>
             )}
@@ -1731,8 +1731,8 @@ export const TeacherDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOp
                                 onClick={() => handleSetStudentStatus(stu.id, 'hadir')}
                                 className={`px-2.5 py-1 rounded-lg text-[10px] font-black transition ${
                                   cur.status === 'hadir'
-                                    ? 'bg-emerald-600 text-white shadow-xs'
-                                    : 'text-slate-600 hover:text-emerald-700'
+                                    ? 'bg-blue-600 text-white shadow-xs'
+                                    : 'text-slate-600 hover:text-blue-700'
                                 }`}
                               >
                                 Hadir
@@ -1816,7 +1816,7 @@ export const TeacherDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOp
               <div>
                 <h2 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
                   <span>Daftar Quiz & Token</span>
-                  <span className="px-2.5 py-0.5 bg-emerald-100 text-emerald-800 rounded-full text-xs font-black">
+                  <span className="px-2.5 py-0.5 bg-blue-100 text-blue-800 rounded-full text-xs font-black">
                     {quizzes.length}
                   </span>
                 </h2>
@@ -1841,7 +1841,7 @@ export const TeacherDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOp
                     handleGenerateToken();
                     setShowCreateModal(true);
                   }}
-                  className="flex items-center justify-center gap-2 px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-black text-xs shadow-md shadow-emerald-600/20 transition active:scale-95 cursor-pointer"
+                  className="flex items-center justify-center gap-2 px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-black text-xs shadow-md shadow-blue-600/20 transition active:scale-95 cursor-pointer"
                 >
                   <Plus className="w-4 h-4" />
                   <span>+ Buat Quiz & Token Baru</span>
@@ -1953,7 +1953,7 @@ export const TeacherDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOp
               </div>
             ) : quizzes.length === 0 ? (
               <div className="bg-white rounded-3xl border border-slate-200 p-10 text-center space-y-4 shadow-xs">
-                <div className="w-16 h-16 bg-emerald-50 text-emerald-600 rounded-3xl flex items-center justify-center mx-auto shadow-inner">
+                <div className="w-16 h-16 bg-blue-50 text-blue-600 rounded-3xl flex items-center justify-center mx-auto shadow-inner">
                   <HelpCircle className="w-8 h-8" />
                 </div>
                 <div className="space-y-1">
@@ -1968,7 +1968,7 @@ export const TeacherDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOp
                       handleGenerateToken();
                       setShowCreateModal(true);
                     }}
-                    className="inline-flex items-center gap-2 px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-black text-xs shadow-lg shadow-emerald-600/25 transition active:scale-95 cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-black text-xs shadow-lg shadow-blue-600/25 transition active:scale-95 cursor-pointer"
                   >
                     <Plus className="w-4 h-4" />
                     <span>Buat Quiz Pertama Sekarang</span>
@@ -1991,7 +1991,7 @@ export const TeacherDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOp
                           <span
                             className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                               quiz.isActive
-                                ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                                ? 'bg-blue-50 text-blue-800 border border-blue-200'
                                 : 'bg-rose-50 text-rose-800 border border-rose-200'
                             }`}
                           >
@@ -2010,7 +2010,7 @@ export const TeacherDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOp
                           className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
                             quiz.isActive
                               ? 'bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200'
-                              : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200'
+                              : 'bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200'
                           }`}
                           title="Ubah status akses kuis"
                         >
@@ -2051,7 +2051,7 @@ export const TeacherDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOp
                           onClick={() => handleCopyToken(quiz.token)}
                           className={`flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold transition ${
                             copiedToken === quiz.token
-                              ? 'bg-emerald-600 text-white shadow-xs'
+                              ? 'bg-blue-600 text-white shadow-xs'
                               : 'bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 shadow-xs'
                           }`}
                         >
@@ -2138,11 +2138,11 @@ export const TeacherDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOp
                 onClick={() => setQuizSubTab('participants')}
                 className={`py-2 px-1 text-center rounded-xl text-xs font-black transition cursor-pointer flex items-center justify-center gap-1.5 ${
                   quizSubTab === 'participants'
-                    ? 'bg-white text-emerald-700 shadow-xs'
+                    ? 'bg-white text-blue-700 shadow-xs'
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping inline-block" />
+                <span className="w-2 h-2 rounded-full bg-blue-500 animate-ping inline-block" />
                 <span>Masuk ({filteredParticipants.length})</span>
               </button>
 
@@ -2235,7 +2235,7 @@ export const TeacherDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOp
                               </span>
                             ) : (
                               <div className="space-y-0.5">
-                                <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-50 text-emerald-800 border border-emerald-300">
+                                <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-black bg-blue-50 text-blue-800 border border-blue-300">
                                   Selesai
                                 </span>
                                 {typeof p.score === 'number' && (
@@ -2258,7 +2258,7 @@ export const TeacherDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOp
                 <div>
                   {filteredViolations.length === 0 ? (
                     <div className="p-8 text-center text-slate-400 text-xs italic space-y-2">
-                      <Shield className="w-8 h-8 mx-auto text-emerald-400" />
+                      <Shield className="w-8 h-8 mx-auto text-blue-400" />
                       <p className="font-bold text-slate-700">Tidak Ada Pelanggaran!</p>
                       <p className="text-[11px] text-slate-400">Semua siswa mengerjakan ujian dengan tertib tanpa keluar layar.</p>
                     </div>
@@ -2347,7 +2347,7 @@ export const TeacherDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOp
                             <span
                               className={`px-2 py-0.5 rounded-full text-[9px] font-bold ${
                                 att.passed
-                                  ? 'bg-emerald-50 text-emerald-800 border border-emerald-200'
+                                  ? 'bg-blue-50 text-blue-800 border border-blue-200'
                                   : 'bg-rose-50 text-rose-800 border border-rose-200'
                               }`}
                             >

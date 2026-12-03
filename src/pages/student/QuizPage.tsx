@@ -359,9 +359,9 @@ export const QuizPage: React.FC<Props> = ({ onBackToDashboard, onQuizActiveChang
     return (
       <div className="max-w-3xl mx-auto px-4 py-8 space-y-6">
         <div className="bg-white rounded-3xl border border-slate-200 shadow-xl overflow-hidden p-6 sm:p-8 text-center space-y-6">
-          <div className="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-emerald-50 text-emerald-600 mx-auto shadow-inner border border-emerald-100">
+          <div className="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-blue-50 text-blue-600 mx-auto shadow-inner border border-blue-100">
             {quizResult.passed ? (
-              <Award className="w-10 h-10 text-emerald-600" />
+              <Award className="w-10 h-10 text-blue-600" />
             ) : (
               <HelpCircle className="w-10 h-10 text-amber-600" />
             )}
@@ -375,7 +375,7 @@ export const QuizPage: React.FC<Props> = ({ onBackToDashboard, onQuizActiveChang
               {quizResult.quizTitle}
             </h2>
             <p className="text-xs text-slate-500">
-              Siswa: <strong>{quizResult.studentName}</strong> (@{quizResult.username}) • Token: <code className="font-mono text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-bold">{quizResult.tokenUsed}</code>
+              Siswa: <strong>{quizResult.studentName}</strong> (@{quizResult.username}) • Token: <code className="font-mono text-blue-700 bg-blue-50 px-2 py-0.5 rounded font-bold">{quizResult.tokenUsed}</code>
             </p>
           </div>
 
@@ -391,7 +391,7 @@ export const QuizPage: React.FC<Props> = ({ onBackToDashboard, onQuizActiveChang
               <span className="text-[10px] text-slate-400 font-bold block uppercase">Status</span>
               <strong
                 className={`text-sm sm:text-base font-black ${
-                  quizResult.passed ? 'text-emerald-700' : 'text-rose-700'
+                  quizResult.passed ? 'text-blue-700' : 'text-rose-700'
                 }`}
               >
                 {quizResult.passed ? 'LULUS (TUNTAS)' : 'REMIDIAL'}
@@ -399,7 +399,7 @@ export const QuizPage: React.FC<Props> = ({ onBackToDashboard, onQuizActiveChang
             </div>
             <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100">
               <span className="text-[10px] text-slate-400 font-bold block uppercase">Benar</span>
-              <strong className="text-2xl sm:text-3xl font-black text-emerald-600">
+              <strong className="text-2xl sm:text-3xl font-black text-blue-600">
                 {quizResult.correctAnswersCount} / {quizResult.totalQuestions}
               </strong>
             </div>
@@ -432,7 +432,7 @@ export const QuizPage: React.FC<Props> = ({ onBackToDashboard, onQuizActiveChang
                 if (onQuizActiveChange) onQuizActiveChange(false);
                 if (onBackToDashboard) onBackToDashboard();
               }}
-              className="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-2xl text-xs sm:text-sm font-black shadow-xl shadow-emerald-600/30 transition flex items-center justify-center gap-2 transform active:scale-95"
+              className="w-full sm:w-auto px-8 py-3.5 bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-700 hover:to-sky-700 text-white rounded-2xl text-xs sm:text-sm font-black shadow-xl shadow-blue-600/30 transition flex items-center justify-center gap-2 transform active:scale-95"
             >
               <LogOut className="w-4 h-4" />
               <span>Keluar dari Quiz (Selesai)</span>
@@ -457,7 +457,7 @@ export const QuizPage: React.FC<Props> = ({ onBackToDashboard, onQuizActiveChang
         <div className="bg-slate-900 text-white rounded-3xl p-5 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4 border border-slate-800">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold uppercase tracking-wider">
+              <span className="px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/30 text-[10px] font-bold uppercase tracking-wider">
                 SESI UJIAN AKTIF
               </span>
               <span className="text-xs text-slate-400">Token: <strong className="text-white font-mono">{activeQuiz.token}</strong></span>
@@ -482,15 +482,15 @@ export const QuizPage: React.FC<Props> = ({ onBackToDashboard, onQuizActiveChang
               <button
                 type="button"
                 onClick={handleToggleMute}
-                className="p-1 hover:bg-slate-700 rounded-lg text-emerald-400 transition"
+                className="p-1 hover:bg-slate-700 rounded-lg text-blue-400 transition"
                 title={isMute ? 'Aktifkan suara aplikasi' : 'Bisukan suara aplikasi'}
               >
                 {isMute || appVolume <= 0 ? (
                   <VolumeX className="w-4 h-4 text-slate-400" />
                 ) : appVolume < 0.5 ? (
-                  <Volume1 className="w-4 h-4 text-emerald-400" />
+                  <Volume1 className="w-4 h-4 text-blue-400" />
                 ) : (
-                  <Volume2 className="w-4 h-4 text-emerald-400" />
+                  <Volume2 className="w-4 h-4 text-blue-400" />
                 )}
               </button>
               <div className="flex flex-col">
@@ -504,7 +504,7 @@ export const QuizPage: React.FC<Props> = ({ onBackToDashboard, onQuizActiveChang
                   step="0.05"
                   value={isMute ? 0 : appVolume}
                   onChange={handleVolumeSliderChange}
-                  className="w-20 sm:w-24 h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-emerald-500"
+                  className="w-20 sm:w-24 h-1.5 bg-slate-700 rounded-lg appearance-none cursor-pointer accent-blue-500"
                   title="Pengaturan volume suara aplikasi TAMVESTA"
                 />
               </div>
@@ -534,7 +534,7 @@ export const QuizPage: React.FC<Props> = ({ onBackToDashboard, onQuizActiveChang
         {isGoogleForms ? (
           <div className="bg-white rounded-3xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
             {/* Header Kontrol Pengerjaan Google Forms */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-gradient-to-r from-blue-50 via-indigo-50 to-emerald-50 border border-blue-200/80 rounded-2xl shadow-xs">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 bg-gradient-to-r from-blue-50 via-indigo-50 to-blue-50 border border-blue-200/80 rounded-2xl shadow-xs">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-2xl bg-blue-600 text-white flex items-center justify-center font-black text-sm shrink-0 shadow-md shadow-blue-500/20">
                   GF
@@ -544,8 +544,8 @@ export const QuizPage: React.FC<Props> = ({ onBackToDashboard, onQuizActiveChang
                     <span className="text-[10px] font-black uppercase text-blue-800 bg-blue-100 px-2.5 py-0.5 rounded-full">
                       Lembar Soal Google Forms
                     </span>
-                    <span className="text-[10px] text-emerald-700 font-bold bg-emerald-100 px-2.5 py-0.5 rounded-full flex items-center gap-1">
-                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+                    <span className="text-[10px] text-blue-700 font-bold bg-blue-100 px-2.5 py-0.5 rounded-full flex items-center gap-1">
+                      <span className="w-1.5 h-1.5 rounded-full bg-blue-500 animate-pulse" />
                       Aktif di Dalam Aplikasi
                     </span>
                   </div>
@@ -575,7 +575,7 @@ export const QuizPage: React.FC<Props> = ({ onBackToDashboard, onQuizActiveChang
                 <button
                   onClick={handleSubmitQuiz}
                   disabled={submitting}
-                  className="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-xl text-xs font-black shadow-md shadow-emerald-600/25 transition active:scale-95 flex items-center gap-1.5"
+                  className="px-5 py-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl text-xs font-black shadow-md shadow-blue-600/25 transition active:scale-95 flex items-center gap-1.5"
                 >
                   <CheckCircle2 className="w-4 h-4" />
                   <span>{submitting ? 'Menyimpan...' : 'Selesai Mengerjakan'}</span>
@@ -643,7 +643,7 @@ export const QuizPage: React.FC<Props> = ({ onBackToDashboard, onQuizActiveChang
                         isCurrent
                           ? 'bg-blue-600 text-white ring-2 ring-blue-600/30 shadow-md scale-105'
                           : isAnswered
-                          ? 'bg-emerald-100 text-emerald-800 border border-emerald-300 font-black'
+                          ? 'bg-blue-100 text-blue-800 border border-blue-300 font-black'
                           : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                       }`}
                     >
@@ -685,14 +685,14 @@ export const QuizPage: React.FC<Props> = ({ onBackToDashboard, onQuizActiveChang
                         }}
                         className={`w-full text-left p-4 rounded-2xl border-2 transition-all flex items-center gap-3.5 ${
                           isSelected
-                            ? 'border-emerald-500 bg-emerald-50/60 shadow-xs'
+                            ? 'border-blue-500 bg-blue-50/60 shadow-xs'
                             : 'border-slate-200 hover:border-slate-300 bg-slate-50/50'
                         }`}
                       >
                         <span
                           className={`w-7 h-7 rounded-xl flex items-center justify-center text-xs font-black shrink-0 ${
                             isSelected
-                              ? 'bg-emerald-600 text-white'
+                              ? 'bg-blue-600 text-white'
                               : 'bg-slate-200 text-slate-700'
                           }`}
                         >
@@ -729,7 +729,7 @@ export const QuizPage: React.FC<Props> = ({ onBackToDashboard, onQuizActiveChang
                     <button
                       onClick={handleSubmitQuiz}
                       disabled={submitting}
-                      className="flex items-center gap-2 px-7 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-black transition shadow-lg shadow-emerald-600/20 active:scale-95"
+                      className="flex items-center gap-2 px-7 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-black transition shadow-lg shadow-blue-600/20 active:scale-95"
                     >
                       <CheckCircle2 className="w-4 h-4" />
                       <span>{submitting ? 'Mengirimkan...' : 'Selesai & Kumpulkan'}</span>
@@ -767,11 +767,11 @@ export const QuizPage: React.FC<Props> = ({ onBackToDashboard, onQuizActiveChang
                   <span>Alarm beep peringatan berbunyi saat tombol keluar ditekan sebelum selesai.</span>
                 </p>
                 <p className="flex items-center gap-2">
-                  <Volume2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <Volume2 className="w-4 h-4 text-blue-600 shrink-0" />
                   <span>Pengaturan volume suara aplikasi dapat diatur leluasa di panel bagian atas.</span>
                 </p>
                 <p className="flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
                   <span><strong>Tombol Keluar resmi</strong> akan otomatis tersedia setelah Anda selesai mengerjakan kuis.</span>
                 </p>
               </div>
@@ -780,7 +780,7 @@ export const QuizPage: React.FC<Props> = ({ onBackToDashboard, onQuizActiveChang
                 <button
                   type="button"
                   onClick={() => setShowExitWarning(false)}
-                  className="w-full py-3.5 px-6 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-2xl text-xs sm:text-sm font-black shadow-lg shadow-emerald-600/30 transition transform active:scale-95 flex items-center justify-center gap-2"
+                  className="w-full py-3.5 px-6 bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-700 hover:to-sky-700 text-white rounded-2xl text-xs sm:text-sm font-black shadow-lg shadow-blue-600/30 transition transform active:scale-95 flex items-center justify-center gap-2"
                 >
                   <span>Lanjutkan Mengerjakan Kuis</span>
                   <ArrowRight className="w-4 h-4" />
@@ -819,11 +819,11 @@ export const QuizPage: React.FC<Props> = ({ onBackToDashboard, onQuizActiveChang
       <div className="flex items-center justify-between px-4 py-2.5 bg-white/90 backdrop-blur-md rounded-2xl border border-slate-200/80 shadow-xs">
         <div className="flex items-center gap-2.5">
           <span className="relative flex h-3 w-3">
-            <span className={`animate-ping absolute inline-flex h-full w-full rounded-full ${isRealtimeSignalLive ? 'bg-emerald-400' : 'bg-amber-400'} opacity-75`} />
-            <span className={`relative inline-flex rounded-full h-3 w-3 ${isRealtimeSignalLive ? 'bg-emerald-500' : 'bg-amber-500'}`} />
+            <span className={`animate-ping absolute inline-flex h-full w-full rounded-full ${isRealtimeSignalLive ? 'bg-blue-400' : 'bg-amber-400'} opacity-75`} />
+            <span className={`relative inline-flex rounded-full h-3 w-3 ${isRealtimeSignalLive ? 'bg-blue-500' : 'bg-amber-500'}`} />
           </span>
           <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-            <Radio className="w-3.5 h-3.5 text-emerald-600" />
+            <Radio className="w-3.5 h-3.5 text-blue-600" />
             <span>{isRealtimeSignalLive ? 'Sinyal Server Ujian Aktif • Real-Time Terhubung' : 'Menghubungkan ke Server Ujian...'}</span>
           </span>
         </div>
@@ -834,10 +834,10 @@ export const QuizPage: React.FC<Props> = ({ onBackToDashboard, onQuizActiveChang
             className="flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition cursor-pointer"
             title="Segarkan kuis aktif"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-emerald-600' : ''}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-blue-600' : ''}`} />
             <span>Segarkan</span>
           </button>
-          <span className="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">
+          <span className="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-blue-100 text-blue-800">
             {activeQuizzesList.length} Kuis Aktif
           </span>
         </div>
@@ -852,7 +852,7 @@ export const QuizPage: React.FC<Props> = ({ onBackToDashboard, onQuizActiveChang
             </div>
 
             <div className="space-y-2">
-              <span className="text-xs font-extrabold tracking-widest text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100 uppercase">
+              <span className="text-xs font-extrabold tracking-widest text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-100 uppercase">
                 SIAP UJI KEMAMPUANMU?
               </span>
               <h2 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight">
@@ -898,7 +898,7 @@ export const QuizPage: React.FC<Props> = ({ onBackToDashboard, onQuizActiveChang
             <div className="space-y-3 pt-2">
               <div className="flex items-center justify-between px-1">
                 <h3 className="text-sm font-black text-slate-800 flex items-center gap-2">
-                  <Radio className="w-4 h-4 text-emerald-600 animate-pulse" />
+                  <Radio className="w-4 h-4 text-blue-600 animate-pulse" />
                   <span>Kuis yang Sedang Dibuka Guru Saat Ini</span>
                 </h3>
                 <span className="text-xs text-slate-500 font-medium">Klik untuk isi token otomatis</span>
@@ -926,7 +926,7 @@ export const QuizPage: React.FC<Props> = ({ onBackToDashboard, onQuizActiveChang
                       )}
 
                       <div className="flex items-center gap-2 text-[11px] text-slate-600 font-semibold pt-1">
-                        <UserIcon className="w-3.5 h-3.5 text-emerald-600" />
+                        <UserIcon className="w-3.5 h-3.5 text-blue-600" />
                         <span>Dibuat oleh: <strong className="text-slate-800">{q.teacherName || 'Guru Pengampu'}</strong></span>
                       </div>
                     </div>
@@ -937,7 +937,7 @@ export const QuizPage: React.FC<Props> = ({ onBackToDashboard, onQuizActiveChang
                         setIsFormOpen(true);
                         setVerifyError(null);
                       }}
-                      className="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs shadow-xs transition flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
+                      className="w-full py-2.5 px-4 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-xs shadow-xs transition flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
                     >
                       <Key className="w-3.5 h-3.5" />
                       <span>Gunakan Token & Mulai Kuis</span>
@@ -1046,7 +1046,7 @@ export const QuizPage: React.FC<Props> = ({ onBackToDashboard, onQuizActiveChang
               <button
                 type="submit"
                 disabled={verifying}
-                className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-xl font-black text-xs sm:text-sm shadow-lg shadow-emerald-600/20 transition active:scale-98"
+                className="w-full flex items-center justify-center gap-2 py-3 px-4 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white rounded-xl font-black text-xs sm:text-sm shadow-lg shadow-blue-600/20 transition active:scale-98"
               >
                 {verifying ? (
                   <span>Memvalidasi Data Masuk...</span>

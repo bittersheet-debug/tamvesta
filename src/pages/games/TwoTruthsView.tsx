@@ -113,7 +113,7 @@ export const TwoTruthsView: React.FC<TwoTruthsViewProps> = ({ onBack }) => {
         /* LOBBY */
         <div className="rounded-3xl bg-slate-900 border border-slate-800 p-6 space-y-6 shadow-xl text-center">
           <div className="space-y-2">
-            <div className="w-16 h-16 rounded-3xl bg-gradient-to-tr from-indigo-500 to-purple-600 flex items-center justify-center mx-auto shadow-lg text-white font-black text-3xl">
+            <div className="w-16 h-16 rounded-3xl bg-gradient-to-tr from-indigo-500 to-sky-600 flex items-center justify-center mx-auto shadow-lg text-white font-black text-3xl">
               🎭
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-white">Two Truths and a Lie</h2>
@@ -156,7 +156,7 @@ export const TwoTruthsView: React.FC<TwoTruthsViewProps> = ({ onBack }) => {
           <button
             type="button"
             onClick={handleStartGame}
-            className="w-full py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 text-white font-black text-sm rounded-2xl shadow-xl transition active:scale-98"
+            className="w-full py-3.5 bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 text-white font-black text-sm rounded-2xl shadow-xl transition active:scale-98"
           >
             Mulai Permainan Two Truths and a Lie
           </button>
@@ -242,7 +242,7 @@ export const TwoTruthsView: React.FC<TwoTruthsViewProps> = ({ onBack }) => {
           {isRevealed && (
             <button
               onClick={handleNextSoloRound}
-              className="w-full py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 text-white font-black text-xs rounded-xl shadow-lg transition active:scale-98"
+              className="w-full py-3.5 bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 text-white font-black text-xs rounded-xl shadow-lg transition active:scale-98"
             >
               Lanjut ke Ronde Berikutnya ➔
             </button>
@@ -318,7 +318,7 @@ export const TwoTruthsView: React.FC<TwoTruthsViewProps> = ({ onBack }) => {
               <button
                 type="button"
                 onClick={handleAuthorSubmitStatements}
-                className="w-full py-3.5 bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-black text-xs rounded-xl shadow-lg transition active:scale-98"
+                className="w-full py-3.5 bg-gradient-to-r from-indigo-600 to-sky-600 text-white font-black text-xs rounded-xl shadow-lg transition active:scale-98"
               >
                 Kirim & Mulai Tebak Bersama Teman
               </button>

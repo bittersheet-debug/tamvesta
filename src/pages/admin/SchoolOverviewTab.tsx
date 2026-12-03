@@ -100,18 +100,18 @@ export const SchoolOverviewTab: React.FC<SchoolOverviewTabProps> = ({
   return (
     <div className="space-y-6 animate-in fade-in duration-200">
       {/* Top Banner */}
-      <div className="bg-gradient-to-r from-emerald-800 via-teal-800 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="bg-gradient-to-r from-blue-800 via-sky-800 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm text-xs font-bold text-emerald-200 border border-white/15">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm text-xs font-bold text-blue-200 border border-white/15">
               <Sparkles className="w-4 h-4 text-amber-300" />
               <span>TAMVESTA • SISTEM MANAJEMEN SEKOLAH TERPADU</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
               Dashboard Sekolah
             </h1>
-            <p className="text-xs sm:text-sm text-teal-100 max-w-2xl leading-relaxed">
+            <p className="text-xs sm:text-sm text-sky-100 max-w-2xl leading-relaxed">
               Ringkasan data operasional sekolah Tamansiswa Batam secara terpusat dan real-time: akun siswa, guru terverifikasi, jadwal pelajaran, rombel kelas, dan keamanan sesi perangkat.
             </p>
           </div>
@@ -119,7 +119,7 @@ export const SchoolOverviewTab: React.FC<SchoolOverviewTabProps> = ({
           <div className="flex flex-wrap items-center gap-2">
             <button
               onClick={() => onNavigateTab('schedules')}
-              className="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white rounded-xl text-xs font-bold transition shadow-md flex items-center gap-2 active:scale-95 cursor-pointer"
+              className="px-4 py-2.5 bg-blue-500 hover:bg-blue-600 text-white rounded-xl text-xs font-bold transition shadow-md flex items-center gap-2 active:scale-95 cursor-pointer"
             >
               <Calendar className="w-4 h-4" />
               <span>Jadwal Pelajaran</span>
@@ -128,7 +128,7 @@ export const SchoolOverviewTab: React.FC<SchoolOverviewTabProps> = ({
               onClick={() => onNavigateTab('dm')}
               className="px-4 py-2.5 bg-white/15 hover:bg-white/25 text-white border border-white/20 rounded-xl text-xs font-bold transition flex items-center gap-2 active:scale-95 cursor-pointer"
             >
-              <MessageCircle className="w-4 h-4 text-emerald-300" />
+              <MessageCircle className="w-4 h-4 text-blue-300" />
               <span>Pesan Masuk (DM)</span>
             </button>
           </div>
@@ -140,7 +140,7 @@ export const SchoolOverviewTab: React.FC<SchoolOverviewTabProps> = ({
         {/* Total Siswa */}
         <div
           onClick={() => onNavigateTab('students')}
-          className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs hover:border-emerald-300 hover:shadow-md transition cursor-pointer group"
+          className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs hover:border-blue-300 hover:shadow-md transition cursor-pointer group"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Siswa</span>
@@ -154,24 +154,24 @@ export const SchoolOverviewTab: React.FC<SchoolOverviewTabProps> = ({
             <span>•</span>
             <span className="text-indigo-600">Kls 8: {grade8Count}</span>
             <span>•</span>
-            <span className="text-teal-600">Kls 9: {grade9Count}</span>
+            <span className="text-sky-600">Kls 9: {grade9Count}</span>
           </div>
         </div>
 
         {/* Total Guru */}
         <div
           onClick={() => onNavigateTab('staff')}
-          className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs hover:border-emerald-300 hover:shadow-md transition cursor-pointer group"
+          className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs hover:border-blue-300 hover:shadow-md transition cursor-pointer group"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Guru</span>
-            <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+            <div className="w-10 h-10 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center group-hover:scale-110 transition-transform">
               <GraduationCap className="w-5 h-5" />
             </div>
           </div>
           <p className="text-3xl font-black text-slate-900 mt-2">{teachers.length}</p>
-          <div className="flex items-center gap-1.5 mt-2 text-[11px] font-bold text-emerald-600">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 fill-emerald-600" />
+          <div className="flex items-center gap-1.5 mt-2 text-[11px] font-bold text-blue-600">
+            <ShieldCheck className="w-3.5 h-3.5 text-blue-600 fill-blue-600" />
             <span>100% Centang Hijau Resmi</span>
           </div>
         </div>
@@ -179,7 +179,7 @@ export const SchoolOverviewTab: React.FC<SchoolOverviewTabProps> = ({
         {/* Total Administrasi */}
         <div
           onClick={() => onNavigateTab('staff')}
-          className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs hover:border-emerald-300 hover:shadow-md transition cursor-pointer group"
+          className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs hover:border-blue-300 hover:shadow-md transition cursor-pointer group"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Administrasi & TU</span>
@@ -194,16 +194,16 @@ export const SchoolOverviewTab: React.FC<SchoolOverviewTabProps> = ({
         {/* Total Kelas */}
         <div
           onClick={() => onNavigateTab('classes')}
-          className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs hover:border-emerald-300 hover:shadow-md transition cursor-pointer group"
+          className="bg-white rounded-2xl p-5 border border-slate-200 shadow-xs hover:border-blue-300 hover:shadow-md transition cursor-pointer group"
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Rombel Kelas</span>
-            <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center group-hover:scale-110 transition-transform">
+            <div className="w-10 h-10 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center group-hover:scale-110 transition-transform">
               <Layers className="w-5 h-5" />
             </div>
           </div>
           <p className="text-3xl font-black text-slate-900 mt-2">{schoolClasses.length || 6}</p>
-          <p className="text-[11px] font-bold text-purple-700 mt-2">Kelas 7, 8, dan 9</p>
+          <p className="text-[11px] font-bold text-sky-700 mt-2">Kelas 7, 8, dan 9</p>
         </div>
       </div>
 
@@ -212,9 +212,9 @@ export const SchoolOverviewTab: React.FC<SchoolOverviewTabProps> = ({
         <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
           <div className="flex items-center justify-between text-xs font-bold text-slate-500">
             <span>Akun Aktif</span>
-            <UserCheck className="w-4 h-4 text-emerald-600" />
+            <UserCheck className="w-4 h-4 text-blue-600" />
           </div>
-          <p className="text-2xl font-black text-emerald-700 mt-1.5">{activeAccounts}</p>
+          <p className="text-2xl font-black text-blue-700 mt-1.5">{activeAccounts}</p>
           <p className="text-[10px] text-slate-400">Siap akses sistem</p>
         </div>
         <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
@@ -252,9 +252,9 @@ export const SchoolOverviewTab: React.FC<SchoolOverviewTabProps> = ({
         <div className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
           <div className="flex items-center justify-between text-xs font-bold text-slate-500">
             <span>Total Absensi QR</span>
-            <QrCode className="w-4 h-4 text-teal-600" />
+            <QrCode className="w-4 h-4 text-sky-600" />
           </div>
-          <p className="text-2xl font-black text-teal-700 mt-1.5">{totalAttendance}</p>
+          <p className="text-2xl font-black text-sky-700 mt-1.5">{totalAttendance}</p>
           <p className="text-[10px] text-slate-400">{analytics?.totalEvents ?? 0} Kegiatan tercatat</p>
         </div>
       </div>
@@ -266,12 +266,12 @@ export const SchoolOverviewTab: React.FC<SchoolOverviewTabProps> = ({
           <div className="flex items-center justify-between border-b border-slate-100 pb-4">
             <div>
               <h3 className="font-black text-slate-900 text-base flex items-center gap-2">
-                <TrendingUp className="w-5 h-5 text-emerald-600" />
+                <TrendingUp className="w-5 h-5 text-blue-600" />
                 <span>Statistik & Distribusi Sekolah</span>
               </h3>
               <p className="text-xs text-slate-500 mt-0.5">Komposisi peserta didik dan konten akademik semester aktif</p>
             </div>
-            <span className="px-2.5 py-1 bg-emerald-50 text-emerald-800 text-[11px] font-bold rounded-lg border border-emerald-200">
+            <span className="px-2.5 py-1 bg-blue-50 text-blue-800 text-[11px] font-bold rounded-lg border border-blue-200">
               Semester Genap 2026
             </span>
           </div>
@@ -307,11 +307,11 @@ export const SchoolOverviewTab: React.FC<SchoolOverviewTabProps> = ({
             <div>
               <div className="flex justify-between text-xs font-bold mb-1">
                 <span className="text-slate-700">Kelas 9 (Tingkat Kelulusan)</span>
-                <span className="text-teal-700">{grade9Count} Siswa ({totalStudents ? Math.round((grade9Count / totalStudents) * 100) : 0}%)</span>
+                <span className="text-sky-700">{grade9Count} Siswa ({totalStudents ? Math.round((grade9Count / totalStudents) * 100) : 0}%)</span>
               </div>
               <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
                 <div
-                  className="h-full bg-teal-500 rounded-full transition-all duration-500"
+                  className="h-full bg-sky-500 rounded-full transition-all duration-500"
                   style={{ width: `${totalStudents ? (grade9Count / totalStudents) * 100 : 0}%` }}
                 />
               </div>
@@ -323,7 +323,7 @@ export const SchoolOverviewTab: React.FC<SchoolOverviewTabProps> = ({
             <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100 text-center">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Jadwal Aktif</span>
               <span className="text-lg font-black text-slate-800 mt-0.5 block">{publishedSchedulesCount}</span>
-              <span className="text-[10px] font-semibold text-emerald-600">Dipublikasi</span>
+              <span className="text-[10px] font-semibold text-blue-600">Dipublikasi</span>
             </div>
             <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100 text-center">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Pengumuman</span>
@@ -338,7 +338,7 @@ export const SchoolOverviewTab: React.FC<SchoolOverviewTabProps> = ({
             <div className="p-3 bg-slate-50 rounded-2xl border border-slate-100 text-center">
               <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Sesi Login</span>
               <span className="text-lg font-black text-slate-800 mt-0.5 block">{deviceSessions.length || 1}</span>
-              <span className="text-[10px] font-semibold text-purple-600">Perangkat Aktif</span>
+              <span className="text-[10px] font-semibold text-sky-600">Perangkat Aktif</span>
             </div>
           </div>
         </div>
@@ -348,10 +348,10 @@ export const SchoolOverviewTab: React.FC<SchoolOverviewTabProps> = ({
           <div>
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="font-black text-slate-900 text-sm flex items-center gap-2">
-                <Smartphone className="w-4 h-4 text-emerald-600" />
+                <Smartphone className="w-4 h-4 text-blue-600" />
                 <span>Keamanan Sesi Perangkat</span>
               </h3>
-              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
             </div>
 
             <p className="text-xs text-slate-500 mt-2">
@@ -367,10 +367,10 @@ export const SchoolOverviewTab: React.FC<SchoolOverviewTabProps> = ({
                 <span className="font-bold text-slate-700">Laptop & Komputer</span>
                 <span className="font-mono font-bold text-slate-900">{activeDesktopSessions} Perangkat</span>
               </div>
-              <div className="flex items-center justify-between p-3 bg-emerald-50 text-emerald-800 rounded-xl border border-emerald-200 text-xs">
+              <div className="flex items-center justify-between p-3 bg-blue-50 text-blue-800 rounded-xl border border-blue-200 text-xs">
                 <span className="font-bold">Sinkronisasi Database</span>
                 <span className="font-bold flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" /> Real-Time
+                  <CheckCircle2 className="w-3.5 h-3.5 text-blue-600" /> Real-Time
                 </span>
               </div>
             </div>
@@ -392,12 +392,12 @@ export const SchoolOverviewTab: React.FC<SchoolOverviewTabProps> = ({
         <div className="lg:col-span-2 bg-white rounded-3xl border border-slate-200 p-6 shadow-xs space-y-4">
           <div className="flex items-center justify-between border-b border-slate-100 pb-3">
             <h3 className="font-black text-slate-900 text-sm flex items-center gap-2">
-              <History className="w-4 h-4 text-emerald-600" />
+              <History className="w-4 h-4 text-blue-600" />
               <span>Aktivitas Terbaru Sistem</span>
             </h3>
             <button
               onClick={() => onNavigateTab('activity_log')}
-              className="text-xs text-emerald-700 font-bold hover:underline flex items-center gap-1 cursor-pointer"
+              className="text-xs text-blue-700 font-bold hover:underline flex items-center gap-1 cursor-pointer"
             >
               <span>Lihat Semua</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -443,10 +443,10 @@ export const SchoolOverviewTab: React.FC<SchoolOverviewTabProps> = ({
           <div className="space-y-2">
             <button
               onClick={() => onNavigateTab('classes')}
-              className="w-full p-3 bg-slate-50 hover:bg-purple-50 hover:border-purple-200 border border-slate-200 rounded-2xl text-left transition flex items-center justify-between group cursor-pointer"
+              className="w-full p-3 bg-slate-50 hover:bg-sky-50 hover:border-sky-200 border border-slate-200 rounded-2xl text-left transition flex items-center justify-between group cursor-pointer"
             >
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center font-bold">
+                <div className="w-8 h-8 rounded-xl bg-sky-100 text-sky-700 flex items-center justify-center font-bold">
                   <Layers className="w-4 h-4" />
                 </div>
                 <div>
@@ -459,10 +459,10 @@ export const SchoolOverviewTab: React.FC<SchoolOverviewTabProps> = ({
 
             <button
               onClick={() => onNavigateTab('schedules')}
-              className="w-full p-3 bg-slate-50 hover:bg-emerald-50 hover:border-emerald-200 border border-slate-200 rounded-2xl text-left transition flex items-center justify-between group cursor-pointer"
+              className="w-full p-3 bg-slate-50 hover:bg-blue-50 hover:border-blue-200 border border-slate-200 rounded-2xl text-left transition flex items-center justify-between group cursor-pointer"
             >
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+                <div className="w-8 h-8 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold">
                   <Calendar className="w-4 h-4" />
                 </div>
                 <div>

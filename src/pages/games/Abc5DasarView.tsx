@@ -389,7 +389,7 @@ export const Abc5DasarView: React.FC<Abc5DasarViewProps> = ({ onBack }) => {
                   return (
                     <div key={cat} className="flex items-center justify-between">
                       <span className="text-slate-400 font-semibold">{cat}:</span>
-                      <span className={`font-mono font-bold flex items-center gap-1 ${valid ? 'text-emerald-400' : 'text-rose-400'}`}>
+                      <span className={`font-mono font-bold flex items-center gap-1 ${valid ? 'text-blue-400' : 'text-rose-400'}`}>
                         {ans}
                         {valid ? <CheckCircle className="w-3.5 h-3.5" /> : <XCircle className="w-3.5 h-3.5" />}
                       </span>
@@ -403,8 +403,8 @@ export const Abc5DasarView: React.FC<Abc5DasarViewProps> = ({ onBack }) => {
             {mode === 'berdua' && (
               <div className="p-4 bg-slate-950 rounded-2xl border border-slate-800 space-y-3">
                 <div className="flex items-center justify-between border-b border-slate-800 pb-2">
-                  <span className="font-black text-sm text-teal-300">{player2Name}</span>
-                  <span className="text-xs font-extrabold bg-teal-500/20 text-teal-400 px-2 py-0.5 rounded-lg border border-teal-500/30">
+                  <span className="font-black text-sm text-sky-300">{player2Name}</span>
+                  <span className="text-xs font-extrabold bg-sky-500/20 text-sky-400 px-2 py-0.5 rounded-lg border border-sky-500/30">
                     Skor: {getScore(player2Answers)} / 100
                   </span>
                 </div>
@@ -415,7 +415,7 @@ export const Abc5DasarView: React.FC<Abc5DasarViewProps> = ({ onBack }) => {
                     return (
                       <div key={cat} className="flex items-center justify-between">
                         <span className="text-slate-400 font-semibold">{cat}:</span>
-                        <span className={`font-mono font-bold flex items-center gap-1 ${valid ? 'text-emerald-400' : 'text-rose-400'}`}>
+                        <span className={`font-mono font-bold flex items-center gap-1 ${valid ? 'text-blue-400' : 'text-rose-400'}`}>
                           {ans}
                           {valid ? <CheckCircle className="w-3.5 h-3.5" /> : <XCircle className="w-3.5 h-3.5" />}
                         </span>
@@ -429,18 +429,18 @@ export const Abc5DasarView: React.FC<Abc5DasarViewProps> = ({ onBack }) => {
 
           {/* Konsekuensi Truth or Dare untuk yang kalah */}
           {punishmentCard && (
-            <div className="p-5 rounded-2xl bg-gradient-to-r from-purple-950/80 to-indigo-950/80 border border-purple-500/40 space-y-2">
-              <div className="flex items-center gap-2 text-purple-300 font-black text-xs uppercase tracking-wider">
-                <Flame className="w-4 h-4 text-purple-400" />
+            <div className="p-5 rounded-2xl bg-gradient-to-r from-blue-950/80 to-indigo-950/80 border border-sky-500/40 space-y-2">
+              <div className="flex items-center gap-2 text-sky-300 font-black text-xs uppercase tracking-wider">
+                <Flame className="w-4 h-4 text-sky-400" />
                 <span>Kartu Konsekuensi untuk Pemain Kalah:</span>
-                <span className="px-2 py-0.5 rounded-full bg-purple-500/30 border border-purple-400/30 text-white font-extrabold text-[10px]">
+                <span className="px-2 py-0.5 rounded-full bg-sky-500/30 border border-sky-400/30 text-white font-extrabold text-[10px]">
                   {punishmentCard.type.toUpperCase()}
                 </span>
               </div>
-              <p className="text-sm font-bold text-white bg-black/30 p-3 rounded-xl border border-purple-400/20 leading-relaxed">
+              <p className="text-sm font-bold text-white bg-black/30 p-3 rounded-xl border border-sky-400/20 leading-relaxed">
                 "{punishmentCard.text}"
               </p>
-              <p className="text-[10px] text-purple-200/80">
+              <p className="text-[10px] text-sky-200/80">
                 Konsekuensi ini aman, sopan, dan sesuai untuk lingkungan sekolah.
               </p>
             </div>
@@ -512,7 +512,7 @@ export const Abc5DasarView: React.FC<Abc5DasarViewProps> = ({ onBack }) => {
                       {idx + 1}. Kategori {cat} (Huruf {currentLetter}):
                     </span>
                     {currentVal.length > 0 && (
-                      <span className={`text-[10px] font-bold ${isValid ? 'text-emerald-400' : 'text-rose-400'}`}>
+                      <span className={`text-[10px] font-bold ${isValid ? 'text-blue-400' : 'text-rose-400'}`}>
                         {isValid ? '✓ Awalan Sesuai' : '✕ Harus diawali huruf ' + currentLetter}
                       </span>
                     )}
@@ -528,7 +528,7 @@ export const Abc5DasarView: React.FC<Abc5DasarViewProps> = ({ onBack }) => {
                     className={`w-full bg-slate-950 border rounded-xl px-3.5 py-2.5 text-xs font-bold text-white focus:outline-none transition ${
                       currentVal.length > 0
                         ? isValid
-                          ? 'border-emerald-500/60 bg-emerald-950/10'
+                          ? 'border-blue-500/60 bg-blue-950/10'
                           : 'border-rose-500/60 bg-rose-950/10'
                         : 'border-slate-800 focus:border-amber-400'
                     }`}
@@ -564,7 +564,7 @@ export const Abc5DasarView: React.FC<Abc5DasarViewProps> = ({ onBack }) => {
               <button
                 type="button"
                 onClick={handleFinishTurn2}
-                className="w-full py-3.5 bg-gradient-to-r from-teal-500 to-emerald-500 hover:from-teal-400 text-slate-950 font-black text-xs rounded-xl shadow-lg transition active:scale-98"
+                className="w-full py-3.5 bg-gradient-to-r from-sky-500 to-blue-500 hover:from-sky-400 text-slate-950 font-black text-xs rounded-xl shadow-lg transition active:scale-98"
               >
                 Kirim Jawaban & Tentukan Pemenang
               </button>

@@ -201,7 +201,7 @@ export const DeviceSessionsModal: React.FC<DeviceSessionsModalProps> = ({ isOpen
   const getDeviceIcon = (type: string) => {
     switch (type) {
       case 'mobile':
-        return <Smartphone className="w-5 h-5 text-emerald-600" />;
+        return <Smartphone className="w-5 h-5 text-blue-600" />;
       case 'tablet':
         return <Tablet className="w-5 h-5 text-indigo-600" />;
       case 'desktop':
@@ -214,14 +214,14 @@ export const DeviceSessionsModal: React.FC<DeviceSessionsModalProps> = ({ isOpen
     <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-900/70 backdrop-blur-sm animate-in fade-in duration-200">
       <div className="bg-white w-full max-w-lg rounded-3xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-[90vh]">
         {/* Header */}
-        <div className="p-4 sm:p-5 bg-gradient-to-r from-emerald-800 to-teal-800 text-white flex items-center justify-between">
+        <div className="p-4 sm:p-5 bg-gradient-to-r from-blue-800 to-sky-800 text-white flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="p-2 bg-white/10 rounded-2xl backdrop-blur-sm">
-              <Shield className="w-5 h-5 text-emerald-300" />
+              <Shield className="w-5 h-5 text-blue-300" />
             </div>
             <div>
               <h3 className="font-extrabold text-sm sm:text-base leading-tight">Informasi Perangkat</h3>
-              <p className="text-[11px] text-emerald-200">Kelola riwayat & status login sesi akun Anda</p>
+              <p className="text-[11px] text-blue-200">Kelola riwayat & status login sesi akun Anda</p>
             </div>
           </div>
           <button
@@ -235,8 +235,8 @@ export const DeviceSessionsModal: React.FC<DeviceSessionsModalProps> = ({ isOpen
 
         {/* Notice */}
         {notice && (
-          <div className="p-3 bg-emerald-50 border-b border-emerald-200 text-emerald-800 text-xs font-bold flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+          <div className="p-3 bg-blue-50 border-b border-blue-200 text-blue-800 text-xs font-bold flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 text-blue-600" />
             <span>{notice}</span>
           </div>
         )}
@@ -244,13 +244,13 @@ export const DeviceSessionsModal: React.FC<DeviceSessionsModalProps> = ({ isOpen
         {/* Content Body */}
         <div className="p-4 sm:p-5 space-y-4 overflow-y-auto flex-1">
           {/* Card Perangkat Saat Ini (Current Device) */}
-          <div className="p-4 rounded-2xl bg-gradient-to-br from-emerald-50 via-teal-50/50 to-white border-2 border-emerald-300 shadow-sm space-y-2">
+          <div className="p-4 rounded-2xl bg-gradient-to-br from-blue-50 via-sky-50/50 to-white border-2 border-blue-300 shadow-sm space-y-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 {getDeviceIcon(currentInfo.deviceType)}
                 <span className="text-xs font-black text-slate-800">{currentInfo.deviceName}</span>
               </div>
-              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-emerald-600 text-white flex items-center gap-1 shadow-xs">
+              <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black bg-blue-600 text-white flex items-center gap-1 shadow-xs">
                 <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
                 <span>Current Device (Aktif)</span>
               </span>
@@ -276,7 +276,7 @@ export const DeviceSessionsModal: React.FC<DeviceSessionsModalProps> = ({ isOpen
               <button
                 type="button"
                 onClick={loadSessions}
-                className="text-[11px] text-emerald-700 hover:text-emerald-800 font-bold flex items-center gap-1 cursor-pointer"
+                className="text-[11px] text-blue-700 hover:text-blue-800 font-bold flex items-center gap-1 cursor-pointer"
               >
                 <RefreshCw className={`w-3 h-3 ${loading ? 'animate-spin' : ''}`} />
                 <span>Segarkan</span>
@@ -285,7 +285,7 @@ export const DeviceSessionsModal: React.FC<DeviceSessionsModalProps> = ({ isOpen
 
             {loading ? (
               <div className="py-8 text-center text-xs text-slate-400 space-y-2">
-                <div className="w-6 h-6 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin mx-auto" />
+                <div className="w-6 h-6 border-2 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto" />
                 <p>Memeriksa perangkat yang aktif...</p>
               </div>
             ) : sessions.length === 0 ? (
@@ -297,7 +297,7 @@ export const DeviceSessionsModal: React.FC<DeviceSessionsModalProps> = ({ isOpen
                     key={sess.id}
                     className={`p-3.5 rounded-2xl border transition flex items-center justify-between gap-3 ${
                       sess.isCurrent
-                        ? 'bg-emerald-50/60 border-emerald-300'
+                        ? 'bg-blue-50/60 border-blue-300'
                         : 'bg-white border-slate-200 hover:border-slate-300'
                     }`}
                   >
@@ -309,7 +309,7 @@ export const DeviceSessionsModal: React.FC<DeviceSessionsModalProps> = ({ isOpen
                         <div className="flex items-center gap-2">
                           <p className="text-xs font-black text-slate-800 truncate">{sess.deviceName || 'Perangkat'}</p>
                           {sess.isCurrent && (
-                            <span className="px-1.5 py-0.2 rounded text-[9px] font-black bg-emerald-600 text-white shrink-0">
+                            <span className="px-1.5 py-0.2 rounded text-[9px] font-black bg-blue-600 text-white shrink-0">
                               Ini
                             </span>
                           )}

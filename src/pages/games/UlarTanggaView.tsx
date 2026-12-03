@@ -214,7 +214,7 @@ export const UlarTanggaView: React.FC<UlarTanggaViewProps> = ({ onBack }) => {
           <span>Keluar Permainan</span>
         </button>
 
-        <span className="px-3 py-1 bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 rounded-full text-xs font-black">
+        <span className="px-3 py-1 bg-blue-500/20 text-blue-300 border border-blue-500/30 rounded-full text-xs font-black">
           Ular Tangga 100
         </span>
       </div>
@@ -223,7 +223,7 @@ export const UlarTanggaView: React.FC<UlarTanggaViewProps> = ({ onBack }) => {
         /* LOBBY */
         <div className="rounded-3xl bg-slate-900 border border-slate-800 p-6 space-y-6 shadow-xl text-center">
           <div className="space-y-2">
-            <div className="w-16 h-16 rounded-3xl bg-gradient-to-tr from-emerald-500 to-teal-600 flex items-center justify-center mx-auto shadow-lg text-white font-black text-3xl">
+            <div className="w-16 h-16 rounded-3xl bg-gradient-to-tr from-blue-500 to-sky-600 flex items-center justify-center mx-auto shadow-lg text-white font-black text-3xl">
               🪜
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-white">Ular Tangga Tamvesta</h2>
@@ -240,7 +240,7 @@ export const UlarTanggaView: React.FC<UlarTanggaViewProps> = ({ onBack }) => {
                 onClick={() => setMode('solo')}
                 className={`p-4 rounded-2xl border text-xs font-black flex flex-col items-center justify-center gap-1.5 transition ${
                   mode === 'solo'
-                    ? 'bg-emerald-600 text-white border-emerald-400 shadow-md'
+                    ? 'bg-blue-600 text-white border-blue-400 shadow-md'
                     : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700'
                 }`}
               >
@@ -253,7 +253,7 @@ export const UlarTanggaView: React.FC<UlarTanggaViewProps> = ({ onBack }) => {
                 onClick={() => setMode('multiplayer')}
                 className={`p-4 rounded-2xl border text-xs font-black flex flex-col items-center justify-center gap-1.5 transition ${
                   mode === 'multiplayer'
-                    ? 'bg-emerald-600 text-white border-emerald-400 shadow-md'
+                    ? 'bg-blue-600 text-white border-blue-400 shadow-md'
                     : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700'
                 }`}
               >
@@ -266,7 +266,7 @@ export const UlarTanggaView: React.FC<UlarTanggaViewProps> = ({ onBack }) => {
           <button
             type="button"
             onClick={handleStartGame}
-            className="w-full py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 text-white font-black text-sm rounded-2xl shadow-xl transition active:scale-98"
+            className="w-full py-3.5 bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-500 text-white font-black text-sm rounded-2xl shadow-xl transition active:scale-98"
           >
             Mulai Permainan Ular Tangga
           </button>
@@ -296,7 +296,7 @@ export const UlarTanggaView: React.FC<UlarTanggaViewProps> = ({ onBack }) => {
                 key={p.id}
                 className={`p-2 rounded-xl border flex items-center justify-between transition ${
                   idx === activePlayerIndex && !winner
-                    ? 'border-emerald-500/80 bg-emerald-950/20 text-white'
+                    ? 'border-blue-500/80 bg-blue-950/20 text-white'
                     : 'border-slate-800 bg-slate-900/60 text-slate-400'
                 }`}
               >
@@ -304,7 +304,7 @@ export const UlarTanggaView: React.FC<UlarTanggaViewProps> = ({ onBack }) => {
                   <div className="w-3.5 h-3.5 rounded-full" style={{ backgroundColor: p.color }} />
                   <span className="font-bold truncate max-w-[90px]">{p.name}</span>
                 </div>
-                <span className="font-mono font-black text-emerald-400">Petak {p.position}</span>
+                <span className="font-mono font-black text-blue-400">Petak {p.position}</span>
               </div>
             ))}
           </div>
@@ -321,7 +321,7 @@ export const UlarTanggaView: React.FC<UlarTanggaViewProps> = ({ onBack }) => {
                     const playersHere = players.filter((p) => p.position === num);
 
                     let bg = num % 2 === 0 ? 'bg-slate-900' : 'bg-slate-800/80';
-                    if (ladder) bg = 'bg-emerald-950/80 border border-emerald-500/50';
+                    if (ladder) bg = 'bg-blue-950/80 border border-blue-500/50';
                     if (snake) bg = 'bg-rose-950/80 border border-rose-500/50';
                     if (num === 100) bg = 'bg-amber-500/30 border border-amber-400';
 
@@ -332,7 +332,7 @@ export const UlarTanggaView: React.FC<UlarTanggaViewProps> = ({ onBack }) => {
                         title={`Petak ${num}${ladder ? ` (Tangga ke ${ladder.to})` : snake ? ` (Ular ke ${snake.to})` : ''}`}
                       >
                         <span className="opacity-70 leading-none">{num}</span>
-                        {ladder && <span className="text-[7px] text-emerald-400 font-black leading-none">▲{ladder.to}</span>}
+                        {ladder && <span className="text-[7px] text-blue-400 font-black leading-none">▲{ladder.to}</span>}
                         {snake && <span className="text-[7px] text-rose-400 font-black leading-none">▼{snake.to}</span>}
 
                         {/* Player Pieces On This Cell */}
@@ -376,7 +376,7 @@ export const UlarTanggaView: React.FC<UlarTanggaViewProps> = ({ onBack }) => {
                 type="button"
                 onClick={rollDice}
                 disabled={isRolling || Boolean(winner) || Boolean(players[activePlayerIndex]?.isBot)}
-                className="flex-1 sm:flex-none px-6 py-3 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 text-white font-black text-xs rounded-xl shadow-lg transition active:scale-95 disabled:opacity-50"
+                className="flex-1 sm:flex-none px-6 py-3 bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-500 text-white font-black text-xs rounded-xl shadow-lg transition active:scale-95 disabled:opacity-50"
               >
                 {isRolling ? 'Mengocok Dadu...' : 'Lempar Dadu 🎲'}
               </button>

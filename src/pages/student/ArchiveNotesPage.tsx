@@ -11,6 +11,7 @@ import {
   X,
   FileText,
   Tag,
+  ArrowLeft,
 } from 'lucide-react';
 import { api } from '../../lib/api.ts';
 import { useToast } from '../../context/ToastContext.tsx';
@@ -18,14 +19,14 @@ import { ConfirmDeleteModal } from '../../components/ConfirmDeleteModal.tsx';
 import type { PersonalNote } from '../../types/index.ts';
 
 const COLOR_OPTIONS = [
-  { id: 'emerald', bg: 'bg-emerald-50 border-emerald-200', text: 'text-emerald-900', dot: 'bg-emerald-500' },
-  { id: 'blue', bg: 'bg-blue-50 border-blue-200', text: 'text-blue-900', dot: 'bg-blue-500' },
-  { id: 'amber', bg: 'bg-amber-50 border-amber-200', text: 'text-amber-900', dot: 'bg-amber-500' },
-  { id: 'purple', bg: 'bg-purple-50 border-purple-200', text: 'text-purple-900', dot: 'bg-purple-500' },
+  { id: 'emerald', bg: 'bg-[#E3F2FD] border-[#64B5F6]/50', text: 'text-[#082B55]', dot: 'bg-[#2196F3]' },
+  { id: 'blue', bg: 'bg-blue-50 border-blue-200', text: 'text-[#0D47A1]', dot: 'bg-[#0D47A1]' },
+  { id: 'amber', bg: 'bg-sky-50 border-sky-200', text: 'text-sky-900', dot: 'bg-sky-500' },
+  { id: 'purple', bg: 'bg-indigo-50 border-indigo-200', text: 'text-indigo-900', dot: 'bg-indigo-500' },
   { id: 'rose', bg: 'bg-rose-50 border-rose-200', text: 'text-rose-900', dot: 'bg-rose-500' },
 ];
 
-export const ArchiveNotesPage: React.FC = () => {
+export const ArchiveNotesPage: React.FC<{ onBack?: () => void }> = ({ onBack }) => {
   const { showSuccess, showError } = useToast();
   const [notes, setNotes] = useState<PersonalNote[]>([]);
   const [loading, setLoading] = useState(true);
@@ -155,25 +156,40 @@ export const ArchiveNotesPage: React.FC = () => {
   };
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-6 space-y-5 pb-24">
+    <div className="max-w-2xl mx-auto px-4 py-6 space-y-5 pb-24 page-transition-enter">
+      {onBack && (
+        <button
+          type="button"
+          onClick={onBack}
+          className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-white hover:bg-[#E3F2FD] text-[#0D47A1] border border-[#E3F2FD] text-xs font-extrabold shadow-xs transition cursor-pointer"
+        >
+          <ArrowLeft className="w-4 h-4 text-[#2196F3]" />
+          <span>Kembali ke E-TAMVESTA</span>
+        </button>
+      )}
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-emerald-800 via-teal-800 to-cyan-900 rounded-3xl p-6 text-white shadow-xl relative overflow-hidden">
+      <div
+        className="rounded-3xl p-6 text-white shadow-xl relative overflow-hidden"
+        style={{
+          background: 'linear-gradient(145deg, #082B55 0%, #0D47A1 60%, #2196F3 100%)',
+        }}
+      >
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center border border-white/20">
-              <Archive className="w-6 h-6 text-amber-300" />
+            <div className="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center border border-white/25">
+              <Archive className="w-6 h-6 text-[#E3F2FD]" />
             </div>
             <div>
               <h1 className="text-xl font-black">Arsip & Catatan Siswa</h1>
-              <p className="text-xs text-teal-100">
-                Catatan belajar, rangkuman, dan catatan pribadi rahasia Anda
+              <p className="text-xs text-[#E3F2FD]/85">
+                Catatan belajar, rangkuman, dan catatan pribadi Anda
               </p>
             </div>
           </div>
 
           <button
             onClick={handleOpenCreate}
-            className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 font-black text-xs sm:text-sm shadow-lg shadow-amber-500/20 transition active:scale-95"
+            className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-white hover:bg-[#E3F2FD] text-[#0D47A1] font-black text-xs sm:text-sm shadow-lg transition active:scale-95 cursor-pointer"
           >
             <Plus className="w-4 h-4 stroke-[3]" />
             <span>+ Catatan Baru</span>
@@ -188,7 +204,7 @@ export const ArchiveNotesPage: React.FC = () => {
           value={searchQuery}
           onChange={(e) => setSearchQuery(e.target.value)}
           placeholder="Cari dalam catatan atau rangkuman Anda..."
-          className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-2xl text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 font-medium shadow-xs"
+          className="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-2xl text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20 font-medium shadow-xs"
         />
         <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
       </div>
@@ -196,7 +212,7 @@ export const ArchiveNotesPage: React.FC = () => {
       {/* Notes List */}
       {loading ? (
         <div className="py-16 text-center">
-          <div className="w-8 h-8 rounded-full border-2 border-emerald-600 border-t-transparent animate-spin mx-auto mb-2" />
+          <div className="w-8 h-8 rounded-full border-2 border-blue-600 border-t-transparent animate-spin mx-auto mb-2" />
           <p className="text-xs text-slate-400">Memuat catatan pribadi...</p>
         </div>
       ) : filteredNotes.length === 0 ? (
@@ -215,7 +231,7 @@ export const ArchiveNotesPage: React.FC = () => {
           {!searchQuery && (
             <button
               onClick={handleOpenCreate}
-              className="inline-flex items-center gap-1.5 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs rounded-xl shadow-md transition"
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs rounded-xl shadow-md transition"
             >
               <Plus className="w-4 h-4" />
               <span>Tulis Catatan Pertama</span>
@@ -270,7 +286,7 @@ export const ArchiveNotesPage: React.FC = () => {
                     <Clock className="w-3 h-3" />
                     <span>Terakhir diperbarui: {formatDate(note.updatedAt)}</span>
                   </span>
-                  <span className="font-semibold text-emerald-800 bg-white/70 px-2 py-0.5 rounded-full border border-black/5">
+                  <span className="font-semibold text-blue-800 bg-white/70 px-2 py-0.5 rounded-full border border-black/5">
                     Pribadi
                   </span>
                 </div>
@@ -307,7 +323,7 @@ export const ArchiveNotesPage: React.FC = () => {
                   onChange={(e) => setNoteTitle(e.target.value)}
                   placeholder="Misal: Rangkuman Matematika Bab 3"
                   required
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                 />
               </div>
 
@@ -342,7 +358,7 @@ export const ArchiveNotesPage: React.FC = () => {
                   onChange={(e) => setNoteContent(e.target.value)}
                   placeholder="Tuliskan catatan, rumus penting, tugas rumah, atau rangkuman materi..."
                   required
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                 />
               </div>
 
@@ -357,7 +373,7 @@ export const ArchiveNotesPage: React.FC = () => {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-md transition disabled:opacity-50"
+                  className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-md transition disabled:opacity-50"
                 >
                   {saving ? 'Menyimpan...' : 'Simpan Catatan'}
                 </button>

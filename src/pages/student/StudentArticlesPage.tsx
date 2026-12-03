@@ -64,58 +64,64 @@ export const StudentArticlesPage: React.FC<{ onBack?: () => void }> = ({ onBack 
   });
 
   return (
-    <div className="min-h-screen bg-slate-50 pb-20">
-      {/* Top Header */}
-      <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 py-3 shadow-xs">
-        <div className="max-w-3xl mx-auto flex items-center justify-between">
-          <div className="flex items-center space-x-3">
+    <div className="min-h-screen bg-[#F4F8FF] pb-20 page-transition-enter">
+      <div className="max-w-3xl mx-auto px-4 pt-5 pb-2 space-y-4">
+        <div
+          className="rounded-3xl p-5 sm:p-6 text-white shadow-lg relative overflow-hidden"
+          style={{
+            background: 'linear-gradient(145deg, #082B55 0%, #0D47A1 60%, #2196F3 100%)',
+          }}
+        >
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center text-white shrink-0">
+                <BookOpen className="w-5 h-5" />
+              </div>
+              <div>
+                <h1 className="text-base sm:text-lg font-black text-white tracking-tight flex items-center gap-1.5">
+                  Artikel & Metode Pembelajaran
+                  <span className="text-[10px] bg-white/20 text-[#E3F2FD] px-2 py-0.5 rounded-full font-bold">
+                    Guru
+                  </span>
+                </h1>
+                <p className="text-[11px] text-[#E3F2FD]/85">Materi wawasan, metode belajar & artikel resmi guru Tamansiswa</p>
+              </div>
+            </div>
             {onBack && (
               <button
+                type="button"
                 onClick={onBack}
-                className="p-1.5 rounded-xl hover:bg-slate-100 text-slate-600 transition-colors"
+                className="px-3.5 py-2 rounded-2xl bg-white hover:bg-[#E3F2FD] text-[#0D47A1] text-xs font-extrabold flex items-center gap-1.5 shadow-xs transition shrink-0 cursor-pointer"
               >
-                <ArrowLeft className="w-5 h-5" />
+                <ArrowLeft className="w-4 h-4" />
+                <span className="hidden sm:inline">Kembali</span>
               </button>
             )}
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-xs">
-              <BookOpen className="w-5 h-5" />
-            </div>
-            <div>
-              <h1 className="text-base font-black text-slate-800 tracking-tight flex items-center gap-1.5">
-                Artikel & Metode Pembelajaran
-                <span className="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded-full font-bold">
-                  Guru
-                </span>
-              </h1>
-              <p className="text-[11px] text-slate-500">Materi wawasan, metode belajar & artikel resmi guru Tamansiswa</p>
-            </div>
           </div>
         </div>
-      </header>
 
-      <div className="max-w-3xl mx-auto px-4 py-4 space-y-4">
         {/* Search Bar */}
         <div className="relative">
-          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+          <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-[#0D47A1]/60" />
           <input
             type="text"
             placeholder="Cari artikel, topik, atau nama guru..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 shadow-xs"
+            className="w-full pl-10 pr-4 py-2.5 rounded-2xl bg-white border border-[#E3F2FD] text-sm focus:outline-none focus:ring-2 focus:ring-[#2196F3]/30 focus:border-[#2196F3] shadow-xs"
           />
         </div>
 
         {/* Category Pills */}
-        <div className="flex items-center space-x-2 overflow-x-auto pb-1 scrollbar-none">
+        <div className="flex items-center space-x-2 overflow-x-auto pb-1 no-scrollbar">
           {(['Semua', 'Artikel Guru', 'Metode Pembelajaran'] as const).map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap select-none ${
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap select-none cursor-pointer ${
                 activeCategory === cat
-                  ? 'bg-emerald-700 text-white shadow-xs shadow-emerald-700/20'
-                  : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'
+                  ? 'bg-[#0D47A1] text-white shadow-xs'
+                  : 'bg-white text-[#082B55]/80 border border-[#E3F2FD] hover:bg-[#E3F2FD]/60'
               }`}
             >
               {cat === 'Semua' ? 'Semua Artikel' : cat}
@@ -154,7 +160,7 @@ export const StudentArticlesPage: React.FC<{ onBack?: () => void }> = ({ onBack 
                 <article
                   key={art.id}
                   onClick={() => setSelectedArticle(art)}
-                  className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs hover:border-emerald-300 transition-all cursor-pointer group space-y-3"
+                  className="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs hover:border-blue-300 transition-all cursor-pointer group space-y-3"
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="space-y-1.5 flex-1">
@@ -163,7 +169,7 @@ export const StudentArticlesPage: React.FC<{ onBack?: () => void }> = ({ onBack 
                           className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
                             art.category === 'Metode Pembelajaran'
                               ? 'bg-amber-100 text-amber-800'
-                              : 'bg-emerald-100 text-emerald-800'
+                              : 'bg-blue-100 text-blue-800'
                           }`}
                         >
                           {art.category}
@@ -178,7 +184,7 @@ export const StudentArticlesPage: React.FC<{ onBack?: () => void }> = ({ onBack 
                         </span>
                       </div>
 
-                      <h2 className="text-sm sm:text-base font-bold text-slate-800 group-hover:text-emerald-700 transition-colors line-clamp-2">
+                      <h2 className="text-sm sm:text-base font-bold text-slate-800 group-hover:text-blue-700 transition-colors line-clamp-2">
                         {art.title}
                       </h2>
                     </div>
@@ -196,7 +202,7 @@ export const StudentArticlesPage: React.FC<{ onBack?: () => void }> = ({ onBack 
 
                   <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs text-slate-500">
                     <div className="flex items-center space-x-2">
-                      <div className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-[10px] uppercase">
+                      <div className="w-6 h-6 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-[10px] uppercase">
                         {art.authorAvatar ? (
                           <img
                             src={art.authorAvatar}
@@ -231,7 +237,7 @@ export const StudentArticlesPage: React.FC<{ onBack?: () => void }> = ({ onBack 
                         <Eye className="w-3.5 h-3.5" />
                         {art.readsCount || 120}
                       </span>
-                      <span className="text-emerald-700 font-bold flex items-center group-hover:translate-x-0.5 transition-transform">
+                      <span className="text-blue-700 font-bold flex items-center group-hover:translate-x-0.5 transition-transform">
                         Baca <ChevronRight className="w-3.5 h-3.5 ml-0.5" />
                       </span>
                     </div>
@@ -253,7 +259,7 @@ export const StudentArticlesPage: React.FC<{ onBack?: () => void }> = ({ onBack 
                 className={`text-[11px] font-bold px-2.5 py-1 rounded-full ${
                   selectedArticle.category === 'Metode Pembelajaran'
                     ? 'bg-amber-100 text-amber-800'
-                    : 'bg-emerald-100 text-emerald-800'
+                    : 'bg-blue-100 text-blue-800'
                 }`}
               >
                 {selectedArticle.category}
@@ -275,7 +281,7 @@ export const StudentArticlesPage: React.FC<{ onBack?: () => void }> = ({ onBack 
               {/* Author Info */}
               <div className="flex items-center justify-between pb-3 border-b border-slate-100">
                 <div className="flex items-center space-x-3">
-                  <div className="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm">
+                  <div className="w-10 h-10 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-sm">
                     {selectedArticle.authorAvatar ? (
                       <img
                         src={selectedArticle.authorAvatar}
@@ -318,8 +324,8 @@ export const StudentArticlesPage: React.FC<{ onBack?: () => void }> = ({ onBack 
               )}
 
               {/* Summary Highlight Box */}
-              <div className="p-3.5 bg-emerald-50/80 border-l-4 border-emerald-600 rounded-r-xl">
-                <p className="text-xs text-emerald-900 font-semibold italic">{selectedArticle.summary}</p>
+              <div className="p-3.5 bg-blue-50/80 border-l-4 border-blue-600 rounded-r-xl">
+                <p className="text-xs text-blue-900 font-semibold italic">{selectedArticle.summary}</p>
               </div>
 
               {/* Full Content Body */}

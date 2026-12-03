@@ -74,7 +74,7 @@ export const DeviceManagementTab: React.FC<DeviceManagementTabProps> = ({
       case 'tablet':
         return <Tablet className="w-5 h-5 text-indigo-600" />;
       default:
-        return <Laptop className="w-5 h-5 text-emerald-600" />;
+        return <Laptop className="w-5 h-5 text-blue-600" />;
     }
   };
 
@@ -110,12 +110,12 @@ export const DeviceManagementTab: React.FC<DeviceManagementTabProps> = ({
           <div>
             <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Sesi Login</span>
             <p className="text-3xl font-black text-slate-900 mt-1">{sessions.length}</p>
-            <span className="text-[11px] font-bold text-emerald-600 mt-1 inline-flex items-center gap-1">
+            <span className="text-[11px] font-bold text-blue-600 mt-1 inline-flex items-center gap-1">
               <CheckCircle2 className="w-3.5 h-3.5" /> Terdaftar Aktif
             </span>
           </div>
           <div className="w-12 h-12 rounded-2xl bg-slate-100 text-slate-700 flex items-center justify-center font-bold">
-            <ShieldCheck className="w-6 h-6 text-emerald-600" />
+            <ShieldCheck className="w-6 h-6 text-blue-600" />
           </div>
         </div>
 
@@ -187,7 +187,7 @@ export const DeviceManagementTab: React.FC<DeviceManagementTabProps> = ({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari pengguna, perangkat, OS..."
-            className="w-full pl-9 pr-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 font-medium"
+            className="w-full pl-9 pr-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 font-medium"
           />
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
         </div>
@@ -247,8 +247,8 @@ export const DeviceManagementTab: React.FC<DeviceManagementTabProps> = ({
                       {session.browser || 'Tidak Diketahui'}
                     </td>
                     <td className="p-3.5 text-center">
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 border border-emerald-200">
-                        <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
+                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-black bg-blue-100 text-blue-800 border border-blue-200">
+                        <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse" />
                         Online
                       </span>
                     </td>

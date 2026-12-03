@@ -77,20 +77,20 @@ interface StudentFeedPageProps {
   onOpenMusic?: () => void;
   onOpenDm?: () => void;
   onOpenReports?: () => void;
+  onOpenETamvesta?: () => void;
+  onOpenRolePortal?: () => void;
+  onOpenScanner?: () => void;
+  rolePortalLabel?: string;
 }
 
 export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
   onOpenAnnouncements,
   onOpenSubjects,
-  onOpenLibrary,
   onOpenQuiz,
-  onOpenQr,
   onOpenProfile,
-  onOpenArticles,
-  onOpenGames,
-  onOpenMusic,
-  onOpenDm,
-  onOpenReports,
+  onOpenRolePortal,
+  onOpenScanner,
+  rolePortalLabel,
 }) => {
   const { user, refreshUser, logout } = useAuth();
   const { showSuccess, showError } = useToast();
@@ -430,6 +430,22 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
     }));
   };
 
+  const handleSharePost = async (post: StudentPost) => {
+    const shareText = `${post.authorName} (@${post.authorUsername}) di TAMVESTA:\n"${(post.caption || '').slice(0, 140)}"`;
+    const shareUrl = typeof window !== 'undefined' ? window.location.origin : 'https://tamvesta.vercel.app';
+    try {
+      if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+        await navigator.share({ title: `Postingan ${post.authorName} • TAMVESTA`, text: shareText, url: shareUrl });
+        showSuccess('Berhasil Dibagikan', 'Postingan telah dibagikan.');
+        return;
+      }
+      if (typeof navigator !== 'undefined' && navigator.clipboard) {
+        await navigator.clipboard.writeText(`${shareText}\n${shareUrl}`);
+        showSuccess('Disalin ke Clipboard', 'Info postingan siap dibagikan.');
+      }
+    } catch (_) {}
+  };
+
   const handleSendComment = async (postId: string) => {
     const text = commentInputs[postId]?.trim();
     if (!text || !user) return;
@@ -533,430 +549,23 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
   // Group stories by author
   const myStories = stories.filter((s) => s.authorId === user?.id);
 
+  const userRole = (user?.role || 'siswa').toLowerCase();
+  const isStaffRole = userRole !== 'siswa';
+
   return (
-    <div className="max-w-2xl mx-auto px-3 sm:px-4 py-4 sm:py-5 space-y-4 sm:space-y-5 pb-32 sm:pb-36">
+    <div className="max-w-2xl mx-auto px-3 sm:px-4 py-4 sm:py-5 space-y-4 pb-28 sm:pb-32 page-transition-enter">
       {/* ------------------------------------------------------------- */}
-      {/* 1. HEADER UTAMA: SELAMAT DATANG TAMVESTA & HELLO NAMA */}
+      {/* A. PENCARIAN AKUN (Paling Atas Konten Beranda) */}
       {/* ------------------------------------------------------------- */}
-      <div className="bg-gradient-to-r from-emerald-800 via-teal-800 to-cyan-900 rounded-3xl p-4 sm:p-6 text-white shadow-xl relative overflow-hidden w-full">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-2xl pointer-events-none" />
-
-        <div className="relative z-10 flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
-            {/* Mascot Avatar */}
-            <div
-              onClick={() => onOpenProfile && onOpenProfile()}
-              className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl overflow-hidden border-2 border-emerald-400/40 shadow-md shrink-0 bg-slate-900 cursor-pointer hover:scale-105 transition"
-            >
-              <img
-                src={user?.avatarUrl || '/assets/tamvesta_mascot.jpg'}
-                alt="Logo Tamvesta"
-                className="w-full h-full object-cover"
-              />
-            </div>
-
-            <div className="space-y-0.5 min-w-0">
-              <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/10 backdrop-blur-sm text-xs font-semibold text-emerald-200 border border-white/15">
-                Selamat Datang di TAMVESTA
-              </span>
-              <h1 className="text-base sm:text-lg font-bold tracking-tight text-white leading-tight truncate flex items-center gap-1.5 flex-wrap">
-                <span className="truncate">Hello!, {user?.name || 'Siswa'}</span>
-                {user?.isVerified && (
-                  <VerifiedBadge
-                    size="sm"
-                    isDeveloper={user?.role === 'support' || user?.isDeveloper || user?.username?.toLowerCase() === 'tamvesta'}
-                  />
-                )}
-              </h1>
-              <p className="text-xs sm:text-sm text-teal-100 flex items-center gap-1.5 truncate">
-                <span className="truncate">@{user?.username}</span>
-                <span>•</span>
-                <span className="font-semibold text-amber-300 truncate">{user?.kelas || 'Tamansiswa Batam'}</span>
-              </p>
-            </div>
-          </div>
-
-          {/* ------------------------------------------------------------- */}
-          {/* TOMBOL PUSAT KONTROL & MENU GARIS TIGA */}
-          {/* ------------------------------------------------------------- */}
-          <div className="flex items-center gap-2 shrink-0">
-            {/* Tombol Cepat Lonceng Pusat Kontrol Notifikasi Siswa */}
-            <button
-              type="button"
-              onClick={() => setIsNotificationsOpen(true)}
-              className="relative p-2.5 sm:p-3 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 text-white border border-white/25 backdrop-blur-md shadow-lg transition flex items-center justify-center group cursor-pointer"
-              title="Pusat Kontrol & Notifikasi Siswa"
-            >
-              <Bell className="w-5 h-5 sm:w-6 sm:h-6 text-amber-300 group-hover:scale-110 transition shrink-0" />
-              {unreadNotifCount > 0 && (
-                <span className="absolute -top-1 -right-1 flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-rose-500 text-white text-[9px] font-black shadow-md animate-pulse">
-                  {unreadNotifCount > 9 ? '9+' : unreadNotifCount}
-                </span>
-              )}
-            </button>
-
-            {/* TOMBOL GARIS TIGA UTAMA (MENU KEBAWAH: Notifikasi, Refresh, Akun, Keluar) */}
-            <div className="relative shrink-0">
-              <button
-                type="button"
-                onClick={() => setIsMenuDropdownOpen(!isMenuDropdownOpen)}
-                className="relative p-2.5 sm:p-3 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-95 text-white border border-white/25 backdrop-blur-md shadow-lg transition flex items-center justify-center group cursor-pointer"
-                title="Menu Garis Tiga Siswa (Notifikasi, Refresh, Akun, Keluar)"
-              >
-                <Menu className="w-5 h-5 sm:w-6 sm:h-6 text-amber-300 group-hover:scale-110 transition shrink-0" />
-                {unreadNotifCount > 0 && (
-                  <span className="absolute -top-1 -right-1 flex h-4 min-w-4 px-1 items-center justify-center rounded-full bg-rose-500 text-white text-[9px] font-black shadow-md animate-pulse">
-                    {unreadNotifCount > 9 ? '9+' : unreadNotifCount}
-                  </span>
-                )}
-              </button>
-
-            {/* DROPDOWN MENU KEBAWAH */}
-            {isMenuDropdownOpen && (
-              <>
-                <div
-                  className="fixed inset-0 z-40 bg-slate-900/30 backdrop-blur-xs"
-                  onClick={() => setIsMenuDropdownOpen(false)}
-                />
-                <div className="absolute right-0 top-full mt-2 w-64 sm:w-72 bg-white text-slate-800 rounded-3xl shadow-2xl border border-slate-200/90 z-50 p-2.5 space-y-1.5 animate-in fade-in slide-in-from-top-3 duration-150">
-                  <div className="px-3 py-2 border-b border-slate-100 flex items-center justify-between">
-                    <div>
-                      <p className="text-xs font-bold text-slate-900">Menu TAMVESTA</p>
-                      <p className="text-[11px] text-slate-400">@{user?.username} • {user?.kelas || 'Siswa'}</p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setIsMenuDropdownOpen(false)}
-                      className="p-1 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100"
-                    >
-                      <X className="w-4 h-4" />
-                    </button>
-                  </div>
-
-                  {/* 1. NOTIFIKASI SEKOLAH */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsMenuDropdownOpen(false);
-                      setIsNotificationsOpen(true);
-                    }}
-                    className="w-full flex items-center justify-between p-2.5 rounded-2xl hover:bg-amber-50 text-slate-700 hover:text-amber-900 transition group text-left border border-transparent hover:border-amber-200"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 bg-amber-100 text-amber-700 rounded-xl group-hover:scale-105 transition relative">
-                        <Bell className="w-4 h-4" />
-                        {unreadNotifCount > 0 && (
-                          <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-rose-500 rounded-full" />
-                        )}
-                      </div>
-                      <div>
-                        <span className="text-sm font-bold block">Notifikasi Sekolah</span>
-                        <span className="text-[11px] text-slate-400 block">
-                          {unreadNotifCount > 0 ? `${unreadNotifCount} belum dibaca` : 'Lihat semua notifikasi'}
-                        </span>
-                      </div>
-                    </div>
-                    {unreadNotifCount > 0 ? (
-                      <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-rose-500 text-white shadow-xs">
-                        {unreadNotifCount}
-                      </span>
-                    ) : (
-                      <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition" />
-                    )}
-                  </button>
-
-                  {/* 2. REFRESH DATA & SINYAL ADMIN */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsMenuDropdownOpen(false);
-                      handleRefresh();
-                    }}
-                    disabled={refreshing}
-                    className="w-full flex items-center justify-between p-2.5 rounded-2xl hover:bg-emerald-50 text-slate-700 hover:text-emerald-900 transition group text-left border border-transparent hover:border-emerald-200 disabled:opacity-50"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 bg-emerald-100 text-emerald-700 rounded-xl group-hover:scale-105 transition">
-                        <RefreshCw className={`w-4 h-4 ${refreshing ? 'animate-spin text-emerald-600' : ''}`} />
-                      </div>
-                      <div>
-                        <span className="text-sm font-bold block">Refresh Data</span>
-                        <span className="text-[11px] text-slate-400 block">
-                          {refreshing ? 'Menyinkronkan data...' : 'Muat ulang & sinyal ke Admin'}
-                        </span>
-                      </div>
-                    </div>
-                    <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition" />
-                  </button>
-
-                  {/* 3. AKUN & PROFIL SISWA */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsMenuDropdownOpen(false);
-                      onOpenProfile?.();
-                    }}
-                    className="w-full flex items-center justify-between p-2.5 rounded-2xl hover:bg-sky-50 text-slate-700 hover:text-sky-900 transition group text-left border border-transparent hover:border-sky-200"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 bg-sky-100 text-sky-700 rounded-xl group-hover:scale-105 transition">
-                        <User className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <span className="text-sm font-bold block">Akun & Profil</span>
-                        <span className="text-[11px] text-slate-400 block">Biodata, foto & kelas siswa</span>
-                      </div>
-                    </div>
-                    <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition" />
-                  </button>
-
-                  {/* 4. JADWAL MATA PELAJARAN */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsMenuDropdownOpen(false);
-                      setIsScheduleModalOpen(true);
-                    }}
-                    className="w-full flex items-center justify-between p-2.5 rounded-2xl hover:bg-emerald-50 text-slate-700 hover:text-emerald-900 transition group text-left border border-transparent hover:border-emerald-200"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 bg-emerald-100 text-emerald-700 rounded-xl group-hover:scale-105 transition">
-                        <Calendar className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <span className="text-sm font-bold block">Jadwal Pelajaran</span>
-                        <span className="text-[11px] text-slate-400 block">Foto jadwal resmi & zoom in/out</span>
-                      </div>
-                    </div>
-                    <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition" />
-                  </button>
-
-                  {/* 5. INFORMASI PERANGKAT */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsMenuDropdownOpen(false);
-                      setIsDeviceModalOpen(true);
-                    }}
-                    className="w-full flex items-center justify-between p-2.5 rounded-2xl hover:bg-indigo-50 text-slate-700 hover:text-indigo-900 transition group text-left border border-transparent hover:border-indigo-200"
-                  >
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 bg-indigo-100 text-indigo-700 rounded-xl group-hover:scale-105 transition">
-                        <Smartphone className="w-4 h-4" />
-                      </div>
-                      <div>
-                        <span className="text-sm font-bold block">Informasi Perangkat</span>
-                        <span className="text-[11px] text-slate-400 block">Sesi login & status device aktif</span>
-                      </div>
-                    </div>
-                    <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition" />
-                  </button>
-
-                  {/* 4. FITUR KELUAR */}
-                  <div className="pt-1.5 border-t border-slate-100">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsMenuDropdownOpen(false);
-                        handleConfirmLogout();
-                      }}
-                      className="w-full flex items-center justify-between p-2.5 rounded-2xl hover:bg-rose-50 text-rose-600 transition group text-left border border-transparent hover:border-rose-200"
-                    >
-                      <div className="flex items-center gap-3">
-                        <div className="p-2 bg-rose-100 text-rose-600 rounded-xl group-hover:scale-105 transition">
-                          <LogOut className="w-4 h-4" />
-                        </div>
-                        <div>
-                          <span className="text-sm font-bold block text-rose-600">Keluar</span>
-                          <span className="text-[11px] text-rose-400 block">Keluar dari akun siswa</span>
-                        </div>
-                      </div>
-                      <ChevronRight className="w-4 h-4 text-rose-400 group-hover:translate-x-0.5 transition" />
-                    </button>
-                  </div>
-                </div>
-              </>
-            )}
-          </div>
-          </div>
-        </div>
-
-        {/* QUICK SHORTCUT ROW DI BAWAH SAMBUTAN */}
-        <div className="flex items-center gap-2 mt-3 pt-3 border-t border-white/15 w-full">
-          {/* Quick Refresh */}
-          <button
-            type="button"
-            onClick={handleRefresh}
-            disabled={refreshing}
-            className="flex-1 flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white backdrop-blur-sm border border-white/15 transition active:scale-95 disabled:opacity-60 text-xs font-bold"
-          >
-            <RefreshCw className={`w-3.5 h-3.5 text-emerald-300 ${refreshing ? 'animate-spin' : ''}`} />
-            <span>{refreshing ? 'Menyinkron...' : 'Refresh'}</span>
-          </button>
-
-          {/* Quick Garis Tiga Menu Trigger */}
-          <button
-            type="button"
-            onClick={() => setIsMenuDropdownOpen(true)}
-            className="flex-1 flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-amber-200 backdrop-blur-sm border border-white/20 transition active:scale-95 text-xs font-bold relative"
-          >
-            <Menu className="w-3.5 h-3.5 text-amber-300" />
-            <span>Menu Garis Tiga</span>
-            {unreadNotifCount > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full text-[9px] font-black bg-rose-500 text-white">
-                {unreadNotifCount}
-              </span>
-            )}
-          </button>
-        </div>
-
-        {/* Status Sinyal Refresh Terhubung ke Admin */}
-        {refreshStatus && (
-          <div
-            className={`mt-3 p-3 rounded-2xl text-xs font-bold flex items-center justify-between border backdrop-blur-md animate-in fade-in transition ${
-              refreshStatus.type === 'pending'
-                ? 'bg-amber-500/20 border-amber-400/50 text-amber-100'
-                : refreshStatus.type === 'success'
-                ? 'bg-emerald-500/25 border-emerald-400/50 text-emerald-100'
-                : 'bg-rose-500/25 border-rose-400/50 text-rose-100'
-            }`}
-          >
-            <div className="flex items-center gap-2.5">
-              {refreshStatus.type === 'pending' ? (
-                <RefreshCw className="w-4 h-4 text-amber-300 animate-spin shrink-0" />
-              ) : refreshStatus.type === 'success' ? (
-                <CheckCircle2 className="w-4 h-4 text-emerald-300 shrink-0" />
-              ) : (
-                <AlertCircle className="w-4 h-4 text-rose-300 shrink-0" />
-              )}
-              <span className="leading-snug">{refreshStatus.message}</span>
-            </div>
-            <button
-              type="button"
-              onClick={() => setRefreshStatus(null)}
-              className="p-1 text-white/80 hover:text-white shrink-0 ml-2"
-            >
-              ✕
-            </button>
-          </div>
-        )}
-
-        {/* Quick Hub Navigation: Pengumuman, Mapel, Jadwal, Permainan, Artikel, DM, Laporan */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-8 gap-1.5 sm:gap-2 mt-4 pt-3 border-t border-white/10 text-white text-xs font-bold">
-          <button
-            onClick={onOpenAnnouncements}
-            className="flex items-center justify-center gap-1.5 py-2 px-1.5 bg-white/10 hover:bg-white/20 rounded-xl transition"
-          >
-            <Megaphone className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-            <span className="truncate">Pengumuman</span>
-          </button>
-          <button
-            onClick={onOpenSubjects}
-            className="flex items-center justify-center gap-1.5 py-2 px-1.5 bg-white/10 hover:bg-white/20 rounded-xl transition"
-          >
-            <BookOpen className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
-            <span className="truncate">Mata Pelajaran</span>
-          </button>
-          <button
-            onClick={() => setIsScheduleModalOpen(true)}
-            className="flex items-center justify-center gap-1.5 py-2 px-1.5 bg-white/10 hover:bg-white/20 rounded-xl transition"
-          >
-            <Calendar className="w-3.5 h-3.5 text-cyan-300 shrink-0" />
-            <span className="truncate">Jadwal</span>
-          </button>
-          <button
-            onClick={onOpenGames}
-            className="flex items-center justify-center gap-1.5 py-2 px-1.5 bg-purple-500/30 hover:bg-purple-500/40 text-purple-200 border border-purple-400/40 rounded-xl transition font-black shadow-sm"
-          >
-            <Gamepad2 className="w-3.5 h-3.5 text-purple-300 shrink-0" />
-            <span className="truncate">Permainan</span>
-          </button>
-          <button
-            onClick={onOpenMusic}
-            className="flex items-center justify-center gap-1.5 py-2 px-1.5 bg-violet-500/30 hover:bg-violet-500/40 text-violet-100 border border-violet-400/40 rounded-xl transition font-black shadow-sm"
-          >
-            <Music className="w-3.5 h-3.5 text-violet-200 shrink-0" />
-            <span className="truncate">TAMVESTA MUSIC</span>
-          </button>
-          <button
-            onClick={onOpenArticles}
-            className="flex items-center justify-center gap-1.5 py-2 px-1.5 bg-amber-400/20 hover:bg-amber-400/30 text-amber-200 border border-amber-300/30 rounded-xl transition font-semibold"
-          >
-            <BookOpen className="w-3.5 h-3.5 text-amber-300 shrink-0" />
-            <span className="truncate">Artikel Guru</span>
-          </button>
-          {/* DM / Pesan */}
-          <button
-            onClick={onOpenDm}
-            className="flex items-center justify-center gap-1.5 py-2 px-1.5 bg-emerald-500/30 hover:bg-emerald-500/40 text-emerald-200 border border-emerald-400/30 rounded-xl transition font-bold relative"
-          >
-            <MessageCircle className="w-3.5 h-3.5 text-emerald-300 shrink-0" />
-            <span className="truncate">Pesan DM</span>
-            {unreadDmCount > 0 && (
-              <span className="w-4 h-4 bg-rose-500 text-white rounded-full text-[9px] font-black flex items-center justify-center shadow-xs">
-                {unreadDmCount}
-              </span>
-            )}
-          </button>
-          {/* Laporan Sekolah */}
-          <button
-            onClick={onOpenReports}
-            className="flex items-center justify-center gap-1.5 py-2 px-1.5 bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 border border-indigo-400/30 rounded-xl transition font-bold"
-          >
-            <Shield className="w-3.5 h-3.5 text-indigo-300 shrink-0" />
-            <span className="truncate">Laporan</span>
-          </button>
-        </div>
-      </div>
-
-      {/* Featured Banner: Permainan Siswa (Who's the Spy & Mafia) */}
-      <div
-        onClick={onOpenGames}
-        className="cursor-pointer group relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-4 border border-indigo-800/40 hover:border-indigo-500/60 transition shadow-lg text-white"
-      >
-        <div className="flex items-center justify-between gap-3 relative z-10">
-          <div className="flex items-center gap-3">
-            <div className="w-11 h-11 rounded-2xl bg-indigo-600/30 border border-indigo-500/40 flex items-center justify-center text-indigo-400 group-hover:scale-110 transition-transform">
-              <Gamepad2 className="w-6 h-6" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-sm font-black text-white group-hover:text-indigo-300 transition-colors">
-                  Permainan Siswa: Who's the Spy & Mafia
-                </span>
-                <span className="text-[10px] bg-indigo-500/30 border border-indigo-400/40 text-indigo-200 px-2 py-0.2 rounded-full font-bold">
-                  Multiplayer
-                </span>
-              </div>
-              <p className="text-[11px] text-slate-400 mt-0.5">
-                Mainkan bersama teman saat jam istirahat atau jam kosong!
-              </p>
-            </div>
-          </div>
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              onOpenGames && onOpenGames();
-            }}
-            className="px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold transition shadow whitespace-nowrap"
-          >
-            Mainkan
-          </button>
-        </div>
-      </div>
-
-      {/* ------------------------------------------------------------- */}
-      {/* 1B. SEARCH ACCOUNT DI ATAS STORY (Real-Time) */}
-      {/* ------------------------------------------------------------- */}
-      <div className="bg-white rounded-3xl p-3 sm:p-4 border border-slate-200/90 shadow-xs space-y-2 relative">
+      <div className="bg-white rounded-3xl p-3 sm:p-3.5 border border-[#E3F2FD] shadow-[0_6px_22px_rgba(13,71,161,0.06)] space-y-2 relative">
         <div className="relative">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
+          <Search className="w-4.5 h-4.5 text-[#0D47A1]/70 absolute left-3.5 top-3" />
           <input
             type="text"
             value={accountSearchQuery}
             onChange={(e) => setAccountSearchQuery(e.target.value)}
-            placeholder="Cari akun berdasarkan nama lengkap, @username, atau Student ID (TSID)..."
-            className="w-full pl-10 pr-9 py-2.5 rounded-2xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/25 focus:border-emerald-500 text-xs sm:text-sm font-medium text-slate-800"
+            placeholder="Cari akun siswa atau guru..."
+            className="w-full pl-11 pr-9 py-2.5 rounded-2xl border border-[#E3F2FD] bg-[#E3F2FD]/35 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#2196F3]/30 focus:border-[#2196F3] text-xs sm:text-sm font-medium text-[#082B55] placeholder:text-[#0D47A1]/50 transition"
           />
           {accountSearchQuery && (
             <button
@@ -965,7 +574,7 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
                 setAccountSearchQuery('');
                 setAccountSearchResults([]);
               }}
-              className="absolute right-3 top-2.5 p-0.5 rounded-full text-slate-400 hover:text-slate-700"
+              className="absolute right-3 top-2.5 p-0.5 rounded-full text-[#0D47A1]/60 hover:text-[#082B55]"
             >
               <X className="w-4 h-4" />
             </button>
@@ -973,9 +582,9 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
         </div>
 
         {accountSearchQuery.trim() && (
-          <div className="bg-white rounded-2xl border border-slate-200 divide-y divide-slate-100 max-h-64 overflow-y-auto shadow-md">
+          <div className="bg-white rounded-2xl border border-[#E3F2FD] divide-y divide-[#E3F2FD] max-h-68 overflow-y-auto shadow-lg">
             {searchingAccounts ? (
-              <p className="p-3 text-xs text-slate-500 text-center">Mencari akun...</p>
+              <p className="p-3 text-xs text-[#0D47A1]/70 text-center font-medium">Mencari akun siswa & guru...</p>
             ) : accountSearchResults.length === 0 ? (
               <p className="p-3 text-xs text-slate-500 text-center">Akun tidak ditemukan.</p>
             ) : (
@@ -989,30 +598,31 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
                       setAccountSearchQuery('');
                     }
                   }}
-                  className="w-full flex items-center justify-between gap-3 p-2.5 hover:bg-emerald-50/70 transition text-left"
+                  className="w-full flex items-center justify-between gap-3 p-2.5 hover:bg-[#E3F2FD]/60 transition text-left cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     <img
                       src={
                         acc.avatarUrl ||
-                        `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(acc.name || 'U')}&backgroundColor=0284c7`
+                        `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(acc.name || 'U')}&backgroundColor=0D47A1`
                       }
                       alt={acc.name}
-                      className="w-9 h-9 rounded-full object-cover border border-slate-200 shrink-0"
+                      className="w-10 h-10 rounded-full object-cover border border-[#64B5F6]/50 shrink-0 bg-[#E3F2FD]"
                     />
                     <div className="min-w-0">
-                      <p className="text-xs font-black text-slate-900 flex items-center gap-1 truncate">
+                      <p className="text-xs sm:text-sm font-bold text-[#082B55] flex items-center gap-1 truncate">
                         <span className="truncate">{acc.name}</span>
                         <UserBadges user={acc} size="xs" />
                       </p>
-                      <p className="text-[11px] text-slate-500 truncate">
+                      <p className="text-[11px] text-[#0D47A1]/75 truncate">
                         @{acc.username}
+                        {acc.role ? ` • ${acc.role === 'guru' ? 'Guru' : acc.role === 'siswa' ? 'Siswa' : acc.role.toUpperCase()}` : ''}
+                        {acc.kelas ? ` • ${acc.kelas}` : acc.jabatan ? ` • ${acc.jabatan}` : ''}
                         {acc.tsidNumber ? ` • ${acc.tsidNumber}` : ''}
-                        {acc.kelas ? ` • ${acc.kelas}` : ''}
                       </p>
                     </div>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-slate-400 shrink-0" />
+                  <ChevronRight className="w-4 h-4 text-[#2196F3] shrink-0" />
                 </button>
               ))
             )}
@@ -1021,10 +631,82 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
       </div>
 
       {/* ------------------------------------------------------------- */}
-      {/* 2. STORY BAR (Dengan Indikator Hijau Untuk Story Aktif) */}
+      {/* B. WELCOME SECTION (Light Blue -> Deep Blue Gradient) */}
       {/* ------------------------------------------------------------- */}
-      <div className="bg-white rounded-3xl p-3 sm:p-4 border border-slate-200/90 shadow-xs">
-        <div className="flex items-center gap-3 overflow-x-auto pb-1 scrollbar-none">
+      <div
+        className="rounded-3xl p-4 sm:p-5 text-white shadow-[0_14px_34px_-10px_rgba(13,71,161,0.45)] relative overflow-hidden w-full"
+        style={{
+          background: 'linear-gradient(135deg, #2196F3 0%, #0D47A1 58%, #082B55 100%)',
+        }}
+      >
+        <div className="absolute -right-12 -top-12 w-48 h-48 rounded-full bg-[#64B5F6]/20 blur-2xl pointer-events-none" />
+        <div className="absolute -left-10 -bottom-12 w-40 h-40 rounded-full bg-white/10 blur-2xl pointer-events-none" />
+
+        <div className="relative z-10 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <button
+              type="button"
+              onClick={() => onOpenProfile && onOpenProfile()}
+              className="w-13 h-13 sm:w-15 sm:h-15 rounded-2xl overflow-hidden border-2 border-white/75 shadow-md shrink-0 bg-white/20 hover:scale-105 transition cursor-pointer"
+              title="Buka Profil"
+            >
+              <img
+                src={
+                  user?.avatarUrl ||
+                  `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(user?.name || 'U')}&backgroundColor=0D47A1`
+                }
+                alt={user?.name || 'Pengguna TAMVESTA'}
+                className="w-full h-full object-cover"
+              />
+            </button>
+
+            <div className="space-y-0.5 min-w-0">
+              <span className="inline-block px-2.5 py-0.5 rounded-full bg-white/15 backdrop-blur-sm text-[11px] font-bold text-[#E3F2FD] border border-white/20">
+                Selamat Datang di TAMVESTA
+              </span>
+              <h1 className="text-base sm:text-lg font-extrabold tracking-tight text-white leading-tight truncate flex items-center gap-1.5">
+                <span className="truncate">Hello!, {user?.name || 'Pengguna'}</span>
+                <UserBadges user={user} size="sm" />
+              </h1>
+              <p className="text-xs text-[#E3F2FD]/90 flex items-center gap-1.5 truncate font-medium">
+                <span className="truncate">@{user?.username}</span>
+                <span>•</span>
+                <span className="font-bold text-white truncate">
+                  {user?.kelas || user?.jabatan || 'Perguruan Tamansiswa Batam'}
+                </span>
+              </p>
+            </div>
+          </div>
+
+          {isStaffRole && onOpenRolePortal && (
+            <div className="flex flex-col sm:flex-row items-end sm:items-center gap-1.5 shrink-0">
+              <button
+                type="button"
+                onClick={onOpenRolePortal}
+                className="px-3 py-2 rounded-2xl bg-white hover:bg-[#E3F2FD] text-[#0D47A1] text-[11px] font-extrabold shadow-md transition active:scale-95 cursor-pointer whitespace-nowrap"
+              >
+                {rolePortalLabel || 'Portal Manajemen'}
+              </button>
+              {['admin', 'guru', 'osis', 'kepala_sekolah', 'panitia'].includes(userRole) && onOpenScanner && (
+                <button
+                  type="button"
+                  onClick={onOpenScanner}
+                  className="px-3 py-2 rounded-2xl bg-white/15 hover:bg-white/25 text-white border border-white/30 text-[11px] font-bold transition flex items-center gap-1 cursor-pointer"
+                >
+                  <QrCode className="w-3.5 h-3.5" />
+                  <span>Scanner</span>
+                </button>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* ------------------------------------------------------------- */}
+      {/* C. STORY BAR TAMVESTA (Horizontal Instagram Style) */}
+      {/* ------------------------------------------------------------- */}
+      <div className="bg-white rounded-3xl p-3 sm:p-4 border border-[#E3F2FD] shadow-[0_4px_20px_rgba(13,71,161,0.05)]">
+        <div className="flex items-center gap-3 overflow-x-auto pb-1 no-scrollbar">
           {/* Add Story Button / My Story */}
           <div className="flex flex-col items-center gap-1 shrink-0 cursor-pointer group">
             <div
@@ -1038,8 +720,8 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
               }}
               className={`relative w-15 h-15 rounded-full p-0.5 ${
                 myStories.length > 0
-                  ? 'bg-gradient-to-tr from-emerald-500 via-green-500 to-teal-400 ring-2 ring-emerald-400/30'
-                  : 'bg-slate-200'
+                  ? 'bg-gradient-to-tr from-[#64B5F6] via-[#2196F3] to-[#0D47A1] ring-2 ring-[#2196F3]/25'
+                  : 'bg-[#E3F2FD]'
               }`}
             >
               <div className="w-full h-full rounded-full overflow-hidden bg-white p-0.5">
@@ -1047,8 +729,8 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
                   src={
                     user?.avatarUrl ||
                     `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(
-                      user?.name || 'Siswa'
-                    )}&backgroundColor=0284c7`
+                      user?.name || 'Pengguna'
+                    )}&backgroundColor=0D47A1`
                   }
                   alt={user?.name}
                   className="w-full h-full rounded-full object-cover group-hover:scale-105 transition"
@@ -1060,13 +742,13 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
                   e.stopPropagation();
                   setIsCreateStoryOpen(true);
                 }}
-                className="absolute bottom-0 right-0 w-5 h-5 rounded-full bg-emerald-600 text-white flex items-center justify-center border-2 border-white shadow-xs hover:scale-110 transition"
+                className="absolute bottom-0 right-0 w-5 h-5 rounded-full bg-[#2196F3] text-white flex items-center justify-center border-2 border-white shadow-xs hover:scale-110 transition"
                 title="Tambah Story Baru"
               >
                 <Plus className="w-3 h-3 stroke-[3]" />
               </button>
             </div>
-            <span className="text-[10px] font-bold text-slate-700 truncate max-w-[64px]">
+            <span className="text-[10px] font-bold text-[#082B55] truncate max-w-[64px]">
               {myStories.length > 0 ? 'Story Anda' : 'Tambah Story'}
             </span>
           </div>
@@ -1094,21 +776,21 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
                 }}
                 className="flex flex-col items-center gap-1 shrink-0 cursor-pointer group"
               >
-                <div className="w-15 h-15 rounded-full p-0.5 bg-gradient-to-tr from-emerald-500 via-teal-500 to-cyan-500 animate-in fade-in shadow-xs">
+                <div className="w-15 h-15 rounded-full p-0.5 bg-gradient-to-tr from-[#64B5F6] via-[#2196F3] to-[#0D47A1] shadow-xs">
                   <div className="w-full h-full rounded-full overflow-hidden bg-white p-0.5">
                     <img
                       src={
                         story.authorAvatar ||
                         `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(
                           story.authorName
-                        )}&backgroundColor=0284c7`
+                        )}&backgroundColor=0D47A1`
                       }
                       alt={story.authorName}
                       className="w-full h-full rounded-full object-cover group-hover:scale-105 transition"
                     />
                   </div>
                 </div>
-                <span className="text-[10px] font-semibold text-slate-700 truncate max-w-[64px]">
+                <span className="text-[10px] font-semibold text-[#082B55]/85 truncate max-w-[64px]">
                   {story.authorName.split(' ')[0]}
                 </span>
               </div>
@@ -1118,106 +800,111 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
       </div>
 
       {/* ------------------------------------------------------------- */}
-      {/* 3. QUICK CREATE POST PROMPT (Disesuaikan untuk Akun Support) */}
+      {/* D. CREATE POST COMPOSER + TWITTER/X FEED TIMELINE */}
       {/* ------------------------------------------------------------- */}
       {isSupportUser ? (
-        <div className="rounded-3xl p-4 sm:p-5 bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-500 text-slate-900 shadow-xl border border-amber-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 animate-in fade-in">
+        <div className="rounded-3xl p-4 sm:p-5 bg-gradient-to-r from-[#082B55] via-[#0D47A1] to-[#2196F3] text-white shadow-lg border border-[#64B5F6]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-slate-900/10 border border-slate-900/15 flex items-center justify-center shrink-0">
-              <Sparkles className="w-6 h-6 text-slate-900 fill-slate-900" />
+            <div className="w-11 h-11 rounded-2xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+              <Sparkles className="w-5 h-5 text-[#E3F2FD]" />
             </div>
             <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="text-sm sm:text-base font-black">Panel Siaran Developer & Support TAMVESTA</h3>
-                <span className="px-2 py-0.5 rounded-full text-[10px] bg-slate-900 text-amber-300 font-black uppercase">
-                  Akun Developer Resmi
-                </span>
-              </div>
-              <p className="text-xs text-slate-900/80 font-semibold mt-0.5">
-                Posting pesan atau pengumuman yang akan langsung masuk ke feed seluruh siswa Tamansiswa Batam.
+              <h3 className="text-sm font-black">Siaran Resmi Support TAMVESTA</h3>
+              <p className="text-xs text-[#E3F2FD]/85 mt-0.5">
+                Publikasikan pengumuman keamanan & informasi ke timeline TAMVESTA.
               </p>
             </div>
           </div>
           <button
             type="button"
             onClick={() => setIsCreatePostOpen(true)}
-            className="px-4.5 py-2.5 bg-slate-900 hover:bg-slate-800 active:scale-95 text-amber-300 rounded-2xl text-xs font-black shadow-lg flex items-center justify-center gap-2 transition shrink-0"
+            className="px-4 py-2.5 bg-white hover:bg-[#E3F2FD] text-[#0D47A1] rounded-2xl text-xs font-extrabold shadow flex items-center justify-center gap-1.5 transition shrink-0 cursor-pointer"
           >
-            <Plus className="w-4 h-4 text-amber-300 stroke-[3]" />
-            <span>Siarkan Pesan Support</span>
+            <Plus className="w-4 h-4 stroke-[2.5]" />
+            <span>Buat Postingan</span>
           </button>
         </div>
       ) : (
-        <div className="bg-white rounded-2xl p-3.5 border border-slate-200/90 shadow-xs flex items-center gap-3">
+        <div className="bg-white rounded-3xl p-3.5 border border-[#E3F2FD] shadow-[0_4px_18px_rgba(13,71,161,0.04)] flex items-center gap-3">
           <img
             src={
               user?.avatarUrl ||
               `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(
-                user?.name || 'Siswa'
-              )}&backgroundColor=0284c7`
+                user?.name || 'Pengguna'
+              )}&backgroundColor=0D47A1`
             }
             alt={user?.name}
-            className="w-10 h-10 rounded-2xl object-cover border border-slate-200"
+            className="w-10 h-10 rounded-full object-cover border border-[#64B5F6]/40 bg-[#E3F2FD]"
           />
           <button
+            type="button"
             onClick={() => setIsCreatePostOpen(true)}
-            className="flex-1 text-left px-4 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs sm:text-sm text-slate-500 transition font-medium truncate"
+            className="flex-1 text-left px-4 py-2.5 rounded-2xl bg-[#E3F2FD]/45 hover:bg-[#E3F2FD] border border-[#E3F2FD] text-xs sm:text-sm text-[#0D47A1]/80 transition font-medium truncate cursor-pointer"
           >
-            Bagikan cerita atau kegiatan belajarmu hari ini...
+            Apa yang ingin kamu bagikan di TAMVESTA hari ini?
           </button>
           <button
+            type="button"
             onClick={() => setIsCreatePostOpen(true)}
-            className="p-2.5 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition"
+            className="p-2.5 rounded-2xl bg-[#E3F2FD] text-[#0D47A1] hover:bg-[#64B5F6]/30 transition cursor-pointer"
             title="Tambah Foto atau Video"
           >
-            <ImageIcon className="w-4 h-4" />
+            <ImageIcon className="w-4.5 h-4.5" />
           </button>
         </div>
       )}
 
-      {/* ------------------------------------------------------------- */}
-      {/* 4. FEED HEADER & REFRESH */}
-      {/* ------------------------------------------------------------- */}
+      {/* Feed Timeline Header & Refresh */}
       <div className="flex items-center justify-between px-1">
         <div className="flex items-center gap-2">
-          <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse" />
-          <h2 className="text-xs sm:text-sm font-black uppercase tracking-wider text-slate-700">
-            Feed Siswa Tamansiswa
+          <span className="w-2.5 h-2.5 rounded-full bg-[#2196F3] animate-pulse" />
+          <h2 className="text-xs sm:text-sm font-black uppercase tracking-wider text-[#082B55]">
+            Linimasa TAMVESTA
           </h2>
         </div>
         <button
+          type="button"
           onClick={handleRefresh}
           disabled={refreshing}
-          className="flex items-center gap-1.5 text-xs text-slate-600 hover:text-emerald-700 font-bold transition disabled:opacity-50 bg-slate-100 hover:bg-slate-200 px-3 py-1.5 rounded-xl border border-slate-200 shadow-xs"
-          title="Segarkan sinyal dari admin dashboard dan muat feed terbaru"
+          className="flex items-center gap-1.5 text-xs text-[#0D47A1] hover:bg-[#E3F2FD] font-bold transition disabled:opacity-50 bg-white px-3 py-1.5 rounded-xl border border-[#E3F2FD] shadow-xs cursor-pointer"
         >
-          <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin text-emerald-600' : ''}`} />
-          <span>{refreshing ? 'Menyinkronkan...' : 'Segarkan Feed & Sinyal Admin'}</span>
+          <RefreshCw className={`w-3.5 h-3.5 text-[#2196F3] ${refreshing ? 'animate-spin' : ''}`} />
+          <span>{refreshing ? 'Menyinkronkan...' : 'Segarkan'}</span>
         </button>
       </div>
 
-      {/* ------------------------------------------------------------- */}
-      {/* 5. POST LIST */}
-      {/* ------------------------------------------------------------- */}
+      {/* Floating Twitter/X Style Compose Button */}
+      <button
+        type="button"
+        onClick={() => setIsCreatePostOpen(true)}
+        aria-label="Buat Postingan Baru"
+        title="Buat Postingan Baru"
+        className="fixed bottom-24 lg:bottom-8 right-4 sm:right-8 z-30 w-13 h-13 rounded-full bg-gradient-to-br from-[#2196F3] to-[#0D47A1] hover:from-[#1976D2] hover:to-[#082B55] text-white shadow-[0_12px_28px_rgba(13,71,161,0.4)] flex items-center justify-center active:scale-95 transition cursor-pointer"
+      >
+        <Plus className="w-6 h-6 stroke-[2.5]" />
+      </button>
+
+      {/* POST LIST */}
       {loading ? (
-        <div className="bg-white rounded-3xl p-12 text-center border border-slate-100 shadow-sm space-y-3">
-          <div className="w-8 h-8 rounded-full border-2 border-emerald-600 border-t-transparent animate-spin mx-auto" />
-          <p className="text-xs text-slate-500 font-medium">Memuat postingan siswa Tamvesta...</p>
+        <div className="bg-white rounded-3xl p-12 text-center border border-[#E3F2FD] shadow-xs space-y-3">
+          <div className="w-8 h-8 rounded-full border-2 border-[#2196F3] border-t-transparent animate-spin mx-auto" />
+          <p className="text-xs text-[#0D47A1]/70 font-medium">Memuat linimasa TAMVESTA...</p>
         </div>
       ) : posts.length === 0 ? (
-        <div className="bg-white rounded-3xl p-10 text-center border border-dashed border-slate-200 space-y-3">
-          <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mx-auto">
-            <Sparkles className="w-7 h-7 text-emerald-600" />
+        <div className="bg-white rounded-3xl p-10 text-center border border-dashed border-[#64B5F6]/60 space-y-3">
+          <div className="w-14 h-14 rounded-2xl bg-[#E3F2FD] text-[#0D47A1] flex items-center justify-center mx-auto">
+            <Sparkles className="w-7 h-7 text-[#2196F3]" />
           </div>
           <div>
-            <h3 className="text-base font-bold text-slate-900">Belum Ada Postingan Siswa</h3>
+            <h3 className="text-base font-bold text-[#082B55]">Belum Ada Postingan</h3>
             <p className="text-sm text-slate-500 max-w-sm mx-auto mt-1">
-              Jadilah yang pertama membagikan cerita belajar atau karya seni di TAMVESTA!
+              Jadilah yang pertama membagikan cerita belajar atau aktivitas sekolah di TAMVESTA!
             </p>
           </div>
           <button
+            type="button"
             onClick={() => setIsCreatePostOpen(true)}
-            className="inline-flex items-center gap-1.5 px-4.5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-sm font-semibold shadow-md transition active:scale-95"
+            className="inline-flex items-center gap-1.5 px-4.5 py-2.5 bg-[#0D47A1] hover:bg-[#082B55] text-white rounded-xl text-sm font-semibold shadow-md transition active:scale-95"
           >
             <Plus className="w-4 h-4 stroke-[2.5]" />
             <span>Buat Postingan Pertama</span>
@@ -1241,29 +928,22 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
                 key={post.id}
                 className={`rounded-3xl overflow-hidden transition-all duration-200 ${
                   isSupportPost
-                    ? 'bg-gradient-to-b from-amber-50/70 via-white to-white border-2 border-amber-400 shadow-xl shadow-amber-500/10 ring-1 ring-amber-400/30'
-                    : 'bg-white border border-slate-200/90 shadow-xs'
+                    ? 'bg-gradient-to-b from-[#E3F2FD]/65 via-white to-white border-2 border-[#2196F3] shadow-md'
+                    : 'bg-white border border-[#E3F2FD] shadow-[0_4px_20px_rgba(13,71,161,0.04)] hover:border-[#64B5F6]/70'
                 }`}
               >
                 {/* Official Support Post Top Banner */}
                 {isSupportPost && (
-                  <div className="bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-500 text-slate-900 px-4 py-2 flex items-center justify-between text-xs font-black shadow-inner">
+                  <div className="bg-gradient-to-r from-[#082B55] via-[#0D47A1] to-[#2196F3] text-white px-4 py-2 flex items-center justify-between text-xs font-black">
                     <div className="flex items-center gap-2">
-                      <div className="w-5 h-5 rounded-full bg-slate-900/15 flex items-center justify-center">
-                        <Sparkles className="w-3.5 h-3.5 text-slate-900 fill-slate-900" />
-                      </div>
-                      <span className="tracking-wide">PESAN & PENGUMUMAN RESMI SUPPORT TAMVESTA</span>
+                      <Sparkles className="w-3.5 h-3.5 text-[#E3F2FD]" />
+                      <span className="tracking-wide">PENGUMUMAN RESMI SUPPORT TAMVESTA</span>
                     </div>
-                    <div className="flex items-center gap-1.5">
-                      {post.isPinned && (
-                        <span className="px-2 py-0.5 rounded-full bg-slate-900 text-amber-300 text-[10px] font-black flex items-center gap-1">
-                          <Pin className="w-2.5 h-2.5 fill-amber-300" /> DIPIN
-                        </span>
-                      )}
-                      <span className="px-2 py-0.5 rounded-full bg-white/70 text-slate-900 text-[10px] font-extrabold uppercase">
-                        Info Resmi
+                    {post.isPinned && (
+                      <span className="px-2 py-0.5 rounded-full bg-white/20 text-white text-[10px] font-black flex items-center gap-1">
+                        <Pin className="w-2.5 h-2.5" /> DIPIN
                       </span>
-                    </div>
+                    )}
                   </div>
                 )}
                 {/* Post Author Header */}
@@ -1290,7 +970,7 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
                         <button
                           type="button"
                           onClick={() => setSelectedProfileUsername(post.authorUsername)}
-                          className="font-bold text-sm sm:text-base text-slate-900 hover:text-emerald-700 transition flex items-center gap-1"
+                          className="font-bold text-sm sm:text-base text-[#082B55] hover:text-[#0D47A1] transition flex items-center gap-1"
                         >
                           <span>{post.authorName}</span>
                           <UserBadges
@@ -1312,7 +992,7 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
                             Developer Resmi
                           </span>
                         ) : (post as any).authorIsAlumni ? (
-                          <span className="px-1.5 py-0.2 rounded text-[11px] bg-purple-50 text-purple-700 font-bold border border-purple-200">
+                          <span className="px-1.5 py-0.2 rounded text-[11px] bg-sky-50 text-sky-700 font-bold border border-sky-200">
                             Alumni
                           </span>
                         ) : (
@@ -1330,8 +1010,8 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
                         {post.location && (
                           <>
                             <span>•</span>
-                            <span className="inline-flex items-center gap-0.5 text-emerald-700 font-semibold">
-                              <MapPin className="w-3 h-3" /> {post.location}
+                            <span className="inline-flex items-center gap-0.5 text-[#0D47A1] font-semibold">
+                              <MapPin className="w-3 h-3 text-[#2196F3]" /> {post.location}
                             </span>
                           </>
                         )}
@@ -1390,10 +1070,10 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
                       <button
                         type="button"
                         onClick={() => handleToggleFollow(post.authorId)}
-                        className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 transition ${
+                        className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 transition cursor-pointer ${
                           isFollowing
                             ? 'bg-slate-100 text-slate-600 hover:text-rose-600'
-                            : 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+                            : 'bg-[#E3F2FD] text-[#0D47A1] hover:bg-[#64B5F6]/30'
                         }`}
                       >
                         {isFollowing ? (
@@ -1464,7 +1144,7 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
                         <button
                           type="button"
                           onClick={() => handleSaveEditPost(post.id)}
-                          className="px-3.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700"
+                          className="px-3.5 py-1 rounded-lg bg-blue-600 text-white text-xs font-bold hover:bg-blue-700"
                         >
                           Simpan
                         </button>
@@ -1479,20 +1159,20 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
 
                 {/* Embedded Music Clip Banner */}
                 {post.music && (
-                  <div className="mx-4 mb-3 rounded-2xl bg-gradient-to-r from-violet-50 to-indigo-50 border border-violet-200/80 overflow-hidden">
+                  <div className="mx-4 mb-3 rounded-2xl bg-[#E3F2FD]/65 border border-[#64B5F6]/40 overflow-hidden">
                     <div className="p-2.5 flex items-center justify-between gap-2.5">
                       <div className="flex items-center gap-2.5 min-w-0">
                         <img
                           src={post.music.coverUrl || '/assets/tamvesta_mascot.jpg'}
                           alt={post.music.title}
-                          className="w-9 h-9 rounded-xl object-cover shrink-0 border border-violet-200"
+                          className="w-9 h-9 rounded-xl object-cover shrink-0 border border-[#64B5F6]/50"
                         />
                         <div className="min-w-0">
-                          <p className="text-xs font-black text-violet-950 truncate flex items-center gap-1">
-                            <Music className="w-3 h-3 text-violet-600 shrink-0" />
+                          <p className="text-xs font-black text-[#082B55] truncate flex items-center gap-1">
+                            <Music className="w-3 h-3 text-[#2196F3] shrink-0" />
                             <span className="truncate">{post.music.title}</span>
                           </p>
-                          <p className="text-[10px] text-violet-700 truncate">
+                          <p className="text-[10px] text-[#0D47A1] truncate">
                             {post.music.artist}
                             {(() => {
                               const start = Math.max(0, Math.floor(post.music.startSec || 0));
@@ -1511,7 +1191,7 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
                       <button
                         type="button"
                         onClick={() => togglePostMusic(post)}
-                        className="px-3 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-[11px] font-black flex items-center gap-1 shrink-0 transition"
+                        className="px-3 py-1.5 rounded-xl bg-[#0D47A1] hover:bg-[#082B55] text-white text-[11px] font-black flex items-center gap-1 shrink-0 transition cursor-pointer"
                       >
                         {playingPostMusicId === post.id ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
                         <span>{playingPostMusicId === post.id ? 'Pause' : 'Putar'}</span>
@@ -1622,27 +1302,36 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
                   );
                 })()}
 
-                {/* Action Bar (Like, Comment, Count) */}
-                <div className="p-3 sm:px-4 flex items-center justify-between border-t border-slate-100 text-xs">
-                  <div className="flex items-center gap-4">
+                {/* Action Bar (Like, Comment, Bagikan) */}
+                <div className="p-3 sm:px-4 flex items-center justify-between border-t border-[#E3F2FD] text-xs">
+                  <div className="flex items-center gap-5">
                     <button
                       type="button"
                       onClick={() => handleLike(post.id)}
-                      className={`flex items-center gap-1.5 font-bold transition active:scale-125 ${
-                        isLiked ? 'text-rose-600' : 'text-slate-600 hover:text-rose-600'
+                      className={`flex items-center gap-1.5 font-bold transition active:scale-125 cursor-pointer ${
+                        isLiked ? 'text-rose-600' : 'text-[#082B55]/70 hover:text-rose-600'
                       }`}
                     >
-                      <Heart className={`w-5 h-5 ${isLiked ? 'fill-rose-600 stroke-none' : ''}`} />
+                      <Heart className={`w-4.5 h-4.5 ${isLiked ? 'fill-rose-600 stroke-none' : ''}`} />
                       <span>{post.likes.length} Suka</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={() => handleToggleComments(post.id)}
-                      className="flex items-center gap-1.5 font-bold text-slate-600 hover:text-emerald-700 transition"
+                      className="flex items-center gap-1.5 font-bold text-[#082B55]/70 hover:text-[#0D47A1] transition cursor-pointer"
                     >
-                      <MessageCircle className="w-5 h-5" />
+                      <MessageCircle className="w-4.5 h-4.5" />
                       <span>{post.comments?.length || 0} Komentar</span>
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handleSharePost(post)}
+                      className="flex items-center gap-1.5 font-bold text-[#082B55]/70 hover:text-[#2196F3] transition cursor-pointer"
+                    >
+                      <Share2 className="w-4.5 h-4.5" />
+                      <span>Bagikan</span>
                     </button>
                   </div>
                 </div>
@@ -1680,7 +1369,7 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => setSelectedProfileUsername(comment.authorUsername)}
-                                  className="font-bold text-[11px] text-slate-900 hover:text-emerald-700 flex items-center gap-1"
+                                  className="font-bold text-[11px] text-[#082B55] hover:text-[#0D47A1] flex items-center gap-1"
                                 >
                                   <span>{comment.authorName}</span>
                                   <UserBadges
@@ -1701,8 +1390,8 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
                               </div>
                               {/* Indikator Balasan */}
                               {comment.replyToUsername && (
-                                <div className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-md mt-1 border border-emerald-100">
-                                  <Reply className="w-3 h-3 text-emerald-600 shrink-0" />
+                                <div className="inline-flex items-center gap-1 text-[10px] font-semibold text-[#0D47A1] bg-[#E3F2FD] px-2 py-0.5 rounded-md mt-1 border border-[#64B5F6]/35">
+                                  <Reply className="w-3 h-3 text-[#2196F3] shrink-0" />
                                   <span>Membalas @{comment.replyToUsername}</span>
                                 </div>
                               )}
@@ -1726,7 +1415,7 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
                                       },
                                     }));
                                   }}
-                                  className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-500 hover:text-emerald-700 hover:bg-emerald-50 px-2 py-0.5 rounded-lg transition active:scale-95"
+                                  className="inline-flex items-center gap-1 text-[10px] font-bold text-slate-500 hover:text-[#0D47A1] hover:bg-[#E3F2FD] px-2 py-0.5 rounded-lg transition active:scale-95"
                                   title={`Balas komentar ${comment.authorName}`}
                                 >
                                   <Reply className="w-3 h-3" />
@@ -1741,11 +1430,11 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
 
                     {/* Reply Banner */}
                     {replyingTo[post.id] && (
-                      <div className="flex items-center justify-between px-3 py-1.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 animate-in fade-in">
+                      <div className="flex items-center justify-between px-3 py-1.5 bg-[#E3F2FD] border border-[#64B5F6]/40 rounded-xl text-xs text-[#082B55] animate-in fade-in">
                         <div className="flex items-center gap-1.5 truncate">
-                          <Reply className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                          <Reply className="w-3.5 h-3.5 text-[#0D47A1] shrink-0" />
                           <span className="text-[11px] truncate">
-                            Membalas <strong className="font-bold text-emerald-950">@{replyingTo[post.id]!.authorUsername}</strong> ({replyingTo[post.id]!.authorName})
+                            Membalas <strong className="font-bold text-[#0D47A1]">@{replyingTo[post.id]!.authorUsername}</strong> ({replyingTo[post.id]!.authorName})
                           </span>
                         </div>
                         <button
@@ -1771,13 +1460,13 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
                           if (e.key === 'Enter') handleSendComment(post.id);
                         }}
                         placeholder="Tulis komentar positif..."
-                        className="flex-1 px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                        className="flex-1 px-3.5 py-2 bg-white border border-[#E3F2FD] rounded-xl text-xs text-[#082B55] focus:outline-none focus:ring-2 focus:ring-[#2196F3]/25"
                       />
                       <button
                         type="button"
                         onClick={() => handleSendComment(post.id)}
                         disabled={submittingComment[post.id] || !commentInputs[post.id]?.trim()}
-                        className="p-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition disabled:opacity-50"
+                        className="p-2.5 rounded-xl bg-[#0D47A1] hover:bg-[#082B55] text-white transition disabled:opacity-50"
                       >
                         <Send className="w-3.5 h-3.5" />
                       </button>
@@ -1897,359 +1586,7 @@ export const StudentFeedPage: React.FC<StudentFeedPageProps> = ({
         </div>
       )}
 
-      {/* ------------------------------------------------------------- */}
-      {/* 7. DRAWER MENU (GARIS TIGA) SISWA DARI BANNER SELAMAT DATANG */}
-      {/* ------------------------------------------------------------- */}
-      {isSideMenuOpen && (
-        <div className="fixed inset-0 z-50 overflow-hidden flex justify-end">
-          {/* Backdrop Blur */}
-          <div
-            className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm transition-opacity animate-in fade-in"
-            onClick={() => setIsSideMenuOpen(false)}
-          />
-
-          {/* Drawer Panel */}
-          <div className="relative w-full max-w-xs sm:max-w-sm bg-white h-full shadow-2xl flex flex-col z-10 animate-in slide-in-from-right duration-200">
-            {/* Drawer Header */}
-            <div className="p-4 bg-gradient-to-r from-emerald-800 to-teal-800 text-white flex items-center justify-between border-b border-white/10">
-              <div className="flex items-center gap-2.5">
-                <div className="p-2 bg-white/10 rounded-xl backdrop-blur-sm">
-                  <Menu className="w-5 h-5 text-white" />
-                </div>
-                <div>
-                  <h3 className="font-extrabold text-sm leading-tight text-white">Menu Tamvesta</h3>
-                  <p className="text-[10px] text-emerald-200">Navigasi Siswa Tamansiswa</p>
-                </div>
-              </div>
-              <button
-                onClick={() => setIsSideMenuOpen(false)}
-                className="p-1.5 text-white/80 hover:text-white hover:bg-white/10 rounded-xl transition"
-                title="Tutup Menu"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-
-            {/* Profile Info Card in Drawer */}
-            <div className="p-4 bg-slate-50 border-b border-slate-200">
-              <div className="flex items-center gap-3">
-                <img
-                  src={user?.avatarUrl || '/assets/tamvesta_mascot.jpg'}
-                  alt={user?.name}
-                  className="w-12 h-12 rounded-xl object-cover border-2 border-emerald-500 shadow-sm"
-                />
-                <div className="flex-1 min-w-0">
-                  <p className="font-black text-xs text-slate-800 truncate flex items-center gap-1">
-                    <span>{user?.name}</span>
-                    {user?.isVerified && <VerifiedBadge size="xs" />}
-                  </p>
-                  <p className="text-[11px] text-slate-500 font-mono truncate">@{user?.username}</p>
-                  <span className="inline-block mt-0.5 text-[9px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200">
-                    {user?.kelas || 'Siswa Tamvesta'}
-                  </span>
-                </div>
-              </div>
-
-              {/* Segarkan Sinyal Button */}
-              <button
-                onClick={() => {
-                  handleRefresh();
-                  setIsSideMenuOpen(false);
-                }}
-                disabled={refreshing}
-                className="w-full mt-3 flex items-center justify-center gap-2 py-2 px-3 rounded-xl bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200 text-xs font-bold transition disabled:opacity-50"
-              >
-                <RefreshCw className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`} />
-                <span>{refreshing ? 'Menyinkron Sinyal...' : 'Segarkan Sinyal & Centang Biru'}</span>
-              </button>
-            </div>
-
-            {/* Navigation Menu List */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-1.5">
-              <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 px-2 pb-1">
-                Navigasi Pembelajaran
-              </p>
-
-              <button
-                onClick={() => {
-                  setIsSideMenuOpen(false);
-                  onOpenSubjects?.();
-                }}
-                className="w-full flex items-center justify-between p-3 rounded-2xl hover:bg-emerald-50/70 text-slate-700 hover:text-emerald-800 transition group text-left border border-transparent hover:border-emerald-100"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-emerald-100 text-emerald-700 rounded-xl group-hover:scale-105 transition">
-                    <BookOpen className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-bold block">Mata Pelajaran</span>
-                    <span className="text-[10px] text-slate-400 block">Materi & tugas sekolah</span>
-                  </div>
-                </div>
-                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition" />
-              </button>
-
-              <button
-                onClick={() => {
-                  setIsSideMenuOpen(false);
-                  setIsScheduleModalOpen(true);
-                }}
-                className="w-full flex items-center justify-between p-3 rounded-2xl hover:bg-emerald-50/70 text-slate-700 hover:text-emerald-800 transition group text-left border border-transparent hover:border-emerald-100"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-emerald-100 text-emerald-700 rounded-xl group-hover:scale-105 transition">
-                    <Calendar className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-bold block">Jadwal Mata Pelajaran</span>
-                    <span className="text-[10px] text-slate-400 block">Jadwal resmi & zoom foto</span>
-                  </div>
-                </div>
-                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition" />
-              </button>
-
-              <button
-                onClick={() => {
-                  setIsSideMenuOpen(false);
-                  onOpenAnnouncements?.();
-                }}
-                className="w-full flex items-center justify-between p-3 rounded-2xl hover:bg-amber-50/70 text-slate-700 hover:text-amber-800 transition group text-left border border-transparent hover:border-amber-100"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-amber-100 text-amber-700 rounded-xl group-hover:scale-105 transition">
-                    <Megaphone className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-bold block">Pengumuman Sekolah</span>
-                    <span className="text-[10px] text-slate-400 block">Kabar resmi dari guru</span>
-                  </div>
-                </div>
-                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition" />
-              </button>
-
-              <button
-                onClick={() => {
-                  setIsSideMenuOpen(false);
-                  onOpenQuiz?.();
-                }}
-                className="w-full flex items-center justify-between p-3 rounded-2xl hover:bg-blue-50/70 text-slate-700 hover:text-blue-800 transition group text-left border border-transparent hover:border-blue-100"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-blue-100 text-blue-700 rounded-xl group-hover:scale-105 transition">
-                    <HelpCircle className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-bold block">Quiz & Ujian Online</span>
-                    <span className="text-[10px] text-slate-400 block">Token ujian & CBT</span>
-                  </div>
-                </div>
-                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition" />
-              </button>
-
-              <button
-                onClick={() => {
-                  setIsSideMenuOpen(false);
-                  onOpenGames?.();
-                }}
-                className="w-full flex items-center justify-between p-3 rounded-2xl hover:bg-purple-50/70 text-slate-700 hover:text-purple-800 transition group text-left border border-transparent hover:border-purple-100"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-purple-100 text-purple-700 rounded-xl group-hover:scale-105 transition">
-                    <Gamepad2 className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-bold block">Permainan Edukasi</span>
-                    <span className="text-[10px] text-slate-400 block">Who's the Spy & Mafia</span>
-                  </div>
-                </div>
-                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition" />
-              </button>
-
-              <button
-                onClick={() => {
-                  setIsSideMenuOpen(false);
-                  onOpenMusic?.();
-                }}
-                className="w-full flex items-center justify-between p-3 rounded-2xl hover:bg-violet-50/70 text-slate-700 hover:text-violet-800 transition group text-left border border-transparent hover:border-violet-100"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-violet-100 text-violet-700 rounded-xl group-hover:scale-105 transition">
-                    <Music className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-bold block">TAMVESTA MUSIC</span>
-                    <span className="text-[10px] text-slate-400 block">Streaming musik & playlist</span>
-                  </div>
-                </div>
-                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition" />
-              </button>
-
-              <button
-                onClick={() => {
-                  setIsSideMenuOpen(false);
-                  onOpenArticles?.();
-                }}
-                className="w-full flex items-center justify-between p-3 rounded-2xl hover:bg-orange-50/70 text-slate-700 hover:text-orange-800 transition group text-left border border-transparent hover:border-orange-100"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-orange-100 text-orange-700 rounded-xl group-hover:scale-105 transition">
-                    <BookOpen className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-bold block">Artikel Sekolah</span>
-                    <span className="text-[10px] text-slate-400 block">Karya tulis & berita</span>
-                  </div>
-                </div>
-                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition" />
-              </button>
-
-              {/* Menu Pesan & DM tepat di samping / bawah Artikel */}
-              <button
-                onClick={() => {
-                  setIsSideMenuOpen(false);
-                  onOpenDm?.();
-                }}
-                className="w-full flex items-center justify-between p-3 rounded-2xl hover:bg-emerald-50/70 text-slate-700 hover:text-emerald-800 transition group text-left border border-transparent hover:border-emerald-100"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-emerald-100 text-emerald-700 rounded-xl group-hover:scale-105 transition relative">
-                    <MessageCircle className="w-4 h-4" />
-                    {unreadDmCount > 0 && (
-                      <span className="absolute -top-1 -right-1 w-4 h-4 bg-rose-500 text-white rounded-full text-[9px] font-black flex items-center justify-center">
-                        {unreadDmCount}
-                      </span>
-                    )}
-                  </div>
-                  <div>
-                    <span className="text-xs font-bold block">Pesan & DM</span>
-                    <span className="text-[10px] text-slate-400 block">Percakapan, Catatan & Voice Note</span>
-                  </div>
-                </div>
-                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition" />
-              </button>
-
-              {/* Menu Layanan Laporan & Lost and Found */}
-              <button
-                onClick={() => {
-                  setIsSideMenuOpen(false);
-                  onOpenReports?.();
-                }}
-                className="w-full flex items-center justify-between p-3 rounded-2xl hover:bg-indigo-50/70 text-slate-700 hover:text-indigo-800 transition group text-left border border-transparent hover:border-indigo-100"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-indigo-100 text-indigo-700 rounded-xl group-hover:scale-105 transition">
-                    <Shield className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-bold block">Laporan & Lost/Found</span>
-                    <span className="text-[10px] text-slate-400 block">Barang hilang, izin tempat & bantuan</span>
-                  </div>
-                </div>
-                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition" />
-              </button>
-
-              <p className="text-[10px] font-black uppercase tracking-wider text-slate-400 px-2 pt-3 pb-1">
-                Akun & Notifikasi
-              </p>
-
-              <button
-                onClick={() => {
-                  setIsSideMenuOpen(false);
-                  onOpenProfile?.();
-                }}
-                className="w-full flex items-center justify-between p-3 rounded-2xl hover:bg-slate-100 text-slate-700 transition group text-left"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-slate-100 text-slate-700 rounded-xl group-hover:scale-105 transition">
-                    <User className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-bold block">Profil Saya</span>
-                    <span className="text-[10px] text-slate-400 block">Biodata & foto akun</span>
-                  </div>
-                </div>
-                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition" />
-              </button>
-
-              <button
-                onClick={() => {
-                  setIsSideMenuOpen(false);
-                  setIsDeviceModalOpen(true);
-                }}
-                className="w-full flex items-center justify-between p-3 rounded-2xl hover:bg-slate-100 text-slate-700 transition group text-left"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-indigo-100 text-indigo-700 rounded-xl group-hover:scale-105 transition">
-                    <Smartphone className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-bold block">Informasi Perangkat</span>
-                    <span className="text-[10px] text-slate-400 block">Sesi login & status device</span>
-                  </div>
-                </div>
-                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition" />
-              </button>
-
-              <button
-                onClick={() => {
-                  setIsSideMenuOpen(false);
-                  onOpenQr?.();
-                }}
-                className="w-full flex items-center justify-between p-3 rounded-2xl hover:bg-slate-100 text-slate-700 transition group text-left"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-slate-100 text-slate-700 rounded-xl group-hover:scale-105 transition">
-                    <QrCode className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <span className="text-xs font-bold block">Kartu Pelajar & QR</span>
-                    <span className="text-[10px] text-slate-400 block">Presensi & identitas</span>
-                  </div>
-                </div>
-                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition" />
-              </button>
-
-              <button
-                onClick={() => {
-                  setIsSideMenuOpen(false);
-                  setIsNotificationsOpen(true);
-                }}
-                className="w-full flex items-center justify-between p-3 rounded-2xl hover:bg-slate-100 text-slate-700 transition group text-left"
-              >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-amber-100 text-amber-700 rounded-xl group-hover:scale-105 transition relative">
-                    <Bell className="w-4 h-4" />
-                    {unreadNotifCount > 0 && (
-                      <span className="absolute -top-1 -right-1 w-2.5 h-2.5 bg-rose-500 rounded-full" />
-                    )}
-                  </div>
-                  <div>
-                    <span className="text-xs font-bold block">Notifikasi</span>
-                    <span className="text-[10px] text-slate-400 block">{unreadNotifCount} pesan belum dibaca</span>
-                  </div>
-                </div>
-                <ChevronRight className="w-4 h-4 text-slate-400 group-hover:translate-x-0.5 transition" />
-              </button>
-            </div>
-
-            {/* Logout Footer */}
-            <div className="p-4 border-t border-slate-200 bg-slate-50">
-              <button
-                onClick={() => {
-                  setIsSideMenuOpen(false);
-                  logout();
-                }}
-                className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 font-bold text-xs transition active:scale-98 shadow-sm"
-              >
-                <LogOut className="w-4 h-4" />
-                <span>Keluar dari Akun Siswa</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* 8. MODAL INFORMASI & SESI PERANGKAT */}
+      {/* 7. MODAL INFORMASI & SESI PERANGKAT */}
       <DeviceSessionsModal
         isOpen={isDeviceModalOpen}
         onClose={() => setIsDeviceModalOpen(false)}

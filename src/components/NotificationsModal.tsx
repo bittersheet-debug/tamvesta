@@ -163,7 +163,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 backdrop-blur-xs p-4 animate-in fade-in duration-200">
       <div className="bg-white rounded-3xl max-w-lg w-full max-h-[85vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
         {/* Header */}
-        <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-emerald-800 to-teal-800 text-white">
+        <div className="p-4 sm:p-5 border-b border-slate-100 flex items-center justify-between bg-gradient-to-r from-blue-800 to-sky-800 text-white">
           <div className="flex items-center gap-2.5">
             <div className="p-2 rounded-xl bg-white/10 backdrop-blur-sm">
               <Bell className="w-5 h-5 text-amber-300" />
@@ -175,7 +175,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
                   {user?.role === 'admin' ? 'Real-Time' : 'Siaran Resmi'}
                 </span>
               </h2>
-              <p className="text-[11px] text-teal-100">
+              <p className="text-[11px] text-sky-100">
                 {unreadCount > 0
                   ? `${unreadCount} notifikasi baru belum dibaca`
                   : 'Semua siaran sekolah telah dibaca'}
@@ -219,7 +219,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
               onClick={() => setFilter('all')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
                 filter === 'all'
-                  ? 'bg-emerald-600 text-white shadow-xs'
+                  ? 'bg-blue-600 text-white shadow-xs'
                   : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'
               }`}
             >
@@ -229,7 +229,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
               onClick={() => setFilter('unread')}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
                 filter === 'unread'
-                  ? 'bg-emerald-600 text-white shadow-xs'
+                  ? 'bg-blue-600 text-white shadow-xs'
                   : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'
               }`}
             >
@@ -240,7 +240,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
           {unreadCount > 0 && (
             <button
               onClick={handleMarkAllRead}
-              className="text-xs font-bold text-emerald-700 hover:text-emerald-800 flex items-center gap-1 transition"
+              className="text-xs font-bold text-blue-700 hover:text-blue-800 flex items-center gap-1 transition"
             >
               <CheckCheck className="w-4 h-4" />
               <span className="hidden sm:inline">Tandai Semua Dibaca</span>
@@ -252,7 +252,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
         <div className="flex-1 overflow-y-auto divide-y divide-slate-100 p-2 space-y-1">
           {loading ? (
             <div className="py-12 text-center text-xs text-slate-400">
-              <div className="w-7 h-7 rounded-full border-2 border-emerald-600 border-t-transparent animate-spin mx-auto mb-2" />
+              <div className="w-7 h-7 rounded-full border-2 border-blue-600 border-t-transparent animate-spin mx-auto mb-2" />
               Memuat notifikasi...
             </div>
           ) : filteredNotifs.length === 0 ? (
@@ -272,7 +272,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
                   onClick={() => handleClickItem(notif)}
                   className={`p-3 rounded-2xl transition cursor-pointer flex items-start gap-3 group relative ${
                     isUnread
-                      ? 'bg-emerald-50/70 border border-emerald-200/60'
+                      ? 'bg-blue-50/70 border border-blue-200/60'
                       : 'hover:bg-slate-50'
                   }`}
                 >
@@ -286,8 +286,8 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
                         : notif.type === 'social_reply'
                         ? 'bg-indigo-100 text-indigo-700'
                         : notif.type === 'social_comment'
-                        ? 'bg-teal-100 text-teal-700'
-                        : 'bg-emerald-100 text-emerald-700'
+                        ? 'bg-sky-100 text-sky-700'
+                        : 'bg-blue-100 text-blue-700'
                     }`}
                   >
                     {notif.type === 'announcement' ? (
@@ -323,7 +323,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
                       {notif.message}
                     </p>
                     {notif.statusLabel && (
-                      <span className="inline-block text-[10px] font-bold text-emerald-700 bg-emerald-100/80 px-2 py-0.5 rounded-md mt-1">
+                      <span className="inline-block text-[10px] font-bold text-blue-700 bg-blue-100/80 px-2 py-0.5 rounded-md mt-1">
                         {notif.statusLabel}
                       </span>
                     )}
@@ -342,7 +342,7 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
                     {isUnread && (
-                      <span className="w-2 h-2 rounded-full bg-emerald-600 shrink-0" />
+                      <span className="w-2 h-2 rounded-full bg-blue-600 shrink-0" />
                     )}
                   </div>
                 </div>

@@ -52,16 +52,21 @@ export const AnnouncementsPage: React.FC<AnnouncementsPageProps> = ({ onBack }) 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       {/* Page Header */}
-      <div className="bg-gradient-to-r from-amber-700 via-orange-700 to-rose-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-80 h-80 bg-white/5 rounded-full blur-2xl pointer-events-none" />
+      <div
+        className="rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden"
+        style={{
+          background: 'linear-gradient(145deg, #082B55 0%, #0D47A1 58%, #2196F3 100%)',
+        }}
+      >
+        <div className="absolute top-0 right-0 w-80 h-80 bg-white/10 rounded-full blur-2xl pointer-events-none" />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-sm text-xs font-bold text-amber-200 border border-white/10">
-              <Bell className="w-3.5 h-3.5 text-amber-300" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-bold text-[#E3F2FD] border border-white/20">
+              <Bell className="w-3.5 h-3.5 text-[#64B5F6]" />
               <span>INFORMASI RESMI PERGURUAN</span>
             </div>
             <h1 className="text-lg sm:text-xl font-bold tracking-tight">Halaman Pengumuman Sekolah</h1>
-            <p className="text-xs sm:text-sm text-amber-100 max-w-xl">
+            <p className="text-xs sm:text-sm text-[#E3F2FD]/90 max-w-xl">
               Pusat edaran resmi, jadwal ujian, agenda kegiatan OSIS, dan pengumuman akademik Tamansiswa Batam.
             </p>
           </div>
@@ -70,13 +75,13 @@ export const AnnouncementsPage: React.FC<AnnouncementsPageProps> = ({ onBack }) 
             {onBack && (
               <button
                 onClick={onBack}
-                className="flex items-center gap-1.5 px-3.5 py-2 bg-white/10 hover:bg-white/20 text-white rounded-2xl text-xs font-bold backdrop-blur-sm border border-white/15 transition active:scale-95"
+                className="flex items-center gap-1.5 px-3.5 py-2 bg-white hover:bg-[#E3F2FD] text-[#0D47A1] rounded-2xl text-xs font-extrabold shadow-xs transition active:scale-95 cursor-pointer"
               >
                 <ArrowLeft className="w-4 h-4" />
-                <span>Kembali ke Beranda</span>
+                <span>Kembali ke E-TAMVESTA</span>
               </button>
             )}
-            <span className="px-4 py-2 bg-white/10 rounded-2xl text-xs font-bold text-amber-100 backdrop-blur-sm border border-white/15">
+            <span className="px-4 py-2 bg-white/15 rounded-2xl text-xs font-bold text-white backdrop-blur-sm border border-white/20">
               Total {announcements.length} Pengumuman
             </span>
           </div>
@@ -143,7 +148,7 @@ export const AnnouncementsPage: React.FC<AnnouncementsPageProps> = ({ onBack }) 
                       ann.category === 'Penting'
                         ? 'bg-rose-100 text-rose-800 border border-rose-200'
                         : ann.category === 'Akademik'
-                        ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                        ? 'bg-blue-100 text-blue-800 border border-blue-200'
                         : ann.category === 'Kegiatan'
                         ? 'bg-blue-100 text-blue-800 border border-blue-200'
                         : 'bg-slate-100 text-slate-800 border border-slate-200'
@@ -221,7 +226,7 @@ export const AnnouncementsPage: React.FC<AnnouncementsPageProps> = ({ onBack }) 
               </h2>
 
               <div className="p-4 bg-slate-50 rounded-2xl border border-slate-100 flex items-center gap-3 text-xs text-slate-600">
-                <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-blue-600 shrink-0" />
                 <span>
                   Pengumuman Resmi Diterbitkan oleh: <strong>{activeAnnouncement.authorName}</strong> ({activeAnnouncement.authorRole})
                 </span>

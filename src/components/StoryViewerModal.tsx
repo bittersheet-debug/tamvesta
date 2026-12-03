@@ -152,7 +152,7 @@ export const StoryViewerModal: React.FC<StoryViewerModalProps> = ({
                     size="xs"
                   />
                   {currentStory.authorKelas && (
-                    <span className="text-[10px] text-emerald-400 font-semibold">
+                    <span className="text-[10px] text-blue-400 font-semibold">
                       • {currentStory.authorKelas}
                     </span>
                   )}
@@ -240,7 +240,7 @@ export const StoryViewerModal: React.FC<StoryViewerModalProps> = ({
         {!isOwnStory && (
           <div className="relative z-30 p-3 bg-black/90 border-t border-white/10 flex flex-col gap-2">
             {toastMessage && (
-              <div className="px-3 py-1.5 bg-emerald-600 text-white rounded-xl text-xs font-bold text-center flex items-center justify-center gap-1.5 animate-in fade-in">
+              <div className="px-3 py-1.5 bg-blue-600 text-white rounded-xl text-xs font-bold text-center flex items-center justify-center gap-1.5 animate-in fade-in">
                 <Check className="w-3.5 h-3.5" />
                 {toastMessage}
               </div>
@@ -282,7 +282,7 @@ export const StoryViewerModal: React.FC<StoryViewerModalProps> = ({
                   }
                 }}
                 placeholder={`Kirim pesan ke ${currentStory.authorName}...`}
-                className="flex-1 px-3.5 py-2 bg-white/15 border border-white/20 rounded-full text-xs text-white placeholder-white/60 focus:outline-hidden focus:ring-1 focus:ring-emerald-400 focus:bg-white/25 transition"
+                className="flex-1 px-3.5 py-2 bg-white/15 border border-white/20 rounded-full text-xs text-white placeholder-white/60 focus:outline-hidden focus:ring-1 focus:ring-blue-400 focus:bg-white/25 transition"
               />
               {/* Quick Emojis or Send */}
               {replyText.trim() ? (
@@ -310,7 +310,7 @@ export const StoryViewerModal: React.FC<StoryViewerModalProps> = ({
                       setTimeout(() => setToastMessage(null), 2500);
                     });
                   }}
-                  className="p-2 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white transition active:scale-95"
+                  className="p-2 rounded-full bg-blue-600 hover:bg-blue-700 text-white transition active:scale-95"
                 >
                   <Send className="w-4 h-4" />
                 </button>
@@ -368,7 +368,7 @@ export const StoryViewerModal: React.FC<StoryViewerModalProps> = ({
             <div className="fixed inset-0 z-[90] bg-black/70 flex items-center justify-center p-4">
               <div className="bg-white rounded-2xl max-w-xs w-full p-4 space-y-3 shadow-2xl">
                 <h4 className="font-black text-sm text-slate-900 flex items-center gap-1.5">
-                  <BookmarkPlus className="w-4 h-4 text-emerald-600" />
+                  <BookmarkPlus className="w-4 h-4 text-blue-600" />
                   <span>Simpan ke Sorotan Profil</span>
                 </h4>
                 <input
@@ -408,7 +408,7 @@ export const StoryViewerModal: React.FC<StoryViewerModalProps> = ({
                         setSavingHighlight(false);
                       }
                     }}
-                    className="px-4 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-black disabled:opacity-50"
+                    className="px-4 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-black disabled:opacity-50"
                   >
                     {savingHighlight ? 'Menyimpan...' : 'Simpan'}
                   </button>

@@ -191,8 +191,8 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
       {/* Banner Utama Kepala Sekolah */}
-      <div className="bg-gradient-to-r from-purple-950 via-indigo-950 to-slate-950 rounded-3xl p-6 sm:p-8 text-white shadow-2xl relative overflow-hidden border border-purple-800/40">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="bg-gradient-to-r from-blue-950 via-indigo-950 to-slate-950 rounded-3xl p-6 sm:p-8 text-white shadow-2xl relative overflow-hidden border border-sky-800/40">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none" />
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="space-y-2">
             {user?.username === 'titus.yayasan' || (user?.name || '').toLowerCase().includes('titus') || (user?.jabatan || '').toLowerCase().includes('pemimpin') ? (
@@ -204,7 +204,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
                 <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
                   Pusat Kepemimpinan & Pengawasan Perguruan Tamansiswa Batam
                 </h1>
-                <p className="text-xs sm:text-sm text-purple-200/90 max-w-2xl leading-relaxed">
+                <p className="text-xs sm:text-sm text-sky-200/90 max-w-2xl leading-relaxed">
                   Selamat datang, <strong>Bpk. Titus Wahyu Diatmiko</strong> (Pemimpin Perguruan Tamansiswa Batam • +62 813-7289-4523). Tinjau laporan berkala Tata Usaha, pembukuan kas & tagihan SPP, dewan guru & staf, serta performa seluruh unit pendidikan Tamansiswa Batam.
                 </p>
               </>
@@ -217,20 +217,20 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
                 <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
                   Pusat Pengawasan Akademik & Sekolah SD
                 </h1>
-                <p className="text-xs sm:text-sm text-purple-200/90 max-w-2xl leading-relaxed">
+                <p className="text-xs sm:text-sm text-sky-200/90 max-w-2xl leading-relaxed">
                   Selamat datang, <strong>Ibu Margaretha Hendriani / Handriani</strong> (Kepala Sekolah SD Perguruan Tamansiswa Batam). Pantau performa akademik siswa SD, presensi harian siswa, dewan guru SD, serta laporan operasional dan keuangan Tata Usaha.
                 </p>
               </>
             ) : (
               <>
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 border border-purple-400/30 text-xs font-bold tracking-wide">
-                  <School className="w-4 h-4 text-purple-300" />
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/30 text-xs font-bold tracking-wide">
+                  <School className="w-4 h-4 text-sky-300" />
                   <span>DASHBOARD KEPALA SEKOLAH SMP — TAMVESTA</span>
                 </div>
                 <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
                   Pusat Komando & Pengawasan Sekolah SMP
                 </h1>
-                <p className="text-xs sm:text-sm text-purple-200/90 max-w-2xl leading-relaxed">
+                <p className="text-xs sm:text-sm text-sky-200/90 max-w-2xl leading-relaxed">
                   Selamat datang, <strong>{user?.name || 'ST Bambang Sapto Nugroho S.Pd'}</strong> (Kepala Sekolah SMP Tamansiswa Batam). Pantau performa akademik, kehadiran harian siswa, tata kelola akun guru, dan rekapitulasi operasional Perguruan Tamansiswa Batam.
                 </p>
               </>
@@ -240,7 +240,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
           <div className="flex flex-wrap items-center gap-3">
             <button
               onClick={onOpenScanner}
-              className="flex items-center gap-2 px-5 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-2xl font-black text-xs sm:text-sm shadow-lg shadow-purple-600/30 transition active:scale-95 border border-purple-400/40"
+              className="flex items-center gap-2 px-5 py-3 bg-sky-600 hover:bg-sky-700 text-white rounded-2xl font-black text-xs sm:text-sm shadow-lg shadow-sky-600/30 transition active:scale-95 border border-sky-400/40"
             >
               <ScanLine className="w-4 h-4 text-amber-300" />
               <span>Buka Scanner QR</span>
@@ -255,7 +255,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
           onClick={() => setActiveTab('overview')}
           className={`py-3 px-4 border-b-2 transition flex items-center gap-2 whitespace-nowrap ${
             activeTab === 'overview'
-              ? 'border-purple-600 text-purple-700'
+              ? 'border-sky-600 text-sky-700'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -267,7 +267,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
           onClick={() => setActiveTab('teachers')}
           className={`py-3 px-4 border-b-2 transition flex items-center gap-2 whitespace-nowrap ${
             activeTab === 'teachers'
-              ? 'border-purple-600 text-purple-700'
+              ? 'border-sky-600 text-sky-700'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -279,7 +279,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
           onClick={() => setActiveTab('articles')}
           className={`py-3 px-4 border-b-2 transition flex items-center gap-2 whitespace-nowrap ${
             activeTab === 'articles'
-              ? 'border-purple-600 text-purple-700'
+              ? 'border-sky-600 text-sky-700'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -291,7 +291,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
           onClick={() => setActiveTab('finance')}
           className={`py-3 px-4 border-b-2 transition flex items-center gap-2 whitespace-nowrap ${
             activeTab === 'finance'
-              ? 'border-purple-600 text-purple-700'
+              ? 'border-sky-600 text-sky-700'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -303,14 +303,14 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
           onClick={() => setActiveTab('tu_reports')}
           className={`py-3 px-4 border-b-2 transition flex items-center gap-2 whitespace-nowrap ${
             activeTab === 'tu_reports'
-              ? 'border-purple-600 text-purple-700'
+              ? 'border-sky-600 text-sky-700'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
           <FolderDown className="w-4 h-4" />
           <span>Laporan Tata Usaha ({tuReports.length})</span>
           {tuReports.length > 0 && (
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
           )}
         </button>
 
@@ -318,7 +318,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
           onClick={() => setActiveTab('permissions')}
           className={`py-3 px-4 border-b-2 transition flex items-center gap-2 whitespace-nowrap ${
             activeTab === 'permissions'
-              ? 'border-purple-600 text-purple-700'
+              ? 'border-sky-600 text-sky-700'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
@@ -333,23 +333,23 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
           onClick={() => setActiveTab('notifications')}
           className={`py-3 px-4 border-b-2 transition flex items-center gap-2 whitespace-nowrap ${
             activeTab === 'notifications'
-              ? 'border-purple-600 text-purple-700'
+              ? 'border-sky-600 text-sky-700'
               : 'border-transparent text-slate-500 hover:text-slate-800'
           }`}
         >
-          <Bell className="w-4 h-4 text-purple-600" />
+          <Bell className="w-4 h-4 text-sky-600" />
           <span>Siaran Notifikasi Siswa</span>
         </button>
       </div>
 
       {/* Notifications */}
       {actionSuccess && (
-        <div className="flex items-center justify-between gap-2 p-4 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-2xl text-xs font-bold animate-in fade-in">
+        <div className="flex items-center justify-between gap-2 p-4 bg-blue-50 text-blue-800 border border-blue-200 rounded-2xl text-xs font-bold animate-in fade-in">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
             <span>{actionSuccess}</span>
           </div>
-          <button onClick={() => setActionSuccess(null)} className="text-emerald-600 hover:text-emerald-900">
+          <button onClick={() => setActionSuccess(null)} className="text-blue-600 hover:text-blue-900">
             ✕
           </button>
         </div>
@@ -375,7 +375,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
             <div className="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-500">Siswa Aktif</span>
-                <span className="p-2 rounded-xl bg-purple-50 text-purple-700">
+                <span className="p-2 rounded-xl bg-sky-50 text-sky-700">
                   <Users className="w-5 h-5" />
                 </span>
               </div>
@@ -401,12 +401,12 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
             <div className="bg-white rounded-3xl p-5 border border-slate-200 shadow-sm space-y-2">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-500">Kehadiran Hari Ini</span>
-                <span className="p-2 rounded-xl bg-emerald-50 text-emerald-700">
+                <span className="p-2 rounded-xl bg-blue-50 text-blue-700">
                   <UserCheck className="w-5 h-5" />
                 </span>
               </div>
-              <div className="text-2xl font-black text-emerald-800">{attendedCount} Siswa</div>
-              <div className="text-[11px] text-emerald-600 font-bold">
+              <div className="text-2xl font-black text-blue-800">{attendedCount} Siswa</div>
+              <div className="text-[11px] text-blue-600 font-bold">
                 Tingkat kehadiran: {attendanceRate}%
               </div>
             </div>
@@ -430,7 +430,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
               <div>
                 <h2 className="text-base font-black text-slate-900 flex items-center gap-2">
-                  <Clock className="w-5 h-5 text-purple-700" />
+                  <Clock className="w-5 h-5 text-sky-700" />
                   <span>Log Kehadiran & Pengawasan Real-Time Siswa</span>
                 </h2>
                 <p className="text-xs text-slate-500">
@@ -477,7 +477,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
                           </span>
                         </td>
                         <td className="p-3.5 text-center">
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-50 text-blue-800 border border-blue-200">
                             Hadir (Tepat Waktu)
                           </span>
                         </td>
@@ -498,7 +498,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
                 <h2 className="text-base font-black text-slate-900 flex items-center gap-2">
-                  <GraduationCap className="w-5 h-5 text-purple-700" />
+                  <GraduationCap className="w-5 h-5 text-sky-700" />
                   <span>Daftar Guru & Tenaga Kependidikan Tamansiswa Batam</span>
                 </h2>
                 <p className="text-xs text-slate-500">
@@ -512,7 +512,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
                   value={teacherSearch}
                   onChange={(e) => setTeacherSearch(e.target.value)}
                   placeholder="Cari nama guru, username, jabatan..."
-                  className="w-full pl-9 pr-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-purple-500/20 font-medium"
+                  className="w-full pl-9 pr-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500/20 font-medium"
                 />
                 <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
               </div>
@@ -559,7 +559,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
                             {tch.jabatan || 'Guru Pengampu'}
                           </td>
                           <td className="p-3.5">
-                            <code className="font-mono text-purple-900 font-bold bg-purple-50 px-2 py-0.5 rounded border border-purple-200/60">
+                            <code className="font-mono text-sky-900 font-bold bg-sky-50 px-2 py-0.5 rounded border border-sky-200/60">
                               {tch.username}
                             </code>
                           </td>
@@ -572,10 +572,10 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
                             {tch.role === 'guru' ? (
                               // Guru: centang PERMANEN — tidak bisa dinonaktifkan
                               <span
-                                className="px-2.5 py-1 rounded-full text-[10px] font-extrabold border inline-flex items-center gap-1 bg-emerald-50 text-emerald-800 border-emerald-300 cursor-default"
+                                className="px-2.5 py-1 rounded-full text-[10px] font-extrabold border inline-flex items-center gap-1 bg-blue-50 text-blue-800 border-blue-300 cursor-default"
                                 title="Guru Terverifikasi Permanen"
                               >
-                                <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 fill-emerald-600" />
+                                <ShieldCheck className="w-3.5 h-3.5 text-blue-600 fill-blue-600" />
                                 <span>PERMANEN</span>
                               </span>
                             ) : (
@@ -594,8 +594,8 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
                             )}
                           </td>
                           <td className="p-3.5 text-center">
-                            <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
-                              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+                            <span className="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+                              <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
                               Aktif
                             </span>
                           </td>
@@ -629,7 +629,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
                 <h2 className="text-base font-black text-slate-900 flex items-center gap-2">
-                  <BookOpen className="w-5 h-5 text-purple-700" />
+                  <BookOpen className="w-5 h-5 text-sky-700" />
                   <span>Karya Tulis & Metode Pembelajaran Guru</span>
                 </h2>
                 <p className="text-xs text-slate-500">
@@ -642,7 +642,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
                   onClick={() => setArticleCategoryFilter('semua')}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
                     articleCategoryFilter === 'semua'
-                      ? 'bg-purple-600 text-white shadow-xs'
+                      ? 'bg-sky-600 text-white shadow-xs'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                   }`}
                 >
@@ -652,7 +652,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
                   onClick={() => setArticleCategoryFilter('Artikel Guru')}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
                     articleCategoryFilter === 'Artikel Guru'
-                      ? 'bg-purple-600 text-white shadow-xs'
+                      ? 'bg-sky-600 text-white shadow-xs'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                   }`}
                 >
@@ -662,7 +662,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
                   onClick={() => setArticleCategoryFilter('Metode Pembelajaran')}
                   className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
                     articleCategoryFilter === 'Metode Pembelajaran'
-                      ? 'bg-purple-600 text-white shadow-xs'
+                      ? 'bg-sky-600 text-white shadow-xs'
                       : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                   }`}
                 >
@@ -685,7 +685,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
                           className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                             art.category === 'Metode Pembelajaran'
                               ? 'bg-indigo-100 text-indigo-800'
-                              : 'bg-emerald-100 text-emerald-800'
+                              : 'bg-blue-100 text-blue-800'
                           }`}
                         >
                           {art.category}
@@ -693,7 +693,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
                         <span
                           className={`px-2 py-0.5 rounded-full text-[10px] font-bold ${
                             art.isPublished
-                              ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                              ? 'bg-blue-50 text-blue-700 border border-blue-200'
                               : 'bg-amber-50 text-amber-700 border border-amber-200'
                           }`}
                         >
@@ -711,7 +711,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
                       </div>
                       <button
                         onClick={() => setSelectedArticle(art)}
-                        className="text-purple-700 font-bold hover:underline inline-flex items-center gap-1"
+                        className="text-sky-700 font-bold hover:underline inline-flex items-center gap-1"
                       >
                         <Eye className="w-3.5 h-3.5" />
                         <span>Baca Penuh</span>
@@ -731,7 +731,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
               <div>
                 <h2 className="text-base font-black text-slate-900 flex items-center gap-2">
-                  <DollarSign className="w-5 h-5 text-emerald-700" />
+                  <DollarSign className="w-5 h-5 text-blue-700" />
                   <span>Pengawasan Arus Kas & Laporan Finansial Tata Usaha</span>
                 </h2>
                 <p className="text-xs text-slate-500">
@@ -739,9 +739,9 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
                 </p>
               </div>
 
-              <div className="bg-emerald-50 px-4 py-2 rounded-2xl border border-emerald-200 text-right">
-                <span className="text-[10px] font-bold text-emerald-700 block uppercase">Total Pemasukan Kas</span>
-                <span className="text-base font-black text-emerald-800">
+              <div className="bg-blue-50 px-4 py-2 rounded-2xl border border-blue-200 text-right">
+                <span className="text-[10px] font-bold text-blue-700 block uppercase">Total Pemasukan Kas</span>
+                <span className="text-base font-black text-blue-800">
                   Rp {totalIncome.toLocaleString('id-ID')}
                 </span>
               </div>
@@ -781,7 +781,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
                         <td className="p-3.5 text-slate-600 uppercase font-mono text-[10px]">
                           {trx.paymentMethod || 'Tunai'}
                         </td>
-                        <td className="p-3.5 text-right font-bold text-emerald-700">
+                        <td className="p-3.5 text-right font-bold text-blue-700">
                           + Rp {trx.amount.toLocaleString('id-ID')}
                         </td>
                       </tr>
@@ -802,7 +802,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
           <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <FolderDown className="w-5 h-5 text-purple-600" />
+                <FolderDown className="w-5 h-5 text-sky-600" />
                 <h2 className="text-lg sm:text-xl font-black text-slate-900">
                   Laporan & Rekapitulasi Tata Usaha
                 </h2>
@@ -814,7 +814,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
 
             <button
               onClick={loadAllData}
-              className="px-4 py-2 bg-purple-50 hover:bg-purple-100 text-purple-700 text-xs font-bold rounded-xl border border-purple-200 transition"
+              className="px-4 py-2 bg-sky-50 hover:bg-sky-100 text-sky-700 text-xs font-bold rounded-xl border border-sky-200 transition"
             >
               Segarkan Data Laporan
             </button>
@@ -833,15 +833,15 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
               {tuReports.map((rep) => (
                 <div
                   key={rep.id}
-                  className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs hover:border-purple-300 transition space-y-4"
+                  className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs hover:border-sky-300 transition space-y-4"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
-                        <span className="px-3 py-1 rounded-full text-xs font-black bg-purple-100 text-purple-800">
+                        <span className="px-3 py-1 rounded-full text-xs font-black bg-sky-100 text-sky-800">
                           {rep.monthName || rep.month}
                         </span>
-                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-bold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           <span>{rep.status || 'Terkirim & Terarsip'}</span>
                         </span>
@@ -858,7 +858,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
                     </div>
 
                     <div className="flex items-center gap-2">
-                      <span className="text-[11px] font-bold text-purple-700 bg-purple-50 px-3 py-1.5 rounded-xl border border-purple-200">
+                      <span className="text-[11px] font-bold text-sky-700 bg-sky-50 px-3 py-1.5 rounded-xl border border-sky-200">
                         Ditujukan: Titus Wahyu Diatmiko, Kepala Sekolah SMP, & Kepala Sekolah SD
                       </span>
                     </div>
@@ -868,7 +868,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                     <div className="bg-slate-50 p-3 rounded-2xl border border-slate-100">
                       <span className="text-[10px] font-bold text-slate-400 block uppercase">Total Pemasukan</span>
-                      <span className="text-base font-black text-emerald-700">
+                      <span className="text-base font-black text-blue-700">
                         Rp {(rep.summary?.totalRevenue || 0).toLocaleString('id-ID')}
                       </span>
                     </div>
@@ -894,8 +894,8 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
 
                   {/* Catatan TU */}
                   {rep.notes && (
-                    <div className="p-3.5 bg-purple-50/60 rounded-2xl border border-purple-100 text-xs text-purple-900 leading-relaxed">
-                      <span className="font-bold block mb-0.5 text-purple-950">Catatan dari Tata Usaha:</span>
+                    <div className="p-3.5 bg-sky-50/60 rounded-2xl border border-sky-100 text-xs text-sky-900 leading-relaxed">
+                      <span className="font-bold block mb-0.5 text-blue-950">Catatan dari Tata Usaha:</span>
                       {rep.notes}
                     </div>
                   )}
@@ -904,7 +904,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
                     <div className="text-[11px] text-slate-400">
                       ID Arsip: <span className="font-mono text-slate-600">{rep.id}</span>
                     </div>
-                    <div className="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-xl">
+                    <div className="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-xl">
                       ✓ Disahkan Pemimpin Perguruan & Para Kepala Sekolah
                     </div>
                   </div>
@@ -921,7 +921,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
           <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="space-y-1">
               <div className="flex items-center gap-2">
-                <School className="w-5 h-5 text-purple-600" />
+                <School className="w-5 h-5 text-sky-600" />
                 <h2 className="text-lg sm:text-xl font-black text-slate-900">
                   Persetujuan Izin Tempat & Kegiatan Siswa
                 </h2>
@@ -945,7 +945,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
                     <div>
-                      <span className="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800">
+                      <span className="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">
                         {p.organizationOrClass}
                       </span>
                       <h3 className="text-base font-black text-slate-900 mt-1">{p.activityName}</h3>
@@ -955,7 +955,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
                     <span
                       className={`text-xs font-black px-3 py-1 rounded-full uppercase shrink-0 ${
                         p.status === 'disetujui'
-                          ? 'bg-emerald-100 text-emerald-800'
+                          ? 'bg-blue-100 text-blue-800'
                           : p.status === 'ditolak'
                           ? 'bg-rose-100 text-rose-800'
                           : p.status === 'perlu_revisi'
@@ -1006,8 +1006,8 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
 
                   {/* Keputusan Kepala Sekolah Controls */}
                   {reviewingPermId === p.id ? (
-                    <div className="p-4 bg-purple-50 rounded-2xl border border-purple-200 space-y-3">
-                      <h4 className="text-xs font-black text-purple-900">Form Keputusan Kepala Sekolah</h4>
+                    <div className="p-4 bg-sky-50 rounded-2xl border border-sky-200 space-y-3">
+                      <h4 className="text-xs font-black text-sky-900">Form Keputusan Kepala Sekolah</h4>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                         <div>
                           <label className="font-bold text-slate-700 block mb-1">Catatan Revisi (Jika Meminta Revisi)</label>
@@ -1090,7 +1090,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
                               setActionError(e.message);
                             }
                           }}
-                          className="px-4 py-1.5 bg-emerald-600 text-white rounded-xl text-xs font-bold shadow-md shadow-emerald-600/20"
+                          className="px-4 py-1.5 bg-blue-600 text-white rounded-xl text-xs font-bold shadow-md shadow-blue-600/20"
                         >
                           ✓ Setujui Izin
                         </button>
@@ -1107,7 +1107,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
                           setKepsekRevisionNote('');
                           setKepsekRejectionReason('');
                         }}
-                        className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-xl text-xs font-bold shadow-md shadow-purple-600/20 transition"
+                        className="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white rounded-xl text-xs font-bold shadow-md shadow-sky-600/20 transition"
                       >
                         Beri Keputusan Kepala Sekolah
                       </button>
@@ -1130,7 +1130,7 @@ export const PrincipalDashboard: React.FC<{ onOpenScanner: () => void }> = ({ on
         <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 space-y-4 shadow-2xl border border-slate-200">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-              <span className="text-xs font-bold text-purple-700 bg-purple-50 px-3 py-1 rounded-full">
+              <span className="text-xs font-bold text-sky-700 bg-sky-50 px-3 py-1 rounded-full">
                 {selectedArticle.category}
               </span>
               <button

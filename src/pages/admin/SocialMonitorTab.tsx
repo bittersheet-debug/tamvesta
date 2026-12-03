@@ -116,7 +116,7 @@ export const SocialMonitorTab: React.FC<SocialMonitorTabProps> = ({
             onClick={() => setActiveSubTab('posts')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
               activeSubTab === 'posts'
-                ? 'bg-emerald-600 text-white shadow-xs'
+                ? 'bg-blue-600 text-white shadow-xs'
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
             }`}
           >
@@ -129,7 +129,7 @@ export const SocialMonitorTab: React.FC<SocialMonitorTabProps> = ({
             onClick={() => setActiveSubTab('stories')}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
               activeSubTab === 'stories'
-                ? 'bg-emerald-600 text-white shadow-xs'
+                ? 'bg-blue-600 text-white shadow-xs'
                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
             }`}
           >
@@ -146,7 +146,7 @@ export const SocialMonitorTab: React.FC<SocialMonitorTabProps> = ({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari teks, pembuat konten..."
-            className="w-full pl-9 pr-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 font-medium"
+            className="w-full pl-9 pr-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 font-medium"
           />
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
         </div>
@@ -171,7 +171,7 @@ export const SocialMonitorTab: React.FC<SocialMonitorTabProps> = ({
                   {/* Author Header */}
                   <div className="p-4 flex items-center justify-between border-b border-slate-100">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-9 h-9 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs shrink-0 overflow-hidden">
+                      <div className="w-9 h-9 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center font-bold text-xs shrink-0 overflow-hidden">
                         {post.authorAvatar ? (
                           <img src={post.authorAvatar} alt={post.authorName} className="w-full h-full object-cover" />
                         ) : (
@@ -233,7 +233,7 @@ export const SocialMonitorTab: React.FC<SocialMonitorTabProps> = ({
                       {post.comments?.length || 0}
                     </span>
                   </div>
-                  <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-md">
+                  <span className="text-[10px] text-blue-700 font-bold bg-blue-50 px-2 py-0.5 rounded-md">
                     Permanen
                   </span>
                 </div>
@@ -286,7 +286,7 @@ export const SocialMonitorTab: React.FC<SocialMonitorTabProps> = ({
 
                 <div className="p-2.5 bg-slate-50 border-t border-slate-100 text-[10px] text-slate-400 flex items-center justify-between">
                   <span>{new Date(story.createdAt).toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })}</span>
-                  <span className="font-bold text-emerald-700">Tersimpan</span>
+                  <span className="font-bold text-blue-700">Tersimpan</span>
                 </div>
               </div>
             ))

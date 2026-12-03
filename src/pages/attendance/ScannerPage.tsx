@@ -384,14 +384,14 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
           {onBackToDashboard && (
             <button
               onClick={onBackToDashboard}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-emerald-400 hover:text-emerald-300 border border-slate-700 rounded-xl text-xs font-bold transition mb-2.5 active:scale-95 cursor-pointer"
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-slate-800 hover:bg-slate-700 text-blue-400 hover:text-blue-300 border border-slate-700 rounded-xl text-xs font-bold transition mb-2.5 active:scale-95 cursor-pointer"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Balik ke Halaman Dashboard</span>
             </button>
           )}
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-bold tracking-wide flex items-center gap-1.5">
+            <span className="px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-400 border border-blue-500/30 text-xs font-bold tracking-wide flex items-center gap-1.5">
               <Laptop className="w-3.5 h-3.5" /> STASIUN PEMINDAI LAPTOP PANITIA
             </span>
             <span className="text-xs text-slate-400">Waktu Server (WIB)</span>
@@ -413,7 +413,7 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
             <select
               value={selectedEventId}
               onChange={(e) => setSelectedEventId(e.target.value)}
-              className="w-full bg-slate-900 text-white font-bold text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+              className="w-full bg-slate-900 text-white font-bold text-xs sm:text-sm px-3 py-2 rounded-xl border border-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
             >
               {events.map((e) => (
                 <option key={e.id} value={e.id}>
@@ -439,7 +439,7 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
                   className={`flex items-center justify-center gap-1.5 px-4 py-3 rounded-2xl text-xs font-black shadow-md transition active:scale-95 whitespace-nowrap ${
                     selectedEvent.isOpen
                       ? 'bg-rose-600 hover:bg-rose-700 text-white'
-                      : 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                      : 'bg-blue-600 hover:bg-blue-700 text-white'
                   }`}
                 >
                   {selectedEvent.isOpen ? (
@@ -461,7 +461,7 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
                   className="flex items-center justify-center gap-1.5 px-4 py-3 bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 rounded-2xl text-xs font-bold shadow-md transition"
                   title="Ekspor CSV Laporan Absensi"
                 >
-                  <Download className="w-4 h-4 text-emerald-400" />
+                  <Download className="w-4 h-4 text-blue-400" />
                   <span className="hidden sm:inline">Ekspor CSV</span>
                 </a>
               </>
@@ -470,7 +470,7 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
             {onBackToDashboard && (
               <button
                 onClick={onBackToDashboard}
-                className="flex items-center justify-center gap-1.5 px-4 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs font-black shadow-md transition active:scale-95 whitespace-nowrap"
+                className="flex items-center justify-center gap-1.5 px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl text-xs font-black shadow-md transition active:scale-95 whitespace-nowrap"
                 title="Balik ke Halaman"
               >
                 <ArrowLeft className="w-4 h-4" />
@@ -499,14 +499,14 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
                 <div className="flex items-center gap-3">
                   <div
                     className={`w-3.5 h-3.5 rounded-full animate-pulse ${
-                      selectedEvent.isOpen ? 'bg-emerald-500 ring-4 ring-emerald-100' : 'bg-rose-500'
+                      selectedEvent.isOpen ? 'bg-blue-500 ring-4 ring-blue-100' : 'bg-rose-500'
                     }`}
                   />
                   <div>
                     <h3 className="font-black text-sm sm:text-base text-slate-900">{selectedEvent.name}</h3>
                     <p className="text-xs text-slate-500 flex flex-wrap items-center gap-2 mt-0.5">
                       <span className="inline-flex items-center gap-1">
-                        <Calendar className="w-3.5 h-3.5 text-emerald-600" /> {selectedEvent.eventDate || '-'}
+                        <Calendar className="w-3.5 h-3.5 text-blue-600" /> {selectedEvent.eventDate || '-'}
                       </span>
                       <span className="inline-flex items-center gap-1">
                         <Clock className="w-3.5 h-3.5 text-amber-600" /> {selectedEvent.startTime || '08:00'} - {selectedEvent.endTime || '15:00'} WIB
@@ -522,7 +522,7 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
                   <span
                     className={`px-3 py-1 rounded-full text-xs font-extrabold ${
                       selectedEvent.isOpen
-                        ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
+                        ? 'bg-blue-100 text-blue-800 border border-blue-200'
                         : 'bg-rose-100 text-rose-800 border border-rose-200'
                     }`}
                   >
@@ -532,9 +532,9 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
               </div>
 
               <div className="grid grid-cols-3 gap-2.5 pt-2 border-t border-slate-100">
-                <div className="p-2.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
-                  <span className="text-[10px] font-bold text-emerald-700 uppercase block">Hadir</span>
-                  <span className="text-base sm:text-lg font-black text-emerald-900">{presentCount} Siswa</span>
+                <div className="p-2.5 rounded-2xl bg-blue-50 border border-blue-200 text-center">
+                  <span className="text-[10px] font-bold text-blue-700 uppercase block">Hadir</span>
+                  <span className="text-base sm:text-lg font-black text-blue-900">{presentCount} Siswa</span>
                 </div>
                 <div className="p-2.5 rounded-2xl bg-amber-50 border border-amber-200 text-center">
                   <span className="text-[10px] font-bold text-amber-700 uppercase block">Belum Hadir</span>
@@ -547,7 +547,7 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
                   className={`p-2.5 rounded-2xl font-black text-xs shadow-sm transition flex items-center justify-center gap-1.5 ${
                     isScanning
                       ? 'bg-rose-600 hover:bg-rose-700 text-white'
-                      : 'bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white'
+                      : 'bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white'
                   }`}
                 >
                   {isScanning ? <CameraOff className="w-4 h-4" /> : <Camera className="w-4 h-4" />}
@@ -561,7 +561,7 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
           <div className="bg-white rounded-3xl border-2 border-slate-200 p-6 shadow-md overflow-hidden relative">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
               <div className="flex items-center gap-2">
-                <ShieldCheck className="w-5 h-5 text-emerald-600" />
+                <ShieldCheck className="w-5 h-5 text-blue-600" />
                 <h3 className="font-black text-sm uppercase tracking-wider text-slate-800">
                   Panel Hasil Pemindaian & Verifikasi
                 </h3>
@@ -575,7 +575,7 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
               <div
                 className={`rounded-2xl p-6 border-2 transition-all animate-in zoom-in-95 ${
                   lastScanResult.status === 'SUCCESS'
-                    ? 'bg-emerald-500/10 border-emerald-500 text-emerald-950'
+                    ? 'bg-blue-500/10 border-blue-500 text-blue-950'
                     : lastScanResult.status === 'ALREADY_SCANNED'
                     ? 'bg-amber-500/10 border-amber-500 text-amber-950'
                     : 'bg-rose-500/10 border-rose-500 text-rose-950'
@@ -585,7 +585,7 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-3">
                     {lastScanResult.status === 'SUCCESS' && (
-                      <div className="p-3 bg-emerald-600 text-white rounded-2xl shadow-lg shadow-emerald-600/30">
+                      <div className="p-3 bg-blue-600 text-white rounded-2xl shadow-lg shadow-blue-600/30">
                         <CheckCircle2 className="w-8 h-8" />
                       </div>
                     )}
@@ -643,14 +643,14 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
 
                   <div>
                     <span className="text-[10px] font-bold text-slate-400 uppercase block">Status Absensi</span>
-                    <span className="inline-block mt-0.5 px-2.5 py-0.5 bg-emerald-100 text-emerald-800 font-black rounded-md text-xs">
+                    <span className="inline-block mt-0.5 px-2.5 py-0.5 bg-blue-100 text-blue-800 font-black rounded-md text-xs">
                       {lastScanResult.status === 'SUCCESS' ? 'HADIR' : lastScanResult.status}
                     </span>
                   </div>
 
                   <div>
                     <span className="text-[10px] font-bold text-slate-400 uppercase block">Hasil Validasi</span>
-                    <span className="inline-block mt-0.5 px-2.5 py-0.5 bg-teal-100 text-teal-800 font-black rounded-md text-xs">
+                    <span className="inline-block mt-0.5 px-2.5 py-0.5 bg-sky-100 text-sky-800 font-black rounded-md text-xs">
                       {lastScanResult.status === 'SUCCESS' ? 'VALID & TERSIMPAN' : 'DITOLAK / PERINGATAN'}
                     </span>
                   </div>
@@ -745,7 +745,7 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
                   className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-xs shadow-md transition active:scale-95 ${
                     isScanning
                       ? 'bg-rose-600 hover:bg-rose-700 text-white'
-                      : 'bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white'
+                      : 'bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white'
                   }`}
                 >
                   {isScanning ? (
@@ -781,7 +781,7 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
               <div id={scannerContainerId} className="w-full h-full max-w-md mx-auto" />
               {!isScanning && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-slate-900/90 text-white space-y-3">
-                  <div className="w-16 h-16 rounded-full bg-slate-800 flex items-center justify-center text-emerald-400">
+                  <div className="w-16 h-16 rounded-full bg-slate-800 flex items-center justify-center text-blue-400">
                     <Camera className="w-8 h-8" />
                   </div>
                   <div>
@@ -794,7 +794,7 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
                     type="button"
                     onClick={() => startCameraScanner()}
                     disabled={!selectedEvent?.isOpen}
-                    className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-50 text-white rounded-xl text-xs font-bold transition shadow active:scale-95 flex items-center gap-2"
+                    className="px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white rounded-xl text-xs font-bold transition shadow active:scale-95 flex items-center gap-2"
                   >
                     <Camera className="w-4 h-4" />
                     <span>Mulai Absensi Sekarang</span>
@@ -810,7 +810,7 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
                 value={manualCode}
                 onChange={(e) => setManualCode(e.target.value)}
                 placeholder="Verifikasi manual (masukkan Nomor TSID atau @username siswa)..."
-                className="flex-1 px-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 font-medium"
+                className="flex-1 px-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 font-medium"
               />
               <button
                 type="submit"
@@ -830,7 +830,7 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
                 <h3 className="font-bold text-sm text-slate-900 flex items-center gap-2">
-                  <UserCheck className="w-4 h-4 text-emerald-600" />
+                  <UserCheck className="w-4 h-4 text-blue-600" />
                   <span>Laporan Kehadiran Langsung</span>
                 </h3>
                 <p className="text-[11px] text-slate-500">Hadir vs Belum Hadir real-time</p>
@@ -844,7 +844,7 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
                 >
                   <RefreshCw className="w-4 h-4" />
                 </button>
-                <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-emerald-100 text-emerald-800">
+                <span className="px-2.5 py-0.5 rounded-full text-xs font-black bg-blue-100 text-blue-800">
                   {presentCount} Hadir
                 </span>
               </div>
@@ -855,7 +855,7 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
                 type="button"
                 onClick={() => setRightListTab('hadir')}
                 className={`py-1.5 rounded-lg text-xs font-black transition ${
-                  rightListTab === 'hadir' ? 'bg-white text-emerald-800 shadow-xs' : 'text-slate-600'
+                  rightListTab === 'hadir' ? 'bg-white text-blue-800 shadow-xs' : 'text-slate-600'
                 }`}
               >
                 Sudah Hadir ({presentCount})
@@ -878,7 +878,7 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
                 value={tableSearch}
                 onChange={(e) => setTableSearch(e.target.value)}
                 placeholder="Cari nama, username, TSID, atau kelas..."
-                className="w-full pl-9 pr-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                className="w-full pl-9 pr-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20"
               />
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
             </div>
@@ -899,7 +899,7 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
                       className="p-3 bg-slate-50/80 hover:bg-slate-100/80 rounded-xl border border-slate-200/80 transition flex items-center justify-between gap-3 text-xs"
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
-                        <span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-bold text-[10px] flex items-center justify-center shrink-0">
+                        <span className="w-6 h-6 rounded-full bg-blue-100 text-blue-800 font-bold text-[10px] flex items-center justify-center shrink-0">
                           {i + 1}
                         </span>
                         <div className="min-w-0">
@@ -911,7 +911,7 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
                       </div>
 
                       <div className="text-right shrink-0">
-                        <span className="inline-block px-2 py-0.5 bg-emerald-50 text-emerald-700 font-bold rounded text-[10px] border border-emerald-200">
+                        <span className="inline-block px-2 py-0.5 bg-blue-50 text-blue-700 font-bold rounded text-[10px] border border-blue-200">
                           HADIR
                         </span>
                         <p className="text-[10px] text-slate-400 font-mono mt-0.5">
@@ -963,7 +963,7 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
                 <a
                   href={`${api.getExportUrl(selectedEvent.id)}?token=${encodeURIComponent(localStorage.getItem('tamvesta_auth_token') || '')}`}
                   download
-                  className="font-bold text-emerald-700 hover:text-emerald-800 flex items-center gap-1"
+                  className="font-bold text-blue-700 hover:text-blue-800 flex items-center gap-1"
                 >
                   <Download className="w-3.5 h-3.5" /> Unduh Laporan CSV
                 </a>
@@ -1044,7 +1044,7 @@ export const ScannerPage: React.FC<{ onBackToDashboard?: () => void }> = ({ onBa
               <button
                 type="submit"
                 disabled={creatingEvent}
-                className="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black"
+                className="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black"
               >
                 {creatingEvent ? 'Menyimpan...' : 'Simpan & Buka Absensi'}
               </button>

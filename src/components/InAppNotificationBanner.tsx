@@ -68,19 +68,19 @@ export const InAppNotificationBanner: React.FC = () => {
             alt="Mascot"
             className="w-10 h-10 rounded-xl object-cover border border-white/20 shadow-xs"
           />
-          <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-500 rounded-full flex items-center justify-center border border-slate-900 text-[9px]">
+          <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-blue-500 rounded-full flex items-center justify-center border border-slate-900 text-[9px]">
             <Bell className="w-2.5 h-2.5 text-white" />
           </div>
         </div>
 
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between mb-0.5">
-            <span className="text-[10px] font-black text-emerald-400 uppercase tracking-wider">
+            <span className="text-[10px] font-black text-blue-400 uppercase tracking-wider">
               TAMVESTA NOTIFIKASI
             </span>
             <span className="text-[9px] text-slate-400">Baru saja</span>
           </div>
-          <h4 className="text-xs sm:text-sm font-bold text-white truncate group-hover:text-emerald-300 transition">
+          <h4 className="text-xs sm:text-sm font-bold text-white truncate group-hover:text-blue-300 transition">
             {currentNotif.title}
           </h4>
           {currentNotif.body && (

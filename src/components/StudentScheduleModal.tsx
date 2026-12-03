@@ -121,7 +121,7 @@ export const StudentScheduleModal: React.FC<StudentScheduleModalProps> = ({ isOp
         {/* Header Bar */}
         <div className="p-3.5 sm:p-4 bg-slate-950/90 border-b border-slate-800 flex items-center justify-between gap-3 shrink-0">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="p-2 bg-emerald-500/20 text-emerald-300 rounded-xl border border-emerald-500/30 shrink-0">
+            <div className="p-2 bg-blue-500/20 text-blue-300 rounded-xl border border-blue-500/30 shrink-0">
               <Calendar className="w-5 h-5" />
             </div>
             <div className="min-w-0">
@@ -129,7 +129,7 @@ export const StudentScheduleModal: React.FC<StudentScheduleModalProps> = ({ isOp
                 <h3 className="font-extrabold text-sm sm:text-base leading-tight truncate">
                   Jadwal Mata Pelajaran
                 </h3>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-blue-500/20 text-blue-300 border border-blue-500/30 shrink-0">
                   Resmi Sekolah
                 </span>
               </div>
@@ -174,7 +174,7 @@ export const StudentScheduleModal: React.FC<StudentScheduleModalProps> = ({ isOp
                 }}
                 className={`px-3 py-1.5 rounded-xl font-bold transition cursor-pointer ${
                   selectedGrade === gr
-                    ? 'bg-emerald-600 text-white shadow-xs'
+                    ? 'bg-blue-600 text-white shadow-xs'
                     : 'bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white border border-slate-700'
                 }`}
               >
@@ -193,7 +193,7 @@ export const StudentScheduleModal: React.FC<StudentScheduleModalProps> = ({ isOp
             >
               <ZoomOut className="w-4 h-4" />
             </button>
-            <span className="px-2 text-[11px] font-mono font-bold text-emerald-400 select-none">
+            <span className="px-2 text-[11px] font-mono font-bold text-blue-400 select-none">
               {Math.round(zoomLevel * 100)}%
             </span>
             <button
@@ -227,7 +227,7 @@ export const StudentScheduleModal: React.FC<StudentScheduleModalProps> = ({ isOp
         >
           {loading ? (
             <div className="flex flex-col items-center justify-center space-y-3 py-16 text-slate-400">
-              <div className="w-8 h-8 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin" />
+              <div className="w-8 h-8 border-2 border-blue-500 border-t-transparent rounded-full animate-spin" />
               <p className="text-xs font-bold animate-pulse">Memuat foto jadwal pelajaran resmi...</p>
             </div>
           ) : currentSchedule ? (
@@ -266,7 +266,7 @@ export const StudentScheduleModal: React.FC<StudentScheduleModalProps> = ({ isOp
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-emerald-400 font-bold">Gunakan Zoom In/Out untuk memperbesar tulisan jadwal</span>
+            <span className="text-blue-400 font-bold">Gunakan Zoom In/Out untuk memperbesar tulisan jadwal</span>
           </div>
         </div>
       </div>

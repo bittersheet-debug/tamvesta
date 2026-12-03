@@ -37,9 +37,11 @@ interface AuthContextType {
   user: User | null;
   loading: boolean;
   mustChangePassword: boolean;
+  justLoggedIn: boolean;
   loginNotice: string | null;
   idleWarningSeconds: number | null;
   setLoginNotice: (val: string | null) => void;
+  acknowledgeLoginAnimation: () => void;
   login: (username: string, password: string) => Promise<{ mustChangePassword: boolean }>;
   logout: () => void;
   extendSession: () => void;
@@ -53,6 +55,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const [mustChangePassword, setMustChangePassword] = useState(false);
+  const [justLoggedIn, setJustLoggedIn] = useState(false);
   const [loginNotice, setLoginNotice] = useState<string | null>(null);
   const [sessionIdleMinutes, setSessionIdleMinutes] = useState<number>(30);
   const [idleWarningSeconds, setIdleWarningSeconds] = useState<number | null>(null);
@@ -167,6 +170,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setIdleWarningSeconds(null);
     setUser(res.user);
     setMustChangePassword(res.mustChangePassword);
+    setJustLoggedIn(true);
     sessionStorage.removeItem('tamvesta_welcome_shown');
     realtimeSync.start(res.token, res.user);
     // Keep metadata enriched for device monitor
@@ -183,12 +187,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return { mustChangePassword: res.mustChangePassword };
   };
 
+  const acknowledgeLoginAnimation = useCallback(() => {
+    setJustLoggedIn(false);
+    try {
+      sessionStorage.setItem('tamvesta_welcome_shown', 'true');
+    } catch (_) {}
+  }, []);
+
   const logout = useCallback(() => {
     api.logoutServer().catch(() => {});
     realtimeSync.stop();
     removeStoredToken();
     setUser(null);
     setMustChangePassword(false);
+    setJustLoggedIn(false);
     setIdleWarningSeconds(null);
     sessionStorage.removeItem('tamvesta_welcome_shown');
   }, []);
@@ -242,9 +254,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         user,
         loading,
         mustChangePassword,
+        justLoggedIn,
         loginNotice,
         idleWarningSeconds,
         setLoginNotice,
+        acknowledgeLoginAnimation,
         login,
         logout,
         extendSession,

@@ -95,7 +95,7 @@ export function ServerSettings({ onClose }: ServerSettingsProps) {
           {status !== 'idle' && (
             <div className={`flex items-center gap-2 text-xs rounded-xl px-3 py-2 
               ${status === 'checking' ? 'bg-slate-700 text-slate-300' :
-                status === 'ok' ? 'bg-emerald-900/40 text-emerald-400 border border-emerald-700/40' :
+                status === 'ok' ? 'bg-blue-900/40 text-blue-400 border border-blue-700/40' :
                 'bg-rose-900/40 text-rose-400 border border-rose-700/40'}`}>
               {status === 'checking' && <Loader2 className="w-3.5 h-3.5 animate-spin" />}
               {status === 'ok' && <Wifi className="w-3.5 h-3.5" />}

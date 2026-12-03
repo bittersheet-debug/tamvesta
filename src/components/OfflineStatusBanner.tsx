@@ -35,8 +35,8 @@ export const OfflineStatusBanner: React.FC = () => {
   }
 
   return (
-    <div className="bg-emerald-600 text-white px-4 py-2 text-xs font-bold flex items-center justify-center gap-2 shadow-md relative z-50">
-      <Wifi className="w-4 h-4 shrink-0" />
+    <div className="bg-[#0D47A1] text-white px-4 py-2 text-xs font-bold flex items-center justify-center gap-2 shadow-md relative z-50">
+      <Wifi className="w-4 h-4 shrink-0 text-[#64B5F6]" />
       <span>Koneksi internet kembali terhubung. Sinkronisasi data siap dijalankan.</span>
       <button
         type="button"

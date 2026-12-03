@@ -24,6 +24,9 @@ import {
   Layers,
   Music,
   Trash2,
+  LogOut,
+  Smartphone,
+  KeyRound,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.tsx';
 import { useToast } from '../../context/ToastContext.tsx';
@@ -36,15 +39,20 @@ import { UserBadges, VerifiedBadge } from '../../components/VerifiedBadge.tsx';
 import { ImageLightboxModal } from '../../components/ImageLightboxModal.tsx';
 import { StoryViewerModal } from '../../components/StoryViewerModal.tsx';
 import { TsidCard } from '../../components/TsidCard.tsx';
+import { PasswordChangeModal } from '../../components/PasswordChangeModal.tsx';
+import { DeviceSessionsModal } from '../../components/DeviceSessionsModal.tsx';
 import type { Story, StoryHighlight, StudentPost } from '../../types/index.ts';
 
 interface ProfilePageProps {
   onBack?: () => void;
+  defaultTab?: 'feed' | 'tsid' | 'settings';
 }
 
-export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
-  const { user, refreshUser } = useAuth();
+export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack, defaultTab = 'feed' }) => {
+  const { user, refreshUser, logout } = useAuth();
   const { showSuccess, showError } = useToast();
+  const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
+  const [isDeviceModalOpen, setIsDeviceModalOpen] = useState(false);
 
   // Photo Cropping States
   const [tempImageForCrop, setTempImageForCrop] = useState<string | null>(null);
@@ -75,7 +83,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
   const [myStories, setMyStories] = useState<Story[]>([]);
   const [highlights, setHighlights] = useState<StoryHighlight[]>([]);
   const [activeViewerStories, setActiveViewerStories] = useState<Story[] | null>(null);
-  const [profileTab, setProfileTab] = useState<'feed' | 'tsid' | 'settings'>('feed');
+  const [profileTab, setProfileTab] = useState<'feed' | 'tsid' | 'settings'>(defaultTab);
   const [showHighlightModal, setShowHighlightModal] = useState(false);
   const [editingHighlight, setEditingHighlight] = useState<StoryHighlight | null>(null);
   const [highlightTitleInput, setHighlightTitleInput] = useState('');
@@ -193,8 +201,12 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
     setResetSuccess(null);
     setResetError(null);
 
-    if (!resetNewPass || resetNewPass.length < 6) {
-      setResetError('Password baru minimal 6 karakter.');
+    if (!resetNewPass || resetNewPass.length < 12) {
+      setResetError('Password baru minimal 12 karakter.');
+      return;
+    }
+    if (!/[A-Z]/.test(resetNewPass) || !/[a-z]/.test(resetNewPass) || !/[0-9]/.test(resetNewPass)) {
+      setResetError('Password baru wajib mengandung huruf besar, huruf kecil, dan angka.');
       return;
     }
     if (resetNewPass !== resetConfirmPass) {
@@ -322,14 +334,14 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
   };
 
   return (
-    <div className="max-w-2xl mx-auto px-4 py-6 space-y-6 pb-28">
+    <div className="max-w-2xl mx-auto px-3 sm:px-4 py-5 space-y-5 pb-28 page-transition-enter">
       {onBack && (
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold transition border border-slate-200/80 shadow-xs cursor-pointer mb-1"
+          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white hover:bg-[#E3F2FD] text-[#0D47A1] text-xs font-bold transition border border-[#E3F2FD] shadow-xs cursor-pointer mb-1"
         >
-          <ArrowLeft className="w-4 h-4 text-emerald-600" />
+          <ArrowLeft className="w-4 h-4 text-[#2196F3]" />
           <span>Kembali ke Beranda</span>
         </button>
       )}
@@ -348,15 +360,15 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
       )}
 
       {/* Main Profile Header Card */}
-      <div className="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/90 shadow-sm relative overflow-hidden space-y-5">
+      <div className="bg-white rounded-3xl p-6 sm:p-7 border border-[#E3F2FD] shadow-[0_8px_28px_rgba(13,71,161,0.06)] relative overflow-hidden space-y-5">
         <div className="flex flex-col sm:flex-row items-center sm:items-start gap-5">
-          {/* Avatar with Green Story Ring + Camera Overlay */}
+          {/* Avatar with Blue Story Ring + Camera Overlay */}
           <div className="relative group shrink-0">
             <div
-              className={`w-28 h-28 sm:w-32 sm:h-32 rounded-3xl overflow-hidden shadow-xl bg-slate-100 flex items-center justify-center ${
+              className={`w-28 h-28 sm:w-32 sm:h-32 rounded-3xl overflow-hidden shadow-xl bg-[#E3F2FD] flex items-center justify-center ${
                 myStories.length > 0
-                  ? 'p-1 bg-gradient-to-tr from-emerald-500 via-teal-400 to-green-500 cursor-pointer ring-2 ring-emerald-500/30'
-                  : 'border-3 border-emerald-500/40 cursor-zoom-in'
+                  ? 'p-1 bg-gradient-to-tr from-[#64B5F6] via-[#2196F3] to-[#0D47A1] cursor-pointer ring-2 ring-[#2196F3]/30'
+                  : 'border-3 border-[#64B5F6]/50 cursor-zoom-in'
               }`}
               onClick={() => {
                 if (myStories.length > 0) {
@@ -366,7 +378,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
                     user.avatarUrl ||
                       `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(
                         user.name || 'User'
-                      )}&backgroundColor=0284c7`
+                      )}&backgroundColor=0D47A1`
                   );
                 }
               }}
@@ -375,7 +387,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
               <div className="w-full h-full rounded-[20px] overflow-hidden bg-white">
                 {updatingPhoto ? (
                   <div className="w-full h-full flex items-center justify-center">
-                    <div className="w-8 h-8 rounded-full border-2 border-emerald-600 border-t-transparent animate-spin" />
+                    <div className="w-8 h-8 rounded-full border-2 border-[#2196F3] border-t-transparent animate-spin" />
                   </div>
                 ) : (
                   <img
@@ -383,7 +395,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
                       user.avatarUrl ||
                       `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(
                         user.name || 'User'
-                      )}&backgroundColor=0284c7`
+                      )}&backgroundColor=0D47A1`
                     }
                     alt={user.name}
                     className="w-full h-full object-cover group-hover:scale-105 transition"
@@ -392,14 +404,14 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
               </div>
             </div>
             {myStories.length > 0 && (
-              <span className="absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9px] font-black uppercase tracking-wider shadow">
+              <span className="absolute -top-2 left-1/2 -translate-x-1/2 px-2 py-0.5 rounded-full bg-[#0D47A1] text-white text-[9px] font-black uppercase tracking-wider shadow">
                 Story Aktif
               </span>
             )}
 
             {/* Ganti Foto Profil Button */}
             <label
-              className="absolute -bottom-2 -right-2 p-2.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white shadow-lg shadow-emerald-600/30 cursor-pointer transition active:scale-90 flex items-center justify-center"
+              className="absolute -bottom-2 -right-2 p-2.5 rounded-2xl bg-gradient-to-r from-[#2196F3] to-[#0D47A1] hover:from-[#1976D2] hover:to-[#082B55] text-white shadow-lg shadow-blue-900/25 cursor-pointer transition active:scale-90 flex items-center justify-center"
               title="Ganti Foto Profil (Potong & Sesuaikan)"
             >
               <Camera className="w-4 h-4" />
@@ -435,26 +447,30 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
                     <span>Developer Resmi TAMVESTA</span>
                   </div>
                 ) : (
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-[10px] font-black uppercase tracking-wider">
-                    <School className="w-3 h-3 text-emerald-600" />
-                    <span>{user.isAlumni ? 'Alumni Perguruan Tamansiswa' : 'Akun Siswa Resmi'}</span>
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#E3F2FD] border border-[#64B5F6]/50 text-[#0D47A1] text-[10px] font-black uppercase tracking-wider">
+                    <School className="w-3 h-3 text-[#2196F3]" />
+                    <span>
+                      {user.role === 'siswa'
+                        ? (user.isAlumni ? 'Alumni Perguruan Tamansiswa' : 'Akun Siswa Resmi')
+                        : `${user.jabatan || user.role.toUpperCase()} TAMVESTA`}
+                    </span>
                   </div>
                 )}
                 {user.isVerified && (
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-[10px] font-bold shadow-xs">
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 border border-blue-200 text-[#0D47A1] text-[10px] font-bold shadow-xs">
                     <VerifiedBadge
                       size="xs"
                       isDeveloper={user.username?.toLowerCase() === 'tamvesta' || user.isDeveloper || user.role === 'support'}
                     />
                     <span>
                       {user.username?.toLowerCase() === 'tamvesta' || user.isDeveloper || user.role === 'support'
-                        ? 'Developer Resmi (Centang Kuning)'
-                        : 'Siswa Terverifikasi'}
+                        ? 'Support Resmi Terverifikasi'
+                        : 'Terverifikasi Centang Biru'}
                     </span>
                   </div>
                 )}
               </div>
-              <h1 className="text-xl sm:text-2xl font-black text-slate-900 mt-1 flex items-center justify-center sm:justify-start gap-2 flex-wrap">
+              <h1 className="text-xl sm:text-2xl font-black text-[#082B55] mt-1 flex items-center justify-center sm:justify-start gap-2 flex-wrap">
                 <span>{user.name}</span>
                 <UserBadges
                   user={user}
@@ -462,17 +478,27 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
                   isDeveloper={user.username?.toLowerCase() === 'tamvesta' || user.isDeveloper || user.role === 'support'}
                 />
               </h1>
-              <p className="text-xs text-slate-500 font-mono">@{user.username}</p>
+              <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 text-xs text-slate-500 mt-0.5">
+                <span className="font-mono font-semibold text-[#0D47A1]">@{user.username}</span>
+                {(user.kelas || user.jabatan) && (
+                  <span>• {user.kelas || user.jabatan}</span>
+                )}
+                {user.tsidNumber && (
+                  <span className="px-2 py-0.5 rounded-lg bg-[#E3F2FD] text-[#0D47A1] font-mono font-bold text-[11px] border border-[#64B5F6]/40">
+                    {user.tsidNumber}
+                  </span>
+                )}
+              </div>
             </div>
 
             {/* Preset Avatars for Instant Switch */}
             <div className="pt-2 border-t border-slate-100 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-bold text-slate-700 flex items-center gap-1.5">
-                  <Smile className="w-3.5 h-3.5 text-emerald-600" />
+                <span className="text-[11px] font-bold text-[#082B55] flex items-center gap-1.5">
+                  <Smile className="w-3.5 h-3.5 text-[#2196F3]" />
                   <span>Bosan dengan foto saat ini? Pilih Avatar Keren Instan:</span>
                 </span>
-                <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                <span className="text-[10px] text-[#0D47A1] font-bold bg-[#E3F2FD] px-2 py-0.5 rounded-full border border-[#64B5F6]/40">
                   ✓ Tersimpan Selamanya
                 </span>
               </div>
@@ -494,7 +520,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
                       }
                     }}
                     disabled={updatingPhoto}
-                    className="group relative flex flex-col items-center p-1.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-400 transition active:scale-95 text-center"
+                    className="group relative flex flex-col items-center p-1.5 rounded-xl bg-slate-50 hover:bg-[#E3F2FD] border border-slate-200 hover:border-[#2196F3] transition active:scale-95 text-center"
                     title={`Ganti ke avatar ${av.name}`}
                   >
                     <img
@@ -502,7 +528,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
                       alt={av.name}
                       className="w-11 h-11 rounded-lg object-cover mb-1 border border-slate-100 group-hover:scale-105 transition"
                     />
-                    <span className="text-[9px] font-bold text-slate-600 group-hover:text-emerald-700 truncate w-full block">
+                    <span className="text-[9px] font-bold text-slate-600 group-hover:text-[#0D47A1] truncate w-full block">
                       {av.name}
                     </span>
                   </button>
@@ -519,7 +545,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
                   onChange={(e) => setBioText(e.target.value)}
                   placeholder="Tuliskan bio singkat tentang dirimu (hobi, motto belajar)..."
                   maxLength={160}
-                  className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                  className="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                 />
                 <div className="flex items-center justify-between text-[11px] text-slate-400">
                   <span>{bioText.length}/160 karakter</span>
@@ -535,7 +561,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
                       type="button"
                       onClick={handleSaveBio}
                       disabled={bioLoading}
-                      className="px-3.5 py-1 rounded-lg bg-emerald-600 text-white font-bold hover:bg-emerald-700 disabled:opacity-50"
+                      className="px-3.5 py-1 rounded-lg bg-[#0D47A1] text-white font-bold hover:bg-[#082B55] disabled:opacity-50"
                     >
                       {bioLoading ? 'Menyimpan...' : 'Simpan Bio'}
                     </button>
@@ -543,15 +569,15 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
                 </div>
               </div>
             ) : (
-              <div className="space-y-1">
+              <div className="space-y-1.5">
                 <p className="text-xs text-slate-600 leading-relaxed italic">
                   "{user.bio || 'Belum ada bio. Tambahkan bio singkat tentang dirimu!'}"
                 </p>
-                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3">
+                <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2">
                   <button
                     type="button"
                     onClick={() => setIsEditingBio(true)}
-                    className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-700 hover:text-emerald-800"
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0D47A1] hover:text-[#2196F3] bg-[#E3F2FD]/60 px-2.5 py-1 rounded-lg border border-[#E3F2FD]"
                   >
                     <Edit3 className="w-3 h-3" />
                     <span>{user.bio ? 'Ubah Bio' : 'Tulis Bio'}</span>
@@ -559,10 +585,18 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
                   <button
                     type="button"
                     onClick={() => openPermissionManager()}
-                    className="inline-flex items-center gap-1 text-[11px] font-bold text-teal-700 hover:text-teal-800 bg-teal-50 hover:bg-teal-100 px-2.5 py-1 rounded-lg border border-teal-200 transition"
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-[#0D47A1] bg-[#E3F2FD] hover:bg-[#64B5F6]/30 px-2.5 py-1 rounded-lg border border-[#64B5F6]/40 transition"
                   >
                     <ShieldCheck className="w-3 h-3" />
                     <span>Izin Perangkat</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setProfileTab('tsid')}
+                    className="inline-flex items-center gap-1 text-[11px] font-bold text-white bg-[#0D47A1] hover:bg-[#082B55] px-2.5 py-1 rounded-lg shadow-xs transition"
+                  >
+                    <CreditCard className="w-3 h-3" />
+                    <span>Kartu TSID</span>
                   </button>
                 </div>
               </div>
@@ -606,7 +640,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
                     setHighlightSelectedStoryIds(myStories[0]?.id ? [myStories[0].id] : []);
                     setShowHighlightModal(true);
                   }}
-                  className="text-[11px] font-bold text-emerald-700 hover:text-emerald-800 inline-flex items-center gap-1"
+                  className="text-[11px] font-bold text-blue-700 hover:text-blue-800 inline-flex items-center gap-1"
                 >
                   <Plus className="w-3.5 h-3.5" /> Buat Sorotan
                 </button>
@@ -623,7 +657,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
                   }}
                   className="flex flex-col items-center gap-1 shrink-0"
                 >
-                  <div className="w-14 h-14 rounded-full border-2 border-dashed border-emerald-400 bg-emerald-50 flex items-center justify-center text-emerald-700 hover:bg-emerald-100 transition">
+                  <div className="w-14 h-14 rounded-full border-2 border-dashed border-blue-400 bg-blue-50 flex items-center justify-center text-blue-700 hover:bg-blue-100 transition">
                     <Plus className="w-5 h-5" />
                   </div>
                   <span className="text-[10px] font-bold text-slate-600">Baru</span>
@@ -650,7 +684,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
                         }));
                         if (snaps.length > 0) setActiveViewerStories(snaps);
                       }}
-                      className="w-14 h-14 rounded-full p-0.5 bg-gradient-to-tr from-emerald-500 to-amber-400"
+                      className="w-14 h-14 rounded-full p-0.5 bg-gradient-to-tr from-blue-500 to-amber-400"
                     >
                       <img
                         src={hl.coverUrl || '/assets/tamvesta_mascot.jpg'}
@@ -667,7 +701,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
                         setHighlightSelectedStoryIds(hl.storyIds || []);
                         setShowHighlightModal(true);
                       }}
-                      className="text-[10px] font-bold text-slate-700 max-w-[66px] truncate hover:text-emerald-700"
+                      className="text-[10px] font-bold text-slate-700 max-w-[66px] truncate hover:text-blue-700"
                       title="Klik untuk ubah nama / cover Sorotan"
                     >
                       {hl.title}
@@ -680,12 +714,12 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
         </div>
       </div>
 
-      {/* Sub-Tabs Instagram Style: Feed | Kartu TSID | Info & Pengaturan Akun */}
-      <div className="bg-white rounded-2xl p-1.5 border border-slate-200 flex gap-1 shadow-xs">
+      {/* Sub-Tabs Modern Blue: Postingan | Kartu TSID | Pengaturan & Akun */}
+      <div className="bg-white rounded-2xl p-1.5 border border-[#E3F2FD] flex gap-1 shadow-xs">
         {[
           { id: 'feed', label: `Postingan (${myPosts.length})`, icon: Grid },
-          { id: 'tsid', label: 'Kartu TSID Digital', icon: CreditCard },
-          { id: 'settings', label: 'Info & Keamanan Akun', icon: UserIcon },
+          { id: 'tsid', label: 'Kartu TSID', icon: CreditCard },
+          { id: 'settings', label: 'Pengaturan Akun', icon: UserIcon },
         ].map((tab) => {
           const Icon = tab.icon;
           return (
@@ -693,10 +727,10 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
               key={tab.id}
               type="button"
               onClick={() => setProfileTab(tab.id as any)}
-              className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 transition ${
+              className={`flex-1 py-2.5 px-3 rounded-xl text-xs font-black flex items-center justify-center gap-1.5 transition cursor-pointer ${
                 profileTab === tab.id
-                  ? 'bg-emerald-600 text-white shadow-sm'
-                  : 'text-slate-600 hover:bg-slate-50'
+                  ? 'bg-[#0D47A1] text-white shadow-sm'
+                  : 'text-[#082B55]/75 hover:bg-[#E3F2FD]/60'
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -716,7 +750,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
       {profileTab === 'settings' && (
       <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm space-y-5">
         <h3 className="font-black text-sm uppercase tracking-wider text-slate-800 border-b border-slate-100 pb-3 flex items-center gap-2">
-          <UserIcon className="w-4 h-4 text-emerald-600" />
+          <UserIcon className="w-4 h-4 text-blue-600" />
           <span>Informasi Akun Siswa</span>
         </h3>
 
@@ -777,8 +811,8 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
             <label className="text-xs font-bold text-slate-700 block mb-1">Kategori Akun Siswa</label>
             <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black border ${
               user.isAlumni
-                ? 'bg-purple-50 text-purple-800 border-purple-200'
-                : 'bg-emerald-50 text-emerald-800 border-emerald-200'
+                ? 'bg-sky-50 text-sky-800 border-sky-200'
+                : 'bg-blue-50 text-blue-800 border-blue-200'
             }`}>
               <School className="w-3.5 h-3.5" />
               <span>{user.isAlumni ? 'Alumni Tamansiswa Batam' : 'Siswa Aktif Tamansiswa'}</span>
@@ -799,7 +833,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
               </button>
             </div>
             {syncSuccessMsg && (
-              <p className="text-[11px] text-emerald-600 font-bold mb-1.5 animate-in fade-in flex items-center gap-1">
+              <p className="text-[11px] text-blue-600 font-bold mb-1.5 animate-in fade-in flex items-center gap-1">
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>{syncSuccessMsg}</span>
               </p>
@@ -823,7 +857,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
             <div>
               <h4 className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
                 <span>Kontak Siswa (WhatsApp & Gmail)</span>
-                <span className="text-[10px] bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded-full font-bold">
+                <span className="text-[10px] bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded-full font-bold">
                   Bisa Diperbarui
                 </span>
               </h4>
@@ -839,7 +873,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
                 value={phoneNumber}
                 onChange={(e) => setPhoneNumber(e.target.value)}
                 placeholder="Contoh: 081234567890"
-                className="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                className="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
               />
             </div>
             <div>
@@ -849,14 +883,14 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
                 value={emailAddress}
                 onChange={(e) => setEmailAddress(e.target.value)}
                 placeholder="nama.siswa@gmail.com"
-                className="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                className="w-full px-3.5 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
               />
             </div>
           </div>
 
           {contactSuccess && (
-            <div className="p-2.5 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-800 font-semibold flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+            <div className="p-2.5 bg-blue-50 border border-blue-200 rounded-xl text-xs text-blue-800 font-semibold flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
               <span>{contactSuccess}</span>
             </div>
           )}
@@ -872,7 +906,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
             <button
               type="submit"
               disabled={contactLoading}
-              className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold shadow-xs transition-all disabled:opacity-50 flex items-center gap-1.5"
+              className="px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white rounded-xl text-xs font-bold shadow-xs transition-all disabled:opacity-50 flex items-center gap-1.5"
             >
               <Check className="w-3.5 h-3.5" />
               <span>{contactLoading ? 'Menyimpan...' : 'Simpan Kontak'}</span>
@@ -885,7 +919,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
           <div className="flex items-center justify-between">
             <label className="text-xs font-bold text-slate-700">Username Akun</label>
             {canChangeUsername ? (
-              <span className="text-[10px] text-emerald-700 font-bold bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+              <span className="text-[10px] text-blue-700 font-bold bg-blue-50 px-2 py-0.5 rounded-full border border-blue-200">
                 Tersedia untuk diubah
               </span>
             ) : (
@@ -896,8 +930,8 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
           </div>
 
           {usernameSuccess && (
-            <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-xs font-semibold flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+            <div className="p-3 bg-blue-50 border border-blue-200 text-blue-800 rounded-xl text-xs font-semibold flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
               <span>{usernameSuccess}</span>
             </div>
           )}
@@ -918,7 +952,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
                 placeholder="Masukkan username baru (huruf, angka, titik)"
                 required
                 pattern="^[a-zA-Z0-9._]+$"
-                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
               />
               <div className="flex items-center justify-end gap-2">
                 <button
@@ -931,7 +965,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
                 <button
                   type="submit"
                   disabled={usernameLoading}
-                  className="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition disabled:opacity-50"
+                  className="px-4 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition disabled:opacity-50"
                 >
                   {usernameLoading ? 'Memeriksa...' : 'Simpan Username'}
                 </button>
@@ -946,7 +980,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
                 <button
                   type="button"
                   onClick={() => setIsEditingUsername(true)}
-                  className="px-3 py-1 bg-white hover:bg-slate-100 border border-slate-200 rounded-lg text-xs font-bold text-emerald-700 transition"
+                  className="px-3 py-1 bg-white hover:bg-slate-100 border border-slate-200 rounded-lg text-xs font-bold text-blue-700 transition"
                 >
                   Ubah Username
                 </button>
@@ -973,10 +1007,10 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
         <div className="space-y-4 pt-3 border-t border-slate-100">
           <div className="flex items-center justify-between">
             <label className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
-              <Lock className="w-4 h-4 text-emerald-600" />
+              <Lock className="w-4 h-4 text-blue-600" />
               <span>Pengajuan Ganti Sandi Akun</span>
             </label>
-            <span className="text-[10px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+            <span className="text-[10px] font-bold text-blue-800 bg-blue-50 border border-blue-200 px-2.5 py-0.5 rounded-full">
               Persetujuan Administrator
             </span>
           </div>
@@ -1005,15 +1039,15 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="text-[11px] font-bold text-slate-700 block mb-1">Password Baru (Min. 6) *</label>
+                <label className="text-[11px] font-bold text-slate-700 block mb-1">Password Baru (Min. 12 Karakter) *</label>
                 <input
                   type="password"
                   value={resetNewPass}
                   onChange={(e) => setResetNewPass(e.target.value)}
-                  placeholder="Masukkan password baru"
+                  placeholder="Min. 12 karakter (Huruf besar, kecil & angka)"
                   required
-                  minLength={6}
-                  className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  minLength={12}
+                  className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2196F3]"
                 />
               </div>
               <div>
@@ -1024,8 +1058,8 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
                   onChange={(e) => setResetConfirmPass(e.target.value)}
                   placeholder="Ketik ulang password baru"
                   required
-                  minLength={6}
-                  className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                  minLength={12}
+                  className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2196F3]"
                 />
               </div>
             </div>
@@ -1037,13 +1071,13 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
                 value={resetReason}
                 onChange={(e) => setResetReason(e.target.value)}
                 placeholder="Contoh: Mengganti sandi berkala untuk keamanan akun..."
-                className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
             </div>
 
             {resetSuccess && (
-              <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl text-xs font-semibold flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+              <div className="p-3 bg-blue-50 border border-blue-200 text-blue-800 rounded-xl text-xs font-semibold flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0" />
                 <span>{resetSuccess}</span>
               </div>
             )}
@@ -1058,7 +1092,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
               <button
                 type="submit"
                 disabled={resetLoading}
-                className="px-5 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm disabled:opacity-50"
+                className="px-5 py-2.5 bg-[#0D47A1] hover:bg-[#082B55] text-white rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm disabled:opacity-50"
               >
                 <span>{resetLoading ? 'Mengirim Tiket...' : 'Kirim Pengajuan Ganti Sandi'}</span>
               </button>
@@ -1076,7 +1110,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
                       <div className="font-bold text-slate-800 flex items-center gap-2">
                         <span>{tkt.ticketNumber || tkt.id}</span>
                         <span className={`px-2 py-0.5 rounded-full text-[10px] font-extrabold ${
-                          tkt.status === 'approved' || tkt.status === 'acc' ? 'bg-emerald-100 text-emerald-800 border border-emerald-300' :
+                          tkt.status === 'approved' || tkt.status === 'acc' ? 'bg-blue-100 text-blue-800 border border-blue-300' :
                           tkt.status === 'rejected' ? 'bg-rose-100 text-rose-800' :
                           'bg-amber-100 text-amber-800'
                         }`}>
@@ -1094,6 +1128,51 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
             </div>
           )}
         </div>
+
+        {/* 5. Keamanan Akun, Perangkat & Keluar (Logout) */}
+        <div className="space-y-3 pt-4 border-t border-[#E3F2FD]">
+          <h4 className="text-xs font-black uppercase tracking-wider text-[#082B55]">
+            Keamanan, Sesi Perangkat & Keluar
+          </h4>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button
+              type="button"
+              onClick={() => setIsPasswordModalOpen(true)}
+              className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl bg-[#E3F2FD] hover:bg-[#64B5F6]/30 text-[#0D47A1] border border-[#64B5F6]/45 text-xs font-extrabold transition cursor-pointer"
+            >
+              <KeyRound className="w-4 h-4" />
+              <span>Ganti Password Sekarang</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setIsDeviceModalOpen(true)}
+              className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl bg-[#E3F2FD] hover:bg-[#64B5F6]/30 text-[#0D47A1] border border-[#64B5F6]/45 text-xs font-extrabold transition cursor-pointer"
+            >
+              <Smartphone className="w-4 h-4" />
+              <span>Informasi Sesi Perangkat</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => openPermissionManager()}
+              className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl bg-slate-50 hover:bg-[#E3F2FD]/60 text-[#082B55] border border-slate-200 text-xs font-bold transition cursor-pointer"
+            >
+              <ShieldCheck className="w-4 h-4 text-[#2196F3]" />
+              <span>Izin Kamera, Notifikasi & Media</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                if (window.confirm('Keluar dari akun TAMVESTA sekarang? Data akun Anda tetap tersimpan aman.')) {
+                  logout();
+                }
+              }}
+              className="flex items-center justify-center gap-2 py-2.5 px-4 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-extrabold transition cursor-pointer"
+            >
+              <LogOut className="w-4 h-4" />
+              <span>Keluar dari Akun</span>
+            </button>
+          </div>
+        </div>
       </div>
       )}
 
@@ -1101,7 +1180,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
       {profileTab === 'feed' && (
       <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm space-y-4">
         <div className="flex items-center gap-2 border-b border-slate-100 pb-3">
-          <Grid className="w-4 h-4 text-emerald-600" />
+          <Grid className="w-4 h-4 text-blue-600" />
           <h3 className="font-black text-sm uppercase tracking-wider text-slate-800">
             Postingan Saya ({myPosts.length})
           </h3>
@@ -1131,7 +1210,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
                   </div>
                 )}
                 {post.music && (
-                  <div className="absolute bottom-2 left-2 z-10 px-1.5 py-0.5 rounded-md bg-violet-600/85 text-white font-bold text-[9px] flex items-center gap-1">
+                  <div className="absolute bottom-2 left-2 z-10 px-1.5 py-0.5 rounded-md bg-blue-600/85 text-white font-bold text-[9px] flex items-center gap-1">
                     <Music className="w-2.5 h-2.5" />
                     <span className="truncate max-w-[70px]">{post.music.title}</span>
                   </div>
@@ -1147,7 +1226,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
                     />
                   )
                 ) : (
-                  <div className="w-full h-full p-3 bg-gradient-to-br from-emerald-50 to-teal-50 flex items-center justify-center text-center">
+                  <div className="w-full h-full p-3 bg-gradient-to-br from-blue-50 to-sky-50 flex items-center justify-center text-center">
                     <p className="text-[11px] text-slate-700 font-medium line-clamp-4">
                       {post.caption}
                     </p>
@@ -1222,12 +1301,12 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
                             if (!highlightCoverInput) setHighlightCoverInput(st.mediaUrl);
                           }}
                           className={`relative aspect-square rounded-xl overflow-hidden border-2 ${
-                            selected ? 'border-emerald-500 ring-2 ring-emerald-400/40' : 'border-slate-200'
+                            selected ? 'border-blue-500 ring-2 ring-blue-400/40' : 'border-slate-200'
                           }`}
                         >
                           <img src={st.mediaUrl} alt="Story" className="w-full h-full object-cover" />
                           {selected && (
-                            <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[10px]">
+                            <span className="absolute top-1 right-1 w-4 h-4 rounded-full bg-blue-600 text-white flex items-center justify-center text-[10px]">
                               <Check className="w-3 h-3" />
                             </span>
                           )}
@@ -1287,7 +1366,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
                       setSavingHighlight(false);
                     }
                   }}
-                  className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black disabled:opacity-50"
+                  className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black disabled:opacity-50"
                 >
                   {savingHighlight ? 'Menyimpan...' : 'Simpan Sorotan'}
                 </button>
@@ -1314,6 +1393,17 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack }) => {
           onClose={() => setActiveViewerStories(null)}
         />
       )}
+
+      <PasswordChangeModal
+        isOpen={isPasswordModalOpen}
+        isMandatory={false}
+        onClose={() => setIsPasswordModalOpen(false)}
+      />
+
+      <DeviceSessionsModal
+        isOpen={isDeviceModalOpen}
+        onClose={() => setIsDeviceModalOpen(false)}
+      />
     </div>
   );
 };

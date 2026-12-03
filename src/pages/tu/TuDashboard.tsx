@@ -936,10 +936,10 @@ Tembusan:
   return (
     <div className="max-w-6xl mx-auto px-4 py-6 space-y-6">
       {/* Header Banner */}
-      <div className="bg-gradient-to-r from-emerald-800 via-teal-800 to-cyan-900 rounded-3xl p-6 text-white shadow-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+      <div className="bg-gradient-to-r from-blue-800 via-sky-800 to-cyan-900 rounded-3xl p-6 text-white shadow-lg flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div className="space-y-1.5">
           <div className="flex items-center gap-2">
-            <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold text-xs uppercase tracking-wider border border-emerald-400/30">
+            <span className="px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-300 font-bold text-xs uppercase tracking-wider border border-blue-400/30">
               Layanan Administrasi & Keuangan
             </span>
           </div>
@@ -952,7 +952,7 @@ Tembusan:
         <div className="flex items-center gap-3">
           <div className="bg-white/10 backdrop-blur-md px-4 py-2 rounded-2xl border border-white/20 text-right">
             <span className="text-[10px] text-slate-300 block uppercase font-bold">Saldo Kas Sekolah</span>
-            <span className="text-lg font-black text-emerald-300">
+            <span className="text-lg font-black text-blue-300">
               Rp {saldoKas.toLocaleString('id-ID')}
             </span>
           </div>
@@ -965,7 +965,7 @@ Tembusan:
           onClick={() => setActiveTab('bills')}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm transition-all whitespace-nowrap ${
             activeTab === 'bills'
-              ? 'bg-emerald-700 text-white shadow-xs'
+              ? 'bg-blue-700 text-white shadow-xs'
               : 'text-slate-600 hover:bg-slate-100'
           }`}
         >
@@ -977,7 +977,7 @@ Tembusan:
           onClick={() => setActiveTab('finance')}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm transition-all whitespace-nowrap ${
             activeTab === 'finance'
-              ? 'bg-emerald-700 text-white shadow-xs'
+              ? 'bg-blue-700 text-white shadow-xs'
               : 'text-slate-600 hover:bg-slate-100'
           }`}
         >
@@ -989,7 +989,7 @@ Tembusan:
           onClick={() => setActiveTab('documents')}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm transition-all whitespace-nowrap ${
             activeTab === 'documents'
-              ? 'bg-emerald-700 text-white shadow-xs'
+              ? 'bg-blue-700 text-white shadow-xs'
               : 'text-slate-600 hover:bg-slate-100'
           }`}
         >
@@ -1001,7 +1001,7 @@ Tembusan:
           onClick={() => setActiveTab('chat')}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm transition-all whitespace-nowrap ${
             activeTab === 'chat'
-              ? 'bg-emerald-700 text-white shadow-xs'
+              ? 'bg-blue-700 text-white shadow-xs'
               : 'text-slate-600 hover:bg-slate-100'
           }`}
         >
@@ -1016,7 +1016,7 @@ Tembusan:
           onClick={() => setActiveTab('reports')}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm transition-all whitespace-nowrap ${
             activeTab === 'reports'
-              ? 'bg-emerald-700 text-white shadow-xs'
+              ? 'bg-blue-700 text-white shadow-xs'
               : 'text-slate-600 hover:bg-slate-100'
           }`}
         >
@@ -1028,7 +1028,7 @@ Tembusan:
           onClick={() => setActiveTab('lost_found')}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm transition-all whitespace-nowrap ${
             activeTab === 'lost_found'
-              ? 'bg-emerald-700 text-white shadow-xs'
+              ? 'bg-blue-700 text-white shadow-xs'
               : 'text-slate-600 hover:bg-slate-100'
           }`}
         >
@@ -1040,14 +1040,14 @@ Tembusan:
           onClick={() => setActiveTab('backup')}
           className={`flex items-center gap-2 px-4 py-2.5 rounded-2xl font-bold text-xs sm:text-sm transition-all whitespace-nowrap ${
             activeTab === 'backup'
-              ? 'bg-emerald-700 text-white shadow-xs'
+              ? 'bg-blue-700 text-white shadow-xs'
               : 'text-slate-600 hover:bg-slate-100'
           }`}
         >
           <FolderDown className="w-4 h-4" />
           <span>Rekap & Kirim ke Pemimpin</span>
           {monthlyReports.length > 0 && (
-            <span className="px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-black border border-emerald-300">
+            <span className="px-1.5 py-0.5 rounded-full bg-blue-100 text-blue-800 text-[10px] font-black border border-blue-300">
               {monthlyReports.length}
             </span>
           )}
@@ -1068,12 +1068,12 @@ Tembusan:
 
       {/* Alert Notifikasi Pengiriman Laporan */}
       {reportSuccessMsg && (
-        <div className="p-4 bg-emerald-50 border border-emerald-200 rounded-2xl flex items-center justify-between text-emerald-800 text-xs sm:text-sm font-bold shadow-xs animate-in fade-in">
+        <div className="p-4 bg-blue-50 border border-blue-200 rounded-2xl flex items-center justify-between text-blue-800 text-xs sm:text-sm font-bold shadow-xs animate-in fade-in">
           <div className="flex items-center gap-2">
-            <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+            <CheckCircle2 className="w-5 h-5 text-blue-600 shrink-0" />
             <span>{reportSuccessMsg}</span>
           </div>
-          <button onClick={() => setReportSuccessMsg(null)} className="text-emerald-600 hover:text-emerald-900 font-bold px-2">
+          <button onClick={() => setReportSuccessMsg(null)} className="text-blue-600 hover:text-blue-900 font-bold px-2">
             ✕
           </button>
         </div>
@@ -1093,7 +1093,7 @@ Tembusan:
                   placeholder="Cari siswa, kelas, atau tagihan..."
                   value={billSearch}
                   onChange={(e) => setBillSearch(e.target.value)}
-                  className="w-full pl-9 pr-4 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                  className="w-full pl-9 pr-4 py-2 bg-white border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                 />
               </div>
 
@@ -1111,7 +1111,7 @@ Tembusan:
 
             <button
               onClick={() => setShowCreateBillModal(true)}
-              className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs transition"
+              className="px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs transition"
             >
               <Plus className="w-4 h-4" />
               <span>Buat Tagihan Baru</span>
@@ -1168,7 +1168,7 @@ Tembusan:
                           <span
                             className={`px-2.5 py-1 rounded-full text-[10px] font-bold inline-flex items-center gap-1 ${
                               bill.status === 'lunas'
-                                ? 'bg-emerald-100 text-emerald-800'
+                                ? 'bg-blue-100 text-blue-800'
                                 : bill.status === 'menunggu_verifikasi'
                                 ? 'bg-amber-100 text-amber-800 animate-pulse'
                                 : 'bg-rose-100 text-rose-800'
@@ -1189,7 +1189,7 @@ Tembusan:
                             <button
                               onClick={() => handleVerifyBill(bill)}
                               title="Tandai Lunas"
-                              className="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg font-bold text-[11px] transition"
+                              className="px-2.5 py-1 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-bold text-[11px] transition"
                             >
                               Verifikasi Lunas
                             </button>
@@ -1220,9 +1220,9 @@ Tembusan:
           {/* Summary Cards */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs space-y-1">
-              <div className="flex items-center justify-between text-emerald-600">
+              <div className="flex items-center justify-between text-blue-600">
                 <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Pemasukan Sekolah</span>
-                <ArrowDownLeft className="w-5 h-5 bg-emerald-100 p-1 rounded-lg" />
+                <ArrowDownLeft className="w-5 h-5 bg-blue-100 p-1 rounded-lg" />
               </div>
               <p className="text-xl font-black text-slate-800">
                 Rp {totalPemasukan.toLocaleString('id-ID')}
@@ -1241,28 +1241,28 @@ Tembusan:
               <p className="text-[11px] text-slate-400">Pengeluaran belanja sarpras & kegiatan</p>
             </div>
 
-            <div className="bg-gradient-to-br from-emerald-700 to-teal-800 text-white p-5 rounded-2xl shadow-xs space-y-1">
-              <div className="flex items-center justify-between text-emerald-200">
+            <div className="bg-gradient-to-br from-blue-700 to-sky-800 text-white p-5 rounded-2xl shadow-xs space-y-1">
+              <div className="flex items-center justify-between text-blue-200">
                 <span className="text-xs font-bold uppercase tracking-wider">Saldo Bersih Kas TU</span>
                 <Receipt className="w-5 h-5 bg-white/20 p-1 rounded-lg" />
               </div>
               <p className="text-xl font-black text-white">
                 Rp {saldoKas.toLocaleString('id-ID')}
               </p>
-              <p className="text-[11px] text-emerald-200/80">Kas aktif siap digunakan</p>
+              <p className="text-[11px] text-blue-200/80">Kas aktif siap digunakan</p>
             </div>
           </div>
 
           {/* Action Bar */}
           <div className="flex items-center justify-between">
             <h3 className="font-bold text-sm text-slate-800 flex items-center gap-2">
-              <Receipt className="w-4 h-4 text-emerald-600" />
+              <Receipt className="w-4 h-4 text-blue-600" />
               <span>Buku Kas & Riwayat Transaksi Resmi</span>
             </h3>
 
             <button
               onClick={() => setShowAddTrxModal(true)}
-              className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-xs transition"
+              className="px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-xs transition"
             >
               <Plus className="w-4 h-4" />
               <span>Catat Transaksi Kas</span>
@@ -1309,7 +1309,7 @@ Tembusan:
                           <span
                             className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
                               trx.type === 'pemasukan'
-                                ? 'bg-emerald-100 text-emerald-800'
+                                ? 'bg-blue-100 text-blue-800'
                                 : 'bg-rose-100 text-rose-800'
                             }`}
                           >
@@ -1317,7 +1317,7 @@ Tembusan:
                           </span>
                         </td>
                         <td className="py-3 px-4 font-bold text-slate-800">
-                          <span className={trx.type === 'pemasukan' ? 'text-emerald-700' : 'text-rose-600'}>
+                          <span className={trx.type === 'pemasukan' ? 'text-blue-700' : 'text-rose-600'}>
                             {trx.type === 'pemasukan' ? '+' : '-'} Rp {trx.amount.toLocaleString('id-ID')}
                           </span>
                         </td>
@@ -1363,7 +1363,7 @@ Tembusan:
 
             <button
               onClick={() => setShowAddDocModal(true)}
-              className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs transition"
+              className="px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs transition"
             >
               <Plus className="w-4 h-4" />
               <span>Arsipkan Dokumen / Surat</span>
@@ -1396,7 +1396,7 @@ Tembusan:
                         <td className="py-3 px-4 text-slate-700 font-medium">{doc.recipientOrSender}</td>
                         <td className="py-3 px-4 text-slate-500">{doc.date}</td>
                         <td className="py-3 px-4">
-                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800">
                             {doc.status}
                           </span>
                         </td>
@@ -1426,7 +1426,7 @@ Tembusan:
           <div className="w-full md:w-72 border-r border-slate-200 flex flex-col bg-slate-50/60">
             <div className="p-3.5 border-b border-slate-200 bg-white">
               <h4 className="font-bold text-xs text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                <Users className="w-4 h-4 text-emerald-600" />
+                <Users className="w-4 h-4 text-blue-600" />
                 <span>Daftar Siswa Konsultasi</span>
               </h4>
             </div>
@@ -1443,10 +1443,10 @@ Tembusan:
                     key={s.id}
                     onClick={() => setSelectedChatStudentId(s.id)}
                     className={`w-full text-left p-3.5 flex items-start gap-3 transition-colors ${
-                      isSelected ? 'bg-emerald-50 border-r-4 border-emerald-600' : 'hover:bg-slate-100/70'
+                      isSelected ? 'bg-blue-50 border-r-4 border-blue-600' : 'hover:bg-slate-100/70'
                     }`}
                   >
-                    <div className="w-8 h-8 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs uppercase shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center font-bold text-xs uppercase shrink-0">
                       {s.name.charAt(0)}
                     </div>
                     <div className="flex-1 min-w-0">
@@ -1473,7 +1473,7 @@ Tembusan:
                 <h4 className="font-bold text-xs sm:text-sm text-slate-800">
                   {allStudents.find((s) => s.id === selectedChatStudentId)?.name || 'Pilih Siswa'}
                 </h4>
-                <p className="text-[10px] text-emerald-600 font-semibold">
+                <p className="text-[10px] text-blue-600 font-semibold">
                   Siswa Tamansiswa Batam • Ruang Konsultasi Tagihan & SPP
                 </p>
               </div>
@@ -1497,13 +1497,13 @@ Tembusan:
                       <div
                         className={`max-w-[85%] sm:max-w-[70%] p-3 rounded-2xl text-xs sm:text-sm shadow-xs ${
                           isTu
-                            ? 'bg-emerald-700 text-white rounded-br-none'
+                            ? 'bg-blue-700 text-white rounded-br-none'
                             : 'bg-white text-slate-800 border border-slate-200 rounded-bl-none'
                         }`}
                       >
                         <span
                           className={`text-[10px] font-bold block mb-1 ${
-                            isTu ? 'text-emerald-200' : 'text-slate-400'
+                            isTu ? 'text-blue-200' : 'text-slate-400'
                           }`}
                         >
                           {msg.senderName}
@@ -1516,7 +1516,7 @@ Tembusan:
                         )}
                         <span
                           className={`text-[9px] block text-right mt-1.5 ${
-                            isTu ? 'text-emerald-300' : 'text-slate-400'
+                            isTu ? 'text-blue-300' : 'text-slate-400'
                           }`}
                         >
                           {new Date(msg.createdAt).toLocaleTimeString('id-ID', {
@@ -1538,11 +1538,11 @@ Tembusan:
                 placeholder="Ketik balasan resmi tata usaha..."
                 value={chatInput}
                 onChange={(e) => setChatInput(e.target.value)}
-                className="flex-1 px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                className="flex-1 px-4 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20"
               />
               <button
                 type="submit"
-                className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold flex items-center gap-1 shadow-xs transition"
+                className="px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white rounded-xl text-xs font-bold flex items-center gap-1 shadow-xs transition"
               >
                 <Send className="w-4 h-4" />
                 <span className="hidden sm:inline">Kirim</span>
@@ -1561,7 +1561,7 @@ Tembusan:
           <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div>
               <div className="flex items-center gap-2">
-                <FileText className="w-5 h-5 text-emerald-700" />
+                <FileText className="w-5 h-5 text-blue-700" />
                 <h2 className="text-xl font-black text-slate-900">
                   Laporan Layanan & Administrasi Siswa
                 </h2>
@@ -1587,7 +1587,7 @@ Tembusan:
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-3">
                       <div>
-                        <span className="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-teal-100 text-teal-800">
+                        <span className="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800">
                           {r.reportType.replace(/_/g, ' ')}
                         </span>
                         <h3 className="text-base font-black text-slate-900 mt-1">{r.title}</h3>
@@ -1599,7 +1599,7 @@ Tembusan:
                       <span
                         className={`text-xs font-black px-3 py-1 rounded-full uppercase shrink-0 ${
                           r.status === 'selesai'
-                            ? 'bg-emerald-100 text-emerald-800'
+                            ? 'bg-blue-100 text-blue-800'
                             : r.status === 'ditolak'
                             ? 'bg-rose-100 text-rose-800'
                             : 'bg-amber-100 text-amber-800'
@@ -1620,8 +1620,8 @@ Tembusan:
                     )}
 
                     {r.adminResponse && (
-                      <div className="p-3 bg-teal-50 border border-teal-200 rounded-2xl text-xs space-y-1">
-                        <span className="font-bold text-teal-900 block">
+                      <div className="p-3 bg-sky-50 border border-sky-200 rounded-2xl text-xs space-y-1">
+                        <span className="font-bold text-sky-900 block">
                           Tanggapan Resmi Tata Usaha ({r.adminResponse.respondedBy}):
                         </span>
                         <p className="text-slate-700">{r.adminResponse.message}</p>
@@ -1678,7 +1678,7 @@ Tembusan:
                                   showError('Gagal Mengirim', e.message);
                                 }
                               }}
-                              className="px-4 py-1.5 bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-xs"
+                              className="px-4 py-1.5 bg-blue-700 text-white rounded-xl text-xs font-bold shadow-xs"
                             >
                               Kirim Tanggapan
                             </button>
@@ -1693,7 +1693,7 @@ Tembusan:
                             setRespondingReportId(r.id);
                             setTuResponseMessage(r.adminResponse?.message || '');
                           }}
-                          className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold shadow-xs transition"
+                          className="px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white rounded-xl text-xs font-bold shadow-xs transition"
                         >
                           Beri Tanggapan Siswa
                         </button>
@@ -1722,17 +1722,17 @@ Tembusan:
       {activeTab === 'backup' && (
         <div className="space-y-6">
           {/* Header Banner */}
-          <div className="bg-gradient-to-r from-emerald-900 via-teal-900 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden border border-emerald-700/40">
+          <div className="bg-gradient-to-r from-blue-900 via-sky-900 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden border border-blue-700/40">
             <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-6">
               <div className="space-y-2">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-bold">
-                  <Archive className="w-4 h-4 text-emerald-300" />
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 border border-blue-400/30 text-xs font-bold">
+                  <Archive className="w-4 h-4 text-blue-300" />
                   <span>PUSAT REKAPITULASI & LAPORAN RESMI TATA USAHA</span>
                 </div>
                 <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
                   Backup Bulanan & Pengiriman ke Pemimpin
                 </h2>
-                <p className="text-xs sm:text-sm text-emerald-100/90 max-w-2xl leading-relaxed">
+                <p className="text-xs sm:text-sm text-blue-100/90 max-w-2xl leading-relaxed">
                   Pilih <strong>bulan apa saja</strong> untuk menghitung otomatis seluruh laporan keuangan kas, tagihan SPP, dan arsip dokumen. Hasil rekap otomatis dapat dikirim langsung ke <strong>Pemimpin Perguruan Tamansiswa Batam (Bpk. Titus Wahyu Diatmiko)</strong> dan <strong>Kepala Sekolah (Bpk. ST Bambang Sapto Nugroho S.Pd)</strong> melalui sistem serta WhatsApp.
                 </p>
               </div>
@@ -1740,9 +1740,9 @@ Tembusan:
               <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
                 <button
                   onClick={handleExportBackupExcel}
-                  className="flex items-center justify-center gap-2 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold text-xs shadow-md transition"
+                  className="flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold text-xs shadow-md transition"
                 >
-                  <FileSpreadsheet className="w-4 h-4 text-emerald-200" />
+                  <FileSpreadsheet className="w-4 h-4 text-blue-200" />
                   <span>Ekspor Excel (.xlsx)</span>
                 </button>
                 <button
@@ -1760,16 +1760,16 @@ Tembusan:
           <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex flex-col sm:flex-row sm:items-center gap-3">
               <div className="flex items-center gap-2">
-                <Calendar className="w-5 h-5 text-emerald-600 shrink-0" />
+                <Calendar className="w-5 h-5 text-blue-600 shrink-0" />
                 <span className="text-xs sm:text-sm font-bold text-slate-700">Pilih Periode Bulan:</span>
               </div>
               <input
                 type="month"
                 value={selectedMonth}
                 onChange={(e) => setSelectedMonth(e.target.value)}
-                className="px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                className="px-3.5 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs sm:text-sm font-bold text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500/20"
               />
-              <span className="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-xl border border-emerald-200">
+              <span className="text-xs font-bold text-blue-700 bg-blue-50 px-3 py-1.5 rounded-xl border border-blue-200">
                 Periode Aktif: {formatMonthName(selectedMonth)}
               </span>
             </div>
@@ -1779,7 +1779,7 @@ Tembusan:
               <button
                 type="button"
                 onClick={() => setSelectedMonth(new Date().toISOString().slice(0, 7))}
-                className="px-3 py-1.5 bg-slate-100 hover:bg-emerald-100 hover:text-emerald-800 text-slate-700 text-xs font-bold rounded-lg transition"
+                className="px-3 py-1.5 bg-slate-100 hover:bg-blue-100 hover:text-blue-800 text-slate-700 text-xs font-bold rounded-lg transition"
               >
                 Bulan Ini
               </button>
@@ -1790,7 +1790,7 @@ Tembusan:
                   now.setMonth(now.getMonth() - 1);
                   setSelectedMonth(now.toISOString().slice(0, 7));
                 }}
-                className="px-3 py-1.5 bg-slate-100 hover:bg-emerald-100 hover:text-emerald-800 text-slate-700 text-xs font-bold rounded-lg transition"
+                className="px-3 py-1.5 bg-slate-100 hover:bg-blue-100 hover:text-blue-800 text-slate-700 text-xs font-bold rounded-lg transition"
               >
                 Bulan Lalu
               </button>
@@ -1802,14 +1802,14 @@ Tembusan:
             <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-xs relative overflow-hidden">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-slate-500 uppercase tracking-wider">Total Pemasukan Kas</span>
-                <span className="p-2 rounded-xl bg-emerald-50 text-emerald-600">
+                <span className="p-2 rounded-xl bg-blue-50 text-blue-600">
                   <ArrowDownLeft className="w-4 h-4" />
                 </span>
               </div>
               <div className="text-xl sm:text-2xl font-black text-slate-900 mt-2">
                 Rp {monthIncome.toLocaleString('id-ID')}
               </div>
-              <div className="text-[11px] text-emerald-600 font-bold mt-1">
+              <div className="text-[11px] text-blue-600 font-bold mt-1">
                 {filteredTrxByMonth.filter((t) => t.type === 'pemasukan').length} transaksi tercatat
               </div>
             </div>
@@ -1836,7 +1836,7 @@ Tembusan:
                   <DollarSign className="w-4 h-4" />
                 </span>
               </div>
-              <div className={`text-xl sm:text-2xl font-black mt-2 ${monthNet >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
+              <div className={`text-xl sm:text-2xl font-black mt-2 ${monthNet >= 0 ? 'text-blue-700' : 'text-rose-700'}`}>
                 Rp {monthNet.toLocaleString('id-ID')}
               </div>
               <div className="text-[11px] text-slate-500 font-bold mt-1">
@@ -1866,12 +1866,12 @@ Tembusan:
             <div className="lg:col-span-2 bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-4">
               <div className="border-b border-slate-100 pb-3 flex items-center justify-between">
                 <div className="flex items-center gap-2">
-                  <Send className="w-5 h-5 text-emerald-600" />
+                  <Send className="w-5 h-5 text-blue-600" />
                   <h3 className="font-bold text-sm sm:text-base text-slate-800">
                     Kirim Otomatis ke Pemimpin & Kepala Sekolah
                   </h3>
                 </div>
-                <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                <span className="px-2.5 py-1 rounded-full text-[11px] font-bold bg-blue-50 text-blue-700 border border-blue-200">
                   Laporan Resmi TU
                 </span>
               </div>
@@ -1881,23 +1881,23 @@ Tembusan:
                   <span className="text-xs font-bold text-slate-700 block">Daftar Penerima Resmi Laporan:</span>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
                     <div className="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200 shadow-2xs">
-                      <div className="w-7 h-7 rounded-full bg-purple-100 text-purple-800 font-black flex items-center justify-center shrink-0">
+                      <div className="w-7 h-7 rounded-full bg-sky-100 text-sky-800 font-black flex items-center justify-center shrink-0">
                         T
                       </div>
                       <div className="min-w-0">
                         <p className="font-bold text-slate-800 truncate">Titus Wahyu Diatmiko</p>
-                        <p className="text-[10px] text-purple-700 font-semibold truncate">Pemimpin Perguruan</p>
+                        <p className="text-[10px] text-sky-700 font-semibold truncate">Pemimpin Perguruan</p>
                         <p className="text-[10px] text-slate-500 font-mono truncate">+62 813-7289-4523</p>
                       </div>
                     </div>
 
                     <div className="flex items-center gap-2 bg-white p-2.5 rounded-xl border border-slate-200 shadow-2xs">
-                      <div className="w-7 h-7 rounded-full bg-emerald-100 text-emerald-800 font-black flex items-center justify-center shrink-0">
+                      <div className="w-7 h-7 rounded-full bg-blue-100 text-blue-800 font-black flex items-center justify-center shrink-0">
                         B
                       </div>
                       <div className="min-w-0">
                         <p className="font-bold text-slate-800 truncate">ST Bambang Sapto Nugroho S.Pd</p>
-                        <p className="text-[10px] text-emerald-700 font-semibold truncate">Kepala Sekolah SMP</p>
+                        <p className="text-[10px] text-blue-700 font-semibold truncate">Kepala Sekolah SMP</p>
                       </div>
                     </div>
 
@@ -1922,7 +1922,7 @@ Tembusan:
                     placeholder="Tuliskan catatan khusus rekapitulasi, evaluasi tunggakan SPP, kendala operasional, atau pesan resmi untuk Pemimpin dan Kepala Sekolah..."
                     value={reportNotes}
                     onChange={(e) => setReportNotes(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500/20"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/20"
                   />
                 </div>
 
@@ -1930,7 +1930,7 @@ Tembusan:
                   <button
                     onClick={handleSendReportToLeadership}
                     disabled={isSendingReport}
-                    className="flex-1 px-5 py-3 bg-emerald-700 hover:bg-emerald-800 text-white rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition active:scale-95 disabled:opacity-50"
+                    className="flex-1 px-5 py-3 bg-blue-700 hover:bg-blue-800 text-white rounded-2xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition active:scale-95 disabled:opacity-50"
                   >
                     <Send className="w-4 h-4" />
                     <span>{isSendingReport ? 'Mengirimkan...' : 'Kirim Laporan Resmi ke Pemimpin & Kepsek'}</span>
@@ -1938,7 +1938,7 @@ Tembusan:
 
                   <button
                     onClick={handleShareWhatsAppLeader}
-                    className="px-4 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition"
+                    className="px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition"
                     title="Kirim Ringkasan ke WhatsApp Pemimpin Tamansiswa (Bpk. Titus Wahyu Diatmiko)"
                   >
                     <Share2 className="w-4 h-4" />
@@ -1947,7 +1947,7 @@ Tembusan:
 
                   <button
                     onClick={handleShareWhatsAppPrincipal}
-                    className="px-3.5 py-3 bg-teal-600 hover:bg-teal-700 text-white rounded-2xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition"
+                    className="px-3.5 py-3 bg-sky-600 hover:bg-sky-700 text-white rounded-2xl font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition"
                     title="Kirim Ringkasan ke WhatsApp Kepala Sekolah SMP (Bpk. ST Bambang Sapto Nugroho S.Pd)"
                   >
                     <Share2 className="w-4 h-4" />
@@ -1970,7 +1970,7 @@ Tembusan:
             <div className="bg-white rounded-3xl p-6 border border-slate-200 shadow-xs space-y-4 flex flex-col justify-between">
               <div>
                 <h3 className="font-bold text-sm sm:text-base text-slate-800 flex items-center gap-2 mb-2">
-                  <Download className="w-5 h-5 text-emerald-600" />
+                  <Download className="w-5 h-5 text-blue-600" />
                   <span>Format Unduhan Backup</span>
                 </h3>
                 <p className="text-xs text-slate-500 leading-relaxed mb-4">
@@ -1978,9 +1978,9 @@ Tembusan:
                 </p>
 
                 <div className="space-y-3">
-                  <div className="p-3 bg-emerald-50/70 border border-emerald-200 rounded-2xl flex items-center justify-between">
+                  <div className="p-3 bg-blue-50/70 border border-blue-200 rounded-2xl flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <FileSpreadsheet className="w-6 h-6 text-emerald-700 shrink-0" />
+                      <FileSpreadsheet className="w-6 h-6 text-blue-700 shrink-0" />
                       <div>
                         <p className="text-xs font-bold text-slate-800">File Backup Excel (.xlsx)</p>
                         <p className="text-[10px] text-slate-500">Multi-Sheet: Ringkasan, Kas, SPP, Dokumen</p>
@@ -1988,7 +1988,7 @@ Tembusan:
                     </div>
                     <button
                       onClick={handleExportBackupExcel}
-                      className="px-3 py-1.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold rounded-xl transition"
+                      className="px-3 py-1.5 bg-blue-700 hover:bg-blue-800 text-white text-xs font-bold rounded-xl transition"
                     >
                       Unduh
                     </button>
@@ -2023,7 +2023,7 @@ Tembusan:
           <div className="bg-white rounded-3xl border border-slate-200 shadow-xs overflow-hidden">
             <div className="p-5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-slate-50/50">
               <div className="flex items-center gap-2">
-                <Archive className="w-5 h-5 text-emerald-600" />
+                <Archive className="w-5 h-5 text-blue-600" />
                 <h3 className="font-bold text-sm sm:text-base text-slate-800">
                   Riwayat Pengiriman & Arsip Laporan Bulanan ({monthlyReports.length})
                 </h3>
@@ -2071,14 +2071,14 @@ Tembusan:
                           {rep.sentBy}
                         </td>
                         <td className="py-3 px-4">
-                          <span className="text-[11px] font-semibold text-purple-800 bg-purple-50 px-2 py-0.5 rounded-md border border-purple-200 block mb-1">
+                          <span className="text-[11px] font-semibold text-sky-800 bg-sky-50 px-2 py-0.5 rounded-md border border-sky-200 block mb-1">
                             Pemimpin: Titus Wahyu Diatmiko
                           </span>
-                          <span className="text-[11px] font-semibold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-md border border-emerald-200 block">
+                          <span className="text-[11px] font-semibold text-blue-800 bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200 block">
                             Kepsek: ST Bambang Sapto Nugroho
                           </span>
                         </td>
-                        <td className="py-3 px-4 text-right font-bold text-emerald-700">
+                        <td className="py-3 px-4 text-right font-bold text-blue-700">
                           Rp {(rep.summary?.totalRevenue || 0).toLocaleString('id-ID')}
                         </td>
                         <td className="py-3 px-4 text-right font-bold text-rose-700">
@@ -2088,7 +2088,7 @@ Tembusan:
                           {rep.notes || '-'}
                         </td>
                         <td className="py-3 px-4 text-center">
-                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800">
                             <CheckCircle2 className="w-3 h-3" />
                             <span>{rep.status || 'Terkirim & Terarsip'}</span>
                           </span>
@@ -2115,7 +2115,7 @@ Tembusan:
           <div className="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="font-bold text-sm text-slate-800 flex items-center gap-2">
-                <CreditCard className="w-4 h-4 text-emerald-600" />
+                <CreditCard className="w-4 h-4 text-blue-600" />
                 <span>Buat Tagihan Biaya Siswa</span>
               </h3>
               <button onClick={() => setShowCreateBillModal(false)} className="text-slate-400 hover:text-slate-600">✕</button>
@@ -2204,7 +2204,7 @@ Tembusan:
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl font-bold shadow-xs"
+                  className="px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white rounded-xl font-bold shadow-xs"
                 >
                   Simpan Tagihan
                 </button>
@@ -2220,7 +2220,7 @@ Tembusan:
           <div className="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="font-bold text-sm text-slate-800 flex items-center gap-2">
-                <DollarSign className="w-4 h-4 text-emerald-600" />
+                <DollarSign className="w-4 h-4 text-blue-600" />
                 <span>Catat Transaksi Kas Keuangan</span>
               </h3>
               <button onClick={() => setShowAddTrxModal(false)} className="text-slate-400 hover:text-slate-600">✕</button>
@@ -2298,7 +2298,7 @@ Tembusan:
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl font-bold shadow-xs"
+                  className="px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white rounded-xl font-bold shadow-xs"
                 >
                   Simpan Transaksi
                 </button>
@@ -2314,7 +2314,7 @@ Tembusan:
           <div className="bg-white rounded-3xl p-6 max-w-md w-full shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="font-bold text-sm text-slate-800 flex items-center gap-2">
-                <FileText className="w-4 h-4 text-emerald-600" />
+                <FileText className="w-4 h-4 text-blue-600" />
                 <span>Arsipkan Surat / Dokumen Baru</span>
               </h3>
               <button onClick={() => setShowAddDocModal(false)} className="text-slate-400 hover:text-slate-600">✕</button>
@@ -2381,7 +2381,7 @@ Tembusan:
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl font-bold shadow-xs"
+                  className="px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white rounded-xl font-bold shadow-xs"
                 >
                   Simpan Arsip
                 </button>

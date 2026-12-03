@@ -120,7 +120,7 @@ export const PhotoCropModal: React.FC<PhotoCropModalProps> = ({
         {/* Header */}
         <div className="p-4 border-b border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <Camera className="w-5 h-5 text-emerald-400" />
+            <Camera className="w-5 h-5 text-blue-400" />
             <h3 className="font-bold text-sm sm:text-base">Sesuaikan & Potong Foto</h3>
           </div>
           <button
@@ -138,7 +138,7 @@ export const PhotoCropModal: React.FC<PhotoCropModalProps> = ({
           </p>
 
           <div
-            className="relative w-64 h-64 sm:w-72 sm:h-72 bg-slate-950 rounded-2xl overflow-hidden border-2 border-dashed border-emerald-500/50 flex items-center justify-center cursor-grab active:cursor-grabbing select-none"
+            className="relative w-64 h-64 sm:w-72 sm:h-72 bg-slate-950 rounded-2xl overflow-hidden border-2 border-dashed border-blue-500/50 flex items-center justify-center cursor-grab active:cursor-grabbing select-none"
             onMouseDown={handleMouseDown}
             onMouseMove={handleMouseMove}
             onMouseUp={handleMouseUp}
@@ -162,7 +162,7 @@ export const PhotoCropModal: React.FC<PhotoCropModalProps> = ({
 
             {/* Circular Crop Overlay Mask */}
             <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-              <div className="w-52 h-52 sm:w-60 sm:h-60 rounded-full border-2 border-emerald-400 shadow-[0_0_0_9999px_rgba(15,23,42,0.7)] flex items-center justify-center">
+              <div className="w-52 h-52 sm:w-60 sm:h-60 rounded-full border-2 border-blue-400 shadow-[0_0_0_9999px_rgba(15,23,42,0.7)] flex items-center justify-center">
                 <span className="text-[10px] text-white/40 tracking-wider uppercase font-semibold">
                   Area Foto Profil
                 </span>
@@ -176,7 +176,7 @@ export const PhotoCropModal: React.FC<PhotoCropModalProps> = ({
               <span className="flex items-center gap-1 font-semibold">
                 <ZoomOut className="w-4 h-4" /> Perkecil
               </span>
-              <span className="font-mono text-emerald-400 font-bold">{Math.round(scale * 100)}%</span>
+              <span className="font-mono text-blue-400 font-bold">{Math.round(scale * 100)}%</span>
               <span className="flex items-center gap-1 font-semibold">
                 Perbesar <ZoomIn className="w-4 h-4" />
               </span>
@@ -189,7 +189,7 @@ export const PhotoCropModal: React.FC<PhotoCropModalProps> = ({
               step="0.05"
               value={scale}
               onChange={(e) => setScale(parseFloat(e.target.value))}
-              className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-emerald-500"
+              className="w-full h-2 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-blue-500"
             />
 
             <div className="flex justify-center gap-2 pt-1">
@@ -217,7 +217,7 @@ export const PhotoCropModal: React.FC<PhotoCropModalProps> = ({
           <button
             type="button"
             onClick={handleSaveCropped}
-            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-black shadow-lg shadow-emerald-600/20 flex items-center gap-2 transition active:scale-95"
+            className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-500 hover:to-sky-500 text-white text-xs font-black shadow-lg shadow-blue-600/20 flex items-center gap-2 transition active:scale-95"
           >
             <Check className="w-4 h-4" />
             <span>Simpan Foto Profil</span>

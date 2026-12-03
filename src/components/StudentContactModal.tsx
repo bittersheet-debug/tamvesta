@@ -67,9 +67,9 @@ export const StudentContactModal: React.FC<Props> = ({ isOpen, onClose }) => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-md p-4 animate-in fade-in duration-200">
-      <div className="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-emerald-100 overflow-hidden text-slate-800 animate-in zoom-in-95 duration-200">
+      <div className="bg-white rounded-3xl max-w-md w-full shadow-2xl border border-blue-100 overflow-hidden text-slate-800 animate-in zoom-in-95 duration-200">
         {/* Header with decorative badge */}
-        <div className="bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-700 p-6 text-white text-center relative overflow-hidden">
+        <div className="bg-gradient-to-r from-blue-600 via-sky-600 to-cyan-700 p-6 text-white text-center relative overflow-hidden">
           <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-xl pointer-events-none" />
           <div className="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-md border border-white/30 text-white flex items-center justify-center mx-auto mb-3 shadow-lg">
             <Sparkles className="w-8 h-8 text-amber-300 animate-pulse" />
@@ -80,7 +80,7 @@ export const StudentContactModal: React.FC<Props> = ({ isOpen, onClose }) => {
           <h2 className="text-xl font-black mt-2 tracking-tight">
             Selamat Datang di Portal Siswa
           </h2>
-          <p className="text-xs text-emerald-100 mt-1 max-w-xs mx-auto leading-relaxed">
+          <p className="text-xs text-blue-100 mt-1 max-w-xs mx-auto leading-relaxed">
             Halo, <strong>{user.name}</strong>! Masukkan nomor WhatsApp dan Gmail Anda agar selalu mendapatkan informasi pengumuman & kegiatan sekolah.
           </p>
         </div>
@@ -95,8 +95,8 @@ export const StudentContactModal: React.FC<Props> = ({ isOpen, onClose }) => {
           )}
 
           {successMsg && (
-            <div className="p-3 bg-emerald-50 border border-emerald-300 text-emerald-800 rounded-xl text-xs font-semibold flex items-start gap-2 animate-in fade-in">
-              <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+            <div className="p-3 bg-blue-50 border border-blue-300 text-blue-800 rounded-xl text-xs font-semibold flex items-start gap-2 animate-in fade-in">
+              <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
               <span>{successMsg}</span>
             </div>
           )}
@@ -105,7 +105,7 @@ export const StudentContactModal: React.FC<Props> = ({ isOpen, onClose }) => {
             {/* Input WhatsApp / HP */}
             <div className="space-y-1.5">
               <label className="block text-xs font-bold text-slate-700 flex items-center gap-1.5">
-                <Phone className="w-3.5 h-3.5 text-emerald-600" />
+                <Phone className="w-3.5 h-3.5 text-blue-600" />
                 <span>Nomor WhatsApp / HP Aktif *</span>
               </label>
               <div className="relative">
@@ -115,7 +115,7 @@ export const StudentContactModal: React.FC<Props> = ({ isOpen, onClose }) => {
                   onChange={(e) => setPhone(e.target.value)}
                   required
                   placeholder="Contoh: 081234567890"
-                  className="w-full px-4 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 font-medium text-slate-800"
+                  className="w-full px-4 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 font-medium text-slate-800"
                 />
               </div>
               <p className="text-[10px] text-slate-400">
@@ -136,7 +136,7 @@ export const StudentContactModal: React.FC<Props> = ({ isOpen, onClose }) => {
                   onChange={(e) => setEmail(e.target.value)}
                   required
                   placeholder="Contoh: nama.siswa@gmail.com"
-                  className="w-full px-4 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 font-medium text-slate-800"
+                  className="w-full px-4 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 font-medium text-slate-800"
                 />
               </div>
               <p className="text-[10px] text-slate-400">
@@ -144,8 +144,8 @@ export const StudentContactModal: React.FC<Props> = ({ isOpen, onClose }) => {
               </p>
             </div>
 
-            <div className="p-3 bg-emerald-50/70 border border-emerald-100 rounded-xl flex items-center gap-2 text-[11px] text-emerald-800">
-              <ShieldCheck className="w-4 h-4 text-emerald-600 shrink-0" />
+            <div className="p-3 bg-blue-50/70 border border-blue-100 rounded-xl flex items-center gap-2 text-[11px] text-blue-800">
+              <ShieldCheck className="w-4 h-4 text-blue-600 shrink-0" />
               <span>Data kontak tersimpan aman dan terenkripsi pada sistem TAMVESTA.</span>
             </div>
 
@@ -154,7 +154,7 @@ export const StudentContactModal: React.FC<Props> = ({ isOpen, onClose }) => {
               <button
                 type="submit"
                 disabled={submitting}
-                className="w-full py-3 px-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 disabled:opacity-50 text-white rounded-xl font-black text-xs sm:text-sm shadow-lg shadow-emerald-600/25 transition active:scale-98 flex items-center justify-center gap-2"
+                className="w-full py-3 px-4 bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-700 hover:to-sky-700 disabled:opacity-50 text-white rounded-xl font-black text-xs sm:text-sm shadow-lg shadow-blue-600/25 transition active:scale-98 flex items-center justify-center gap-2"
               >
                 {submitting ? (
                   <span>Menyimpan Kontak...</span>

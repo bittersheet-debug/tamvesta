@@ -581,7 +581,7 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
                 )}
                 <div>
                   <h1 className="text-base sm:text-lg font-bold text-slate-900 tracking-tight flex items-center gap-2">
-                    <MessageCircle className="w-5 h-5 text-emerald-600" />
+                    <MessageCircle className="w-5 h-5 text-blue-600" />
                     Pesan & DM
                   </h1>
                   <p className="text-[11px] text-slate-500 font-medium">
@@ -593,7 +593,7 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
               {/* Tombol Pesan Baru */}
               <button
                 onClick={openNewChatDialog}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs font-bold shadow-md shadow-emerald-600/20 transition active:scale-95"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl text-xs font-bold shadow-md shadow-blue-600/20 transition active:scale-95"
               >
                 <Plus className="w-4 h-4" />
                 <span>Pesan Baru</span>
@@ -608,7 +608,7 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Cari teman, nama, atau username..."
-                className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200/80 rounded-2xl text-xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500 focus:bg-white transition"
+                className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200/80 rounded-2xl text-xs focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:bg-white transition"
               />
             </div>
           </div>
@@ -619,7 +619,7 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
               <div className="p-8 text-center text-slate-400 text-xs">Memuat percakapan...</div>
             ) : filteredConversations.length === 0 ? (
               <div className="p-10 text-center flex flex-col items-center justify-center">
-                <div className="w-14 h-14 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3">
+                <div className="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mb-3">
                   <MessageCircle className="w-7 h-7" />
                 </div>
                 <h3 className="text-sm font-bold text-slate-800">Belum Ada Percakapan</h3>
@@ -736,14 +736,14 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
                       setNoteTextInput(myNote ? myNote.text : '');
                       setIsCreateNoteModalOpen(true);
                     }}
-                    className="w-12 h-12 rounded-full p-0.5 bg-gradient-to-tr from-amber-400 via-emerald-500 to-teal-500 cursor-pointer hover:scale-105 transition shadow-xs relative"
+                    className="w-12 h-12 rounded-full p-0.5 bg-gradient-to-tr from-amber-400 via-blue-500 to-sky-500 cursor-pointer hover:scale-105 transition shadow-xs relative"
                   >
                     <img
                       src={user?.avatarUrl || '/assets/tamvesta_mascot.jpg'}
                       alt="Profil Saya"
                       className="w-full h-full rounded-full object-cover bg-white"
                     />
-                    <div className="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-emerald-600 text-white flex items-center justify-center border-2 border-white text-[9px] font-black">
+                    <div className="absolute bottom-0 right-0 w-3.5 h-3.5 rounded-full bg-blue-600 text-white flex items-center justify-center border-2 border-white text-[9px] font-black">
                       +
                     </div>
                   </div>
@@ -770,7 +770,7 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
                         {note.text}
                       </div>
 
-                      <div className="w-12 h-12 rounded-full p-0.5 bg-gradient-to-tr from-emerald-500 to-teal-400 shadow-xs">
+                      <div className="w-12 h-12 rounded-full p-0.5 bg-gradient-to-tr from-blue-500 to-sky-400 shadow-xs">
                         <img
                           src={note.userAvatar || '/assets/tamvesta_mascot.jpg'}
                           alt={note.userName}
@@ -815,7 +815,7 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
                   alt={activePartner.partnerName}
                   className="w-9 h-9 sm:w-10 sm:h-10 rounded-full object-cover bg-slate-100 border border-slate-200 shadow-2xs"
                 />
-                <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-emerald-500 rounded-full border-2 border-white" />
+                <span className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-blue-500 rounded-full border-2 border-white" />
               </div>
 
               <div className="min-w-0">
@@ -831,7 +831,7 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
                     )
                   )}
                 </h3>
-                <p className="text-[10px] sm:text-[11px] text-emerald-600 font-semibold truncate">
+                <p className="text-[10px] sm:text-[11px] text-blue-600 font-semibold truncate">
                   @{activePartner.partnerUsername || 'pengguna'} • Civitas Tamansiswa
                 </p>
               </div>
@@ -844,7 +844,7 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
               <div className="text-center text-xs text-slate-400 py-10">Memuat pesan...</div>
             ) : messages.length === 0 ? (
               <div className="text-center py-12 px-4">
-                <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center mx-auto mb-2 shadow-2xs">
+                <div className="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center mx-auto mb-2 shadow-2xs">
                   <Smile className="w-6 h-6" />
                 </div>
                 <p className="text-xs font-bold text-slate-700">Mulai kirim pesan ke {activePartner.partnerName}</p>
@@ -921,7 +921,7 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
                           <div
                             className={`mb-1 p-2 rounded-xl text-xs flex items-center gap-2 shadow-2xs border ${
                               isMine
-                                ? 'bg-emerald-800 text-white border-emerald-700'
+                                ? 'bg-blue-800 text-white border-blue-700'
                                 : 'bg-slate-800 text-white border-slate-700'
                             }`}
                           >
@@ -946,13 +946,13 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
                           <div
                             className={`mb-1 px-2.5 py-1.5 rounded-lg text-[11px] border-l-4 shadow-2xs max-w-full ${
                               isMine
-                                ? 'bg-emerald-700/80 text-white border-emerald-300'
-                                : 'bg-slate-100 text-slate-700 border-emerald-600'
+                                ? 'bg-blue-700/80 text-white border-blue-300'
+                                : 'bg-slate-100 text-slate-700 border-blue-600'
                             }`}
                           >
                             <span
                               className={`font-bold text-[10px] block ${
-                                isMine ? 'text-emerald-200' : 'text-emerald-700'
+                                isMine ? 'text-blue-200' : 'text-blue-700'
                               }`}
                             >
                               {msg.replyToMessage.senderName}
@@ -967,7 +967,7 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
                         <div
                           className={`relative px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-2xl shadow-xs text-xs sm:text-[13px] leading-relaxed break-words select-text ${
                             isMine
-                              ? 'bg-emerald-600 text-white rounded-tr-xs shadow-emerald-700/10'
+                              ? 'bg-blue-600 text-white rounded-tr-xs shadow-blue-700/10'
                               : 'bg-white text-slate-900 border border-slate-200/90 rounded-tl-xs shadow-slate-200/40'
                           }`}
                         >
@@ -1002,8 +1002,8 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
                                 onClick={() => togglePlayAudio(msg.id, msg.mediaUrl)}
                                 className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 shadow-2xs transition active:scale-95 ${
                                   isMine
-                                    ? 'bg-white text-emerald-700 hover:bg-emerald-50'
-                                    : 'bg-emerald-600 text-white hover:bg-emerald-700'
+                                    ? 'bg-white text-blue-700 hover:bg-blue-50'
+                                    : 'bg-blue-600 text-white hover:bg-blue-700'
                                 }`}
                               >
                                 {playingAudioId === msg.id ? (
@@ -1020,7 +1020,7 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
                                     key={i}
                                     style={{ height: `${h}%` }}
                                     className={`w-1 rounded-full transition-all ${
-                                      isMine ? 'bg-emerald-200/80' : 'bg-emerald-500/80'
+                                      isMine ? 'bg-blue-200/80' : 'bg-blue-500/80'
                                     } ${playingAudioId === msg.id ? 'animate-pulse' : ''}`}
                                   />
                                 ))}
@@ -1028,7 +1028,7 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
 
                               <span
                                 className={`text-[10px] font-bold tabular-nums shrink-0 ${
-                                  isMine ? 'text-emerald-100' : 'text-slate-500'
+                                  isMine ? 'text-blue-100' : 'text-slate-500'
                                 }`}
                               >
                                 {msg.audioDuration ? `${msg.audioDuration}s` : 'VN'}
@@ -1044,7 +1044,7 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
                           {/* Timestamp & Delivery Status */}
                           <div
                             className={`flex items-center justify-end gap-1 mt-1 text-[9px] select-none ${
-                              isMine ? 'text-emerald-100/90' : 'text-slate-400'
+                              isMine ? 'text-blue-100/90' : 'text-slate-400'
                             }`}
                           >
                             <span>{formattedTime}</span>
@@ -1052,7 +1052,7 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
                               <span>
                                 {msg._status === 'sending' ? (
                                   <span title="Mengirim...">
-                                    <Clock className="w-3 h-3 text-emerald-200 animate-pulse" />
+                                    <Clock className="w-3 h-3 text-blue-200 animate-pulse" />
                                   </span>
                                 ) : msg._status === 'error' ? (
                                   <button
@@ -1087,7 +1087,7 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
                                 onClick={() => handleReact(msg.id, emoji)}
                                 className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold shadow-2xs border transition ${
                                   userIds.includes(user?.id || '')
-                                    ? 'bg-emerald-50 border-emerald-300 text-emerald-800'
+                                    ? 'bg-blue-50 border-blue-300 text-blue-800'
                                     : 'bg-white border-slate-200 text-slate-700'
                                 }`}
                               >
@@ -1143,7 +1143,7 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
                             }}
                             className="flex items-center gap-1 px-2.5 py-1 hover:bg-slate-100 rounded-lg transition"
                           >
-                            <CornerUpLeft className="w-3.5 h-3.5 text-emerald-600" />
+                            <CornerUpLeft className="w-3.5 h-3.5 text-blue-600" />
                             Balas
                           </button>
                           {msg.text && (
@@ -1181,11 +1181,11 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
 
           {/* Replying Banner */}
           {replyingToMessage && (
-            <div className="px-3 py-1.5 bg-emerald-50 border-t border-emerald-200 flex items-center justify-between text-xs shrink-0">
+            <div className="px-3 py-1.5 bg-blue-50 border-t border-blue-200 flex items-center justify-between text-xs shrink-0">
               <div className="flex items-center gap-2 min-w-0">
-                <CornerUpLeft className="w-4 h-4 text-emerald-600 shrink-0" />
+                <CornerUpLeft className="w-4 h-4 text-blue-600 shrink-0" />
                 <div className="truncate">
-                  <span className="font-bold text-emerald-800">
+                  <span className="font-bold text-blue-800">
                     Membalas {replyingToMessage.senderName}:
                   </span>{' '}
                   <span className="text-slate-600 text-[11px]">
@@ -1196,7 +1196,7 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
               <button
                 type="button"
                 onClick={() => setReplyingToMessage(null)}
-                className="p-1 hover:bg-emerald-100 rounded-full text-slate-500 transition"
+                className="p-1 hover:bg-blue-100 rounded-full text-slate-500 transition"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -1215,14 +1215,14 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
                   />
                 ) : (
                   <div className="w-10 h-10 rounded-lg bg-slate-900 text-white flex items-center justify-center">
-                    <Video className="w-5 h-5 text-emerald-400" />
+                    <Video className="w-5 h-5 text-blue-400" />
                   </div>
                 )}
                 <div>
                   <span className="text-xs font-bold text-slate-800 block truncate max-w-[180px]">
                     {selectedMedia.file.name}
                   </span>
-                  <span className="text-[10px] text-emerald-600 font-semibold uppercase">
+                  <span className="text-[10px] text-blue-600 font-semibold uppercase">
                     Siap dikirim
                   </span>
                 </div>
@@ -1301,7 +1301,7 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
                       fileInputRef.current?.click();
                     }
                   }}
-                  className="w-9 h-9 sm:w-10 sm:h-10 text-slate-500 hover:text-emerald-600 hover:bg-slate-100 rounded-full flex items-center justify-center shrink-0 transition"
+                  className="w-9 h-9 sm:w-10 sm:h-10 text-slate-500 hover:text-blue-600 hover:bg-slate-100 rounded-full flex items-center justify-center shrink-0 transition"
                   title="Lampirkan Foto atau Video"
                 >
                   <ImageIcon className="w-5 h-5" />
@@ -1320,7 +1320,7 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
                     }
                   }}
                   placeholder="Ketik pesan..."
-                  className="flex-1 h-10 sm:h-11 px-4 bg-slate-100/90 hover:bg-slate-100 focus:bg-white text-slate-900 placeholder:text-slate-400 text-xs sm:text-sm rounded-full border border-slate-200/80 focus:border-emerald-500 focus:outline-hidden focus:ring-2 focus:ring-emerald-500/20 transition"
+                  className="flex-1 h-10 sm:h-11 px-4 bg-slate-100/90 hover:bg-slate-100 focus:bg-white text-slate-900 placeholder:text-slate-400 text-xs sm:text-sm rounded-full border border-slate-200/80 focus:border-blue-500 focus:outline-hidden focus:ring-2 focus:ring-blue-500/20 transition"
                 />
 
                 {/* Voice Note Button (when empty text & no media) */}
@@ -1341,7 +1341,7 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
                   disabled={!messageText.trim() && !selectedMedia}
                   className={`w-9.5 h-9.5 sm:w-10 sm:h-10 rounded-full flex items-center justify-center shrink-0 transition-all shadow-md ${
                     messageText.trim() || selectedMedia
-                      ? 'bg-emerald-600 text-white hover:bg-emerald-700 shadow-emerald-600/25 active:scale-95'
+                      ? 'bg-blue-600 text-white hover:bg-blue-700 shadow-blue-600/25 active:scale-95'
                       : 'bg-slate-100 text-slate-400 cursor-not-allowed shadow-none opacity-50'
                   }`}
                   title="Kirim Pesan"
@@ -1388,7 +1388,7 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
                 maxLength={60}
                 onChange={(e) => setNoteTextInput(e.target.value)}
                 placeholder="Bagikan pemikiran singkat Anda... 😊"
-                className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm font-semibold focus:outline-hidden focus:ring-2 focus:ring-emerald-500 focus:bg-white transition"
+                className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm font-semibold focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:bg-white transition"
               />
               <span className="absolute right-3 bottom-2 text-[10px] text-slate-400">
                 {noteTextInput.length}/60
@@ -1426,7 +1426,7 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
                 type="button"
                 onClick={handleSaveNote}
                 disabled={!noteTextInput.trim() || isSubmittingNote}
-                className="flex-1 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition shadow-md shadow-emerald-600/20 disabled:opacity-50"
+                className="flex-1 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition shadow-md shadow-blue-600/20 disabled:opacity-50"
               >
                 {isSubmittingNote ? 'Menyimpan...' : 'Bagikan Catatan'}
               </button>
@@ -1444,14 +1444,14 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
             <img
               src={selectedFriendNote.userAvatar || '/assets/tamvesta_mascot.jpg'}
               alt={selectedFriendNote.userName}
-              className="w-14 h-14 rounded-full mx-auto object-cover mb-2.5 border-2 border-emerald-500 shadow-md"
+              className="w-14 h-14 rounded-full mx-auto object-cover mb-2.5 border-2 border-blue-500 shadow-md"
             />
             <h4 className="text-xs sm:text-sm font-black text-slate-900">{selectedFriendNote.userName}</h4>
             <p className="text-[10px] text-slate-400 mb-3">
               @{selectedFriendNote.userUsername} • {getRemainingHours(selectedFriendNote.expiresAt)}
             </p>
 
-            <div className="p-3 bg-emerald-50 text-emerald-950 font-bold text-xs sm:text-sm rounded-2xl mb-4 border border-emerald-200">
+            <div className="p-3 bg-blue-50 text-blue-950 font-bold text-xs sm:text-sm rounded-2xl mb-4 border border-blue-200">
               "{selectedFriendNote.text}"
             </div>
 
@@ -1469,7 +1469,7 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
                   setActivePartnerId(selectedFriendNote.userId);
                   setSelectedFriendNote(null);
                 }}
-                className="flex-1 py-2 bg-emerald-600 text-white rounded-xl text-xs font-bold hover:bg-emerald-700 shadow-md shadow-emerald-600/20 flex items-center justify-center gap-1.5"
+                className="flex-1 py-2 bg-blue-600 text-white rounded-xl text-xs font-bold hover:bg-blue-700 shadow-md shadow-blue-600/20 flex items-center justify-center gap-1.5"
               >
                 <MessageCircle className="w-4 h-4" />
                 Kirim DM
@@ -1487,7 +1487,7 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
           <div className="bg-white rounded-3xl p-4 sm:p-5 max-w-md w-full shadow-2xl max-h-[85vh] flex flex-col">
             <div className="flex items-center justify-between pb-2.5 border-b border-slate-100">
               <h3 className="text-sm sm:text-base font-black text-slate-900 flex items-center gap-2">
-                <MessageCircle className="w-5 h-5 text-emerald-600" />
+                <MessageCircle className="w-5 h-5 text-blue-600" />
                 Mulai Pesan Baru
               </h3>
               <button
@@ -1507,7 +1507,7 @@ export const DirectMessagesPage: React.FC<DirectMessagesPageProps> = ({
                 value={userSearchQuery}
                 onChange={(e) => setUserSearchQuery(e.target.value)}
                 placeholder="Cari berdasarkan username atau nama..."
-                className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-2xl text-xs focus:outline-hidden focus:ring-2 focus:ring-emerald-500"
+                className="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-2xl text-xs focus:outline-hidden focus:ring-2 focus:ring-blue-500"
               />
             </div>
 

@@ -232,8 +232,8 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
         key={track.id}
         className={`flex items-center justify-between gap-3 p-2.5 sm:p-3 rounded-2xl border transition ${
           active
-            ? 'bg-violet-50 border-violet-300 shadow-xs'
-            : 'bg-white border-slate-200/80 hover:border-violet-200'
+            ? 'bg-blue-50 border-blue-300 shadow-xs'
+            : 'bg-white border-slate-200/80 hover:border-blue-200'
         }`}
       >
         <div
@@ -259,7 +259,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
             </div>
           </div>
           <div className="min-w-0 flex-1">
-            <p className={`text-xs sm:text-sm font-black truncate ${active ? 'text-violet-900' : 'text-slate-900'}`}>
+            <p className={`text-xs sm:text-sm font-black truncate ${active ? 'text-blue-900' : 'text-slate-900'}`}>
               {track.title}
             </p>
             <p className="text-[11px] text-slate-500 truncate">
@@ -273,7 +273,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
                   : formatSec(track.durationSec)}
               </span>
               {savedOffline && (
-                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 font-black">
+                <span className="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full bg-blue-100 text-blue-700 font-black">
                   <CheckCircle2 className="w-2.5 h-2.5" /> Offline
                 </span>
               )}
@@ -293,7 +293,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
           <button
             type="button"
             onClick={() => setAddToPlTrack(track)}
-            className="p-2 rounded-xl hover:bg-violet-50 text-slate-500 hover:text-violet-700 transition"
+            className="p-2 rounded-xl hover:bg-blue-50 text-slate-500 hover:text-blue-700 transition"
             title="Tambahkan ke Playlist"
           >
             <Plus className="w-4 h-4" />
@@ -314,7 +314,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
               href={track.externalUrl}
               target="_blank"
               rel="noreferrer"
-              className="p-2 rounded-xl hover:bg-violet-50 text-violet-600 transition"
+              className="p-2 rounded-xl hover:bg-blue-50 text-blue-600 transition"
               title="Buka di Halaman Resmi Penyedia Musik"
               onClick={(e) => e.stopPropagation()}
             >
@@ -328,8 +328,8 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
               onClick={() => handleDownloadTrack(track)}
               className={`p-2 rounded-xl transition ${
                 savedOffline
-                  ? 'bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
-                  : 'hover:bg-emerald-50 text-emerald-700'
+                  ? 'bg-blue-50 text-blue-700 hover:bg-blue-100'
+                  : 'hover:bg-blue-50 text-blue-700'
               }`}
               title={savedOffline ? 'Tersimpan Offline (Unduh ulang)' : 'Download & Dengarkan Offline'}
             >
@@ -350,7 +350,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
   return (
     <div className="max-w-6xl mx-auto px-3 sm:px-6 py-4 space-y-5 pb-36">
       {/* Header + Audio Output Indicator */}
-      <div className="bg-gradient-to-br from-slate-900 via-violet-950 to-indigo-950 text-white rounded-3xl p-5 sm:p-6 shadow-xl border border-violet-500/30 space-y-4">
+      <div className="bg-gradient-to-br from-slate-900 via-blue-950 to-indigo-950 text-white rounded-3xl p-5 sm:p-6 shadow-xl border border-blue-500/30 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             {onBack && (
@@ -363,13 +363,13 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
                 <ArrowLeft className="w-4 h-4" />
               </button>
             )}
-            <div className="w-11 h-11 rounded-2xl bg-violet-500/30 border border-violet-400/50 flex items-center justify-center">
-              <Music className="w-6 h-6 text-violet-200" />
+            <div className="w-11 h-11 rounded-2xl bg-blue-500/30 border border-blue-400/50 flex items-center justify-center">
+              <Music className="w-6 h-6 text-blue-200" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h1 className="text-lg sm:text-xl font-black tracking-tight">TAMVESTA MUSIC</h1>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                <span className="px-2 py-0.5 rounded-full text-[10px] font-black bg-blue-500/20 text-blue-300 border border-blue-400/40">
                   {youtubeConfigured
                     ? 'YouTube Music Resmi (Full Song)'
                     : spotifyConfigured
@@ -385,7 +385,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
 
           {/* Live Audio Device Detection Widget */}
           <div className="flex items-center gap-2 bg-white/10 border border-white/15 rounded-2xl px-3 py-2">
-            <DeviceIcon className="w-4 h-4 text-emerald-300 shrink-0" />
+            <DeviceIcon className="w-4 h-4 text-blue-300 shrink-0" />
             <div className="min-w-0">
               <p className="text-[10px] text-slate-300 uppercase font-bold">Output Audio Aktif</p>
               {supportsSinkId && outputs.length > 1 ? (
@@ -458,8 +458,8 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
               />
               <div className="min-w-0">
                 <p className="text-sm sm:text-base font-black text-white truncate">{currentTrack.title}</p>
-                <p className="text-xs text-violet-200 truncate">{currentTrack.artist} • {currentTrack.album}</p>
-                <p className="text-[10px] text-emerald-300 font-bold mt-0.5 truncate">{currentTrack.licenseLabel}</p>
+                <p className="text-xs text-blue-200 truncate">{currentTrack.artist} • {currentTrack.album}</p>
+                <p className="text-[10px] text-blue-300 font-bold mt-0.5 truncate">{currentTrack.licenseLabel}</p>
               </div>
             </div>
 
@@ -468,7 +468,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
                 <button
                   type="button"
                   onClick={toggleShuffle}
-                  className={`p-2 rounded-xl transition ${shuffle ? 'bg-violet-500 text-white' : 'text-slate-300 hover:bg-white/10'}`}
+                  className={`p-2 rounded-xl transition ${shuffle ? 'bg-blue-500 text-white' : 'text-slate-300 hover:bg-white/10'}`}
                   title="Shuffle"
                 >
                   <Shuffle className="w-4 h-4" />
@@ -501,7 +501,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
                   type="button"
                   onClick={cycleRepeat}
                   className={`p-2 rounded-xl transition relative ${
-                    repeatMode !== 'off' ? 'bg-violet-500 text-white' : 'text-slate-300 hover:bg-white/10'
+                    repeatMode !== 'off' ? 'bg-blue-500 text-white' : 'text-slate-300 hover:bg-white/10'
                   }`}
                   title={`Repeat: ${repeatMode}`}
                 >
@@ -521,7 +521,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
                   max={Math.max(1, Math.floor(duration || currentTrack.durationSec || 0))}
                   value={Math.floor(currentTime)}
                   onChange={(e) => seekTo(Number(e.target.value))}
-                  className="flex-1 h-1.5 accent-violet-400 cursor-pointer"
+                  className="flex-1 h-1.5 accent-blue-400 cursor-pointer"
                 />
                 <span>{formatSec(duration || currentTrack.durationSec || 0)}</span>
               </div>
@@ -536,7 +536,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
                 step={0.05}
                 value={volume}
                 onChange={(e) => setVolume(Number(e.target.value))}
-                className="w-full h-1.5 accent-emerald-400 cursor-pointer"
+                className="w-full h-1.5 accent-blue-400 cursor-pointer"
                 title={`Volume ${Math.round(volume * 100)}%`}
               />
             </div>
@@ -553,7 +553,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Cari lagu berdasarkan judul, penyanyi, album, atau genre..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-violet-500/25 text-xs sm:text-sm font-medium"
+            className="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-slate-200 bg-slate-50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/25 text-xs sm:text-sm font-medium"
           />
         </div>
         <div className="flex items-center gap-2 overflow-x-auto pb-1">
@@ -565,10 +565,10 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
               className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition ${
                 selectedGenre === g
                   ? g === 'Gratis Unduh'
-                    ? 'bg-emerald-600 text-white shadow-sm'
-                    : 'bg-violet-600 text-white shadow-sm'
+                    ? 'bg-blue-600 text-white shadow-sm'
+                    : 'bg-blue-600 text-white shadow-sm'
                   : g === 'Gratis Unduh'
-                    ? 'bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100'
+                    ? 'bg-blue-50 text-blue-700 border border-blue-200 hover:bg-blue-100'
                     : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
               }`}
             >
@@ -612,10 +612,10 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
       {/* Section Body */}
       {section === 'offline' && (
         <div className="space-y-4">
-          <div className="bg-white rounded-3xl p-4 sm:p-5 border border-emerald-200 shadow-xs flex flex-wrap items-center justify-between gap-3">
+          <div className="bg-white rounded-3xl p-4 sm:p-5 border border-blue-200 shadow-xs flex flex-wrap items-center justify-between gap-3">
             <div>
               <h2 className="text-sm font-black text-slate-900 flex items-center gap-2">
-                <WifiOff className="w-4 h-4 text-emerald-600" /> Lagu Tersimpan Offline ({offlineEntries.length})
+                <WifiOff className="w-4 h-4 text-blue-600" /> Lagu Tersimpan Offline ({offlineEntries.length})
               </h2>
               <p className="text-[11px] text-slate-500 mt-0.5">
                 Total penyimpanan lokal: {totalOfflineMb} MB • Dapat diputar tanpa koneksi internet kapan saja.
@@ -625,7 +625,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
               <button
                 type="button"
                 onClick={() => playTrack(offlineEntries[0].track, offlineEntries.map((e) => e.track))}
-                className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black flex items-center gap-1.5"
               >
                 <Play className="w-3.5 h-3.5" /> Putar Semua Offline
               </button>
@@ -647,7 +647,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
                     setSelectedGenre('Gratis Unduh');
                     setSection('home');
                   }}
-                  className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black"
+                  className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black"
                 >
                   Cari Lagu Gratis Unduh
                 </button>
@@ -663,7 +663,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
                   <div
                     key={track.id}
                     className={`flex items-center justify-between gap-3 p-3 rounded-2xl border transition ${
-                      active ? 'bg-emerald-50 border-emerald-400 shadow-xs' : 'bg-white border-slate-200'
+                      active ? 'bg-blue-50 border-blue-400 shadow-xs' : 'bg-white border-slate-200'
                     }`}
                   >
                     <div
@@ -671,12 +671,12 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
                       className="flex items-center gap-3 min-w-0 flex-1 cursor-pointer"
                     >
                       <div className="w-11 h-11 rounded-xl bg-slate-900 flex items-center justify-center overflow-hidden shrink-0">
-                        <Music className="w-5 h-5 text-emerald-300" />
+                        <Music className="w-5 h-5 text-blue-300" />
                       </div>
                       <div className="min-w-0 flex-1">
                         <p className="text-xs sm:text-sm font-black text-slate-900 truncate">{track.title}</p>
                         <p className="text-[11px] text-slate-500 truncate">{track.artist}</p>
-                        <p className="text-[10px] font-bold text-emerald-700">
+                        <p className="text-[10px] font-bold text-blue-700">
                           Tersimpan Offline • {sizeMb} MB • {formatSec(track.durationSec)}
                         </p>
                       </div>
@@ -685,7 +685,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
                       <button
                         type="button"
                         onClick={() => playTrack(track, offlineEntries.map((e) => e.track))}
-                        className="p-2 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700"
+                        className="p-2 rounded-xl bg-blue-600 text-white hover:bg-blue-700"
                         title={active && isPlaying ? 'Sedang diputar' : 'Putar Offline'}
                       >
                         {active && isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
@@ -738,7 +738,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
 
               <section className="space-y-2.5">
                 <h2 className="text-sm font-black text-slate-900 flex items-center gap-1.5">
-                  <Sparkles className="w-4 h-4 text-violet-600" /> Rekomendasi Untukmu (Recommended)
+                  <Sparkles className="w-4 h-4 text-blue-600" /> Rekomendasi Untukmu (Recommended)
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                   {recommendedTracks.map((t) => renderTrackRow(t, recommendedTracks))}
@@ -770,14 +770,14 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
             <button
               type="button"
               onClick={() => setShowNewPlaylistForm((s) => !s)}
-              className="px-4 py-2 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-black flex items-center gap-1.5"
+              className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black flex items-center gap-1.5"
             >
               <Plus className="w-4 h-4" /> Buat Playlist Baru
             </button>
           </div>
 
           {showNewPlaylistForm && (
-            <div className="bg-white rounded-2xl p-4 border border-violet-200 space-y-3">
+            <div className="bg-white rounded-2xl p-4 border border-blue-200 space-y-3">
               <input
                 type="text"
                 value={newPlaylistName}
@@ -810,7 +810,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
                     setShowNewPlaylistForm(false);
                     showSuccess('Playlist Dibuat', 'Playlist baru berhasil disimpan.');
                   }}
-                  className="px-4 py-1.5 rounded-xl bg-violet-600 text-white text-xs font-black"
+                  className="px-4 py-1.5 rounded-xl bg-blue-600 text-white text-xs font-black"
                 >
                   Simpan Playlist
                 </button>
@@ -840,7 +840,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
                               type="text"
                               value={editingPlaylistName}
                               onChange={(e) => setEditingPlaylistName(e.target.value)}
-                              className="px-2 py-1 rounded-lg border border-violet-300 text-xs font-bold"
+                              className="px-2 py-1 rounded-lg border border-blue-300 text-xs font-bold"
                             />
                             <button
                               type="button"
@@ -848,7 +848,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
                                 await savePlaylist({ id: pl.id, name: editingPlaylistName.trim() || pl.name, tracks: pl.tracks });
                                 setEditingPlaylistId(null);
                               }}
-                              className="p-1.5 bg-emerald-600 text-white rounded-lg"
+                              className="p-1.5 bg-blue-600 text-white rounded-lg"
                             >
                               <Check className="w-3.5 h-3.5" />
                             </button>
@@ -874,7 +874,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
                         <button
                           type="button"
                           onClick={() => playTrack(pl.tracks[0], pl.tracks)}
-                          className="px-3.5 py-1.5 rounded-xl bg-violet-600 hover:bg-violet-700 text-white text-xs font-black flex items-center gap-1"
+                          className="px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black flex items-center gap-1"
                         >
                           <Play className="w-3.5 h-3.5" /> Putar Semua
                         </button>
@@ -912,7 +912,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
                             onClick={() => playTrack(t, pl.tracks)}
                             className="flex items-center gap-2.5 min-w-0 text-left flex-1"
                           >
-                            <Play className="w-3.5 h-3.5 text-violet-600 shrink-0" />
+                            <Play className="w-3.5 h-3.5 text-blue-600 shrink-0" />
                             <div className="min-w-0">
                               <p className="text-xs font-bold text-slate-900 truncate">{t.title}</p>
                               <p className="text-[10px] text-slate-500 truncate">{t.artist}</p>
@@ -984,7 +984,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
             <div key={artist} className="bg-white rounded-3xl p-4 border border-slate-200 space-y-3">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-11 h-11 rounded-full bg-violet-100 text-violet-700 flex items-center justify-center shrink-0">
+                  <div className="w-11 h-11 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
                     <Mic2 className="w-5 h-5" />
                   </div>
                   <div className="min-w-0">
@@ -995,7 +995,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
                 <button
                   type="button"
                   onClick={() => playTrack(tracks[0], tracks)}
-                  className="px-3 py-1.5 rounded-xl bg-violet-600 text-white text-[11px] font-black shrink-0"
+                  className="px-3 py-1.5 rounded-xl bg-blue-600 text-white text-[11px] font-black shrink-0"
                 >
                   Putar
                 </button>
@@ -1049,7 +1049,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
                     >
                       <span className="text-[10px] font-mono text-slate-400 w-5">{idx + 1}.</span>
                       <div className="min-w-0">
-                        <p className={`text-xs font-bold truncate ${currentTrack?.id === t.id ? 'text-violet-700' : 'text-slate-900'}`}>
+                        <p className={`text-xs font-bold truncate ${currentTrack?.id === t.id ? 'text-blue-700' : 'text-slate-900'}`}>
                           {t.title}
                         </p>
                         <p className="text-[10px] text-slate-500 truncate">{t.artist}</p>
@@ -1100,17 +1100,17 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
                     type="button"
                     onClick={() => selectOutputDevice(dev.deviceId)}
                     className={`w-full flex items-center justify-between gap-2 p-3 rounded-2xl border text-left transition ${
-                      isSelected ? 'bg-emerald-50 border-emerald-500 text-emerald-950' : 'bg-slate-50 border-slate-200 hover:bg-slate-100'
+                      isSelected ? 'bg-blue-50 border-blue-500 text-blue-950' : 'bg-slate-50 border-slate-200 hover:bg-slate-100'
                     }`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <Icon className="w-4 h-4 text-emerald-700 shrink-0" />
+                      <Icon className="w-4 h-4 text-blue-700 shrink-0" />
                       <div className="min-w-0">
                         <p className="text-xs font-black truncate">{dev.label}</p>
                         <p className="text-[10px] text-slate-500 uppercase">{dev.category}</p>
                       </div>
                     </div>
-                    {isSelected && <span className="text-[10px] font-black text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded-full">Aktif</span>}
+                    {isSelected && <span className="text-[10px] font-black text-blue-700 bg-blue-100 px-2 py-0.5 rounded-full">Aktif</span>}
                   </button>
                 );
               })}
@@ -1129,7 +1129,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
                 <X className="w-4 h-4 text-slate-500" />
               </button>
             </div>
-            <p className="text-xs font-bold text-violet-800 truncate">{addToPlTrack.title} — {addToPlTrack.artist}</p>
+            <p className="text-xs font-bold text-blue-800 truncate">{addToPlTrack.title} — {addToPlTrack.artist}</p>
             {(library?.playlists || []).length === 0 ? (
               <button
                 type="button"
@@ -1138,7 +1138,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
                   setAddToPlTrack(null);
                   showSuccess('Ditambahkan', 'Lagu ditambahkan ke Playlist Favorit baru.');
                 }}
-                className="w-full py-2.5 rounded-xl bg-violet-600 text-white text-xs font-black"
+                className="w-full py-2.5 rounded-xl bg-blue-600 text-white text-xs font-black"
               >
                 + Buat "Playlist Favorit" & Tambahkan
               </button>
@@ -1154,7 +1154,7 @@ export const TamvestaMusicPage: React.FC<{ onBack?: () => void }> = ({ onBack })
                       setAddToPlTrack(null);
                       showSuccess('Tersimpan', `Lagu ditambahkan ke "${pl.name}".`);
                     }}
-                    className="w-full flex items-center justify-between p-2.5 rounded-xl border border-slate-200 hover:bg-violet-50 text-left"
+                    className="w-full flex items-center justify-between p-2.5 rounded-xl border border-slate-200 hover:bg-blue-50 text-left"
                   >
                     <span className="text-xs font-bold text-slate-900">{pl.name}</span>
                     <span className="text-[10px] text-slate-500">{pl.tracks.length} Lagu</span>

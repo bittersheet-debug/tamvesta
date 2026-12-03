@@ -223,7 +223,7 @@ export const AppPermissionModal: React.FC<AppPermissionModalProps> = ({
     const status = permState?.[type]?.status || 'prompt';
     if (status === 'granted') {
       return (
-        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black bg-emerald-100 text-emerald-800 border border-emerald-200">
+        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black bg-blue-100 text-blue-800 border border-blue-200">
           <CheckCircle2 className="w-3 h-3" /> Diizinkan
         </span>
       );
@@ -264,17 +264,17 @@ export const AppPermissionModal: React.FC<AppPermissionModalProps> = ({
     <div className="fixed inset-0 z-[70] flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/75 backdrop-blur-md animate-in fade-in duration-200">
       <div className="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl border border-slate-100 overflow-hidden relative max-h-[92vh] flex flex-col animate-in zoom-in-95 duration-200">
         {/* Top Accent Bar */}
-        <div className="h-2 bg-gradient-to-r from-emerald-500 via-teal-500 to-amber-400 shrink-0" />
+        <div className="h-2 bg-gradient-to-r from-blue-500 via-sky-500 to-amber-400 shrink-0" />
 
         {/* Header */}
         <div className="px-5 pt-5 pb-3 sm:px-6 flex items-start justify-between gap-3 border-b border-slate-100 shrink-0">
           <div className="flex items-center gap-3.5">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20 shrink-0">
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-600 to-sky-500 flex items-center justify-center text-white shadow-lg shadow-blue-500/20 shrink-0">
               <ShieldCheck className="w-6 h-6 text-amber-300" />
             </div>
             <div>
               <div className="flex flex-wrap items-center gap-1.5">
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-blue-100 text-blue-800">
                   <Sparkles className="w-2.5 h-2.5" /> {portalName}
                 </span>
                 {permState?.platform === 'android' && (
@@ -314,14 +314,14 @@ export const AppPermissionModal: React.FC<AppPermissionModalProps> = ({
             <div
               className={`p-3 rounded-2xl text-xs font-bold flex items-start gap-2.5 ${
                 feedback.type === 'success'
-                  ? 'bg-emerald-50 border border-emerald-200 text-emerald-800'
+                  ? 'bg-blue-50 border border-blue-200 text-blue-800'
                   : feedback.type === 'warning'
                   ? 'bg-rose-50 border border-rose-200 text-rose-800'
                   : 'bg-sky-50 border border-sky-200 text-sky-800'
               }`}
             >
               {feedback.type === 'success' ? (
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
               ) : (
                 <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5" />
               )}
@@ -346,9 +346,9 @@ export const AppPermissionModal: React.FC<AppPermissionModalProps> = ({
                   key={item.type}
                   className={`p-4 rounded-2xl border transition ${
                     isFocused
-                      ? 'border-emerald-500 bg-emerald-50/40 ring-2 ring-emerald-500/20'
+                      ? 'border-blue-500 bg-blue-50/40 ring-2 ring-blue-500/20'
                       : isGranted
-                      ? 'border-emerald-200 bg-emerald-50/20'
+                      ? 'border-blue-200 bg-blue-50/20'
                       : 'border-slate-200 bg-slate-50/70'
                   }`}
                 >
@@ -357,10 +357,10 @@ export const AppPermissionModal: React.FC<AppPermissionModalProps> = ({
                       <div
                         className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
                           isGranted
-                            ? 'bg-emerald-100 text-emerald-700'
+                            ? 'bg-blue-100 text-blue-700'
                             : isDenied
                             ? 'bg-rose-100 text-rose-700'
-                            : 'bg-teal-100 text-teal-700'
+                            : 'bg-sky-100 text-sky-700'
                         }`}
                       >
                         {getIcon(item.type)}
@@ -390,7 +390,7 @@ export const AppPermissionModal: React.FC<AppPermissionModalProps> = ({
                         className={`px-3 py-1.5 rounded-xl text-[11px] font-black shrink-0 transition active:scale-95 disabled:opacity-50 ${
                           isDenied
                             ? 'bg-rose-600 hover:bg-rose-700 text-white'
-                            : 'bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm'
+                            : 'bg-blue-600 hover:bg-blue-700 text-white shadow-sm'
                         }`}
                       >
                         {loadingType === item.type
@@ -423,7 +423,7 @@ export const AppPermissionModal: React.FC<AppPermissionModalProps> = ({
 
           {/* Privacy Assurance */}
           <div className="p-3 rounded-2xl bg-slate-50 border border-slate-200/80 flex items-start gap-2.5 text-[11px] text-slate-600">
-            <Lock className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+            <Lock className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
             <span>
               <strong className="text-slate-800">Privasi Terjaga:</strong> Kamera dan galeri tidak pernah aktif tanpa tindakan Anda. Jika sebagian izin ditolak, fitur TAMVESTA lainnya tetap dapat digunakan.
             </span>
@@ -438,7 +438,7 @@ export const AppPermissionModal: React.FC<AppPermissionModalProps> = ({
                 type="button"
                 onClick={handleRequestAll}
                 disabled={loadingType !== null}
-                className="flex-1 py-3 px-4 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white rounded-2xl text-xs sm:text-sm font-black shadow-lg shadow-emerald-600/20 transition flex items-center justify-center gap-2 disabled:opacity-50"
+                className="flex-1 py-3 px-4 bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white rounded-2xl text-xs sm:text-sm font-black shadow-lg shadow-blue-600/20 transition flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 <ShieldCheck className="w-4 h-4" />
                 <span>
@@ -464,7 +464,7 @@ export const AppPermissionModal: React.FC<AppPermissionModalProps> = ({
             <button
               type="button"
               onClick={() => refreshPermissions()}
-              className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 hover:text-emerald-700 transition px-2 py-1"
+              className="inline-flex items-center gap-1 text-[11px] font-bold text-slate-500 hover:text-blue-700 transition px-2 py-1"
             >
               <RefreshCw className="w-3 h-3" /> Segarkan Status
             </button>

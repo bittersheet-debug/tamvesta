@@ -133,7 +133,7 @@ export const Login: React.FC<LoginProps> = ({ onOpenRegistrationPortal, initialU
       />
       <div
         aria-hidden="true"
-        className="hidden sm:block absolute -bottom-36 left-1/2 translate-x-[60px] w-[420px] h-[340px] rounded-tl-[160px] bg-gradient-to-tr from-[#6333f5] to-[#7c4dff] opacity-95 pointer-events-none"
+        className="hidden sm:block absolute -bottom-36 left-1/2 translate-x-[60px] w-[420px] h-[340px] rounded-tl-[160px] bg-gradient-to-tr from-[#0D47A1] to-[#2196F3] opacity-95 pointer-events-none"
       />
       <div
         aria-hidden="true"
@@ -202,13 +202,13 @@ export const Login: React.FC<LoginProps> = ({ onOpenRegistrationPortal, initialU
               className={`w-full text-left px-3.5 py-2.5 rounded-2xl text-xs font-semibold flex items-center gap-2 border transition ${
                 error
                   ? 'bg-rose-50 border-rose-200 text-rose-700'
-                  : 'bg-emerald-50 border-emerald-200 text-emerald-800'
+                  : 'bg-blue-50 border-blue-200 text-blue-800'
               }`}
             >
               {error ? (
                 <AlertCircle className="w-4 h-4 shrink-0 text-rose-600" />
               ) : (
-                <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-600" />
+                <CheckCircle2 className="w-4 h-4 shrink-0 text-blue-600" />
               )}
               <span className="truncate flex-1">{error || loginNotice}</span>
             </button>
@@ -248,8 +248,8 @@ export const Login: React.FC<LoginProps> = ({ onOpenRegistrationPortal, initialU
                 onClick={() => setInfoSheet('help')}
                 className="group flex flex-col items-center gap-1.5 focus:outline-none"
               >
-                <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-[#eafaf1] border border-emerald-100 flex items-center justify-center shadow-xs group-hover:scale-105 group-active:scale-95 transition">
-                  <HelpCircle className="w-6 h-6 text-emerald-600" />
+                <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-[#E3F2FD] border border-[#64B5F6]/40 flex items-center justify-center shadow-xs group-hover:scale-105 group-active:scale-95 transition">
+                  <HelpCircle className="w-6 h-6 text-[#0D47A1]" />
                 </div>
                 <span className="text-[11px] font-bold text-slate-700 leading-tight">Bantuan</span>
               </button>
@@ -260,8 +260,8 @@ export const Login: React.FC<LoginProps> = ({ onOpenRegistrationPortal, initialU
                 download="TAMVESTA.apk"
                 className="group flex flex-col items-center gap-1.5 focus:outline-none"
               >
-                <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-[#eefbf3] border border-green-100 flex items-center justify-center shadow-xs group-hover:scale-105 group-active:scale-95 transition">
-                  <Download className="w-6 h-6 text-green-600" />
+                <div className="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-[#E3F2FD] border border-[#64B5F6]/40 flex items-center justify-center shadow-xs group-hover:scale-105 group-active:scale-95 transition">
+                  <Download className="w-6 h-6 text-[#2196F3]" />
                 </div>
                 <span className="text-[11px] font-bold text-slate-700 leading-tight">Android APK</span>
               </a>
@@ -364,11 +364,11 @@ export const Login: React.FC<LoginProps> = ({ onOpenRegistrationPortal, initialU
             </div>
 
             {loginNotice && (
-              <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-900 rounded-2xl text-xs font-semibold flex items-start gap-2.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
+              <div className="p-3 bg-blue-50 border border-blue-200 text-blue-900 rounded-2xl text-xs font-semibold flex items-start gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-blue-600 shrink-0 mt-0.5" />
                 <div>
-                  <p className="font-bold text-emerald-800">Pemberitahuan</p>
-                  <p className="text-[11px] text-emerald-700 mt-0.5">{loginNotice}</p>
+                  <p className="font-bold text-blue-800">Pemberitahuan</p>
+                  <p className="text-[11px] text-blue-700 mt-0.5">{loginNotice}</p>
                 </div>
               </div>
             )}

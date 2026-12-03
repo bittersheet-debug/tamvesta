@@ -75,7 +75,7 @@ export const TruthOrDareView: React.FC<TruthOrDareViewProps> = ({ onBack }) => {
         </button>
 
         <div className="flex items-center gap-2">
-          <span className="px-3 py-1 bg-purple-500/20 text-purple-300 border border-purple-500/30 rounded-full text-xs font-black">
+          <span className="px-3 py-1 bg-sky-500/20 text-sky-300 border border-sky-500/30 rounded-full text-xs font-black">
             Truth or Dare
           </span>
         </div>
@@ -85,7 +85,7 @@ export const TruthOrDareView: React.FC<TruthOrDareViewProps> = ({ onBack }) => {
         /* SETUP LOBBY */
         <div className="rounded-3xl bg-slate-900 border border-slate-800 p-6 space-y-6 shadow-xl">
           <div className="text-center space-y-2">
-            <div className="w-16 h-16 rounded-3xl bg-gradient-to-tr from-purple-500 to-indigo-600 flex items-center justify-center mx-auto shadow-lg text-white font-black text-2xl">
+            <div className="w-16 h-16 rounded-3xl bg-gradient-to-tr from-sky-500 to-indigo-600 flex items-center justify-center mx-auto shadow-lg text-white font-black text-2xl">
               🎲
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-white">Truth or Dare Tamvesta</h2>
@@ -106,7 +106,7 @@ export const TruthOrDareView: React.FC<TruthOrDareViewProps> = ({ onBack }) => {
                 }}
                 className={`py-3 px-2 rounded-2xl border text-xs font-black flex flex-col items-center justify-center gap-1.5 transition ${
                   mode === 'solo'
-                    ? 'bg-purple-600 text-white border-purple-400 shadow-md'
+                    ? 'bg-sky-600 text-white border-sky-400 shadow-md'
                     : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700'
                 }`}
               >
@@ -122,7 +122,7 @@ export const TruthOrDareView: React.FC<TruthOrDareViewProps> = ({ onBack }) => {
                 }}
                 className={`py-3 px-2 rounded-2xl border text-xs font-black flex flex-col items-center justify-center gap-1.5 transition ${
                   mode === 'berdua'
-                    ? 'bg-purple-600 text-white border-purple-400 shadow-md'
+                    ? 'bg-sky-600 text-white border-sky-400 shadow-md'
                     : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700'
                 }`}
               >
@@ -138,7 +138,7 @@ export const TruthOrDareView: React.FC<TruthOrDareViewProps> = ({ onBack }) => {
                 }}
                 className={`py-3 px-2 rounded-2xl border text-xs font-black flex flex-col items-center justify-center gap-1.5 transition ${
                   mode === 'multiplayer'
-                    ? 'bg-purple-600 text-white border-purple-400 shadow-md'
+                    ? 'bg-sky-600 text-white border-sky-400 shadow-md'
                     : 'bg-slate-950 text-slate-300 border-slate-800 hover:border-slate-700'
                 }`}
               >
@@ -179,11 +179,11 @@ export const TruthOrDareView: React.FC<TruthOrDareViewProps> = ({ onBack }) => {
                     value={newPlayerInput}
                     onChange={(e) => setNewPlayerInput(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && handleAddPlayer()}
-                    className="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-purple-400"
+                    className="flex-1 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs font-bold text-white focus:outline-none focus:border-sky-400"
                   />
                   <button
                     onClick={handleAddPlayer}
-                    className="px-4 py-2 bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold rounded-xl"
+                    className="px-4 py-2 bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold rounded-xl"
                   >
                     Tambah
                   </button>
@@ -193,8 +193,8 @@ export const TruthOrDareView: React.FC<TruthOrDareViewProps> = ({ onBack }) => {
           )}
 
           {/* Safe School Notice */}
-          <div className="p-3 bg-purple-950/40 border border-purple-500/30 rounded-2xl flex items-center gap-3 text-purple-200 text-xs">
-            <Shield className="w-5 h-5 text-purple-400 shrink-0" />
+          <div className="p-3 bg-blue-950/40 border border-sky-500/30 rounded-2xl flex items-center gap-3 text-sky-200 text-xs">
+            <Shield className="w-5 h-5 text-sky-400 shrink-0" />
             <span>Semua kartu tantangan & pertanyaan telah difilter agar sopan, aman, dan tanpa unsur perundungan.</span>
           </div>
 
@@ -207,7 +207,7 @@ export const TruthOrDareView: React.FC<TruthOrDareViewProps> = ({ onBack }) => {
               setCompletedCount(0);
               setGameStarted(true);
             }}
-            className="w-full py-3.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-black text-sm rounded-2xl shadow-xl transition active:scale-98"
+            className="w-full py-3.5 bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white font-black text-sm rounded-2xl shadow-xl transition active:scale-98"
           >
             Mulai Permainan Truth or Dare
           </button>
@@ -217,7 +217,7 @@ export const TruthOrDareView: React.FC<TruthOrDareViewProps> = ({ onBack }) => {
         <div className="rounded-3xl bg-slate-900 border border-slate-800 p-6 space-y-6 shadow-2xl text-center">
           {/* Turn Banner */}
           <div className="p-4 bg-slate-950 rounded-2xl border border-slate-800 space-y-1">
-            <span className="text-[10px] font-black uppercase tracking-wider text-purple-400">
+            <span className="text-[10px] font-black uppercase tracking-wider text-sky-400">
               Pemain Yang Sedang Giliran:
             </span>
             <h3 className="text-xl sm:text-2xl font-black text-white flex items-center justify-center gap-2">
@@ -283,7 +283,7 @@ export const TruthOrDareView: React.FC<TruthOrDareViewProps> = ({ onBack }) => {
                 <button
                   type="button"
                   onClick={handleNextTurn}
-                  className="flex-1 py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 text-white font-black text-xs rounded-xl shadow-lg transition active:scale-98 flex items-center justify-center gap-2"
+                  className="flex-1 py-3.5 bg-gradient-to-r from-blue-600 to-sky-600 hover:from-blue-500 text-white font-black text-xs rounded-xl shadow-lg transition active:scale-98 flex items-center justify-center gap-2"
                 >
                   <Check className="w-4 h-4" />
                   <span>Selesai & Lanjut Giliran Berikutnya</span>

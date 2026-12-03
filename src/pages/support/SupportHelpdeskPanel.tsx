@@ -109,7 +109,7 @@ const SupportResetTicketsSection: React.FC<{ onAssisted?: () => void }> = ({ onA
                 <div className="flex items-center gap-2">
                   <span className="font-black text-[#0B1F3A]">{rt.studentName || rt.username}</span>
                   <span className="text-[11px] text-slate-500 font-mono">@{rt.username}</span>
-                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${rt.status === 'pending' ? 'bg-amber-100 text-amber-800' : rt.status === 'approved' ? 'bg-emerald-100 text-emerald-700' : 'bg-rose-100 text-rose-700'}`}>
+                  <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${rt.status === 'pending' ? 'bg-amber-100 text-amber-800' : rt.status === 'approved' ? 'bg-blue-100 text-blue-700' : 'bg-rose-100 text-rose-700'}`}>
                     {rt.status}
                   </span>
                 </div>
@@ -482,7 +482,7 @@ export const SupportHelpdeskPanel: React.FC<{ onOpenFeed?: () => void }> = ({ on
             />
             <button
               type="submit"
-              className="sm:col-span-2 lg:col-span-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-black"
+              className="sm:col-span-2 lg:col-span-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-black"
             >
               Periksa & Verifikasi Identitas
             </button>
@@ -491,11 +491,11 @@ export const SupportHelpdeskPanel: React.FC<{ onOpenFeed?: () => void }> = ({ on
           {verifyResult && (
             <div
               className={`p-4 rounded-2xl border flex items-start gap-3 text-xs ${
-                verifyResult.verified ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-rose-50 border-rose-300 text-rose-900'
+                verifyResult.verified ? 'bg-blue-50 border-blue-300 text-blue-900' : 'bg-rose-50 border-rose-300 text-rose-900'
               }`}
             >
               {verifyResult.verified ? (
-                <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                <CheckCircle2 className="w-5 h-5 text-blue-600 shrink-0" />
               ) : (
                 <XCircle className="w-5 h-5 text-rose-600 shrink-0" />
               )}

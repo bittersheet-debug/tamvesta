@@ -100,7 +100,7 @@ export const NotificationPermissionModal: React.FC<NotificationPermissionModalPr
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md animate-in fade-in duration-200">
       <div className="bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-100 overflow-hidden relative my-auto animate-in zoom-in-95 duration-200">
         {/* Dekorasi Aksen Header */}
-        <div className="h-2.5 bg-gradient-to-r from-emerald-500 via-teal-500 to-amber-400" />
+        <div className="h-2.5 bg-gradient-to-r from-blue-500 via-sky-500 to-amber-400" />
 
         {/* Close Button */}
         <button
@@ -116,13 +116,13 @@ export const NotificationPermissionModal: React.FC<NotificationPermissionModalPr
           {/* Ikon & Maskot TAMVESTA */}
           <div className="flex items-center gap-4">
             <div className="relative">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white shadow-lg shadow-emerald-500/20">
+              <div className="w-16 h-16 rounded-2xl bg-gradient-to-tr from-blue-600 to-sky-500 flex items-center justify-center text-white shadow-lg shadow-blue-500/20">
                 <Bell className="w-8 h-8 text-amber-300 animate-bounce" />
               </div>
               <span className="absolute -top-1 -right-1 w-4 h-4 bg-rose-500 rounded-full border-2 border-white animate-pulse" />
             </div>
             <div>
-              <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-emerald-100 text-emerald-800">
+              <span className="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-black uppercase tracking-wider bg-blue-100 text-blue-800">
                 Info & Notifikasi Sekolah
               </span>
               <h3 className="text-lg font-black text-slate-900 mt-0.5 leading-snug">
@@ -136,12 +136,12 @@ export const NotificationPermissionModal: React.FC<NotificationPermissionModalPr
             <div
               className={`p-3.5 rounded-2xl text-xs font-bold flex items-center gap-2.5 animate-in fade-in ${
                 statusMessage.type === 'success'
-                  ? 'bg-emerald-50 border border-emerald-200 text-emerald-800'
+                  ? 'bg-blue-50 border border-blue-200 text-blue-800'
                   : 'bg-rose-50 border border-rose-200 text-rose-800'
               }`}
             >
               {statusMessage.type === 'success' ? (
-                <CheckCircle2 className="w-5 h-5 text-emerald-600 shrink-0" />
+                <CheckCircle2 className="w-5 h-5 text-blue-600 shrink-0" />
               ) : (
                 <AlertTriangle className="w-5 h-5 text-rose-600 shrink-0" />
               )}
@@ -156,7 +156,7 @@ export const NotificationPermissionModal: React.FC<NotificationPermissionModalPr
 
           <div className="space-y-2.5 bg-slate-50 p-3.5 rounded-2xl border border-slate-100">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+              <div className="w-8 h-8 rounded-xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0">
                 <Megaphone className="w-4 h-4" />
               </div>
               <div>
@@ -192,7 +192,7 @@ export const NotificationPermissionModal: React.FC<NotificationPermissionModalPr
               type="button"
               onClick={handleRequest}
               disabled={loading}
-              className="w-full py-3 px-4 bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white rounded-2xl text-xs sm:text-sm font-black shadow-lg shadow-emerald-600/25 transition flex items-center justify-center gap-2 disabled:opacity-50"
+              className="w-full py-3 px-4 bg-blue-600 hover:bg-blue-700 active:scale-95 text-white rounded-2xl text-xs sm:text-sm font-black shadow-lg shadow-blue-600/25 transition flex items-center justify-center gap-2 disabled:opacity-50"
             >
               <Bell className="w-4 h-4" />
               <span>{loading ? 'Memproses Izin...' : 'Izinkan Notifikasi Sekarang'}</span>

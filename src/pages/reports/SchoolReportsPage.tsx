@@ -303,53 +303,30 @@ export const SchoolReportsPage: React.FC<SchoolReportsPageProps> = ({
   });
 
   return (
-    <div className="w-full max-w-5xl mx-auto px-4 py-4 sm:py-6">
-      {/* Top Header */}
-      <div className="flex items-center justify-between gap-3 mb-5">
-        <div className="flex items-center gap-3">
-          {onBack && (
-            <button
-              onClick={onBack}
-              className="p-2 hover:bg-slate-200/80 rounded-2xl text-slate-600 transition"
-            >
-              <ArrowLeft className="w-5 h-5" />
-            </button>
-          )}
-          <div>
-            <h1 className="text-lg sm:text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-              <Shield className="w-6 h-6 text-emerald-600" />
-              Layanan & Sistem Laporan Sekolah
-            </h1>
-            <p className="text-xs text-slate-500 font-medium">
-              Lost & Found, Perizinan Tempat/Kegiatan, dan Bantuan Aplikasi SMP Tamansiswa Batam
-            </p>
-          </div>
-        </div>
-      </div>
-
+    <div className="w-full max-w-5xl mx-auto px-1 sm:px-0 py-2">
       {/* 2 MAIN TABS NAVIGASI */}
-      <div className="grid grid-cols-2 gap-2 bg-slate-200/70 p-1 rounded-2xl mb-6 max-w-md">
+      <div className="grid grid-cols-2 gap-2 bg-[#E3F2FD]/80 p-1.5 rounded-2xl mb-5 max-w-md border border-[#E3F2FD]">
         <button
           onClick={() => setActiveMainTab('lost_found')}
-          className={`py-2 px-3 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 ${
+          className={`py-2 px-3 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 cursor-pointer ${
             activeMainTab === 'lost_found'
-              ? 'bg-white text-emerald-800 shadow-sm'
-              : 'text-slate-600 hover:text-slate-900'
+              ? 'bg-white text-[#0D47A1] shadow-sm'
+              : 'text-[#082B55]/70 hover:text-[#082B55]'
           }`}
         >
-          <HelpCircle className="w-4 h-4 text-emerald-600" />
+          <HelpCircle className="w-4 h-4 text-[#2196F3]" />
           <span>Lost and Found</span>
         </button>
 
         <button
           onClick={() => setActiveMainTab('school_services')}
-          className={`py-2 px-3 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 ${
+          className={`py-2 px-3 rounded-xl text-xs sm:text-sm font-black transition flex items-center justify-center gap-2 cursor-pointer ${
             activeMainTab === 'school_services'
-              ? 'bg-white text-emerald-800 shadow-sm'
-              : 'text-slate-600 hover:text-slate-900'
+              ? 'bg-white text-[#0D47A1] shadow-sm'
+              : 'text-[#082B55]/70 hover:text-[#082B55]'
           }`}
         >
-          <Building className="w-4 h-4 text-indigo-600" />
+          <Building className="w-4 h-4 text-[#0D47A1]" />
           <span>Izin & Laporan</span>
         </button>
       </div>
@@ -387,7 +364,7 @@ export const SchoolReportsPage: React.FC<SchoolReportsPageProps> = ({
                 onClick={() => setLfFilterType('found')}
                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition whitespace-nowrap ${
                   lfFilterType === 'found'
-                    ? 'bg-emerald-600 text-white'
+                    ? 'bg-blue-600 text-white'
                     : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                 }`}
               >
@@ -404,13 +381,13 @@ export const SchoolReportsPage: React.FC<SchoolReportsPageProps> = ({
                   value={lfSearch}
                   onChange={(e) => setLfSearch(e.target.value)}
                   placeholder="Cari barang atau lokasi..."
-                  className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
+                  className="w-full pl-9 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
                 />
               </div>
 
               <button
                 onClick={() => setIsLfModalOpen(true)}
-                className="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-md shadow-emerald-600/20 transition flex items-center gap-1.5 whitespace-nowrap"
+                className="px-3.5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md shadow-blue-600/20 transition flex items-center gap-1.5 whitespace-nowrap"
               >
                 <Plus className="w-4 h-4" />
                 Laporkan Barang
@@ -449,7 +426,7 @@ export const SchoolReportsPage: React.FC<SchoolReportsPageProps> = ({
                         />
                         <span
                           className={`absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-black uppercase text-white shadow-md ${
-                            item.type === 'found' ? 'bg-emerald-600' : 'bg-rose-600'
+                            item.type === 'found' ? 'bg-blue-600' : 'bg-rose-600'
                           }`}
                         >
                           {item.type === 'found' ? 'Ditemukan' : 'Hilang'}
@@ -460,7 +437,7 @@ export const SchoolReportsPage: React.FC<SchoolReportsPageProps> = ({
                         <ImageIcon className="w-8 h-8 text-slate-300" />
                         <span
                           className={`absolute top-3 left-3 px-2.5 py-1 rounded-full text-[10px] font-black uppercase text-white shadow-xs ${
-                            item.type === 'found' ? 'bg-emerald-600' : 'bg-rose-600'
+                            item.type === 'found' ? 'bg-blue-600' : 'bg-rose-600'
                           }`}
                         >
                           {item.type === 'found' ? 'Ditemukan' : 'Hilang'}
@@ -483,7 +460,7 @@ export const SchoolReportsPage: React.FC<SchoolReportsPageProps> = ({
 
                       <div className="pt-2 border-t border-slate-100 space-y-1 text-[11px] text-slate-500">
                         <div className="flex items-center gap-1.5">
-                          <MapPin className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                          <MapPin className="w-3.5 h-3.5 text-blue-600 shrink-0" />
                           <span className="truncate">{item.location}</span>
                         </div>
                         <div className="flex items-center gap-1.5">
@@ -514,7 +491,7 @@ export const SchoolReportsPage: React.FC<SchoolReportsPageProps> = ({
                         item.status === 'barang_telah_dikembalikan'
                           ? 'bg-slate-100 text-slate-600'
                           : item.status === 'barang_ditemukan'
-                          ? 'bg-emerald-100 text-emerald-800'
+                          ? 'bg-blue-100 text-blue-800'
                           : 'bg-amber-100 text-amber-800'
                       }`}
                     >
@@ -527,7 +504,7 @@ export const SchoolReportsPage: React.FC<SchoolReportsPageProps> = ({
                       item.reporterId !== user?.id && (
                         <button
                           onClick={() => setSelectedItemToClaim(item)}
-                          className="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition shadow-xs"
+                          className="px-3 py-1.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold transition shadow-xs"
                         >
                           Klaim Barang Ini
                         </button>
@@ -622,7 +599,7 @@ export const SchoolReportsPage: React.FC<SchoolReportsPageProps> = ({
                         <span
                           className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-black uppercase ${
                             p.status === 'disetujui'
-                              ? 'bg-emerald-100 text-emerald-800'
+                              ? 'bg-blue-100 text-blue-800'
                               : p.status === 'ditolak'
                               ? 'bg-rose-100 text-rose-800'
                               : p.status === 'perlu_revisi'
@@ -665,17 +642,17 @@ export const SchoolReportsPage: React.FC<SchoolReportsPageProps> = ({
                         <Shield className="w-4 h-4 text-amber-600" />
                         <span>
                           Satpam:{' '}
-                          <strong className={p.satpamReview ? 'text-emerald-700' : 'text-slate-400'}>
+                          <strong className={p.satpamReview ? 'text-blue-700' : 'text-slate-400'}>
                             {p.satpamReview ? 'Sudah Diperiksa' : 'Menunggu Pemeriksaan'}
                           </strong>
                         </span>
                       </div>
 
                       <div className="flex items-center gap-1.5">
-                        <School className="w-4 h-4 text-purple-600" />
+                        <School className="w-4 h-4 text-sky-600" />
                         <span>
                           Kepala Sekolah:{' '}
-                          <strong className={p.principalDecision ? 'text-emerald-700' : 'text-slate-400'}>
+                          <strong className={p.principalDecision ? 'text-blue-700' : 'text-slate-400'}>
                             {p.principalDecision ? (p.principalDecision.approved ? 'Disetujui' : 'Ditolak/Revisi') : 'Menunggu Keputusan'}
                           </strong>
                         </span>
@@ -732,7 +709,7 @@ export const SchoolReportsPage: React.FC<SchoolReportsPageProps> = ({
                             className={`text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${
                               r.targetHandler === 'support'
                                 ? 'bg-cyan-100 text-cyan-800'
-                                : 'bg-teal-100 text-teal-800'
+                                : 'bg-sky-100 text-sky-800'
                             }`}
                           >
                             Tujuan: {r.targetHandler === 'support' ? 'Support TAMVESTA' : 'Tata Usaha'}
@@ -749,7 +726,7 @@ export const SchoolReportsPage: React.FC<SchoolReportsPageProps> = ({
                         <span
                           className={`inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-black uppercase ${
                             r.status === 'selesai'
-                              ? 'bg-emerald-100 text-emerald-800'
+                              ? 'bg-blue-100 text-blue-800'
                               : r.status === 'ditolak'
                               ? 'bg-rose-100 text-rose-800'
                               : 'bg-amber-100 text-amber-800'
@@ -769,10 +746,10 @@ export const SchoolReportsPage: React.FC<SchoolReportsPageProps> = ({
 
                     {/* Official Response from TU or Support */}
                     {(r.adminResponse || r.supportResponse) && (
-                      <div className="p-3 bg-emerald-50/80 border border-emerald-200 rounded-2xl text-xs space-y-1.5">
+                      <div className="p-3 bg-blue-50/80 border border-blue-200 rounded-2xl text-xs space-y-1.5">
                         {r.adminResponse && (
                           <div>
-                            <span className="font-bold text-teal-900 block">
+                            <span className="font-bold text-sky-900 block">
                               Tanggapan Tata Usaha ({r.adminResponse.respondedBy}):
                             </span>
                             <p className="text-slate-700">{r.adminResponse.message}</p>
@@ -804,7 +781,7 @@ export const SchoolReportsPage: React.FC<SchoolReportsPageProps> = ({
           <div className="bg-white rounded-3xl p-5 sm:p-6 max-w-lg w-full shadow-2xl max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h3 className="text-base font-black text-slate-900 flex items-center gap-2">
-                <HelpCircle className="w-5 h-5 text-emerald-600" />
+                <HelpCircle className="w-5 h-5 text-blue-600" />
                 Laporan Lost and Found
               </h3>
               <button onClick={() => setIsLfModalOpen(false)} className="p-1.5 text-slate-400 hover:text-slate-600 rounded-xl">
@@ -828,7 +805,7 @@ export const SchoolReportsPage: React.FC<SchoolReportsPageProps> = ({
                   type="button"
                   onClick={() => setLfType('found')}
                   className={`py-2 rounded-xl text-xs font-bold transition ${
-                    lfType === 'found' ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-600'
+                    lfType === 'found' ? 'bg-blue-600 text-white shadow-xs' : 'text-slate-600'
                   }`}
                 >
                   Saya Menemukan Barang
@@ -843,7 +820,7 @@ export const SchoolReportsPage: React.FC<SchoolReportsPageProps> = ({
                   value={lfItemName}
                   onChange={(e) => setLfItemName(e.target.value)}
                   placeholder="Misal: Dompet Hitam, Kunci Motor Honda, Jam Tangan Casio..."
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:ring-2 focus:ring-emerald-500"
+                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:ring-2 focus:ring-blue-500"
                 />
               </div>
 
@@ -873,7 +850,7 @@ export const SchoolReportsPage: React.FC<SchoolReportsPageProps> = ({
                     value={lfLocation}
                     onChange={(e) => setLfLocation(e.target.value)}
                     placeholder="Misal: Kantin, Lab IPA, Lapangan..."
-                    className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:ring-2 focus:ring-emerald-500"
+                    className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-semibold focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
               </div>
@@ -902,7 +879,7 @@ export const SchoolReportsPage: React.FC<SchoolReportsPageProps> = ({
                   value={lfDescription}
                   onChange={(e) => setLfDescription(e.target.value)}
                   placeholder="Jelaskan warna, tanda khusus, perkiraan jam hilang/ditemukan..."
-                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
+                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
                 />
               </div>
 
@@ -944,7 +921,7 @@ export const SchoolReportsPage: React.FC<SchoolReportsPageProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmittingLf}
-                  className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-md shadow-emerald-600/20"
+                  className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md shadow-blue-600/20"
                 >
                   {isSubmittingLf ? 'Mengirim...' : 'Kirim Laporan'}
                 </button>
@@ -969,7 +946,7 @@ export const SchoolReportsPage: React.FC<SchoolReportsPageProps> = ({
               </button>
             </div>
 
-            <div className="my-3 p-3 bg-emerald-50 rounded-2xl text-xs text-emerald-950">
+            <div className="my-3 p-3 bg-blue-50 rounded-2xl text-xs text-blue-950">
               Anda mengklaim barang: <strong>{selectedItemToClaim.itemName}</strong>. Bukti kepemilikan Anda akan diverifikasi oleh Satpam Sekolah.
             </div>
 
@@ -984,7 +961,7 @@ export const SchoolReportsPage: React.FC<SchoolReportsPageProps> = ({
                   value={claimReason}
                   onChange={(e) => setClaimReason(e.target.value)}
                   placeholder="Kapan dan di mana Anda merasa kehilangan barang ini..."
-                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
+                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
                 />
               </div>
 
@@ -998,7 +975,7 @@ export const SchoolReportsPage: React.FC<SchoolReportsPageProps> = ({
                   value={claimFeatures}
                   onChange={(e) => setClaimFeatures(e.target.value)}
                   placeholder="Misal: Nomor seri di casing, warna gantungan, goresan di sudut, isi struk/uang di dalam dompet..."
-                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-emerald-500"
+                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:ring-2 focus:ring-blue-500"
                 />
               </div>
 
@@ -1026,7 +1003,7 @@ export const SchoolReportsPage: React.FC<SchoolReportsPageProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmittingClaim}
-                  className="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold shadow-md shadow-emerald-600/20"
+                  className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl text-xs font-bold shadow-md shadow-blue-600/20"
                 >
                   {isSubmittingClaim ? 'Mengirim...' : 'Kirim Klaim ke Satpam'}
                 </button>
@@ -1238,7 +1215,7 @@ export const SchoolReportsPage: React.FC<SchoolReportsPageProps> = ({
                     type="button"
                     onClick={() => setReportTargetHandler('administrasi')}
                     className={`py-2 rounded-xl text-xs font-bold transition ${
-                      reportTargetHandler === 'administrasi' ? 'bg-teal-600 text-white shadow-xs' : 'text-slate-600'
+                      reportTargetHandler === 'administrasi' ? 'bg-sky-600 text-white shadow-xs' : 'text-slate-600'
                     }`}
                   >
                     Tata Usaha (Administrasi)

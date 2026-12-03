@@ -140,7 +140,7 @@ export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
       {/* Header Card */}
       <div className="bg-white rounded-3xl border border-slate-200 p-6 sm:p-8 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-50 text-xs font-bold text-purple-700 border border-purple-200 mb-2">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-50 text-xs font-bold text-sky-700 border border-sky-200 mb-2">
             <Layers className="w-4 h-4" />
             <span>MANAJEMEN KELAS & ROMBEL SEKOLAH</span>
           </div>
@@ -154,7 +154,7 @@ export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
 
         <button
           onClick={handleOpenAdd}
-          className="px-4 py-3 bg-emerald-600 hover:bg-emerald-700 text-white rounded-2xl text-xs font-bold transition shadow-lg shadow-emerald-600/20 flex items-center gap-2 shrink-0 cursor-pointer active:scale-95"
+          className="px-4 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-2xl text-xs font-bold transition shadow-lg shadow-blue-600/20 flex items-center gap-2 shrink-0 cursor-pointer active:scale-95"
         >
           <Plus className="w-4 h-4" />
           <span>Tambah Kelas Baru</span>
@@ -198,8 +198,8 @@ export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
             onClick={() => setGradeFilter('9')}
             className={`px-3 py-1.5 rounded-xl text-xs font-bold transition ${
               gradeFilter === '9'
-                ? 'bg-teal-600 text-white shadow-xs'
-                : 'bg-teal-50 text-teal-800 hover:bg-teal-100'
+                ? 'bg-sky-600 text-white shadow-xs'
+                : 'bg-sky-50 text-sky-800 hover:bg-sky-100'
             }`}
           >
             Kelas 9 ({classes.filter((c) => c.grade === '9').length})
@@ -212,7 +212,7 @@ export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari kelas, wali kelas..."
-            className="w-full pl-9 pr-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 font-medium"
+            className="w-full pl-9 pr-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 font-medium"
           />
           <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
         </div>
@@ -240,7 +240,7 @@ export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
                 <div>
                   <div className="flex items-center justify-between border-b border-slate-100 pb-3">
                     <div className="flex items-center gap-2">
-                      <span className="w-9 h-9 rounded-xl bg-purple-50 text-purple-700 flex items-center justify-center font-black text-sm">
+                      <span className="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center font-black text-sm">
                         {cls.grade}
                       </span>
                       <div>
@@ -266,7 +266,7 @@ export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
                       <span className="text-slate-500 font-medium">Jumlah Siswa:</span>
                       <button
                         onClick={() => setSelectedClassForStudents(cls)}
-                        className="font-bold text-emerald-700 hover:underline flex items-center gap-1 cursor-pointer"
+                        className="font-bold text-blue-700 hover:underline flex items-center gap-1 cursor-pointer"
                       >
                         <Users className="w-3.5 h-3.5" />
                         <span>{classStudents.length} Siswa (Lihat)</span>
@@ -282,7 +282,7 @@ export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
                 <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
                   <button
                     onClick={() => handleOpenEdit(cls)}
-                    className="p-2 text-slate-600 hover:text-emerald-700 hover:bg-emerald-50 rounded-xl transition cursor-pointer"
+                    className="p-2 text-slate-600 hover:text-blue-700 hover:bg-blue-50 rounded-xl transition cursor-pointer"
                     title="Edit Kelas"
                   >
                     <Edit2 className="w-4 h-4" />
@@ -307,7 +307,7 @@ export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
           <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-100 space-y-4">
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 className="font-black text-slate-900 text-base flex items-center gap-2">
-                <Layers className="w-5 h-5 text-purple-600" />
+                <Layers className="w-5 h-5 text-sky-600" />
                 <span>{editingClass ? 'Edit Data Kelas' : 'Tambah Rombel Kelas Baru'}</span>
               </h3>
               <button
@@ -327,7 +327,7 @@ export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
                   placeholder="Contoh: VII A, VIII B, IX C"
-                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-emerald-500"
+                  className="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold focus:ring-2 focus:ring-blue-500"
                 />
               </div>
 
@@ -396,7 +396,7 @@ export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl font-bold shadow-md transition disabled:opacity-50"
+                  className="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold shadow-md transition disabled:opacity-50"
                 >
                   {isSubmitting ? 'Menyimpan...' : 'Simpan Kelas'}
                 </button>
@@ -413,7 +413,7 @@ export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
             <div className="flex items-center justify-between border-b border-slate-100 pb-3">
               <div>
                 <h3 className="font-black text-slate-900 text-base flex items-center gap-2">
-                  <Users className="w-5 h-5 text-emerald-600" />
+                  <Users className="w-5 h-5 text-blue-600" />
                   <span>Daftar Siswa {selectedClassForStudents.name}</span>
                 </h3>
                 <p className="text-xs text-slate-500">
@@ -450,7 +450,7 @@ export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
                       className="p-3 bg-slate-50 rounded-2xl border border-slate-100 flex items-center justify-between text-xs"
                     >
                       <div className="flex items-center gap-2.5">
-                        <span className="w-6 h-6 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center justify-center text-[10px]">
+                        <span className="w-6 h-6 rounded-full bg-blue-100 text-blue-800 font-bold flex items-center justify-center text-[10px]">
                           {i + 1}
                         </span>
                         <div>

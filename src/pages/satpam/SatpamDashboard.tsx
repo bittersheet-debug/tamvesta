@@ -252,7 +252,7 @@ export const SatpamDashboard: React.FC = () => {
                         perm.status === 'menunggu_satpam'
                           ? 'bg-amber-100 text-amber-800'
                           : perm.status === 'disetujui'
-                          ? 'bg-emerald-100 text-emerald-800'
+                          ? 'bg-blue-100 text-blue-800'
                           : 'bg-slate-100 text-slate-600'
                       }`}
                     >
@@ -300,7 +300,7 @@ export const SatpamDashboard: React.FC = () => {
                         Periksa & Teruskan ke Kepsek
                       </button>
                     ) : (
-                      <span className="text-xs font-bold text-emerald-700 flex items-center gap-1">
+                      <span className="text-xs font-bold text-blue-700 flex items-center gap-1">
                         <CheckCircle2 className="w-4 h-4" />
                         Pemeriksaan Satpam Selesai
                       </span>
