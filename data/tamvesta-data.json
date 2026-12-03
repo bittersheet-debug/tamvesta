@@ -527,7 +527,7 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T07:04:41.761Z",
+      "createdAt": "2026-12-03T07:04:39.038Z",
       "updatedAt": "2026-12-03T07:07:18.127Z",
       "isLocked": false,
       "isDeleted": false,
@@ -542,9 +542,9 @@
       "name": "OSIS Perguruan Tamansiswa Batam",
       "role": "osis",
       "jabatan": "Pengurus OSIS Terverifikasi",
-      "passwordHash": "$2b$12$qsDTaQZCinYljlgK.A4gZu15HN0oHukGbClpHlDrCCLEzmJofTHm2",
+      "passwordHash": "$2b$12$fUCQBKzFMYvp.9134kQjTOwcaQJhv10mHU8TbFN90ZcGdn1byTbcy",
       "salt": "bcrypt",
-      "tokenVersion": 2,
+      "tokenVersion": 3,
       "mustChangePassword": false,
       "passwordChanged": false,
       "isActive": true,
@@ -561,11 +561,11 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T07:04:41.761Z",
-      "updatedAt": "2026-12-03T07:14:10.961Z",
+      "createdAt": "2026-12-03T07:04:39.038Z",
+      "updatedAt": "2026-12-03T07:14:11.668Z",
       "isLocked": false,
       "isDeleted": false,
-      "passwordUpdatedAt": "2026-12-03T07:14:10.961Z"
+      "passwordUpdatedAt": "2026-12-03T07:14:11.668Z"
     }
   ],
   "subjects": [],
@@ -660,13 +660,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-03T07:11:23.740Z"
+      "updatedAt": "2026-12-03T07:04:39.287Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BCefuTbUQOHMyER89mWFg7zlo92lP5pz0nHEjIXGWcAnrh3aPeLk09leKUqRD34Hi74psz4YWYtn8bKIa1bG1qs",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgkziF4GPzumr78oxy\nwFw4dh/cuJbY/viNfyScXwkoV5uhRANCAAQnn7k21EDhzMhEfPZlhYO85aPdpT+a\nc9JxxIyFxlnAJ64d2j3i5NPZXilKkQ9+B4u+KbM+GFmLZ/GyiGtWxtar\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BAyKPdneTCl68g1x3Srrae_X9uc2bRwvgzqbyTiqaj1Nvu0zt5vu0TYtl7fhw5vk7-74_8JvRUY61sxT_vtZtlI",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgL6eX6UktRPFNn2/0\nfcww60tNFmLisbR52ayFPpj/CXahRANCAAQMij3Z3kwpevINcd0q62nv1/bnNm0c\nL4M6m8k4qmo9Tb7tM7eb7tE2LZe34cOb5O/u+P/Cb0VGOtbMU/77WbZS\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -793,6 +793,23 @@
       "os": "Windows",
       "browser": "Chrome",
       "deviceName": "Windows (Chrome)",
+      "id": "sess_1796281780184_2uhsy",
+      "userId": "user_admin_tamansiswa",
+      "username": "TAMANSISWA",
+      "userName": "Administrator Tamansiswa Batam",
+      "userRole": "admin",
+      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
+      "ip": "103.124.196.131",
+      "ipAddress": "103.124.196.131",
+      "lastActivityAt": "2026-12-03T07:09:55.211Z",
+      "lastActive": "2026-12-03T07:09:43.782Z",
+      "createdAt": "2026-12-03T07:09:40.184Z"
+    },
+    {
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "deviceName": "Windows (Chrome)",
       "id": "sess_1796282007776_2bno2",
       "userId": "user_admin_tamansiswa",
       "username": "TAMANSISWA",
@@ -801,7 +818,7 @@
       "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T07:14:11.984Z",
+      "lastActivityAt": "2026-12-03T07:14:14.436Z",
       "lastActive": "2026-12-03T07:13:31.342Z",
       "createdAt": "2026-12-03T07:09:40.184Z"
     }
@@ -1278,9 +1295,57 @@
       "targetUsername": "osistamsisbatam",
       "summary": "Password sementara diterbitkan untuk @osistamsisbatam",
       "details": "Wajib diganti saat login berikutnya.",
+      "id": "audit_1796282051669_89a770",
+      "timestamp": "2026-12-03T07:14:11.669Z",
+      "integrityHash": "a3f215249d99c6aed54f233db386167575ba8395589ce49fb48e70605719e9a2"
+    },
+    {
+      "category": "security",
+      "action": "temp_password_set",
+      "severity": "warning",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "Administrator Tamansiswa Batam",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "user_osis_tamansiswa",
+      "targetUsername": "osistamsisbatam",
+      "summary": "Password sementara diterbitkan untuk @osistamsisbatam",
+      "details": "Wajib diganti saat login berikutnya.",
+      "id": "audit_1796282051155_dcaeb7",
+      "timestamp": "2026-12-03T07:14:11.155Z",
+      "integrityHash": "d733925c7328a5188e7dc696a9fc2941a887fae4e8bd62f576533c3994f776c5"
+    },
+    {
+      "category": "security",
+      "action": "temp_password_set",
+      "severity": "warning",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "Administrator Tamansiswa Batam",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "user_osis_tamansiswa",
+      "targetUsername": "osistamsisbatam",
+      "summary": "Password sementara diterbitkan untuk @osistamsisbatam",
+      "details": "Wajib diganti saat login berikutnya.",
       "id": "audit_1796282050962_6317dd",
       "timestamp": "2026-12-03T07:14:10.962Z",
       "integrityHash": "6954a6c101e3d237f7109606a7f3b8dec78bbeeedc230e59840cc3fd2570b827"
+    },
+    {
+      "category": "security",
+      "action": "temp_password_set",
+      "severity": "warning",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "Administrator Tamansiswa Batam",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "user_osis_tamansiswa",
+      "targetUsername": "osistamsisbatam",
+      "summary": "Password sementara diterbitkan untuk @osistamsisbatam",
+      "details": "Wajib diganti saat login berikutnya.",
+      "id": "audit_1796282048968_5177e7",
+      "timestamp": "2026-12-03T07:14:08.968Z",
+      "integrityHash": "5a6386156951e1419717708b8ee9fc97cb90191f33ebcd751e60d2a3b1ecd8e5"
     },
     {
       "category": "security",
@@ -2121,5 +2186,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 222
+  "syncVersion": 228
 }
