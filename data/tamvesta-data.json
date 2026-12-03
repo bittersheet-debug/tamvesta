@@ -1341,7 +1341,7 @@
       "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T09:39:51.523Z",
+      "lastActivityAt": "2026-12-03T09:39:47.573Z",
       "lastActive": "2026-12-03T09:38:45.488Z",
       "createdAt": "2026-12-03T09:33:41.441Z"
     }
@@ -3310,6 +3310,25 @@
       "sizeBytes": 55029
     },
     {
+      "id": "bkp_auto_v2_1796290493351",
+      "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
+      "trigger": "auto_migration",
+      "createdBy": "SYSTEM MIGRATION",
+      "createdAt": "2026-12-03T09:34:53.349Z",
+      "userCount": 23,
+      "recordCounts": {
+        "users": 23,
+        "posts": 2,
+        "stories": 0,
+        "announcements": 0,
+        "quizzes": 0,
+        "attendanceRecords": 0,
+        "auditLogs": 0
+      },
+      "sha256Checksum": "52da68c52baf39c0755222a157786a19ea00adebc180589a1db35bd11ad163b4",
+      "sizeBytes": 55029
+    },
+    {
       "id": "bkp_auto_v2_1796289936574",
       "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
       "trigger": "auto_migration",
@@ -3441,25 +3460,6 @@
       },
       "sha256Checksum": "cd019aae82851f79c5a75aa0b1a7cc0d366441a7e63d14adc79130574a3a5e7f",
       "sizeBytes": 55029
-    },
-    {
-      "id": "bkp_auto_v2_1796288890964",
-      "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
-      "trigger": "auto_migration",
-      "createdBy": "SYSTEM MIGRATION",
-      "createdAt": "2026-12-03T09:08:10.961Z",
-      "userCount": 23,
-      "recordCounts": {
-        "users": 23,
-        "posts": 2,
-        "stories": 0,
-        "announcements": 0,
-        "quizzes": 0,
-        "attendanceRecords": 0,
-        "auditLogs": 0
-      },
-      "sha256Checksum": "42ec1a4164f4d53fa552d453ee2a0939284da76757a84db2c2d4642e25aee5da",
-      "sizeBytes": 55029
     }
   ],
   "systemSecuritySettings": {
@@ -3487,5 +3487,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 679
+  "syncVersion": 680
 }
