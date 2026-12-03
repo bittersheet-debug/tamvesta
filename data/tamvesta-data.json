@@ -535,7 +535,7 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T23:41:11.281Z",
+      "createdAt": "2026-12-03T23:41:11.063Z",
       "updatedAt": "2026-12-03T23:41:11.281Z",
       "isLocked": false,
       "isDeleted": false
@@ -565,7 +565,7 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T23:41:11.281Z",
+      "createdAt": "2026-12-03T23:41:11.063Z",
       "updatedAt": "2026-12-03T23:41:11.281Z",
       "isLocked": false,
       "isDeleted": false
@@ -611,8 +611,8 @@
       "isDemo": false,
       "isDeveloper": false,
       "failedLoginCount": 0,
-      "lastLoginAt": "2026-12-03T09:28:43.569Z",
-      "lastLoginIp": "103.124.196.131",
+      "lastLoginAt": "2026-12-03T23:47:06.397Z",
+      "lastLoginIp": "103.124.197.58",
       "lastLoginDevice": "Android (Chrome)"
     },
     {
@@ -1077,14 +1077,35 @@
   ],
   "stories": [],
   "highlights": [],
-  "musicLibraries": [],
+  "musicLibraries": [
+    {
+      "userId": "user_admin_tamansiswa",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-03T23:46:22.968Z"
+    }
+  ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BA1kZV9i7jhHxqCr09GqgHUSABZh0sAYKxCHsSj0U-y2izDgWFYhRq-PRUqqsXW3dmfo8PXwBAFQktLE7oyxN4I",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgIi8u9oIGPmUsvbrv\ndCWuFgYP3xYf6rzkd1+pHx01KMahRANCAAQNZGVfYu44R8agq9PRqoB1EgAWYdLA\nGCsQh7Eo9FPstosw4FhWIUavj0VKqrF1t3Zn6PD18AQBUJLSxO6MsTeC\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BC4LxdHtkdxlMlqznHlzWFrdeJY7IwQcL2vwzkUhte952qESiA-l9hb2nnPnF4sFdwHsvkSJ8QCd-Krw3rxdd8U",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgFWs8PLDFutGmL+j3\n4i/GhNkS8xVXK1qPOvoHZNABMT2hRANCAAQuC8XR7ZHcZTJas5x5c1ha3XiWOyME\nHC9r8M5FIbXvedqhEogPpfYW9p5z5xeLBXcB7L5EifEAnfiq8N68XXfF\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
+    {
+      "id": "notif_1796341626400_71itn",
+      "title": "⚠️ Login dari Perangkat Baru Terdeteksi",
+      "message": "Akun @kimel baru saja login melalui Android (Chrome) (IP: 103.124.197.58). Jika bukan Anda, segera ganti kata sandi dan hubungi Administrator.",
+      "type": "security",
+      "isImportant": true,
+      "linkType": "none",
+      "targetUserId": "stu_dab6b402-dfd",
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-03T23:47:06.400Z"
+    },
     {
       "id": "notif_1796341556519_htevz",
       "title": "AKUN BARU DITAMBAHKAN",
@@ -1691,6 +1712,23 @@
   "schedules": [],
   "deviceSessions": [
     {
+      "id": "sess_1796341626394_1kpr4",
+      "userId": "stu_dab6b402-dfd",
+      "username": "kimel",
+      "userName": "Alvaro Pratama Herlen",
+      "userRole": "siswa",
+      "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "deviceName": "Android (Chrome)",
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "ip": "103.124.197.58",
+      "ipAddress": "103.124.197.58",
+      "lastActive": "2026-12-03T23:47:06.394Z",
+      "lastActivityAt": "2026-12-03T23:47:06.394Z",
+      "createdAt": "2026-12-03T23:47:06.394Z"
+    },
+    {
       "deviceType": "mobile",
       "os": "Android",
       "browser": "Chrome",
@@ -2044,6 +2082,25 @@
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
   "loginHistory": [
+    {
+      "id": "lh_1796341626403_37188f",
+      "userId": "stu_dab6b402-dfd",
+      "username": "kimel",
+      "name": "Alvaro Pratama Herlen",
+      "role": "siswa",
+      "status": "success",
+      "reason": "Login terverifikasi",
+      "ipAddress": "103.124.197.58",
+      "userAgent": "Mozilla/5.0 (Linux; Android 15; itel A6611L Build/AP3A.240905.015.A2; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/158.0.8127.92 Mobile Safari/537.36",
+      "deviceName": "Android (Chrome)",
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "isSuspicious": true,
+      "suspiciousReason": "Login dari perangkat/jaringan baru: Android (Chrome) (103.124.197.58)",
+      "timestamp": "2026-12-03T23:47:06.397Z"
+    },
     {
       "id": "lh_1796296875289_0baeaa",
       "userId": "stu_91a3b662-b2f",
@@ -2612,6 +2669,19 @@
   ],
   "suspiciousActivities": [
     {
+      "id": "susp_1796341626397_096cb4",
+      "type": "new_device",
+      "severity": "medium",
+      "userId": "stu_dab6b402-dfd",
+      "username": "kimel",
+      "title": "Deteksi Login Perangkat Baru",
+      "description": "@kimel masuk dari Android (Chrome) dengan IP 103.124.197.58.",
+      "ipAddress": "103.124.197.58",
+      "deviceInfo": "Android (Chrome)",
+      "status": "open",
+      "timestamp": "2026-12-03T23:47:06.397Z"
+    },
+    {
       "id": "susp_1796281975995_33ead2",
       "type": "brute_force",
       "severity": "high",
@@ -2639,6 +2709,41 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "auth",
+      "action": "login_success",
+      "severity": "info",
+      "actorId": "stu_dab6b402-dfd",
+      "actorUsername": "kimel",
+      "actorName": "Alvaro Pratama Herlen",
+      "actorRole": "siswa",
+      "targetUserId": "stu_dab6b402-dfd",
+      "targetUsername": "kimel",
+      "summary": "Login berhasil oleh @kimel (Android (Chrome))",
+      "ipAddress": "103.124.197.58",
+      "deviceInfo": "Android (Chrome)",
+      "id": "audit_1796341626403_bd748e",
+      "timestamp": "2026-12-03T23:47:06.403Z",
+      "integrityHash": "dde0fa384013e5a54538925a6f5d61fe525c98295a6094ab8f73f03f4cc3d5e0"
+    },
+    {
+      "category": "security",
+      "action": "suspicious_detected",
+      "severity": "warning",
+      "actorId": "stu_dab6b402-dfd",
+      "actorUsername": "kimel",
+      "actorName": "Alvaro Pratama Herlen",
+      "actorRole": "siswa",
+      "targetUserId": "stu_dab6b402-dfd",
+      "targetUsername": "kimel",
+      "summary": "Deteksi Login Perangkat Baru",
+      "details": "@kimel masuk dari Android (Chrome) dengan IP 103.124.197.58.",
+      "ipAddress": "103.124.197.58",
+      "deviceInfo": "Android (Chrome)",
+      "id": "audit_1796341626398_48cb60",
+      "timestamp": "2026-12-03T23:47:06.398Z",
+      "integrityHash": "fc1b6e7635e383fe80cb28903afe3e51f423966400885c4407b8db6bafe5519f"
+    },
     {
       "category": "auth",
       "action": "logout",
@@ -4110,5 +4215,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 959
+  "syncVersion": 966
 }
