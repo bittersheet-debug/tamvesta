@@ -535,7 +535,7 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T11:21:24.017Z",
+      "createdAt": "2026-12-03T11:21:20.239Z",
       "updatedAt": "2026-12-03T11:21:24.017Z",
       "isLocked": false,
       "isDeleted": false
@@ -565,7 +565,7 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T11:21:24.017Z",
+      "createdAt": "2026-12-03T11:21:20.239Z",
       "updatedAt": "2026-12-03T11:21:24.017Z",
       "isLocked": false,
       "isDeleted": false
@@ -899,13 +899,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-03T11:21:49.384Z"
+      "updatedAt": "2026-12-03T11:22:02.712Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BOpjmS-tnGZNsypA3gNoMbo6NSKvc1pDW4U2hLK1ARmhIT0NJbSktti0-sQ0E0578CrXd1NVMqF4DuF4H9NMoD4",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgGQ78uIaWhAIzA7lm\nvmr6pBsTK5wvTICewgR9WVUWC+ChRANCAATqY5kvrZxmTbMqQN4DaDG6OjUir3Na\nQ1uFNoSytQEZoSE9DSW0pLbYtPrENBNOe/Aq13dTVTKheA7heB/TTKA+\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BGRRqy_Ql1yFJ4fWimyAQOLuotZhn-NS_aXBEiK5fI8OhnGx4bmRYBl_trXCtj4xlps6G8P2WYXoVX-DyYTRXKY",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgEedhmJH9uLgCHKDY\ntI75lwCTeVutxFpkWDgUnXI44q+hRANCAARkUasv0JdchSeH1opsgEDi7qLWYZ/j\nUv2lwRIiuXyPDoZxseG5kWAZf7a1wrY+MZabOhvD9lmF6FV/g8mE0Vym\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1317,7 +1317,7 @@
       "deviceId": "dev_b0795a3a-632e-449d-bae5-5c580eaf3934",
       "ip": "103.196.179.131",
       "ipAddress": "103.196.179.131",
-      "lastActivityAt": "2026-12-03T11:21:51.322Z",
+      "lastActivityAt": "2026-12-03T11:22:02.712Z",
       "lastActive": "2026-12-03T11:21:20.542Z",
       "createdAt": "2026-12-03T11:21:15.285Z"
     },
@@ -3593,5 +3593,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 736
+  "syncVersion": 741
 }
