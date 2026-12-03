@@ -527,7 +527,7 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T07:04:41.761Z",
+      "createdAt": "2026-12-03T07:04:41.768Z",
       "updatedAt": "2026-12-03T07:07:12.809Z",
       "isLocked": false,
       "isDeleted": false,
@@ -558,7 +558,7 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T07:04:41.761Z",
+      "createdAt": "2026-12-03T07:04:41.768Z",
       "updatedAt": "2026-12-03T07:04:41.778Z",
       "isLocked": false,
       "isDeleted": false
@@ -649,20 +649,11 @@
   ],
   "stories": [],
   "highlights": [],
-  "musicLibraries": [
-    {
-      "userId": "user_admin_tamansiswa",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-12-03T07:11:23.740Z"
-    }
-  ],
+  "musicLibraries": [],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BCefuTbUQOHMyER89mWFg7zlo92lP5pz0nHEjIXGWcAnrh3aPeLk09leKUqRD34Hi74psz4YWYtn8bKIa1bG1qs",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgkziF4GPzumr78oxy\nwFw4dh/cuJbY/viNfyScXwkoV5uhRANCAAQnn7k21EDhzMhEfPZlhYO85aPdpT+a\nc9JxxIyFxlnAJ64d2j3i5NPZXilKkQ9+B4u+KbM+GFmLZ/GyiGtWxtar\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BKYoktNLUyuGadKAMTtvnXn7htuaPoTw_iue82XACjM5j6xT73o4z9zfZmVGHpoOkxJ_Qmy71t9Fz5RFYArf-kQ",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgI3utn2UUeoDt3qER\n/T/nuRHIKMlRRM4qEYqu1Wc8Nc+hRANCAASmKJLTS1MrhmnSgDE7b515+4bbmj6E\n8P4rnvNlwAozOY+sU+96OM/c32ZlRh6aDpMSf0Jsu9bfRc+URWAK3/pE\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -768,20 +759,20 @@
   "schedules": [],
   "deviceSessions": [
     {
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "deviceName": "Windows (Chrome)",
       "id": "sess_1796281880107_wylj5",
       "userId": "user_admin_tamansiswa",
       "username": "TAMANSISWA",
       "userName": "Administrator Tamansiswa Batam",
       "userRole": "admin",
       "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
-      "deviceName": "Windows (Chrome)",
-      "deviceType": "desktop",
-      "os": "Windows",
-      "browser": "Chrome",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActive": "2026-12-03T07:11:20.107Z",
-      "lastActivityAt": "2026-12-03T07:11:23.740Z",
+      "lastActivityAt": "2026-12-03T07:11:23.727Z",
+      "lastActive": "2026-12-03T07:11:23.727Z",
       "createdAt": "2026-12-03T07:04:32.263Z"
     },
     {
@@ -1476,6 +1467,25 @@
       "sizeBytes": 55029
     },
     {
+      "id": "bkp_auto_v2_1796281481771",
+      "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
+      "trigger": "auto_migration",
+      "createdBy": "SYSTEM MIGRATION",
+      "createdAt": "2026-12-03T07:04:41.768Z",
+      "userCount": 23,
+      "recordCounts": {
+        "users": 23,
+        "posts": 2,
+        "stories": 0,
+        "announcements": 0,
+        "quizzes": 0,
+        "attendanceRecords": 0,
+        "auditLogs": 0
+      },
+      "sha256Checksum": "3c6a9b7e980ec38310ae38b8eeb538b77a80d909ebc809523995b1f4dab33b52",
+      "sizeBytes": 55029
+    },
+    {
       "id": "bkp_auto_v2_1796281481764",
       "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
       "trigger": "auto_migration",
@@ -1653,5 +1663,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 147
+  "syncVersion": 148
 }
