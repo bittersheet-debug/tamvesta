@@ -542,11 +542,11 @@
       "name": "OSIS Perguruan Tamansiswa Batam",
       "role": "osis",
       "jabatan": "Pengurus OSIS Terverifikasi",
-      "passwordHash": "$2b$12$WDYaHuFmpeSRJCcGuO170uraBqid/Fnpkw8IgCANmzQeYPMD7Ohya",
+      "passwordHash": "$2b$12$NsbkKwFbgMK3SpGBfHKsgeciofVwEyX1EwirdQqClr.sZhqaqW5be",
       "salt": "bcrypt",
-      "tokenVersion": 0,
+      "tokenVersion": 1,
       "mustChangePassword": false,
-      "passwordChanged": true,
+      "passwordChanged": false,
       "isActive": true,
       "isVerified": true,
       "verified": true,
@@ -562,9 +562,10 @@
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
       "createdAt": "2026-12-03T07:04:41.761Z",
-      "updatedAt": "2026-12-03T07:04:41.870Z",
+      "updatedAt": "2026-12-03T07:14:08.804Z",
       "isLocked": false,
-      "isDeleted": false
+      "isDeleted": false,
+      "passwordUpdatedAt": "2026-12-03T07:14:08.804Z"
     }
   ],
   "subjects": [],
@@ -1265,6 +1266,22 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "security",
+      "action": "temp_password_set",
+      "severity": "warning",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "Administrator Tamansiswa Batam",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "user_osis_tamansiswa",
+      "targetUsername": "osistamsisbatam",
+      "summary": "Password sementara diterbitkan untuk @osistamsisbatam",
+      "details": "Wajib diganti saat login berikutnya.",
+      "id": "audit_1796282048805_e7166c",
+      "timestamp": "2026-12-03T07:14:08.805Z",
+      "integrityHash": "49c8526be0cc3865f8adf12475d46ec5c96af42d2e8ce292260df1f661ebb306"
+    },
     {
       "category": "auth",
       "action": "login_success",
@@ -2088,5 +2105,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 204
+  "syncVersion": 217
 }
