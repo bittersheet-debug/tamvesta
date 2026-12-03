@@ -877,6 +877,8 @@
       "viewAppReports": true
     }
   },
-  "securitySecrets": {},
-  "syncVersion": 9
+  "securitySecrets": {
+    "tokenSecret": "8ab1f17dfddbd98df22b56cc208f6d6235fc30df7ca3499f74cc0348803a7add"
+  },
+  "syncVersion": 10
 }
