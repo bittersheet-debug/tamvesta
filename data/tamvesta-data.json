@@ -527,7 +527,7 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T07:04:41.768Z",
+      "createdAt": "2026-12-03T07:04:41.857Z",
       "updatedAt": "2026-12-03T07:07:12.809Z",
       "isLocked": false,
       "isDeleted": false,
@@ -547,7 +547,7 @@
       "isActive": true,
       "isVerified": true,
       "verified": true,
-      "verifiedAt": "2026-12-03T07:04:41.778Z",
+      "verifiedAt": "2026-12-03T07:04:41.857Z",
       "verifiedBy": "System Initialization",
       "isPermanent": true,
       "badgeType": "blue",
@@ -558,8 +558,8 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T07:04:41.768Z",
-      "updatedAt": "2026-12-03T07:04:41.778Z",
+      "createdAt": "2026-12-03T07:04:41.857Z",
+      "updatedAt": "2026-12-03T07:04:41.857Z",
       "isLocked": false,
       "isDeleted": false
     }
@@ -649,11 +649,20 @@
   ],
   "stories": [],
   "highlights": [],
-  "musicLibraries": [],
+  "musicLibraries": [
+    {
+      "userId": "user_admin_tamansiswa",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-03T07:11:28.567Z"
+    }
+  ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BKYoktNLUyuGadKAMTtvnXn7htuaPoTw_iue82XACjM5j6xT73o4z9zfZmVGHpoOkxJ_Qmy71t9Fz5RFYArf-kQ",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgI3utn2UUeoDt3qER\n/T/nuRHIKMlRRM4qEYqu1Wc8Nc+hRANCAASmKJLTS1MrhmnSgDE7b515+4bbmj6E\n8P4rnvNlwAozOY+sU+96OM/c32ZlRh6aDpMSf0Jsu9bfRc+URWAK3/pE\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BKTei0ZO2KkQMICTizszzi8CQf76Y--o49DTXZdXGh2NGczPib7vXBN_1nZl3iCt-nF0yoj7jzOirC1k2qOKFUY",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgxSh9mQbbFMELJ4Ju\nIdwHjQxtsuOS4LYXlFzEJhXGaaKhRANCAASk3otGTtipEDCAk4s7M84vAkH++mPv\nqOPQ012XVxodjRnMz4m+71wTf9Z2Zd4grfpxdMqI+48zoqwtZNqjihVG\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -771,7 +780,7 @@
       "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T07:11:26.594Z",
+      "lastActivityAt": "2026-12-03T07:11:28.567Z",
       "lastActive": "2026-12-03T07:11:23.727Z",
       "createdAt": "2026-12-03T07:04:32.263Z"
     },
@@ -1448,6 +1457,25 @@
   ],
   "securityBackups": [
     {
+      "id": "bkp_auto_v2_1796281481860",
+      "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
+      "trigger": "auto_migration",
+      "createdBy": "SYSTEM MIGRATION",
+      "createdAt": "2026-12-03T07:04:41.857Z",
+      "userCount": 23,
+      "recordCounts": {
+        "users": 23,
+        "posts": 2,
+        "stories": 0,
+        "announcements": 0,
+        "quizzes": 0,
+        "attendanceRecords": 0,
+        "auditLogs": 0
+      },
+      "sha256Checksum": "01bb4cced5805b63871f87790f9e9b0d43968aac28604f7ecc4817f774e592a3",
+      "sizeBytes": 55029
+    },
+    {
       "id": "bkp_auto_v2_1796281481780",
       "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
       "trigger": "auto_migration",
@@ -1617,25 +1645,6 @@
       },
       "sha256Checksum": "99b9e1491e88bb327c222074e72f6b46aa3641fb990ecc259c61ae0c13ef998a",
       "sizeBytes": 55029
-    },
-    {
-      "id": "bkp_auto_v2_1796277163926",
-      "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
-      "trigger": "auto_migration",
-      "createdBy": "SYSTEM MIGRATION",
-      "createdAt": "2026-12-03T05:52:43.923Z",
-      "userCount": 23,
-      "recordCounts": {
-        "users": 23,
-        "posts": 2,
-        "stories": 0,
-        "announcements": 0,
-        "quizzes": 0,
-        "attendanceRecords": 0,
-        "auditLogs": 0
-      },
-      "sha256Checksum": "9958f16b1ba3e21f4827770f70556717e64c309a05a4045119282117b20d6023",
-      "sizeBytes": 55029
     }
   ],
   "systemSecuritySettings": {
@@ -1663,5 +1672,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 149
+  "syncVersion": 151
 }
