@@ -646,7 +646,7 @@
       "qrToken": "TAMVESTA:TSID:stu_91a3b662-b2f:TSID-2026-531276:v1:bf7514bb42e047c3",
       "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Joel%20Arjuna%20Sihombing&backgroundColor=0284c7",
       "createdAt": "2026-12-03T09:34:50.510Z",
-      "updatedAt": "2026-12-03T11:21:41.134Z",
+      "updatedAt": "2026-12-03T11:21:45.555Z",
       "isOfficial": true,
       "isCustom": true,
       "source": "admin",
@@ -1317,7 +1317,7 @@
       "deviceId": "dev_b0795a3a-632e-449d-bae5-5c580eaf3934",
       "ip": "103.196.179.131",
       "ipAddress": "103.196.179.131",
-      "lastActivityAt": "2026-12-03T11:21:41.695Z",
+      "lastActivityAt": "2026-12-03T11:21:45.555Z",
       "lastActive": "2026-12-03T11:21:20.542Z",
       "createdAt": "2026-12-03T11:21:15.285Z"
     },
@@ -3593,5 +3593,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 731
+  "syncVersion": 733
 }
