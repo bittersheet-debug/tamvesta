@@ -444,8 +444,11 @@
       "securityMigratedV2": true,
       "createdAt": "2026-12-03T05:17:08.949Z",
       "updatedAt": "2026-12-03T05:17:08.979Z",
-      "failedLoginCount": 1,
-      "lastFailedLoginAt": "2026-12-03T05:19:04.988Z"
+      "failedLoginCount": 0,
+      "lastFailedLoginAt": "2026-12-03T05:19:04.988Z",
+      "lastLoginAt": "2026-12-03T05:19:14.579Z",
+      "lastLoginIp": "103.124.196.131",
+      "lastLoginDevice": "Android (Chrome)"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -2014,6 +2017,23 @@
   ],
   "deviceSessions": [
     {
+      "id": "sess_1796275154571_k20fp",
+      "userId": "user_support_helpdesk",
+      "username": "Support",
+      "userName": "Support Bantuan Akun TAMVESTA",
+      "userRole": "support",
+      "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "deviceName": "Android (Chrome)",
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "ip": "103.124.196.131",
+      "ipAddress": "103.124.196.131",
+      "lastActive": "2026-12-03T05:19:14.572Z",
+      "lastActivityAt": "2026-12-03T05:19:14.571Z",
+      "createdAt": "2026-12-03T05:19:14.572Z"
+    },
+    {
       "deviceType": "mobile",
       "os": "Android",
       "browser": "Chrome",
@@ -2786,6 +2806,24 @@
   "hasSeededDefaultNotifications": true,
   "loginHistory": [
     {
+      "id": "lh_1796275154579_9d87b1",
+      "userId": "user_support_helpdesk",
+      "username": "Support",
+      "name": "Support Bantuan Akun TAMVESTA",
+      "role": "support",
+      "status": "success",
+      "reason": "Login terverifikasi",
+      "ipAddress": "103.124.196.131",
+      "userAgent": "Mozilla/5.0 (Linux; Android 15; itel A6611L Build/AP3A.240905.015.A2; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/157.0.8103.50 Mobile Safari/537.36",
+      "deviceName": "Android (Chrome)",
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "isSuspicious": false,
+      "timestamp": "2026-12-03T05:19:14.579Z"
+    },
+    {
       "id": "lh_1796275144988_9a94af",
       "userId": "user_support_helpdesk",
       "username": "Support",
@@ -2860,6 +2898,23 @@
   ],
   "suspiciousActivities": [],
   "securityAuditLogs": [
+    {
+      "category": "auth",
+      "action": "login_success",
+      "severity": "info",
+      "actorId": "user_support_helpdesk",
+      "actorUsername": "Support",
+      "actorName": "Support Bantuan Akun TAMVESTA",
+      "actorRole": "support",
+      "targetUserId": "user_support_helpdesk",
+      "targetUsername": "Support",
+      "summary": "Login berhasil oleh @Support (Android (Chrome))",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Android (Chrome)",
+      "id": "audit_1796275154579_c6a0e0",
+      "timestamp": "2026-12-03T05:19:14.579Z",
+      "integrityHash": "eb600a2f8de1820be456de11a59942437757202898e1f203b2498c122fcddcca"
+    },
     {
       "category": "auth",
       "action": "login_failed",
@@ -3013,5 +3068,5 @@
   "securitySecrets": {
     "tokenSecret": "c8eef302ae9c911a5fdc79450b9abc9f392b48355402acefc8da09ab3864b6a4"
   },
-  "syncVersion": 2602
+  "syncVersion": 2607
 }
