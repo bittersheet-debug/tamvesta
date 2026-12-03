@@ -523,7 +523,7 @@
       "isActive": true,
       "isVerified": true,
       "verified": true,
-      "verifiedAt": "2026-12-03T11:21:20.239Z",
+      "verifiedAt": "2026-12-03T11:21:24.017Z",
       "verifiedBy": "System Initialization",
       "isPermanent": true,
       "badgeType": "dt",
@@ -535,8 +535,8 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T11:21:14.605Z",
-      "updatedAt": "2026-12-03T11:21:20.239Z",
+      "createdAt": "2026-12-03T11:21:24.017Z",
+      "updatedAt": "2026-12-03T11:21:24.017Z",
       "isLocked": false,
       "isDeleted": false
     },
@@ -554,7 +554,7 @@
       "isActive": true,
       "isVerified": true,
       "verified": true,
-      "verifiedAt": "2026-12-03T11:21:20.239Z",
+      "verifiedAt": "2026-12-03T11:21:24.017Z",
       "verifiedBy": "System Initialization",
       "isPermanent": true,
       "badgeType": "blue",
@@ -565,8 +565,8 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T11:21:14.605Z",
-      "updatedAt": "2026-12-03T11:21:20.239Z",
+      "createdAt": "2026-12-03T11:21:24.017Z",
+      "updatedAt": "2026-12-03T11:21:24.017Z",
       "isLocked": false,
       "isDeleted": false
     },
@@ -899,13 +899,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-03T11:21:19.478Z"
+      "updatedAt": "2026-12-03T11:21:49.384Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BDh-ZsqV9DoiV2XeSnm8OXvN-et-IIbcefk6cjOQMK97vnNm2z4TuL4GEZ7jlJhRDDMEHl2nB9gKeuEUOshRW6o",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgIp/T/Kewx0gBN5IE\nDTxRKmRAxY3T1UY19pmIz/CGceGhRANCAAQ4fmbKlfQ6Ildl3kp5vDl7zfnrfiCG\n3Hn5OnIzkDCve75zZts+E7i+BhGe45SYUQwzBB5dpwfYCnrhFDrIUVuq\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BOpjmS-tnGZNsypA3gNoMbo6NSKvc1pDW4U2hLK1ARmhIT0NJbSktti0-sQ0E0578CrXd1NVMqF4DuF4H9NMoD4",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgGQ78uIaWhAIzA7lm\nvmr6pBsTK5wvTICewgR9WVUWC+ChRANCAATqY5kvrZxmTbMqQN4DaDG6OjUir3Na\nQ1uFNoSytQEZoSE9DSW0pLbYtPrENBNOe/Aq13dTVTKheA7heB/TTKA+\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1317,7 +1317,7 @@
       "deviceId": "dev_b0795a3a-632e-449d-bae5-5c580eaf3934",
       "ip": "103.196.179.131",
       "ipAddress": "103.196.179.131",
-      "lastActivityAt": "2026-12-03T11:21:41.695Z",
+      "lastActivityAt": "2026-12-03T11:21:51.322Z",
       "lastActive": "2026-12-03T11:21:20.542Z",
       "createdAt": "2026-12-03T11:21:15.285Z"
     },
@@ -3378,6 +3378,25 @@
   ],
   "securityBackups": [
     {
+      "id": "bkp_auto_v2_1796296884020",
+      "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
+      "trigger": "auto_migration",
+      "createdBy": "SYSTEM MIGRATION",
+      "createdAt": "2026-12-03T11:21:24.017Z",
+      "userCount": 23,
+      "recordCounts": {
+        "users": 23,
+        "posts": 2,
+        "stories": 0,
+        "announcements": 0,
+        "quizzes": 0,
+        "attendanceRecords": 0,
+        "auditLogs": 0
+      },
+      "sha256Checksum": "438a49031537a7dd8b5750667643867221dfaef515ec7b94034480d976e6d092",
+      "sizeBytes": 55029
+    },
+    {
       "id": "bkp_auto_v2_1796296880242",
       "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
       "trigger": "auto_migration",
@@ -3547,25 +3566,6 @@
       },
       "sha256Checksum": "508fa2ea0bcfd6d3fd636e967a4b65ee932c5c9dee6e7c4b1dd39ecbe2c0cc22",
       "sizeBytes": 55029
-    },
-    {
-      "id": "bkp_auto_v2_1796289936469",
-      "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
-      "trigger": "auto_migration",
-      "createdBy": "SYSTEM MIGRATION",
-      "createdAt": "2026-12-03T09:25:36.466Z",
-      "userCount": 23,
-      "recordCounts": {
-        "users": 23,
-        "posts": 2,
-        "stories": 0,
-        "announcements": 0,
-        "quizzes": 0,
-        "attendanceRecords": 0,
-        "auditLogs": 0
-      },
-      "sha256Checksum": "7885b800b64991e847eb28531ae4e675c42294ee341bc02673cb2045e4c4b3a1",
-      "sizeBytes": 55029
     }
   ],
   "systemSecuritySettings": {
@@ -3593,5 +3593,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 734
+  "syncVersion": 736
 }
