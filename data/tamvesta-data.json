@@ -488,9 +488,9 @@
       "tsidIssuedBy": "Administrasi TAMVESTA",
       "tsidVersion": 1,
       "tsidStatus": "inactive",
+      "badgeType": "blue",
       "verifiedAt": "2026-12-03T07:04:54.912Z",
       "verifiedBy": "Administrator Tamansiswa Batam",
-      "badgeType": "blue",
       "badges": [
         "blue"
       ],
@@ -511,22 +511,21 @@
       "mustChangePassword": false,
       "passwordChanged": true,
       "isActive": true,
-      "isVerified": true,
-      "verified": true,
+      "isVerified": false,
+      "verified": false,
       "verifiedAt": "2026-12-03T07:04:41.723Z",
       "verifiedBy": "System Initialization",
       "isPermanent": true,
       "badgeType": "dt",
       "badges": [
-        "blue",
         "dt"
       ],
       "avatarUrl": "/assets/tamvesta_mascot.jpg",
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T07:04:41.702Z",
-      "updatedAt": "2026-12-03T07:04:41.723Z",
+      "createdAt": "2026-12-03T07:00:02.441Z",
+      "updatedAt": "2026-12-03T07:06:52.705Z",
       "isLocked": false,
       "isDeleted": false
     },
@@ -555,7 +554,7 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T07:04:41.702Z",
+      "createdAt": "2026-12-03T07:00:02.441Z",
       "updatedAt": "2026-12-03T07:04:41.723Z",
       "isLocked": false,
       "isDeleted": false
@@ -646,11 +645,20 @@
   ],
   "stories": [],
   "highlights": [],
-  "musicLibraries": [],
+  "musicLibraries": [
+    {
+      "userId": "user_admin_tamansiswa",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-03T07:04:45.753Z"
+    }
+  ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BAWre6vUNtUac3lCWPgI0EgbTX9txdYbG2SLqCVptW8bnj2RCFWAS77NtJHtfkJUTiEtBJtrYUpnP6dW0fCrGeg",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgEhOrlTM1vEx7rczW\nBNbLxVfxuJnur3i+Sil9sMLVdPahRANCAAQFq3ur1DbVGnN5Qlj4CNBIG01/bcXW\nGxtki6glabVvG549kQhVgEu+zbSR7X5CVE4hLQSba2FKZz+nVtHwqxno\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BAECKXax-qJGrExZ95QxF4KWgmiNvq05Vs19CnXGvv2pARQSbMJ6BOWbzVePsZNOJYOkLOtcm83rPfM_Khi3EjE",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgD0JqTPDd74SvLIHE\n4biBzVTYFAqlT/60I9u9X7fGvJqhRANCAAQBAil2sfqiRqxMWfeUMReCloJojb6t\nOVbNfQp1xr79qQEUEmzCegTlm81Xj7GTTiWDpCzrXJvN6z3zPyoYtxIx\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -768,7 +776,7 @@
       "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T07:06:23.423Z",
+      "lastActivityAt": "2026-12-03T07:06:52.705Z",
       "lastActive": "2026-12-03T07:06:09.312Z",
       "createdAt": "2026-12-03T07:04:32.263Z"
     },
@@ -1053,6 +1061,21 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "verification",
+      "action": "verification_revoked",
+      "severity": "warning",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "TAMANSISWA",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "user_support_helpdesk",
+      "targetUsername": "Support",
+      "summary": "Centang Biru dicabut dari @Support",
+      "id": "audit_1796281612705_353d7b",
+      "timestamp": "2026-12-03T07:06:52.705Z",
+      "integrityHash": "bd25e05fa8463ed5f5cd2f282d3ee3bacb8ec4802479918ee23706fcf7c2088a"
+    },
     {
       "category": "account",
       "action": "account_soft_deleted",
@@ -1387,5 +1410,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 86
+  "syncVersion": 109
 }
