@@ -1440,6 +1440,16 @@
   "gameRooms": [],
   "refreshSignals": [
     {
+      "id": "sig_1796341401308_l0lx",
+      "userId": "user_admin_tamansiswa",
+      "userName": "Administrator Tamansiswa Batam",
+      "userUsername": "TAMANSISWA",
+      "userKelas": "-",
+      "timestamp": "2026-12-03T23:43:21.308Z",
+      "formattedTime": "23.43.21 WIB",
+      "status": "received"
+    },
+    {
       "id": "sig_1796341390627_a4mo",
       "userId": "stu_7e15b14b-46b",
       "userName": "Gresia Metta Bong Ciufung",
@@ -1574,7 +1584,7 @@
       "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T23:43:16.357Z",
+      "lastActivityAt": "2026-12-03T23:43:21.308Z",
       "lastActive": "2026-12-03T23:42:19.959Z",
       "createdAt": "2026-12-03T09:33:41.441Z"
     }
@@ -3833,5 +3843,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 877
+  "syncVersion": 880
 }
