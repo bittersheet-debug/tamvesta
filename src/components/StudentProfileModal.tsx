@@ -33,6 +33,7 @@ import { UserBadges } from './VerifiedBadge.tsx';
 import { useAuth } from '../context/AuthContext.tsx';
 import { useToast } from '../context/ToastContext.tsx';
 import { ImageLightboxModal } from './ImageLightboxModal.tsx';
+import { PasswordField } from './PasswordField.tsx';
 import { PhotoCropModal } from './PhotoCropModal.tsx';
 import { PRESET_AVATARS } from '../constants/presetAvatars.ts';
 import { Camera, Image as ImageIcon, Smile, Sparkles as SparklesIcon } from 'lucide-react';
@@ -834,8 +835,7 @@ export const StudentProfileModal: React.FC<Props> = ({ user: initialUser, isOpen
                   <label className="block text-[11px] font-bold text-slate-700">
                     Kata Sandi Baru yang Diajukan *
                   </label>
-                  <input
-                    type="password"
+                  <PasswordField
                     value={resetNewPassword}
                     onChange={(e) => setResetNewPassword(e.target.value)}
                     placeholder="Minimal 6 karakter"
@@ -848,8 +848,7 @@ export const StudentProfileModal: React.FC<Props> = ({ user: initialUser, isOpen
                   <label className="block text-[11px] font-bold text-slate-700">
                     Ulangi Kata Sandi Baru *
                   </label>
-                  <input
-                    type="password"
+                  <PasswordField
                     value={resetConfirmPassword}
                     onChange={(e) => setResetConfirmPassword(e.target.value)}
                     placeholder="Ketik ulang sandi baru"

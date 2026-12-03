@@ -2,8 +2,6 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   Lock,
   User as UserIcon,
-  Eye,
-  EyeOff,
   ArrowRight,
   ShieldCheck,
   CheckCircle2,
@@ -22,6 +20,7 @@ import { useAuth } from '../context/AuthContext.tsx';
 import { api } from '../lib/api.ts';
 import { IosInstallModal } from '../components/IosInstallModal.tsx';
 import { LoginHeroIllustration } from '../components/LoginHeroIllustration.tsx';
+import { PasswordField } from '../components/PasswordField.tsx';
 
 interface LoginProps {
   onOpenRegistrationPortal?: () => void;
@@ -104,7 +103,6 @@ export const Login: React.FC<LoginProps> = ({ onOpenRegistrationPortal, initialU
   const [username, setUsername] = useState(initialUsername || savedStoredUsername);
   const [password, setPassword] = useState('');
   const [rememberUsername, setRememberUsername] = useState(Boolean(savedStoredUsername));
-  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -466,27 +464,16 @@ export const Login: React.FC<LoginProps> = ({ onOpenRegistrationPortal, initialU
                 <label className="block text-xs font-bold text-slate-700 mb-1">
                   Password
                 </label>
-                <div className="relative">
-                  <input
-                    ref={passwordInputRef}
-                    type={showPassword ? 'text' : 'password'}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Masukkan password"
-                    required
-                    autoComplete="current-password"
-                    className="w-full px-3.5 py-2.5 pl-10 pr-10 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1677db]/25 focus:border-[#1677db] font-medium text-slate-900 transition"
-                  />
-                  <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-3 text-slate-400 hover:text-slate-600 focus:outline-none"
-                    aria-label="Toggle password visibility"
-                  >
-                    {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                  </button>
-                </div>
+                <PasswordField
+                  inputRef={passwordInputRef}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Masukkan password"
+                  required
+                  autoComplete="current-password"
+                  leftIcon={<Lock className="w-4 h-4" />}
+                  className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-[#1677db]/25 focus:border-[#1677db] font-medium text-slate-900 transition"
+                />
               </div>
 
               <label className="flex items-center gap-2 text-xs font-semibold text-slate-600 cursor-pointer select-none">

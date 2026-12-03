@@ -31,6 +31,7 @@ import {
 import { api } from '../../lib/api';
 import { useAuth } from '../../context/AuthContext';
 import { VerifiedBadge, UserBadges } from '../../components/VerifiedBadge';
+import { PasswordField } from '../../components/PasswordField';
 import type {
   DeviceSession,
   LoginHistoryEntry,
@@ -1581,9 +1582,10 @@ export const SecurityCenterTab: React.FC<SecurityCenterTabProps> = ({ currentUse
                   Generate Kuat
                 </button>
               </div>
-              <input
+              <PasswordField
                 required
                 minLength={minPwLen}
+                defaultVisible={true}
                 value={createForm.password}
                 onChange={(e) => setCreateForm({ ...createForm, password: e.target.value })}
                 className="w-full px-3 py-2 rounded-xl border border-slate-200 font-mono"
@@ -1754,10 +1756,11 @@ export const SecurityCenterTab: React.FC<SecurityCenterTabProps> = ({ currentUse
                   Acak Baru
                 </button>
               </div>
-              <input
+              <PasswordField
                 value={tempPwInput}
                 onChange={(e) => setTempPwInput(e.target.value)}
                 minLength={minPwLen}
+                defaultVisible={true}
                 required
                 className="w-full px-3 py-2 rounded-xl border border-slate-200 font-mono"
               />

@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Lock, Eye, EyeOff, CheckCircle2, AlertTriangle, ShieldCheck, ArrowLeft, Check } from 'lucide-react';
+import { Lock, CheckCircle2, AlertTriangle, ShieldCheck, ArrowLeft, Check } from 'lucide-react';
 import { api } from '../lib/api.ts';
 import { useAuth } from '../context/AuthContext.tsx';
+import { PasswordField } from './PasswordField.tsx';
 
 interface Props {
   isOpen: boolean;
@@ -14,8 +15,6 @@ export const PasswordChangeModal: React.FC<Props> = ({ isOpen, isMandatory = fal
   const [oldPassword, setOldPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [showOld, setShowOld] = useState(false);
-  const [showNew, setShowNew] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -127,24 +126,14 @@ export const PasswordChangeModal: React.FC<Props> = ({ isOpen, isMandatory = fal
             <label className="block text-xs font-bold text-[#0B1F3A] mb-1.5">
               Password Lama / Password Awal
             </label>
-            <div className="relative">
-              <input
-                type={showOld ? 'text' : 'password'}
-                value={oldPassword}
-                onChange={(e) => setOldPassword(e.target.value)}
-                required
-                placeholder="Masukkan password saat ini"
-                className="w-full px-3.5 py-2.5 pl-10 pr-10 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500/25 focus:border-[#0284C7] font-medium text-slate-900"
-              />
-              <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
-              <button
-                type="button"
-                onClick={() => setShowOld(!showOld)}
-                className="absolute right-3 top-3 text-slate-400 hover:text-slate-600"
-              >
-                {showOld ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              </button>
-            </div>
+            <PasswordField
+              value={oldPassword}
+              onChange={(e) => setOldPassword(e.target.value)}
+              required
+              placeholder="Masukkan password saat ini"
+              leftIcon={<Lock className="w-4 h-4" />}
+              className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500/25 focus:border-[#0284C7] font-medium text-slate-900"
+            />
           </div>
 
           <div>
@@ -156,25 +145,15 @@ export const PasswordChangeModal: React.FC<Props> = ({ isOpen, isMandatory = fal
                 {trimmedNew.length}/6+
               </span>
             </div>
-            <div className="relative">
-              <input
-                type={showNew ? 'text' : 'password'}
-                value={newPassword}
-                onChange={(e) => setNewPassword(e.target.value)}
-                required
-                minLength={6}
-                placeholder="Contoh: TamansiswaBatam#2026"
-                className="w-full px-3.5 py-2.5 pl-10 pr-10 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500/25 focus:border-[#0284C7] font-medium text-slate-900"
-              />
-              <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
-              <button
-                type="button"
-                onClick={() => setShowNew(!showNew)}
-                className="absolute right-3 top-3 text-slate-400 hover:text-slate-600"
-              >
-                {showNew ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-              </button>
-            </div>
+            <PasswordField
+              value={newPassword}
+              onChange={(e) => setNewPassword(e.target.value)}
+              required
+              minLength={6}
+              placeholder="Contoh: TamansiswaBatam#2026"
+              leftIcon={<Lock className="w-4 h-4" />}
+              className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500/25 focus:border-[#0284C7] font-medium text-slate-900"
+            />
 
             {/* Password strength bar + checklist */}
             <div className="mt-2.5 space-y-2">
@@ -214,18 +193,15 @@ export const PasswordChangeModal: React.FC<Props> = ({ isOpen, isMandatory = fal
             <label className="block text-xs font-bold text-[#0B1F3A] mb-1.5">
               Konfirmasi Password Baru
             </label>
-            <div className="relative">
-              <input
-                type="password"
-                value={confirmPassword}
-                onChange={(e) => setConfirmPassword(e.target.value)}
-                required
-                minLength={6}
-                placeholder="Ulangi password baru"
-                className="w-full px-3.5 py-2.5 pl-10 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500/25 focus:border-[#0284C7] font-medium text-slate-900"
-              />
-              <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
-            </div>
+            <PasswordField
+              value={confirmPassword}
+              onChange={(e) => setConfirmPassword(e.target.value)}
+              required
+              minLength={6}
+              placeholder="Ulangi password baru"
+              leftIcon={<Lock className="w-4 h-4" />}
+              className="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500/25 focus:border-[#0284C7] font-medium text-slate-900"
+            />
           </div>
 
           <div className="pt-3 flex flex-col sm:flex-row items-center justify-between gap-2.5 border-t border-slate-100">

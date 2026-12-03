@@ -169,6 +169,12 @@ textarea {
   font-size: 15px !important;
 }
 
+/* Prevent duplicate browser native eye reveal icon from overlapping TAMVESTA eye toggle */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+}
+
 /* Print Styles for Student ID & TSID Official Double-Sided Card */
 @media print {
   @page {

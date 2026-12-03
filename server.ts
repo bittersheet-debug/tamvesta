@@ -1531,8 +1531,8 @@ app.delete('/api/admin/students/:id', authMiddleware, requireRole(ADMIN_AND_ADMI
   }
 });
 
-// POST /api/admin/students/:id/reset-password
-app.post('/api/admin/students/:id/reset-password', authMiddleware, requireRole(ADMIN_AND_ADMINISTRASI_ROLES), async (req: AuthenticatedRequest, res) => {
+// POST /api/admin/students/:id/reset-password & /api/admin/users/:id/reset-password
+const handleAdminResetPassword = async (req: AuthenticatedRequest, res: any) => {
   await db.reloadFromGitHub(true).catch(() => {});
   const { id } = req.params;
   const targetUser = db.findUserById(id, true);
@@ -1553,8 +1553,19 @@ app.post('/api/admin/students/:id/reset-password', authMiddleware, requireRole(A
   try {
     await db.saveAsync();
   } catch (_) {}
-  return res.json({ message: 'Password akun siswa berhasil direset. Siswa dapat langsung login menggunakan password baru.' });
-});
+  const roleDesc =
+    targetUser?.role === 'guru'
+      ? 'guru'
+      : targetUser?.role === 'siswa'
+      ? 'siswa'
+      : 'pengguna';
+  return res.json({
+    message: `Password akun ${roleDesc} berhasil direset dan disimpan aman dalam hash. Pengguna dapat langsung login menggunakan password baru.`,
+  });
+};
+
+app.post('/api/admin/students/:id/reset-password', authMiddleware, requireRole(ADMIN_AND_ADMINISTRASI_ROLES), handleAdminResetPassword);
+app.post('/api/admin/users/:id/reset-password', authMiddleware, requireRole(ADMIN_AND_ADMINISTRASI_ROLES), handleAdminResetPassword);
 
 // PATCH /api/admin/users/:id/badges (Kelola Centang Biru, Siswa Aktif S.A, Developer Tamvesta D.T)
 app.patch('/api/admin/users/:id/badges', authMiddleware, requireRole(ADMIN_AND_ADMINISTRASI_ROLES), async (req: AuthenticatedRequest, res) => {

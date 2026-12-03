@@ -31,6 +31,8 @@ import {
   UserCheck,
   UserX,
   Calendar,
+  Lock,
+  Shield,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.tsx';
 import { useToast } from '../../context/ToastContext.tsx';
@@ -50,6 +52,7 @@ import { ClassManagementTab } from '../admin/ClassManagementTab.tsx';
 import { ProfilePage } from '../profile/ProfilePage.tsx';
 import { TuDashboard } from '../tu/TuDashboard.tsx';
 import { ConfirmDeleteModal } from '../../components/ConfirmDeleteModal.tsx';
+import { PasswordField } from '../../components/PasswordField.tsx';
 
 type AdminisMenuId =
   | 'beranda'
@@ -86,6 +89,127 @@ const ROLE_LABEL: Record<string, string> = {
   satpam: 'Satpam',
   panitia: 'Panitia',
 };
+
+const ROLE_ACCESS_INFO: Record<
+  string,
+  {
+    title: string;
+    scope: string;
+    permissions: string[];
+    adminManagementNote: string;
+  }
+> = {
+  guru: {
+    title: 'Hak Akses Portal Guru',
+    scope: 'Pengajaran, Materi, Quiz, Absensi Kelas & Artikel Guru',
+    permissions: [
+      'Akses Portal Guru & jadwal mengajar',
+      'Buat materi pelajaran, bank soal, dan quiz siswa',
+      'Kelola absensi QR dan rekap kehadiran kelas',
+      'Publikasi artikel pendidikan & komunikasi Pesan DM',
+    ],
+    adminManagementNote:
+      'Administrasi dapat mengelola data guru, mengatur username, me-reset password baru, serta mengaktifkan/menonaktifkan status login guru.',
+  },
+  siswa: {
+    title: 'Hak Akses Portal Siswa',
+    scope: 'Beranda, E-TAMVESTA, Kartu TSID Digital, Profil & Laporan',
+    permissions: [
+      'Akses pembelajaran, jadwal, pengumuman, dan kuis',
+      'Kartu TSID Digital & QR Code absensi event/sekolah',
+      'Feed sosial TAMVESTA, musik edukasi, game siswa, dan DM',
+      'Tidak dapat mengakses menu pengelolaan akun Administrasi',
+    ],
+    adminManagementNote:
+      'Administrasi mengelola pendaftaran siswa, penempatan kelas, kartu TSID, pengaturan username, status aktif/alumni, dan reset password.',
+  },
+  administrasi: {
+    title: 'Hak Akses Administrasi',
+    scope: 'Operasional Sekolah, Data Siswa, Guru, Akun & Laporan',
+    permissions: [
+      'Kelola data siswa, guru, rombel kelas, TSID, dan pengumuman',
+      'Kelola akun non-Admin Sekolah (username, reset password, status)',
+      'Akses laporan sekolah Excel/CSV/Print dan layanan TU',
+      'Akun Admin Sekolah tetap terproteksi dan tidak dapat diubah',
+    ],
+    adminManagementNote: 'Dikelola langsung bersama Administrator Utama Perguruan Tamansiswa Batam.',
+  },
+  tata_usaha: {
+    title: 'Hak Akses Administrasi / Tata Usaha',
+    scope: 'Layanan TU, Administrasi Keuangan & Operasional Sekolah',
+    permissions: [
+      'Kelola data siswa, guru, rombel kelas, dan layanan TU/tagihan',
+      'Pengaturan username, reset password, dan status akun non-Admin',
+      'Ekspor dan cetak laporan resmi TAMVESTA',
+    ],
+    adminManagementNote: 'Setara Administrasi Sekolah untuk pengelolaan operasional non-Admin Sekolah.',
+  },
+  osis: {
+    title: 'Hak Akses Pengurus OSIS',
+    scope: 'Portal OSIS & Scanner Event Sekolah',
+    permissions: [
+      'Kelola kegiatan, informasi, dan absensi event OSIS',
+      'Scan QR Code TSID siswa pada event sekolah',
+      'Akses terbatas hanya pada fitur OSIS sesuai izin sekolah',
+    ],
+    adminManagementNote: 'Akun OSIS dan reset akses dikelola resmi oleh Administrasi Perguruan Tamansiswa Batam.',
+  },
+  kepala_sekolah: {
+    title: 'Hak Akses Kepala Sekolah',
+    scope: 'Monitoring Akademik & Ringkasan Sekolah',
+    permissions: [
+      'Pantau ringkasan sekolah, statistik siswa, dan aktivitas guru',
+      'Lihat laporan kehadiran, pengumuman, dan capaian sekolah',
+    ],
+    adminManagementNote: 'Dikelola oleh Administrator / Administrasi Sekolah.',
+  },
+  support: {
+    title: 'Hak Akses Support Bantuan',
+    scope: 'Tiket Kendala & Verifikasi Identitas Siswa',
+    permissions: [
+      'Pantau laporan kendala teknis dan tiket bantuan pengguna',
+      'Bantu pemulihan akun siswa sesuai batasan izin sistem',
+    ],
+    adminManagementNote: 'Tidak memiliki akses mengubah konfigurasi Administrator Utama.',
+  },
+  satpam: {
+    title: 'Hak Akses Keamanan / Satpam',
+    scope: 'Absensi Gerbang & Monitoring Masuk Sekolah',
+    permissions: [
+      'Scan kartu TSID siswa di pos gerbang masuk/keluar',
+      'Catat log kehadiran harian gerbang sekolah',
+    ],
+    adminManagementNote: 'Pengaturan username, reset password, dan status aktif dikelola Administrasi.',
+  },
+  panitia: {
+    title: 'Hak Akses Panitia',
+    scope: 'Scanner Absensi Kegiatan Khusus',
+    permissions: [
+      'Akses pemindai QR kehadiran acara/kegiatan sekolah',
+    ],
+    adminManagementNote: 'Status dan akses kegiatan diatur oleh Administrasi.',
+  },
+  admin: {
+    title: 'Hak Akses Admin Sekolah (Terproteksi)',
+    scope: 'Kendali Penuh Sistem, Security Center & Infrastruktur',
+    permissions: [
+      'Akses penuh Security Center, Audit Log, Cloud Sync, dan Role Manager',
+      'Dilindungi di tingkat backend agar tidak dapat diubah/dihapus Administrasi',
+    ],
+    adminManagementNote: 'Terproteksi penuh — hanya dapat diubah oleh akun Admin Sekolah sendiri.',
+  },
+};
+
+function getRoleAccessInfo(role: string) {
+  return (
+    ROLE_ACCESS_INFO[role] || {
+      title: `Hak Akses ${ROLE_LABEL[role] || role}`,
+      scope: 'Akses standar aplikasi TAMVESTA',
+      permissions: ['Login menggunakan kredensial resmi sekolah'],
+      adminManagementNote: 'Dikelola melalui Dashboard Administrasi.',
+    }
+  );
+}
 
 export const AdministrasiDashboard: React.FC = () => {
   const { user, logout } = useAuth();
@@ -125,6 +249,7 @@ export const AdministrasiDashboard: React.FC = () => {
 
   // Teacher filters & modals
   const [teacherSearch, setTeacherSearch] = useState('');
+  const [teacherStatusFilter, setTeacherStatusFilter] = useState<'all' | 'active' | 'inactive'>('all');
   const [teacherModalOpen, setTeacherModalOpen] = useState(false);
   const [editingTeacher, setEditingTeacher] = useState<User | null>(null);
   const [teacherForm, setTeacherForm] = useState({
@@ -159,6 +284,19 @@ export const AdministrasiDashboard: React.FC = () => {
   const [resetTarget, setResetTarget] = useState<User | null>(null);
   const [resetPasswordVal, setResetPasswordVal] = useState('');
   const [resettingPw, setResettingPw] = useState(false);
+  const [editAccTarget, setEditAccTarget] = useState<User | null>(null);
+  const [editAccForm, setEditAccForm] = useState({
+    name: '',
+    username: '',
+    role: 'guru' as UserRole,
+    kelas: '',
+    jabatan: '',
+    email: '',
+    phone: '',
+    isActive: true,
+  });
+  const [savingEditAcc, setSavingEditAcc] = useState(false);
+  const [accountInfoTarget, setAccountInfoTarget] = useState<User | null>(null);
 
   // TSID Generator & Printer state
   const [tsidSearch, setTsidSearch] = useState('');
@@ -269,14 +407,21 @@ export const AdministrasiDashboard: React.FC = () => {
 
   const filteredTeachers = useMemo(() => {
     const q = teacherSearch.trim().toLowerCase();
-    return teachers.filter(
-      (t) =>
+    return teachers.filter((t) => {
+      const matchSearch =
         !q ||
         t.name.toLowerCase().includes(q) ||
         t.username.toLowerCase().includes(q) ||
-        (t.jabatan || '').toLowerCase().includes(q)
-    );
-  }, [teachers, teacherSearch]);
+        (t.jabatan || '').toLowerCase().includes(q);
+      const matchStatus =
+        teacherStatusFilter === 'all'
+          ? true
+          : teacherStatusFilter === 'active'
+          ? t.isActive
+          : !t.isActive;
+      return matchSearch && matchStatus;
+    });
+  }, [teachers, teacherSearch, teacherStatusFilter]);
 
   const filteredAccounts = useMemo(() => {
     const q = accSearch.trim().toLowerCase();
@@ -499,6 +644,65 @@ export const AdministrasiDashboard: React.FC = () => {
       showError('Gagal Reset Password', err?.message || 'Tidak memiliki izin.');
     } finally {
       setResettingPw(false);
+    }
+  };
+
+  const openEditAccount = (acc: User) => {
+    setEditAccTarget(acc);
+    setEditAccForm({
+      name: acc.name || '',
+      username: acc.username || '',
+      role: acc.role,
+      kelas: acc.kelas || '',
+      jabatan: acc.jabatan || '',
+      email: acc.email || '',
+      phone: acc.phone || '',
+      isActive: acc.isActive,
+    });
+  };
+
+  const handleSaveEditAccount = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editAccTarget) return;
+    setSavingEditAcc(true);
+    try {
+      await api.updateUserByAdmin(editAccTarget.id, {
+        name: editAccForm.name.trim(),
+        username: editAccForm.username.trim().toLowerCase().replace(/^@+/, ''),
+        role: editAccForm.role,
+        kelas: editAccForm.role === 'siswa' ? editAccForm.kelas.trim() : undefined,
+        jabatan: editAccForm.role !== 'siswa' ? editAccForm.jabatan.trim() : undefined,
+        email: editAccForm.email.trim() || undefined,
+        phone: editAccForm.phone.trim() || undefined,
+        isActive: editAccForm.isActive,
+      });
+      showSuccess(
+        'Akun Diperbarui',
+        `Username (@${editAccForm.username.trim().toLowerCase()}) dan status akun tersimpan permanen.`
+      );
+      setEditAccTarget(null);
+      await loadAllData(false);
+    } catch (err: any) {
+      showError('Gagal Memperbarui Akun', err?.message || 'Periksa kembali username dan data akun.');
+    } finally {
+      setSavingEditAcc(false);
+    }
+  };
+
+  const handleToggleAccountStatus = async (target: User) => {
+    try {
+      const res = await api.toggleUserActiveByAdmin(target.id);
+      const nextActive = res?.isActive ?? !target.isActive;
+      showSuccess(
+        'Status Akun Diperbarui',
+        `Akun @${target.username} sekarang berstatus ${nextActive ? 'Aktif' : 'Nonaktif'}.`
+      );
+      if (detailTeacher?.id === target.id && res?.user) {
+        setDetailTeacher(res.user);
+      }
+      await loadAllData(false);
+    } catch (err: any) {
+      showError('Gagal Mengubah Status Akun', err?.message || 'Tidak memiliki izin.');
     }
   };
 
@@ -1105,20 +1309,32 @@ export const AdministrasiDashboard: React.FC = () => {
           <div className="space-y-4 page-transition-enter">
             <div className="bg-white rounded-3xl p-5 border border-[#E3F2FD] shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
-                <h2 className="text-lg font-black text-[#082B55]">Manajemen Data Guru</h2>
-                <p className="text-xs text-slate-500">Tambah, edit, lihat detail, serta kelola akun & identitas guru.</p>
+                <h2 className="text-lg font-black text-[#082B55]">Manajemen Data & Akun Guru</h2>
+                <p className="text-xs text-slate-500">
+                  Kelola akun guru, pengaturan username, reset password terenkripsi, status aktif/nonaktif, dan hak akses guru.
+                </p>
               </div>
               <button
                 type="button"
                 onClick={openAddTeacher}
-                className="px-4 py-2.5 rounded-2xl bg-[#0D47A1] hover:bg-[#082B55] text-white font-bold text-xs flex items-center gap-1.5 shadow-sm cursor-pointer"
+                className="px-4 py-2.5 rounded-2xl bg-[#0D47A1] hover:bg-[#082B55] text-white font-bold text-xs flex items-center gap-1.5 shadow-sm cursor-pointer shrink-0"
               >
                 <Plus className="w-4 h-4" /> Tambah Data Guru
               </button>
             </div>
 
-            <div className="bg-white rounded-2xl p-4 border border-[#E3F2FD]">
-              <div className="relative">
+            <div className="rounded-2xl bg-gradient-to-r from-[#F4F9FF] to-[#E3F2FD]/70 border border-[#90CAF9]/70 p-3.5 flex items-start gap-2.5 text-xs">
+              <Shield className="w-4 h-4 text-[#1677db] shrink-0 mt-0.5" />
+              <div className="space-y-0.5 text-[#082B55]">
+                <p className="font-extrabold">Informasi Hak Akses & Keamanan Password Guru</p>
+                <p className="text-[11px] text-slate-600 leading-relaxed">
+                  {ROLE_ACCESS_INFO.guru.scope}. Password guru tersimpan aman dalam bentuk hash terenkripsi dan tidak pernah ditampilkan sebagai teks asli — gunakan tombol <strong>Reset Sandi</strong> bila guru lupa password.
+                </p>
+              </div>
+            </div>
+
+            <div className="bg-white rounded-2xl p-4 border border-[#E3F2FD] grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="relative sm:col-span-2">
                 <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
                 <input
                   type="text"
@@ -1128,75 +1344,121 @@ export const AdministrasiDashboard: React.FC = () => {
                   className="w-full pl-9 pr-3 py-2 rounded-xl bg-[#F4F8FF] border border-[#E3F2FD] text-xs"
                 />
               </div>
+              <select
+                value={teacherStatusFilter}
+                onChange={(e) => setTeacherStatusFilter(e.target.value as any)}
+                className="px-3 py-2 rounded-xl bg-[#F4F8FF] border border-[#E3F2FD] text-xs font-bold text-[#082B55]"
+              >
+                <option value="all">Semua Status ({teachers.length})</option>
+                <option value="active">Aktif ({teachers.filter((t) => t.isActive).length})</option>
+                <option value="inactive">Nonaktif ({teachers.filter((t) => !t.isActive).length})</option>
+              </select>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-              {filteredTeachers.map((t) => (
-                <div key={t.id} className="bg-white rounded-3xl p-4 border border-[#E3F2FD] shadow-xs flex flex-col justify-between gap-3">
-                  <div className="flex items-start gap-3">
-                    <img
-                      src={t.avatarUrl || `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(t.name)}&backgroundColor=0D47A1`}
-                      alt={t.name}
-                      className="w-12 h-12 rounded-2xl object-cover border border-[#E3F2FD]"
-                    />
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1.5">
-                        <p className="text-sm font-black text-[#082B55] truncate">{t.name}</p>
-                        <UserBadges user={t} size="xs" />
+            {filteredTeachers.length === 0 ? (
+              <div className="bg-white rounded-3xl p-8 border border-[#E3F2FD] text-center text-xs text-slate-400">
+                Tidak ada akun guru yang cocok dengan filter pencarian.
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                {filteredTeachers.map((t) => (
+                  <div key={t.id} className="bg-white rounded-3xl p-4 border border-[#E3F2FD] shadow-xs flex flex-col justify-between gap-3">
+                    <div className="flex items-start gap-3">
+                      <img
+                        src={t.avatarUrl || `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(t.name)}&backgroundColor=0D47A1`}
+                        alt={t.name}
+                        className="w-12 h-12 rounded-2xl object-cover border border-[#E3F2FD] shrink-0"
+                      />
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-center gap-1.5 flex-wrap">
+                          <p className="text-sm font-black text-[#082B55] truncate">{t.name}</p>
+                          <UserBadges user={t} size="xs" />
+                        </div>
+                        <p className="text-xs text-[#0D47A1] font-bold font-mono">@{t.username}</p>
+                        <p className="text-[11px] text-slate-500">{t.jabatan || 'Guru Mata Pelajaran'}</p>
+                        <p className="text-[11px] text-slate-400 mt-0.5 truncate">
+                          {t.email || 'Belum ada email'} • {t.phone || 'Belum ada no HP'}
+                        </p>
                       </div>
-                      <p className="text-xs text-[#0D47A1] font-bold">@{t.username}</p>
-                      <p className="text-[11px] text-slate-500">{t.jabatan || 'Guru Mata Pelajaran'}</p>
-                      <p className="text-[11px] text-slate-400 mt-0.5">
-                        {t.email || 'Belum ada email'} • {t.phone || 'Belum ada no HP'}
-                      </p>
+                    </div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[#E3F2FD]">
+                      <div className="flex items-center gap-1.5">
+                        <span
+                          className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
+                            t.isActive ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-rose-100 text-rose-700'
+                          }`}
+                        >
+                          {t.isActive ? 'Aktif' : 'Nonaktif'}
+                        </span>
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-[#E3F2FD] text-[#0D47A1]">
+                          Portal Guru
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <button
+                          type="button"
+                          onClick={() => setDetailTeacher(t)}
+                          className="px-2.5 py-1.5 rounded-xl bg-[#E3F2FD] hover:bg-blue-100 text-[#0D47A1] text-xs font-bold flex items-center gap-1 cursor-pointer"
+                          title="Lihat detail & informasi hak akses guru"
+                        >
+                          <Eye className="w-3.5 h-3.5" /> Detail
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => openEditTeacher(t)}
+                          className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1 cursor-pointer"
+                          title="Edit data, status & username guru"
+                        >
+                          <Edit2 className="w-3.5 h-3.5" /> Edit
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setResetTarget(t);
+                            setResetPasswordVal('');
+                          }}
+                          className="px-2.5 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 text-xs font-bold flex items-center gap-1 cursor-pointer"
+                          title="Reset password guru"
+                        >
+                          <KeyRound className="w-3.5 h-3.5" /> Reset Sandi
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => handleToggleAccountStatus(t)}
+                          className={`px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
+                            t.isActive
+                              ? 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                              : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200'
+                          }`}
+                          title={t.isActive ? 'Nonaktifkan akun guru' : 'Aktifkan kembali akun guru'}
+                        >
+                          {t.isActive ? 'Nonaktifkan' : 'Aktifkan'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setDeleteConfirm({
+                              title: 'Hapus Data Guru',
+                              itemName: `${t.name} (@${t.username})`,
+                              message: 'Akun guru akan dihapus/dinonaktifkan dari database.',
+                              onConfirm: async () => {
+                                await api.deleteTeacher(t.id);
+                                showSuccess('Data Guru Dihapus', `${t.name} telah dihapus.`);
+                                await loadAllData(false);
+                              },
+                            })
+                          }
+                          className="p-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 cursor-pointer"
+                          title="Hapus akun guru"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </div>
                     </div>
                   </div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t border-[#E3F2FD]">
-                    <span
-                      className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold ${
-                        t.isActive ? 'bg-[#E3F2FD] text-[#0D47A1]' : 'bg-rose-100 text-rose-700'
-                      }`}
-                    >
-                      {t.isActive ? 'Aktif' : 'Nonaktif'}
-                    </span>
-                    <div className="flex items-center gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => setDetailTeacher(t)}
-                        className="px-2.5 py-1.5 rounded-xl bg-[#E3F2FD] text-[#0D47A1] text-xs font-bold cursor-pointer"
-                      >
-                        Detail
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => openEditTeacher(t)}
-                        className="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer"
-                      >
-                        Edit
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setDeleteConfirm({
-                            title: 'Hapus Data Guru',
-                            itemName: `${t.name} (@${t.username})`,
-                            message: 'Akun guru akan dihapus/dinonaktifkan dari database.',
-                            onConfirm: async () => {
-                              await api.deleteTeacher(t.id);
-                              showSuccess('Data Guru Dihapus', `${t.name} telah dihapus.`);
-                              await loadAllData(false);
-                            },
-                          })
-                        }
-                        className="p-1.5 rounded-xl bg-rose-50 text-rose-600 cursor-pointer"
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
+                ))}
+              </div>
+            )}
           </div>
         )}
 
@@ -1207,13 +1469,13 @@ export const AdministrasiDashboard: React.FC = () => {
               <div>
                 <h2 className="text-lg font-black text-[#082B55]">Manajemen Akun Pengguna</h2>
                 <p className="text-xs text-slate-500">
-                  Buat akun siswa & guru dengan password awal tetap, atur role, reset password, atau aktif/nonaktifkan akun.
+                  Kelola akun siswa, guru, OSIS & staf: pengaturan username, reset password, status aktif/nonaktif, dan rincian hak akses.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setAccModalOpen(true)}
-                className="px-4 py-2.5 rounded-2xl bg-[#2196F3] hover:bg-[#0D47A1] text-white font-bold text-xs flex items-center gap-1.5 shadow-sm cursor-pointer"
+                className="px-4 py-2.5 rounded-2xl bg-[#2196F3] hover:bg-[#0D47A1] text-white font-bold text-xs flex items-center gap-1.5 shadow-sm cursor-pointer shrink-0"
               >
                 <Plus className="w-4 h-4" /> Buat Akun Baru
               </button>
@@ -1236,12 +1498,47 @@ export const AdministrasiDashboard: React.FC = () => {
                 className="px-3 py-2 rounded-xl bg-[#F4F8FF] border border-[#E3F2FD] text-xs font-bold"
               >
                 <option value="all">Semua Role ({allUsers.length})</option>
-                <option value="siswa">Siswa</option>
-                <option value="guru">Guru</option>
+                <option value="guru">Guru ({teachers.length})</option>
+                <option value="siswa">Siswa ({students.length})</option>
                 <option value="administrasi">Administrasi</option>
-                <option value="tata_usaha">Tata Usaha</option>
-                <option value="admin">Admin Sekolah</option>
+                <option value="tata_usaha">Administrasi / Tata Usaha</option>
+                <option value="osis">OSIS</option>
+                <option value="kepala_sekolah">Kepala Sekolah</option>
+                <option value="support">Support</option>
+                <option value="satpam">Satpam</option>
+                <option value="admin">Admin Sekolah (Terproteksi)</option>
               </select>
+            </div>
+
+            {/* Panel Ringkasan Informasi Akun Berdasarkan Hak Akses */}
+            <div className="rounded-2xl bg-gradient-to-br from-[#F4F9FF] via-[#E3F2FD]/65 to-white border border-[#90CAF9]/70 p-4 space-y-2">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
+                <div className="flex items-center gap-2">
+                  <ShieldCheck className="w-4 h-4 text-[#1677db] shrink-0" />
+                  <span className="text-xs font-extrabold text-[#0D47A1]">
+                    {accRoleFilter === 'all'
+                      ? 'Informasi Akun Berdasarkan Hak Akses & Keamanan Password'
+                      : getRoleAccessInfo(accRoleFilter).title}
+                  </span>
+                </div>
+                <span className="text-[10px] font-bold px-2.5 py-0.5 rounded-full bg-white border border-[#90CAF9]/70 text-[#0D47A1]">
+                  {filteredAccounts.length} akun ditampilkan
+                </span>
+              </div>
+              {accRoleFilter === 'all' ? (
+                <p className="text-[11px] text-slate-600 leading-relaxed">
+                  Administrasi berwenang mengelola akun <strong>Guru, Siswa, OSIS, dan Staf</strong> (ubah username, aktif/nonaktifkan status, serta reset password). Akun <strong>Admin Sekolah</strong> tetap terproteksi. Seluruh password tersimpan dalam hash terenkripsi dan tidak ditampilkan sebagai password asli.
+                </p>
+              ) : (
+                <div className="space-y-1.5 text-[11px] text-slate-600">
+                  <p className="font-semibold text-[#082B55]">{getRoleAccessInfo(accRoleFilter).scope}</p>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1 list-disc list-inside">
+                    {getRoleAccessInfo(accRoleFilter).permissions.map((perm) => (
+                      <li key={perm}>{perm}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
 
             <div className="bg-white rounded-3xl border border-[#E3F2FD] shadow-xs divide-y divide-[#E3F2FD]">
@@ -1269,37 +1566,54 @@ export const AdministrasiDashboard: React.FC = () => {
                       </p>
                     </div>
 
-                    {isProtectedAdmin ? (
-                      <span className="text-[11px] font-bold text-slate-400">Terproteksi Admin Sekolah</span>
-                    ) : (
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setResetTarget(acc);
-                            setResetPasswordVal('');
-                          }}
-                          className="px-2.5 py-1.5 rounded-xl bg-[#E3F2FD] text-[#0D47A1] text-xs font-bold flex items-center gap-1 cursor-pointer"
-                        >
-                          <KeyRound className="w-3.5 h-3.5" /> Reset Sandi
-                        </button>
-                        <button
-                          type="button"
-                          onClick={async () => {
-                            try {
-                              await api.toggleUserActiveByAdmin(acc.id);
-                              showSuccess('Status Diperbarui', `Akun @${acc.username} berhasil diperbarui.`);
-                              await loadAllData(false);
-                            } catch (err: any) {
-                              showError('Gagal Ubah Status', err?.message || 'Error');
-                            }
-                          }}
-                          className="px-2.5 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer"
-                        >
-                          {acc.isActive ? 'Nonaktifkan' : 'Aktifkan'}
-                        </button>
-                      </div>
-                    )}
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setAccountInfoTarget(acc)}
+                        className="px-2.5 py-1.5 rounded-xl bg-[#F4F8FF] hover:bg-[#E3F2FD] border border-[#90CAF9]/60 text-[#0D47A1] text-xs font-bold flex items-center gap-1 cursor-pointer"
+                        title="Lihat informasi hak akses & keamanan password akun"
+                      >
+                        <Shield className="w-3.5 h-3.5" /> Hak Akses
+                      </button>
+
+                      {isProtectedAdmin ? (
+                        <span className="px-2.5 py-1 rounded-xl bg-slate-100 text-[11px] font-bold text-slate-500 flex items-center gap-1">
+                          <Lock className="w-3 h-3" /> Terproteksi Admin Sekolah
+                        </span>
+                      ) : (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => openEditAccount(acc)}
+                            className="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold flex items-center gap-1 cursor-pointer"
+                            title="Atur username & informasi akun"
+                          >
+                            <Edit2 className="w-3.5 h-3.5" /> Edit / Username
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setResetTarget(acc);
+                              setResetPasswordVal('');
+                            }}
+                            className="px-2.5 py-1.5 rounded-xl bg-[#E3F2FD] hover:bg-blue-100 text-[#0D47A1] text-xs font-bold flex items-center gap-1 cursor-pointer"
+                          >
+                            <KeyRound className="w-3.5 h-3.5" /> Reset Sandi
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleToggleAccountStatus(acc)}
+                            className={`px-2.5 py-1.5 rounded-xl text-xs font-bold cursor-pointer ${
+                              acc.isActive
+                                ? 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                                : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700'
+                            }`}
+                          >
+                            {acc.isActive ? 'Nonaktifkan' : 'Aktifkan'}
+                          </button>
+                        </>
+                      )}
+                    </div>
                   </div>
                 );
               })}
@@ -1795,8 +2109,7 @@ export const AdministrasiDashboard: React.FC = () => {
                   <label className="block font-bold mb-1">
                     {editingStudent ? 'Password Baru (Opsional)' : 'Password Awal *'}
                   </label>
-                  <input
-                    type="text"
+                  <PasswordField
                     required={!editingStudent}
                     minLength={6}
                     value={stuForm.password}
@@ -1880,11 +2193,11 @@ export const AdministrasiDashboard: React.FC = () => {
 
       {/* MODAL: TAMBAH / EDIT GURU */}
       {teacherModalOpen && (
-        <div className="fixed inset-0 z-[90] bg-[#082B55]/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-[90] bg-[#082B55]/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white rounded-3xl max-w-md w-full max-h-[92dvh] overflow-y-auto p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-[#E3F2FD] pb-3">
               <h3 className="font-black text-[#082B55] text-base">
-                {editingTeacher ? 'Edit Data Guru' : 'Tambah Data Guru Baru'}
+                {editingTeacher ? 'Edit Data, Username & Akun Guru' : 'Tambah Data Guru Baru'}
               </h3>
               <button type="button" onClick={() => setTeacherModalOpen(false)} className="p-1 text-slate-400">
                 <X className="w-5 h-5" />
@@ -1910,33 +2223,38 @@ export const AdministrasiDashboard: React.FC = () => {
                   className="w-full px-3 py-2 rounded-xl bg-[#F4F8FF] border border-[#E3F2FD]"
                 />
               </div>
-              <div className="grid grid-cols-2 gap-2.5">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
-                  <label className="block font-bold mb-1">Username *</label>
+                  <label className="block font-bold mb-1">Pengaturan Username *</label>
                   <input
                     type="text"
                     required
+                    minLength={3}
                     value={teacherForm.username}
-                    onChange={(e) => setTeacherForm({ ...teacherForm, username: e.target.value.toLowerCase() })}
+                    onChange={(e) => setTeacherForm({ ...teacherForm, username: e.target.value.toLowerCase().replace(/\s+/g, '') })}
                     className="w-full px-3 py-2 rounded-xl bg-[#F4F8FF] border border-[#E3F2FD] font-mono"
                   />
                 </div>
                 <div>
                   <label className="block font-bold mb-1">
-                    {editingTeacher ? 'Password Baru (Opsional)' : 'Password Awal *'}
+                    {editingTeacher ? 'Reset Password (Opsional)' : 'Password Awal *'}
                   </label>
-                  <input
-                    type="text"
+                  <PasswordField
                     required={!editingTeacher}
                     minLength={6}
                     value={teacherForm.password}
                     onChange={(e) => setTeacherForm({ ...teacherForm, password: e.target.value })}
-                    placeholder="Min. 6 karakter"
+                    placeholder={editingTeacher ? 'Kosongkan jika tetap' : 'Min. 6 karakter'}
                     className="w-full px-3 py-2 rounded-xl bg-[#F4F8FF] border border-[#E3F2FD]"
                   />
                 </div>
               </div>
-              <div className="grid grid-cols-2 gap-2.5">
+              {editingTeacher && (
+                <p className="text-[11px] text-slate-500 bg-[#F4F8FF] border border-[#E3F2FD] rounded-xl px-3 py-2 leading-relaxed">
+                  Password lama guru tersimpan aman dalam bentuk hash terenkripsi dan tidak dapat ditampilkan. Isi kolom di atas hanya bila ingin mengganti dengan password baru.
+                </p>
+              )}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
                   <label className="block font-bold mb-1">Email</label>
                   <input
@@ -1955,6 +2273,17 @@ export const AdministrasiDashboard: React.FC = () => {
                     className="w-full px-3 py-2 rounded-xl bg-[#F4F8FF] border border-[#E3F2FD]"
                   />
                 </div>
+              </div>
+              <div>
+                <label className="block font-bold mb-1">Status Akun Guru</label>
+                <select
+                  value={teacherForm.isActive ? 'true' : 'false'}
+                  onChange={(e) => setTeacherForm({ ...teacherForm, isActive: e.target.value === 'true' })}
+                  className="w-full px-3 py-2 rounded-xl bg-[#F4F8FF] border border-[#E3F2FD] font-bold"
+                >
+                  <option value="true">Aktif (Dapat Login)</option>
+                  <option value="false">Nonaktif (Akses Ditangguhkan)</option>
+                </select>
               </div>
               <div className="flex justify-end gap-2 pt-3 border-t border-[#E3F2FD]">
                 <button
@@ -1977,29 +2306,82 @@ export const AdministrasiDashboard: React.FC = () => {
         </div>
       )}
 
-      {/* MODAL: DETAIL GURU */}
+      {/* MODAL: DETAIL & HAK AKSES GURU */}
       {detailTeacher && (
-        <div className="fixed inset-0 z-[90] bg-[#082B55]/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-[90] bg-[#082B55]/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white rounded-3xl max-w-md w-full max-h-[92dvh] overflow-y-auto p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-[#E3F2FD] pb-3">
-              <h3 className="font-black text-[#082B55] text-base">Detail Identitas Guru</h3>
+              <div>
+                <h3 className="font-black text-[#082B55] text-base">Detail Akun & Hak Akses Guru</h3>
+                <p className="text-[11px] text-slate-500">@{detailTeacher.username}</p>
+              </div>
               <button type="button" onClick={() => setDetailTeacher(null)} className="p-1 text-slate-400">
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="space-y-2 text-xs">
+            <div className="space-y-2 text-xs bg-[#F4F8FF] rounded-2xl p-3.5 border border-[#E3F2FD]">
               <p><strong className="text-[#0D47A1]">Nama:</strong> {detailTeacher.name}</p>
               <p><strong className="text-[#0D47A1]">Username:</strong> @{detailTeacher.username}</p>
-              <p><strong className="text-[#0D47A1]">Jabatan:</strong> {detailTeacher.jabatan || 'Guru'}</p>
+              <p><strong className="text-[#0D47A1]">Role / Hak Akses:</strong> {ROLE_LABEL[detailTeacher.role] || 'Guru'}</p>
+              <p><strong className="text-[#0D47A1]">Jabatan:</strong> {detailTeacher.jabatan || 'Guru Mata Pelajaran'}</p>
               <p><strong className="text-[#0D47A1]">Email:</strong> {detailTeacher.email || '-'}</p>
               <p><strong className="text-[#0D47A1]">Telepon:</strong> {detailTeacher.phone || '-'}</p>
-              <p><strong className="text-[#0D47A1]">Status Akun:</strong> {detailTeacher.isActive ? 'Aktif' : 'Nonaktif'}</p>
+              <p><strong className="text-[#0D47A1]">Status Akun:</strong> {detailTeacher.isActive ? 'Aktif (Dapat Login)' : 'Nonaktif'}</p>
+              <p><strong className="text-[#0D47A1]">Status Verifikasi:</strong> {detailTeacher.isVerified ? 'Terverifikasi Resmi' : 'Standar'}</p>
             </div>
-            <div className="flex justify-end pt-2">
+
+            <div className="rounded-2xl bg-gradient-to-br from-[#F4F9FF] via-[#E3F2FD]/70 to-white border border-[#90CAF9]/70 p-3.5 space-y-2 text-xs">
+              <p className="font-extrabold text-[#0D47A1] flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-[#1677db]" />
+                <span>{getRoleAccessInfo(detailTeacher.role).title}</span>
+              </p>
+              <ul className="list-disc list-inside space-y-1 text-[11px] text-slate-600">
+                {getRoleAccessInfo(detailTeacher.role).permissions.map((perm) => (
+                  <li key={perm}>{perm}</li>
+                ))}
+              </ul>
+              <div className="pt-2 border-t border-[#90CAF9]/45 text-[11px] text-amber-800 bg-amber-50/70 rounded-xl p-2.5 border border-amber-200/80">
+                <strong>Keamanan Password:</strong> Password tersimpan menggunakan hash terenkripsi dan tidak dapat ditampilkan sebagai password asli. Gunakan tombol <strong>Reset Password</strong> apabila guru lupa password lama.
+              </div>
+            </div>
+
+            <div className="flex flex-wrap justify-between gap-2 pt-2 border-t border-[#E3F2FD]">
+              <div className="flex flex-wrap gap-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const target = detailTeacher;
+                    setDetailTeacher(null);
+                    openEditTeacher(target);
+                  }}
+                  className="px-3 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer"
+                >
+                  Edit / Username
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    const target = detailTeacher;
+                    setDetailTeacher(null);
+                    setResetTarget(target);
+                    setResetPasswordVal('');
+                  }}
+                  className="px-3 py-2 rounded-xl bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold cursor-pointer"
+                >
+                  Reset Password
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleToggleAccountStatus(detailTeacher)}
+                  className="px-3 py-2 rounded-xl bg-[#E3F2FD] text-[#0D47A1] text-xs font-bold cursor-pointer"
+                >
+                  {detailTeacher.isActive ? 'Nonaktifkan' : 'Aktifkan'}
+                </button>
+              </div>
               <button
                 type="button"
                 onClick={() => setDetailTeacher(null)}
-                className="px-4 py-2 rounded-xl bg-[#E3F2FD] text-[#0D47A1] text-xs font-bold"
+                className="px-4 py-2 rounded-xl bg-[#0D47A1] text-white text-xs font-bold cursor-pointer"
               >
                 Tutup
               </button>
@@ -2010,8 +2392,8 @@ export const AdministrasiDashboard: React.FC = () => {
 
       {/* MODAL: BUAT AKUN BARU */}
       {accModalOpen && (
-        <div className="fixed inset-0 z-[90] bg-[#082B55]/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+        <div className="fixed inset-0 z-[90] bg-[#082B55]/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white rounded-3xl max-w-md w-full max-h-[92dvh] overflow-y-auto p-6 shadow-2xl space-y-4">
             <div className="flex items-center justify-between border-b border-[#E3F2FD] pb-3">
               <h3 className="font-black text-[#082B55] text-base">Buat Akun Pengguna Baru</h3>
               <button type="button" onClick={() => setAccModalOpen(false)} className="p-1 text-slate-400">
@@ -2031,8 +2413,13 @@ export const AdministrasiDashboard: React.FC = () => {
                   <option value="administrasi">Administrasi</option>
                   <option value="tata_usaha">Tata Usaha (Administrasi)</option>
                   <option value="osis">OSIS</option>
+                  <option value="kepala_sekolah">Kepala Sekolah</option>
+                  <option value="support">Support</option>
                   <option value="satpam">Satpam</option>
                 </select>
+                <p className="text-[11px] text-[#0D47A1] mt-1 font-medium">
+                  Hak Akses: {getRoleAccessInfo(accForm.role).scope}
+                </p>
               </div>
               <div>
                 <label className="block font-bold mb-1">Nama Lengkap *</label>
@@ -2057,8 +2444,7 @@ export const AdministrasiDashboard: React.FC = () => {
                 </div>
                 <div>
                   <label className="block font-bold mb-1">Password Awal *</label>
-                  <input
-                    type="text"
+                  <PasswordField
                     required
                     minLength={6}
                     value={accForm.password}
@@ -2114,22 +2500,35 @@ export const AdministrasiDashboard: React.FC = () => {
       {resetTarget && (
         <div className="fixed inset-0 z-[90] bg-[#082B55]/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-4">
-            <h3 className="font-black text-[#082B55] text-base">
-              Reset Password @{resetTarget.username}
-            </h3>
+            <div className="flex items-center justify-between border-b border-[#E3F2FD] pb-3">
+              <div>
+                <h3 className="font-black text-[#082B55] text-base">
+                  Reset Password {ROLE_LABEL[resetTarget.role] || 'Akun'}
+                </h3>
+                <p className="text-[11px] text-slate-500">
+                  {resetTarget.name} • @{resetTarget.username}
+                </p>
+              </div>
+              <button type="button" onClick={() => setResetTarget(null)} className="p-1 text-slate-400">
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="p-3 rounded-xl bg-[#F4F8FF] border border-[#90CAF9]/70 text-[11px] text-slate-600 leading-relaxed">
+              Password yang tersimpan menggunakan hash terenkripsi tidak dapat ditampilkan sebagai password asli. Masukkan password baru untuk memperbarui akses login akun ini.
+            </div>
             <form onSubmit={handleManualResetPassword} className="space-y-3 text-xs">
               <div>
                 <label className="block font-bold mb-1">Password Baru (Min. 6 Karakter)</label>
-                <input
-                  type="text"
+                <PasswordField
                   required
                   minLength={6}
                   value={resetPasswordVal}
                   onChange={(e) => setResetPasswordVal(e.target.value)}
+                  placeholder="Min. 6 karakter"
                   className="w-full px-3 py-2 rounded-xl bg-[#F4F8FF] border border-[#E3F2FD]"
                 />
               </div>
-              <div className="flex justify-end gap-2">
+              <div className="flex justify-end gap-2 pt-2">
                 <button
                   type="button"
                   onClick={() => setResetTarget(null)}
@@ -2140,12 +2539,164 @@ export const AdministrasiDashboard: React.FC = () => {
                 <button
                   type="submit"
                   disabled={resettingPw}
-                  className="px-4 py-2 rounded-xl bg-[#0D47A1] text-white font-bold"
+                  className="px-4 py-2 rounded-xl bg-[#0D47A1] text-white font-bold disabled:opacity-50"
                 >
                   {resettingPw ? 'Menyimpan...' : 'Simpan Password Baru'}
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL: EDIT AKUN & PENGATURAN USERNAME */}
+      {editAccTarget && (
+        <div className="fixed inset-0 z-[90] bg-[#082B55]/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E3F2FD] pb-3">
+              <div>
+                <h3 className="font-black text-[#082B55] text-base">Edit Akun & Pengaturan Username</h3>
+                <p className="text-[11px] text-slate-500">@{editAccTarget.username}</p>
+              </div>
+              <button type="button" onClick={() => setEditAccTarget(null)} className="p-1 text-slate-400">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <form onSubmit={handleSaveEditAccount} className="space-y-3 text-xs">
+              <div>
+                <label className="block font-bold mb-1">Nama Lengkap *</label>
+                <input
+                  type="text"
+                  required
+                  value={editAccForm.name}
+                  onChange={(e) => setEditAccForm({ ...editAccForm, name: e.target.value })}
+                  className="w-full px-3 py-2 rounded-xl bg-[#F4F8FF] border border-[#E3F2FD]"
+                />
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label className="block font-bold mb-1">Username Akun *</label>
+                  <input
+                    type="text"
+                    required
+                    minLength={3}
+                    value={editAccForm.username}
+                    onChange={(e) =>
+                      setEditAccForm({ ...editAccForm, username: e.target.value.toLowerCase().replace(/\s+/g, '') })
+                    }
+                    className="w-full px-3 py-2 rounded-xl bg-[#F4F8FF] border border-[#E3F2FD] font-mono"
+                  />
+                </div>
+                <div>
+                  <label className="block font-bold mb-1">Role / Hak Akses</label>
+                  <select
+                    value={editAccForm.role}
+                    onChange={(e) => setEditAccForm({ ...editAccForm, role: e.target.value as UserRole })}
+                    className="w-full px-3 py-2 rounded-xl bg-[#F4F8FF] border border-[#E3F2FD] font-bold"
+                  >
+                    <option value="guru">Guru</option>
+                    <option value="siswa">Siswa</option>
+                    <option value="administrasi">Administrasi</option>
+                    <option value="tata_usaha">Tata Usaha</option>
+                    <option value="osis">OSIS</option>
+                    <option value="kepala_sekolah">Kepala Sekolah</option>
+                    <option value="support">Support</option>
+                    <option value="satpam">Satpam</option>
+                  </select>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label className="block font-bold mb-1">
+                    {editAccForm.role === 'siswa' ? 'Kelas' : 'Jabatan'}
+                  </label>
+                  <input
+                    type="text"
+                    value={editAccForm.role === 'siswa' ? editAccForm.kelas : editAccForm.jabatan}
+                    onChange={(e) =>
+                      editAccForm.role === 'siswa'
+                        ? setEditAccForm({ ...editAccForm, kelas: e.target.value })
+                        : setEditAccForm({ ...editAccForm, jabatan: e.target.value })
+                    }
+                    className="w-full px-3 py-2 rounded-xl bg-[#F4F8FF] border border-[#E3F2FD]"
+                  />
+                </div>
+                <div>
+                  <label className="block font-bold mb-1">Status Akun</label>
+                  <select
+                    value={editAccForm.isActive ? 'true' : 'false'}
+                    onChange={(e) => setEditAccForm({ ...editAccForm, isActive: e.target.value === 'true' })}
+                    className="w-full px-3 py-2 rounded-xl bg-[#F4F8FF] border border-[#E3F2FD] font-bold"
+                  >
+                    <option value="true">Aktif (Dapat Login)</option>
+                    <option value="false">Nonaktif</option>
+                  </select>
+                </div>
+              </div>
+              <div className="flex justify-end gap-2 pt-3 border-t border-[#E3F2FD]">
+                <button
+                  type="button"
+                  onClick={() => setEditAccTarget(null)}
+                  className="px-4 py-2 rounded-xl bg-slate-100 text-slate-600 font-bold"
+                >
+                  Batal
+                </button>
+                <button
+                  type="submit"
+                  disabled={savingEditAcc}
+                  className="px-4 py-2 rounded-xl bg-[#0D47A1] text-white font-bold disabled:opacity-50"
+                >
+                  {savingEditAcc ? 'Menyimpan...' : 'Simpan Perubahan'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL: INFORMASI AKUN BERDASARKAN HAK AKSES */}
+      {accountInfoTarget && (
+        <div className="fixed inset-0 z-[90] bg-[#082B55]/60 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between border-b border-[#E3F2FD] pb-3">
+              <div>
+                <h3 className="font-black text-[#082B55] text-base">Informasi Akun & Hak Akses</h3>
+                <p className="text-[11px] text-slate-500">
+                  {accountInfoTarget.name} (@{accountInfoTarget.username})
+                </p>
+              </div>
+              <button type="button" onClick={() => setAccountInfoTarget(null)} className="p-1 text-slate-400">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="space-y-2 text-xs bg-[#F4F8FF] rounded-2xl p-3.5 border border-[#E3F2FD]">
+              <p><strong className="text-[#0D47A1]">Role Akun:</strong> {ROLE_LABEL[accountInfoTarget.role] || accountInfoTarget.role}</p>
+              <p><strong className="text-[#0D47A1]">Status Login:</strong> {accountInfoTarget.isActive ? 'Aktif' : 'Nonaktif'}</p>
+              <p><strong className="text-[#0D47A1]">Verifikasi:</strong> {accountInfoTarget.isVerified ? 'Terverifikasi (Centang Biru/Resmi)' : 'Standar'}</p>
+              <p><strong className="text-[#0D47A1]">Keamanan Password:</strong> Tersimpan aman dalam hash terenkripsi (tidak ditampilkan sebagai teks asli)</p>
+            </div>
+            <div className="rounded-2xl bg-gradient-to-br from-[#F4F9FF] via-[#E3F2FD]/70 to-white border border-[#90CAF9]/70 p-3.5 space-y-2 text-xs">
+              <p className="font-extrabold text-[#0D47A1]">
+                {getRoleAccessInfo(accountInfoTarget.role).title}
+              </p>
+              <ul className="list-disc list-inside space-y-1 text-[11px] text-slate-600">
+                {getRoleAccessInfo(accountInfoTarget.role).permissions.map((p) => (
+                  <li key={p}>{p}</li>
+                ))}
+              </ul>
+              <p className="text-[11px] text-slate-500 pt-1">
+                {getRoleAccessInfo(accountInfoTarget.role).adminManagementNote}
+              </p>
+            </div>
+            <div className="flex justify-end pt-1">
+              <button
+                type="button"
+                onClick={() => setAccountInfoTarget(null)}
+                className="px-4 py-2 rounded-xl bg-[#0D47A1] text-white text-xs font-bold cursor-pointer"
+              >
+                Tutup
+              </button>
+            </div>
           </div>
         </div>
       )}

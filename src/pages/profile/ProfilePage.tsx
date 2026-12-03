@@ -40,6 +40,7 @@ import { ImageLightboxModal } from '../../components/ImageLightboxModal.tsx';
 import { StoryViewerModal } from '../../components/StoryViewerModal.tsx';
 import { TsidCard } from '../../components/TsidCard.tsx';
 import { PasswordChangeModal } from '../../components/PasswordChangeModal.tsx';
+import { PasswordField } from '../../components/PasswordField.tsx';
 import { DeviceSessionsModal } from '../../components/DeviceSessionsModal.tsx';
 import type { Story, StoryHighlight, StudentPost } from '../../types/index.ts';
 
@@ -1030,7 +1031,9 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack, defaultTab = '
           <form onSubmit={handleRequestPasswordReset} className="p-4 bg-slate-50 border border-slate-200/90 rounded-2xl space-y-3">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="text-[11px] font-bold text-slate-600 block mb-1">Nama Siswa</label>
+                <label className="text-[11px] font-bold text-slate-600 block mb-1">
+                  {user.role === 'guru' ? 'Nama Guru' : user.role === 'siswa' ? 'Nama Siswa' : 'Nama Lengkap'}
+                </label>
                 <input
                   type="text"
                   value={user.name}
@@ -1039,7 +1042,9 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack, defaultTab = '
                 />
               </div>
               <div>
-                <label className="text-[11px] font-bold text-slate-600 block mb-1">Username Siswa</label>
+                <label className="text-[11px] font-bold text-slate-600 block mb-1">
+                  {user.role === 'guru' ? 'Username Guru' : user.role === 'siswa' ? 'Username Siswa' : 'Username Akun'}
+                </label>
                 <input
                   type="text"
                   value={`@${user.username}`}
@@ -1052,8 +1057,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack, defaultTab = '
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label className="text-[11px] font-bold text-slate-700 block mb-1">Password Baru (Min. 6 Karakter) *</label>
-                <input
-                  type="password"
+                <PasswordField
                   value={resetNewPass}
                   onChange={(e) => setResetNewPass(e.target.value)}
                   placeholder="Min. 6 karakter"
@@ -1064,8 +1068,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack, defaultTab = '
               </div>
               <div>
                 <label className="text-[11px] font-bold text-slate-700 block mb-1">Konfirmasi Password Baru *</label>
-                <input
-                  type="password"
+                <PasswordField
                   value={resetConfirmPass}
                   onChange={(e) => setResetConfirmPass(e.target.value)}
                   placeholder="Ketik ulang password baru"

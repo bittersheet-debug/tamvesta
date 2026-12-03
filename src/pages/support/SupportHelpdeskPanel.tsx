@@ -18,6 +18,7 @@ import { useToast } from '../../context/ToastContext.tsx';
 import { useAuth } from '../../context/AuthContext.tsx';
 import type { AppReport, PasswordAuditEntry, User } from '../../types/index.ts';
 import { UserBadges } from '../../components/VerifiedBadge.tsx';
+import { PasswordField } from '../../components/PasswordField.tsx';
 
 type SupportSubTab = 'reset' | 'verify' | 'logs' | 'tickets' | 'security';
 
@@ -349,8 +350,7 @@ export const SupportHelpdeskPanel: React.FC<{ onOpenFeed?: () => void }> = ({ on
             </div>
             <div>
               <label className="block text-xs font-bold text-slate-700 mb-1">Password Baru (Min. 6 Karakter)</label>
-              <input
-                type="password"
+              <PasswordField
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 placeholder="Min. 6 karakter..."

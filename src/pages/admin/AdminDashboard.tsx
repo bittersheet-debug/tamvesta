@@ -96,6 +96,7 @@ import { ImageLightboxModal } from '../../components/ImageLightboxModal.tsx';
 import { UserBadges, resolveBadgeList } from '../../components/VerifiedBadge.tsx';
 import { NotificationBroadcastPanel } from '../../components/NotificationBroadcastPanel.tsx';
 import { ConfirmDeleteModal } from '../../components/ConfirmDeleteModal.tsx';
+import { PasswordField } from '../../components/PasswordField.tsx';
 import { useToast } from '../../context/ToastContext.tsx';
 import { SecurityCenterTab } from './SecurityCenterTab.tsx';
 
@@ -4350,8 +4351,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                 <label className="block text-xs font-bold text-slate-700 mb-1">
                   Password Baru Siswa (Min. 6 Karakter)
                 </label>
-                <input
-                  type="password"
+                <PasswordField
                   value={resetNewPassword}
                   onChange={(e) => setResetNewPassword(e.target.value)}
                   required
@@ -5317,8 +5317,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
 
               <div>
                 <label className="block font-bold text-slate-700 mb-1">Password Baru (Opsional, Min. 6 Karakter)</label>
-                <input
-                  type="password"
+                <PasswordField
                   minLength={6}
                   value={editTeacherForm.password}
                   onChange={(e) => setEditTeacherForm({ ...editTeacherForm, password: e.target.value })}
@@ -5448,8 +5447,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
 
                 <div>
                   <label className="block font-bold text-slate-700 mb-1">Password Awal (Min. 6 Karakter) *</label>
-                  <input
-                    type="text"
+                  <PasswordField
                     required
                     minLength={6}
                     value={newTeacherForm.password}
@@ -5605,8 +5603,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
 
               <div>
                 <label className="block font-bold text-slate-700 mb-1">Password Baru (Opsional, Min. 6 Karakter)</label>
-                <input
-                  type="password"
+                <PasswordField
                   minLength={6}
                   value={editTeacherForm.password}
                   onChange={(e) => setEditTeacherForm({ ...editTeacherForm, password: e.target.value })}
