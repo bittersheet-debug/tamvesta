@@ -535,7 +535,7 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T09:25:36.116Z",
+      "createdAt": "2026-12-03T09:25:36.430Z",
       "updatedAt": "2026-12-03T09:34:53.419Z",
       "isLocked": false,
       "isDeleted": false
@@ -565,7 +565,7 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T09:25:36.116Z",
+      "createdAt": "2026-12-03T09:25:36.430Z",
       "updatedAt": "2026-12-03T09:34:53.419Z",
       "isLocked": false,
       "isDeleted": false
@@ -761,6 +761,43 @@
       "isCustom": true,
       "source": "admin",
       "isDemo": false
+    },
+    {
+      "id": "stu_71e9971d-b89",
+      "username": "paelja",
+      "name": "Rafael Marcello Purba",
+      "role": "siswa",
+      "gender": "Laki-laki",
+      "kelas": "Kelas 8",
+      "passwordHash": "$2b$12$mX0vVTVNlWmpRDZ243aAH.qFQ1a5rHi.GoXlfq2kTjzV6.aMxvmnO",
+      "salt": "bcrypt",
+      "tokenVersion": 0,
+      "mustChangePassword": false,
+      "isActive": true,
+      "isVerified": true,
+      "verified": true,
+      "verifiedAt": "2026-12-03T09:40:32.526Z",
+      "verifiedBy": "Administrator Tamansiswa Batam",
+      "badges": [
+        "blue"
+      ],
+      "badgeType": "blue",
+      "isPermanent": true,
+      "securityMigratedV2": true,
+      "registrationStatus": "approved",
+      "tsidNumber": "TSID-2026-430958",
+      "tsidIssuedAt": "2026-12-03T09:40:32.526Z",
+      "tsidIssuedBy": "Administrator Tamansiswa Batam",
+      "tsidStatus": "active",
+      "tsidVersion": 1,
+      "qrToken": "TAMVESTA:TSID:stu_71e9971d-b89:TSID-2026-430958:v1:f392642f83bad35c",
+      "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Rafael%20Marcello%20Purba&backgroundColor=0284c7",
+      "createdAt": "2026-12-03T09:40:32.526Z",
+      "updatedAt": "2026-12-03T09:40:32.526Z",
+      "isOfficial": true,
+      "isCustom": true,
+      "source": "admin",
+      "isDemo": false
     }
   ],
   "subjects": [],
@@ -850,21 +887,71 @@
   "highlights": [],
   "musicLibraries": [
     {
+      "userId": "stu_dab6b402-dfd",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-03T09:33:00.279Z"
+    },
+    {
       "userId": "user_admin_tamansiswa",
       "favoriteIds": [],
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-03T09:40:14.050Z"
+      "updatedAt": "2026-12-03T09:36:03.968Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BIpeBeDu30btz1Y0Dz9lIVJCC4f2xGHSOtb7fo5wHqaZBod5YymICIvuFbdJzgNMwb0JjklQzirGPb75DADofjE",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgmWv3muqsNZJjlx6M\nghjZhEthJcz7bXu1T73TElWYcXuhRANCAASKXgXg7t9G7c9WNA8/ZSFSQguH9sRh\n0jrW+36OcB6mmQaHeWMpiAiL7hW3Sc4DTMG9CY5JUM4qxj2++QwA6H4x\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BI94fzuihA0MGgl7oUeYWohP-ny90Dnk8Qvf3w7iVy-9rXoTxQOhGMiANb5tIFw3bAIknkAyAyPMacKrEy7TIXA",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgkU34TqsQLhEg7bgp\nAHD/73x6ldSp/S2gQZ+EfPoDSHShRANCAASPeH87ooQNDBoJe6FHmFqIT/p8vdA5\n5PEL398O4lcvva16E8UDoRjIgDW+bSBcN2wCJJ5AMgMjzGnCqxMu0yFw\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
+    {
+      "id": "notif_1796290832898_vg81u",
+      "title": "AKUN BARU DITAMBAHKAN",
+      "message": "Admin lain (Administrator Tamansiswa Batam) telah menambahkan akun baru ke sistem TAMVESTA: Rafael Marcello Purba (@paelja • Role: Siswa).",
+      "type": "admin_account_event",
+      "isImportant": true,
+      "linkType": "students",
+      "linkId": "stu_71e9971d-b89",
+      "targetRole": "admin",
+      "targetRoles": [
+        "admin"
+      ],
+      "excludeUserId": "user_admin_tamansiswa",
+      "excludeDeviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "dedupeKey": "admin_acct:created:stu_71e9971d-b89:created_once",
+      "actorId": "user_admin_tamansiswa",
+      "actorName": "Administrator Tamansiswa Batam",
+      "statusLabel": "Status: Berhasil ditambahkan.",
+      "metadata": {
+        "action": "created",
+        "targetUserId": "stu_71e9971d-b89",
+        "targetUsername": "paelja",
+        "targetName": "Rafael Marcello Purba",
+        "targetRole": "siswa"
+      },
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-03T09:40:32.898Z"
+    },
+    {
+      "id": "notif_1796290832894_nemqc",
+      "title": "🎓 Akun & TSID Digital Aktif",
+      "message": "Selamat datang Rafael Marcello Purba! Kartu Tanda Siswa Digital (TSID: TSID-2026-430958) Anda telah resmi diterbitkan dengan status terverifikasi.",
+      "type": "system",
+      "isImportant": false,
+      "linkType": "tsid",
+      "linkId": "stu_71e9971d-b89",
+      "targetUserId": "stu_71e9971d-b89",
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-03T09:40:32.894Z"
+    },
     {
       "id": "notif_1796290772117_64s3z",
       "title": "AKUN BARU DITAMBAHKAN",
@@ -1196,6 +1283,66 @@
   "gameRooms": [],
   "refreshSignals": [
     {
+      "id": "sig_1796290832896_6lj2",
+      "userId": "stu_71e9971d-b89",
+      "userName": "Rafael Marcello Purba",
+      "userUsername": "paelja",
+      "userKelas": "Kelas 8",
+      "timestamp": "2026-12-03T09:40:32.896Z",
+      "formattedTime": "09.40.32 WIB",
+      "status": "received"
+    },
+    {
+      "id": "sig_1796290791523_b38j",
+      "userId": "user_admin_tamansiswa",
+      "userName": "Administrator Tamansiswa Batam",
+      "userUsername": "TAMANSISWA",
+      "userKelas": "-",
+      "timestamp": "2026-12-03T09:39:51.523Z",
+      "formattedTime": "09.39.51 WIB",
+      "status": "received"
+    },
+    {
+      "id": "sig_1796290772115_v30x",
+      "userId": "stu_245c4da4-1cc",
+      "userName": "Antonius Rafael Valencia Sinaga",
+      "userUsername": "antongantengbangets",
+      "userKelas": "Kelas 8",
+      "timestamp": "2026-12-03T09:39:32.114Z",
+      "formattedTime": "09.39.32 WIB",
+      "status": "received"
+    },
+    {
+      "id": "sig_1796290721523_0upc",
+      "userId": "stu_727872c7-adc",
+      "userName": "Ibrahim Al Asrhy",
+      "userUsername": "al510",
+      "userKelas": "Kelas 9",
+      "timestamp": "2026-12-03T09:38:41.522Z",
+      "formattedTime": "09.38.41 WIB",
+      "status": "received"
+    },
+    {
+      "id": "sig_1796290661291_mg78",
+      "userId": "user_admin_tamansiswa",
+      "userName": "Administrator Tamansiswa Batam",
+      "userUsername": "TAMANSISWA",
+      "userKelas": "-",
+      "timestamp": "2026-12-03T09:37:41.291Z",
+      "formattedTime": "09.37.41 WIB",
+      "status": "received"
+    },
+    {
+      "id": "sig_1796290613463_cx1a",
+      "userId": "user_admin_tamansiswa",
+      "userName": "Administrator Tamansiswa Batam",
+      "userUsername": "TAMANSISWA",
+      "userKelas": "-",
+      "timestamp": "2026-12-03T09:36:53.437Z",
+      "formattedTime": "09.36.53 WIB",
+      "status": "received"
+    },
+    {
       "id": "sig_1794044519462_c63l",
       "userKelas": "-",
       "timestamp": "2026-11-07T09:41:59.462Z",
@@ -1219,6 +1366,24 @@
   "schedules": [],
   "deviceSessions": [
     {
+      "id": "sess_1796290371609_zh3a",
+      "deviceName": "itel A6611L",
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Aplikasi TAMVESTA (APK)",
+      "isCurrent": true,
+      "userId": "stu_dab6b402-dfd",
+      "username": "kimel",
+      "userName": "Alvaro Pratama Herlen",
+      "userRole": "siswa",
+      "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "ip": "103.124.196.131",
+      "ipAddress": "103.124.196.131",
+      "lastActivityAt": "2026-12-03T09:32:58.951Z",
+      "lastActive": "2026-12-03T09:32:58.951Z",
+      "createdAt": "2026-12-03T09:32:52.500Z"
+    },
+    {
       "deviceType": "desktop",
       "os": "Windows",
       "browser": "Chrome",
@@ -1240,41 +1405,6 @@
       "os": "Android",
       "browser": "Chrome",
       "deviceName": "Android (Chrome)",
-      "id": "sess_1796290441098_k5kc1",
-      "userId": "user_admin_tamansiswa",
-      "username": "TAMANSISWA",
-      "userName": "Administrator Tamansiswa Batam",
-      "userRole": "admin",
-      "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
-      "ip": "103.124.196.131",
-      "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T09:40:14.050Z",
-      "lastActive": "2026-12-03T09:38:45.488Z",
-      "createdAt": "2026-12-03T09:33:41.441Z"
-    },
-    {
-      "id": "sess_1796290371609_zh3a",
-      "deviceName": "itel A6611L",
-      "deviceType": "mobile",
-      "os": "Android",
-      "browser": "Aplikasi TAMVESTA (APK)",
-      "isCurrent": true,
-      "userId": "stu_dab6b402-dfd",
-      "username": "kimel",
-      "userName": "Alvaro Pratama Herlen",
-      "userRole": "siswa",
-      "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
-      "ip": "103.124.196.131",
-      "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T09:32:58.951Z",
-      "lastActive": "2026-12-03T09:32:58.951Z",
-      "createdAt": "2026-12-03T09:32:52.500Z"
-    },
-    {
-      "deviceType": "mobile",
-      "os": "Android",
-      "browser": "Chrome",
-      "deviceName": "Android (Chrome)",
       "id": "sess_1796290417092_s3x1c",
       "userId": "user_admin_tamansiswa",
       "username": "TAMANSISWA",
@@ -1285,6 +1415,23 @@
       "ipAddress": "103.124.196.131",
       "lastActivityAt": "2026-12-03T09:33:41.441Z",
       "lastActive": "2026-12-03T09:33:41.441Z",
+      "createdAt": "2026-12-03T09:33:41.441Z"
+    },
+    {
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceName": "Android (Chrome)",
+      "id": "sess_1796290441098_k5kc1",
+      "userId": "user_admin_tamansiswa",
+      "username": "TAMANSISWA",
+      "userName": "Administrator Tamansiswa Batam",
+      "userRole": "admin",
+      "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "ip": "103.124.196.131",
+      "ipAddress": "103.124.196.131",
+      "lastActivityAt": "2026-12-03T09:40:32.905Z",
+      "lastActive": "2026-12-03T09:38:45.488Z",
       "createdAt": "2026-12-03T09:33:41.441Z"
     }
   ],
@@ -1339,6 +1486,16 @@
     }
   ],
   "activityLogs": [
+    {
+      "type": "account_created",
+      "title": "Pembuatan Akun Siswa & Penerbitan TSID",
+      "description": "Akun Siswa @paelja (Rafael Marcello Purba - Kelas 8) & TSID TSID-2026-430958 berhasil diterbitkan oleh Administrator Tamansiswa Batam (Centang Biru Otomatis).",
+      "userId": "stu_71e9971d-b89",
+      "userName": "Rafael Marcello Purba",
+      "userRole": "siswa",
+      "id": "log_1796290832892_qzoy",
+      "timestamp": "2026-12-03T09:40:32.892Z"
+    },
     {
       "type": "account_created",
       "title": "Pembuatan Akun Siswa & Penerbitan TSID",
@@ -2088,6 +2245,22 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "account",
+      "action": "account_created",
+      "severity": "info",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "TAMANSISWA",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "stu_71e9971d-b89",
+      "targetUsername": "paelja",
+      "summary": "Akun siswa @paelja dibuat oleh Administrator (verified=true)",
+      "details": "TSID: TSID-2026-430958, Kelas: Kelas 8",
+      "id": "audit_1796290832894_9cc37a",
+      "timestamp": "2026-12-03T09:40:32.894Z",
+      "integrityHash": "34213e51c640d655a1483de3e6d7c6de5651084eec51b0e002260b75e13d8f74"
+    },
     {
       "category": "account",
       "action": "account_created",
@@ -3429,5 +3602,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 686
+  "syncVersion": 705
 }
