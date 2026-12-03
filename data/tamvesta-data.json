@@ -55,17 +55,19 @@
       "name": "Titus Wahyu Diatmiko",
       "role": "kepala_sekolah",
       "jabatan": "Pemimpin Perguruan Tamansiswa Batam",
-      "passwordHash": "7dd29aec05047cb429765f8084cb63dabe0f397a7dfd27b0101514b7548eaccf52bf92027f94cd833423dd2594b133c90345209b5b5edf090c2590adeb03e172",
-      "salt": "c3055e0cce411d3b3ce647d9521cc741",
+      "passwordHash": "$2b$12$LLGO42y3J9z5gbyNDPaIqOZ8bTa31/8Qczx1HC1z8vp37WS.9r/Xe",
+      "salt": "bcrypt",
       "mustChangePassword": false,
       "isActive": true,
       "qrToken": "TAMVESTA:STUDENT:user_staff_titus_yayasan:6cbaf18c0cf01ff8",
       "createdAt": "2026-10-24T08:22:46.837Z",
-      "updatedAt": "2026-10-24T08:22:46.837Z",
-      "tokenVersion": 0,
+      "updatedAt": "2026-12-03T07:07:07.085Z",
+      "tokenVersion": 1,
       "isVerified": true,
       "badgeType": "blue",
-      "verified": true
+      "verified": true,
+      "passwordChanged": false,
+      "passwordUpdatedAt": "2026-12-03T07:07:07.085Z"
     },
     {
       "id": "user_staff_margaretha_h",
@@ -1071,6 +1073,22 @@
       "actorUsername": "Administrator Tamansiswa Batam",
       "actorName": "Administrator Tamansiswa Batam",
       "actorRole": "admin",
+      "targetUserId": "user_staff_titus_yayasan",
+      "targetUsername": "titus.yayasan",
+      "summary": "Password sementara diterbitkan untuk @titus.yayasan",
+      "details": "Wajib diganti saat login berikutnya.",
+      "id": "audit_1796281627086_0a50a0",
+      "timestamp": "2026-12-03T07:07:07.086Z",
+      "integrityHash": "8b8b3d691c1e2568fa15a5ac1a8a23c63556f9532e15bf8a14a5e499058e7e93"
+    },
+    {
+      "category": "security",
+      "action": "temp_password_set",
+      "severity": "warning",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "Administrator Tamansiswa Batam",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
       "targetUserId": "user_support_helpdesk",
       "targetUsername": "Support",
       "summary": "Password sementara diterbitkan untuk @Support",
@@ -1466,5 +1484,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 116
+  "syncVersion": 122
 }
