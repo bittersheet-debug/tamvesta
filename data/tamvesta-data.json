@@ -569,6 +569,8 @@
       "role": "siswa",
       "gender": "Laki-laki",
       "kelas": "Kelas 8",
+      "phone": "0895410591097",
+      "email": "paro.pratama.herlenn@gmail.com",
       "passwordHash": "$2b$12$8AXthfwuYeON428TMVF/O.4h5LOiXpE5.QsxHAp26wnGweqEe8s1y",
       "salt": "bcrypt",
       "tokenVersion": 0,
@@ -594,7 +596,7 @@
       "qrToken": "TAMVESTA:TSID:stu_dab6b402-dfd:TSID-2026-740937:v1:87a5316b1b5d37cf",
       "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Alvaro%20Pratama%20Herlen&backgroundColor=0284c7",
       "createdAt": "2026-12-03T09:27:47.859Z",
-      "updatedAt": "2026-12-03T09:28:05.941Z",
+      "updatedAt": "2026-12-03T09:29:12.521Z",
       "isOfficial": true,
       "isCustom": true,
       "source": "admin",
@@ -892,7 +894,7 @@
       "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T09:28:48.866Z",
+      "lastActivityAt": "2026-12-03T09:29:12.521Z",
       "lastActive": "2026-12-03T09:28:48.753Z",
       "createdAt": "2026-12-03T09:28:43.567Z"
     },
@@ -2907,5 +2909,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 417
+  "syncVersion": 424
 }
