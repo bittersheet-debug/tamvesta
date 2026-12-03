@@ -532,8 +532,8 @@
       "isLocked": false,
       "isDeleted": false,
       "passwordUpdatedAt": "2026-12-03T07:07:18.127Z",
-      "failedLoginCount": 1,
-      "lastFailedLoginAt": "2026-12-03T07:07:42.359Z"
+      "failedLoginCount": 2,
+      "lastFailedLoginAt": "2026-12-03T07:07:52.882Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -937,6 +937,24 @@
   "hasSeededDefaultNotifications": true,
   "loginHistory": [
     {
+      "id": "lh_1796281672882_696738",
+      "userId": "user_support_helpdesk",
+      "username": "Support",
+      "name": "Support Bantuan Akun TAMVESTA",
+      "role": "support",
+      "status": "failed",
+      "reason": "Password tidak sesuai",
+      "ipAddress": "103.124.196.131",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "deviceName": "Windows (Chrome)",
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
+      "isSuspicious": false,
+      "timestamp": "2026-12-03T07:07:52.882Z"
+    },
+    {
       "id": "lh_1796281662359_db93d3",
       "userId": "user_support_helpdesk",
       "username": "Support",
@@ -1070,6 +1088,23 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "auth",
+      "action": "login_failed",
+      "severity": "warning",
+      "actorId": "user_support_helpdesk",
+      "actorUsername": "Support",
+      "actorName": "Support Bantuan Akun TAMVESTA",
+      "actorRole": "support",
+      "targetUserId": "user_support_helpdesk",
+      "targetUsername": "Support",
+      "summary": "Percobaan login ditolak (failed) untuk \"support\": Password tidak sesuai",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Windows (Chrome)",
+      "id": "audit_1796281672882_d6accf",
+      "timestamp": "2026-12-03T07:07:52.882Z",
+      "integrityHash": "69a0003005775aa81da92e4a57d5de606c84ec257b74afae2a1e7a199bbaa648"
+    },
     {
       "category": "auth",
       "action": "login_failed",
@@ -1686,5 +1721,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 149
+  "syncVersion": 152
 }
