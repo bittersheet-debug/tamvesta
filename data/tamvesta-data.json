@@ -960,6 +960,21 @@
   "hasSeededDefaultNotifications": true,
   "loginHistory": [
     {
+      "id": "lh_1796282884901_b5ddd7",
+      "username": "joelx",
+      "status": "failed",
+      "reason": "Username tidak terdaftar",
+      "ipAddress": "103.196.179.131",
+      "userAgent": "Mozilla/5.0 (Linux; Android 11; CPH2239 Build/RP1A.200720.011; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/157.0.8103.50 Mobile Safari/537.36",
+      "deviceName": "Android (Chrome)",
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceId": "dev_b0795a3a-632e-449d-bae5-5c580eaf3934",
+      "isSuspicious": false,
+      "timestamp": "2026-12-03T07:28:04.901Z"
+    },
+    {
       "id": "lh_1796282771427_0ea83b",
       "username": "joelx",
       "status": "failed",
@@ -1389,6 +1404,22 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "auth",
+      "action": "login_failed",
+      "severity": "warning",
+      "actorId": "unknown",
+      "actorUsername": "joelx",
+      "actorName": "joelx",
+      "actorRole": "unknown",
+      "targetUsername": "joelx",
+      "summary": "Percobaan login ditolak (failed) untuk \"joelx\": Username tidak terdaftar",
+      "ipAddress": "103.196.179.131",
+      "deviceInfo": "Android (Chrome)",
+      "id": "audit_1796282884901_0a8e69",
+      "timestamp": "2026-12-03T07:28:04.901Z",
+      "integrityHash": "356e0240ca9f615b2d2abe5c03483b40304066c0f091c2a96f043a2c1041234a"
+    },
     {
       "category": "auth",
       "action": "login_failed",
@@ -2420,5 +2451,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 254
+  "syncVersion": 257
 }
