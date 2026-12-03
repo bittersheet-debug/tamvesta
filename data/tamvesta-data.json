@@ -25,8 +25,11 @@
       "isPermanent": true,
       "securityMigratedV2": true,
       "passwordChanged": false,
-      "failedLoginCount": 1,
-      "lastFailedLoginAt": "2026-12-03T07:04:22.049Z"
+      "failedLoginCount": 0,
+      "lastFailedLoginAt": "2026-12-03T07:04:22.049Z",
+      "lastLoginAt": "2026-12-03T07:04:32.264Z",
+      "lastLoginIp": "103.124.196.131",
+      "lastLoginDevice": "Windows (Chrome)"
     },
     {
       "id": "user_staff_bambang_kepsek",
@@ -634,6 +637,18 @@
   "notes": [],
   "notifications": [
     {
+      "id": "notif_1796281472265_oub7q",
+      "title": "⚠️ Login dari Perangkat Baru Terdeteksi",
+      "message": "Akun @TAMANSISWA baru saja login melalui Windows (Chrome) (IP: 103.124.196.131). Jika bukan Anda, segera ganti kata sandi dan hubungi Administrator.",
+      "type": "security",
+      "isImportant": true,
+      "linkType": "none",
+      "targetUserId": "user_admin_tamansiswa",
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-03T07:04:32.265Z"
+    },
+    {
       "id": "notif_1794044519451_8fhlo",
       "title": "✅ Pendaftaran Siswa Di-ACC",
       "message": "Pendaftaran akun siswa Siswa Percobaan PPDB (@test.siswa.1794044519232) telah disetujui (ACC) oleh Admin Penguji. Akun kini aktif.",
@@ -723,6 +738,23 @@
   "schedules": [],
   "deviceSessions": [
     {
+      "id": "sess_1796281472262_ev064",
+      "userId": "user_admin_tamansiswa",
+      "username": "TAMANSISWA",
+      "userName": "Administrator Tamansiswa Batam",
+      "userRole": "admin",
+      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
+      "deviceName": "Windows (Chrome)",
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "ip": "103.124.196.131",
+      "ipAddress": "103.124.196.131",
+      "lastActive": "2026-12-03T07:04:32.263Z",
+      "lastActivityAt": "2026-12-03T07:04:32.262Z",
+      "createdAt": "2026-12-03T07:04:32.263Z"
+    },
+    {
       "id": "sess_1796277291311_9roah",
       "userId": "user_admin_tamansiswa",
       "username": "TAMANSISWA",
@@ -797,6 +829,25 @@
   "hasSeededDefaultClasses": false,
   "hasSeededDefaultNotifications": true,
   "loginHistory": [
+    {
+      "id": "lh_1796281472267_c6aeac",
+      "userId": "user_admin_tamansiswa",
+      "username": "TAMANSISWA",
+      "name": "Administrator Tamansiswa Batam",
+      "role": "admin",
+      "status": "success",
+      "reason": "Login terverifikasi",
+      "ipAddress": "103.124.196.131",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "deviceName": "Windows (Chrome)",
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
+      "isSuspicious": true,
+      "suspiciousReason": "Login dari perangkat/jaringan baru: Windows (Chrome) (103.124.196.131)",
+      "timestamp": "2026-12-03T07:04:32.264Z"
+    },
     {
       "id": "lh_1796281462049_128570",
       "userId": "user_admin_tamansiswa",
@@ -878,8 +929,57 @@
       "timestamp": "2026-12-03T05:54:51.314Z"
     }
   ],
-  "suspiciousActivities": [],
+  "suspiciousActivities": [
+    {
+      "id": "susp_1796281472264_19b106",
+      "type": "new_device",
+      "severity": "high",
+      "userId": "user_admin_tamansiswa",
+      "username": "TAMANSISWA",
+      "title": "Deteksi Login Perangkat Baru",
+      "description": "@TAMANSISWA masuk dari Windows (Chrome) dengan IP 103.124.196.131.",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Windows (Chrome)",
+      "status": "open",
+      "timestamp": "2026-12-03T07:04:32.264Z"
+    }
+  ],
   "securityAuditLogs": [
+    {
+      "category": "auth",
+      "action": "login_success",
+      "severity": "info",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "TAMANSISWA",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "user_admin_tamansiswa",
+      "targetUsername": "TAMANSISWA",
+      "summary": "Login berhasil oleh @TAMANSISWA (Windows (Chrome))",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Windows (Chrome)",
+      "id": "audit_1796281472266_7e3eca",
+      "timestamp": "2026-12-03T07:04:32.266Z",
+      "integrityHash": "8c87049b1da4a034eade6777a33eb410767999e42f4321a390f594dbaa6cdc44"
+    },
+    {
+      "category": "security",
+      "action": "suspicious_detected",
+      "severity": "critical",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "TAMANSISWA",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "user_admin_tamansiswa",
+      "targetUsername": "TAMANSISWA",
+      "summary": "Deteksi Login Perangkat Baru",
+      "details": "@TAMANSISWA masuk dari Windows (Chrome) dengan IP 103.124.196.131.",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Windows (Chrome)",
+      "id": "audit_1796281472264_115ff7",
+      "timestamp": "2026-12-03T07:04:32.264Z",
+      "integrityHash": "5d8b70332bb09357e6118f93811f016db76b724422d0e854bc752df7256ac655"
+    },
     {
       "category": "auth",
       "action": "login_failed",
@@ -1047,5 +1147,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 34
+  "syncVersion": 40
 }
