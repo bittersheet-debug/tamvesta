@@ -687,6 +687,43 @@
       "isCustom": true,
       "source": "admin",
       "isDemo": false
+    },
+    {
+      "id": "stu_727872c7-adc",
+      "username": "al510",
+      "name": "Ibrahim Al Asrhy",
+      "role": "siswa",
+      "gender": "Laki-laki",
+      "kelas": "Kelas 9",
+      "passwordHash": "$2b$12$GeEAy3C7d3O/8wVOqKTt0u/.mdKpyM8IpFuvcn6ksVtklldE8O.Qu",
+      "salt": "bcrypt",
+      "tokenVersion": 0,
+      "mustChangePassword": false,
+      "isActive": true,
+      "isVerified": true,
+      "verified": true,
+      "verifiedAt": "2026-12-03T09:38:41.131Z",
+      "verifiedBy": "Administrator Tamansiswa Batam",
+      "badges": [
+        "blue"
+      ],
+      "badgeType": "blue",
+      "isPermanent": true,
+      "securityMigratedV2": true,
+      "registrationStatus": "approved",
+      "tsidNumber": "TSID-2026-945507",
+      "tsidIssuedAt": "2026-12-03T09:38:41.131Z",
+      "tsidIssuedBy": "Administrator Tamansiswa Batam",
+      "tsidStatus": "active",
+      "tsidVersion": 1,
+      "qrToken": "TAMVESTA:TSID:stu_727872c7-adc:TSID-2026-945507:v1:57308578a0d7260f",
+      "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Ibrahim%20Al%20Asrhy&backgroundColor=0284c7",
+      "createdAt": "2026-12-03T09:38:41.131Z",
+      "updatedAt": "2026-12-03T09:38:41.131Z",
+      "isOfficial": true,
+      "isCustom": true,
+      "source": "admin",
+      "isDemo": false
     }
   ],
   "subjects": [],
@@ -799,6 +836,48 @@
   },
   "notes": [],
   "notifications": [
+    {
+      "id": "notif_1796290721525_zrv53",
+      "title": "AKUN BARU DITAMBAHKAN",
+      "message": "Admin lain (Administrator Tamansiswa Batam) telah menambahkan akun baru ke sistem TAMVESTA: Ibrahim Al Asrhy (@al510 • Role: Siswa).",
+      "type": "admin_account_event",
+      "isImportant": true,
+      "linkType": "students",
+      "linkId": "stu_727872c7-adc",
+      "targetRole": "admin",
+      "targetRoles": [
+        "admin"
+      ],
+      "excludeUserId": "user_admin_tamansiswa",
+      "excludeDeviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "dedupeKey": "admin_acct:created:stu_727872c7-adc:created_once",
+      "actorId": "user_admin_tamansiswa",
+      "actorName": "Administrator Tamansiswa Batam",
+      "statusLabel": "Status: Berhasil ditambahkan.",
+      "metadata": {
+        "action": "created",
+        "targetUserId": "stu_727872c7-adc",
+        "targetUsername": "al510",
+        "targetName": "Ibrahim Al Asrhy",
+        "targetRole": "siswa"
+      },
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-03T09:38:41.525Z"
+    },
+    {
+      "id": "notif_1796290721520_zqgtw",
+      "title": "🎓 Akun & TSID Digital Aktif",
+      "message": "Selamat datang Ibrahim Al Asrhy! Kartu Tanda Siswa Digital (TSID: TSID-2026-945507) Anda telah resmi diterbitkan dengan status terverifikasi.",
+      "type": "system",
+      "isImportant": false,
+      "linkType": "tsid",
+      "linkId": "stu_727872c7-adc",
+      "targetUserId": "stu_727872c7-adc",
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-03T09:38:41.520Z"
+    },
     {
       "id": "notif_1796290652784_131vz",
       "title": "AKUN BARU DITAMBAHKAN",
@@ -1046,6 +1125,16 @@
   "gameRooms": [],
   "refreshSignals": [
     {
+      "id": "sig_1796290721523_0upc",
+      "userId": "stu_727872c7-adc",
+      "userName": "Ibrahim Al Asrhy",
+      "userUsername": "al510",
+      "userKelas": "Kelas 9",
+      "timestamp": "2026-12-03T09:38:41.522Z",
+      "formattedTime": "09.38.41 WIB",
+      "status": "received"
+    },
+    {
       "id": "sig_1796290661291_mg78",
       "userId": "user_admin_tamansiswa",
       "userName": "Administrator Tamansiswa Batam",
@@ -1209,6 +1298,16 @@
     }
   ],
   "activityLogs": [
+    {
+      "type": "account_created",
+      "title": "Pembuatan Akun Siswa & Penerbitan TSID",
+      "description": "Akun Siswa @al510 (Ibrahim Al Asrhy - Kelas 9) & TSID TSID-2026-945507 berhasil diterbitkan oleh Administrator Tamansiswa Batam (Centang Biru Otomatis).",
+      "userId": "stu_727872c7-adc",
+      "userName": "Ibrahim Al Asrhy",
+      "userRole": "siswa",
+      "id": "log_1796290721518_qzsp",
+      "timestamp": "2026-12-03T09:38:41.518Z"
+    },
     {
       "type": "account_created",
       "title": "Pembuatan Akun Siswa & Penerbitan TSID",
@@ -1938,6 +2037,22 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "account",
+      "action": "account_created",
+      "severity": "info",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "TAMANSISWA",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "stu_727872c7-adc",
+      "targetUsername": "al510",
+      "summary": "Akun siswa @al510 dibuat oleh Administrator (verified=true)",
+      "details": "TSID: TSID-2026-945507, Kelas: Kelas 9",
+      "id": "audit_1796290721520_414401",
+      "timestamp": "2026-12-03T09:38:41.520Z",
+      "integrityHash": "1ea1f44645ab4a1a634136c2386c2821db46b95d4395e7fad106414f5799308c"
+    },
     {
       "category": "account",
       "action": "account_created",
@@ -3247,5 +3362,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 617
+  "syncVersion": 640
 }
