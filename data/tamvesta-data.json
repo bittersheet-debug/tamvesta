@@ -535,7 +535,7 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T11:21:20.239Z",
+      "createdAt": "2026-12-03T11:21:14.605Z",
       "updatedAt": "2026-12-03T11:21:20.239Z",
       "isLocked": false,
       "isDeleted": false
@@ -565,7 +565,7 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T11:21:20.239Z",
+      "createdAt": "2026-12-03T11:21:14.605Z",
       "updatedAt": "2026-12-03T11:21:20.239Z",
       "isLocked": false,
       "isDeleted": false
@@ -646,7 +646,7 @@
       "qrToken": "TAMVESTA:TSID:stu_91a3b662-b2f:TSID-2026-531276:v1:bf7514bb42e047c3",
       "avatarUrl": "https://api.dicebear.com/7.x/initials/svg?seed=Joel%20Arjuna%20Sihombing&backgroundColor=0284c7",
       "createdAt": "2026-12-03T09:34:50.510Z",
-      "updatedAt": "2026-12-03T09:34:50.510Z",
+      "updatedAt": "2026-12-03T11:21:41.134Z",
       "isOfficial": true,
       "isCustom": true,
       "source": "admin",
@@ -654,7 +654,9 @@
       "failedLoginCount": 0,
       "lastLoginAt": "2026-12-03T11:21:15.289Z",
       "lastLoginIp": "103.196.179.131",
-      "lastLoginDevice": "Android (Chrome)"
+      "lastLoginDevice": "Android (Chrome)",
+      "phone": "085371029722",
+      "email": "joel.nababan51@gmail.com"
     },
     {
       "id": "stu_40745c93-f5b",
@@ -890,11 +892,20 @@
   ],
   "stories": [],
   "highlights": [],
-  "musicLibraries": [],
+  "musicLibraries": [
+    {
+      "userId": "stu_91a3b662-b2f",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-03T11:21:19.478Z"
+    }
+  ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BGRRqy_Ql1yFJ4fWimyAQOLuotZhn-NS_aXBEiK5fI8OhnGx4bmRYBl_trXCtj4xlps6G8P2WYXoVX-DyYTRXKY",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgEedhmJH9uLgCHKDY\ntI75lwCTeVutxFpkWDgUnXI44q+hRANCAARkUasv0JdchSeH1opsgEDi7qLWYZ/j\nUv2lwRIiuXyPDoZxseG5kWAZf7a1wrY+MZabOhvD9lmF6FV/g8mE0Vym\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BDh-ZsqV9DoiV2XeSnm8OXvN-et-IIbcefk6cjOQMK97vnNm2z4TuL4GEZ7jlJhRDDMEHl2nB9gKeuEUOshRW6o",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgIp/T/Kewx0gBN5IE\nDTxRKmRAxY3T1UY19pmIz/CGceGhRANCAAQ4fmbKlfQ6Ildl3kp5vDl7zfnrfiCG\n3Hn5OnIzkDCve75zZts+E7i+BhGe45SYUQwzBB5dpwfYCnrhFDrIUVuq\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1306,7 +1317,7 @@
       "deviceId": "dev_b0795a3a-632e-449d-bae5-5c580eaf3934",
       "ip": "103.196.179.131",
       "ipAddress": "103.196.179.131",
-      "lastActivityAt": "2026-12-03T11:21:22.439Z",
+      "lastActivityAt": "2026-12-03T11:21:41.134Z",
       "lastActive": "2026-12-03T11:21:20.542Z",
       "createdAt": "2026-12-03T11:21:15.285Z"
     },
@@ -3582,5 +3593,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 723
+  "syncVersion": 731
 }
