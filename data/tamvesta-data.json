@@ -532,8 +532,8 @@
       "isLocked": false,
       "isDeleted": false,
       "passwordUpdatedAt": "2026-12-03T07:07:18.127Z",
-      "failedLoginCount": 3,
-      "lastFailedLoginAt": "2026-12-03T07:09:20.371Z"
+      "failedLoginCount": 4,
+      "lastFailedLoginAt": "2026-12-03T07:12:38.577Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -955,6 +955,24 @@
   "hasSeededDefaultNotifications": true,
   "loginHistory": [
     {
+      "id": "lh_1796281958577_ab3d89",
+      "userId": "user_support_helpdesk",
+      "username": "Support",
+      "name": "Support Bantuan Akun TAMVESTA",
+      "role": "support",
+      "status": "failed",
+      "reason": "Password tidak sesuai",
+      "ipAddress": "103.124.196.131",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "deviceName": "Windows (Chrome)",
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
+      "isSuspicious": false,
+      "timestamp": "2026-12-03T07:12:38.577Z"
+    },
+    {
       "id": "lh_1796281880109_c6a67c",
       "userId": "user_admin_tamansiswa",
       "username": "TAMANSISWA",
@@ -1178,6 +1196,23 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "auth",
+      "action": "login_failed",
+      "severity": "warning",
+      "actorId": "user_support_helpdesk",
+      "actorUsername": "Support",
+      "actorName": "Support Bantuan Akun TAMVESTA",
+      "actorRole": "support",
+      "targetUserId": "user_support_helpdesk",
+      "targetUsername": "Support",
+      "summary": "Percobaan login ditolak (failed) untuk \"support\": Password tidak sesuai",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Windows (Chrome)",
+      "id": "audit_1796281958577_e203f9",
+      "timestamp": "2026-12-03T07:12:38.577Z",
+      "integrityHash": "7cf59c42db24f353dca3080fcfdf59fd19cbf57aa68d1fe1cdde3fba9bd74240"
+    },
     {
       "category": "auth",
       "action": "logout",
@@ -1915,5 +1950,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 188
+  "syncVersion": 191
 }
