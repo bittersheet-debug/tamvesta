@@ -507,9 +507,9 @@
       "role": "support",
       "jabatan": "Layanan Bantuan Akun & Keamanan Password",
       "isSupportHelpdesk": true,
-      "passwordHash": "$2b$12$pfqjcK9q4NPIeE5LuNxYWuFbs5KfTAyUwMUnJXajmojphIlLfYzL2",
+      "passwordHash": "$2b$12$yP5p31YyRSPI2C3mzQlbF./MYbAS7ywCzauCL/w69DYkirOFpJ4P.",
       "salt": "bcrypt",
-      "tokenVersion": 4,
+      "tokenVersion": 5,
       "mustChangePassword": false,
       "passwordChanged": false,
       "isActive": true,
@@ -527,11 +527,13 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T07:04:41.645Z",
-      "updatedAt": "2026-12-03T07:07:12.809Z",
+      "createdAt": "2026-12-03T07:04:41.652Z",
+      "updatedAt": "2026-12-03T07:07:18.127Z",
       "isLocked": false,
       "isDeleted": false,
-      "passwordUpdatedAt": "2026-12-03T07:07:12.809Z"
+      "passwordUpdatedAt": "2026-12-03T07:07:18.127Z",
+      "failedLoginCount": 3,
+      "lastFailedLoginAt": "2026-12-03T07:09:20.371Z"
     },
     {
       "id": "user_osis_tamansiswa",
@@ -558,7 +560,7 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T07:04:41.645Z",
+      "createdAt": "2026-12-03T07:04:41.652Z",
       "updatedAt": "2026-12-03T07:04:41.857Z",
       "isLocked": false,
       "isDeleted": false
@@ -656,13 +658,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-03T07:11:31.838Z"
+      "updatedAt": "2026-12-03T07:11:29.449Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BK0BVsj-4FFm8MrYLpiHiB9CcY2uJutn3mwMMCnXAJGX3yZxBYmy1GKxeANnkBRLhUll1kJc9Ed_5-6Y4RppKdU",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg1LYCNNw/IClmzZmX\nPDHJTDw8eRvffvbuA51Vnp6KG0yhRANCAAStAVbI/uBRZvDK2C6Yh4gfQnGNribr\nZ95sDDAp1wCRl98mcQWJstRisXgDZ5AUS4VJZdZCXPRHf+fumOEaaSnV\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BPB_oW12EIjJJ6prgv-P1nd53Hk9D1rJ84nrxBbBbW6HqZyWKzUKTQY1fUZFt96zf_1KOZ4r8sdQbLQL2pGJ9eU",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgOwyOOHs2jFHVwUwr\nFJn6MfgimVzFXoMwRMG15TzYTa+hRANCAATwf6FtdhCIySeqa4L/j9Z3edx5PQ9a\nyfOJ68QWwW1uh6mclis1Ck0GNX1GRbfes3/9SjmeK/LHUGy0C9qRifXl\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -768,23 +770,6 @@
   "schedules": [],
   "deviceSessions": [
     {
-      "deviceType": "desktop",
-      "os": "Windows",
-      "browser": "Chrome",
-      "deviceName": "Windows (Chrome)",
-      "id": "sess_1796281472262_ev064",
-      "userId": "user_admin_tamansiswa",
-      "username": "TAMANSISWA",
-      "userName": "Administrator Tamansiswa Batam",
-      "userRole": "admin",
-      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
-      "ip": "103.124.196.131",
-      "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T07:07:16.750Z",
-      "lastActive": "2026-12-03T07:06:09.312Z",
-      "createdAt": "2026-12-03T07:04:32.263Z"
-    },
-    {
       "id": "sess_1796277291311_9roah",
       "userId": "user_admin_tamansiswa",
       "username": "TAMANSISWA",
@@ -806,6 +791,23 @@
       "os": "Windows",
       "browser": "Chrome",
       "deviceName": "Windows (Chrome)",
+      "id": "sess_1796281780184_2uhsy",
+      "userId": "user_admin_tamansiswa",
+      "username": "TAMANSISWA",
+      "userName": "Administrator Tamansiswa Batam",
+      "userRole": "admin",
+      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
+      "ip": "103.124.196.131",
+      "ipAddress": "103.124.196.131",
+      "lastActivityAt": "2026-12-03T07:09:55.211Z",
+      "lastActive": "2026-12-03T07:09:43.782Z",
+      "createdAt": "2026-12-03T07:09:40.184Z"
+    },
+    {
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "deviceName": "Windows (Chrome)",
       "id": "sess_1796281880107_wylj5",
       "userId": "user_admin_tamansiswa",
       "username": "TAMANSISWA",
@@ -814,7 +816,7 @@
       "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T07:11:31.857Z",
+      "lastActivityAt": "2026-12-03T07:11:38.121Z",
       "lastActive": "2026-12-03T07:11:23.727Z",
       "createdAt": "2026-12-03T07:04:32.263Z"
     }
@@ -955,7 +957,9 @@
   "deletedAnnouncementIds": [],
   "deletedScheduleIds": [],
   "deletedClassIds": [],
-  "deletedDeviceIds": [],
+  "deletedDeviceIds": [
+    "sess_1796281472262_ev064"
+  ],
   "deletedMessageIds": [],
   "deletedNotificationIds": [],
   "deletedArticleIds": [],
@@ -1001,6 +1005,78 @@
       "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
       "isSuspicious": false,
       "timestamp": "2026-12-03T07:11:12.588Z"
+    },
+    {
+      "id": "lh_1796281780186_2c567f",
+      "userId": "user_admin_tamansiswa",
+      "username": "TAMANSISWA",
+      "name": "Administrator Tamansiswa Batam",
+      "role": "admin",
+      "status": "success",
+      "reason": "Login terverifikasi",
+      "ipAddress": "103.124.196.131",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "deviceName": "Windows (Chrome)",
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
+      "isSuspicious": false,
+      "timestamp": "2026-12-03T07:09:40.186Z"
+    },
+    {
+      "id": "lh_1796281760371_a38d7d",
+      "userId": "user_support_helpdesk",
+      "username": "Support",
+      "name": "Support Bantuan Akun TAMVESTA",
+      "role": "support",
+      "status": "failed",
+      "reason": "Password tidak sesuai",
+      "ipAddress": "103.124.196.131",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "deviceName": "Windows (Chrome)",
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
+      "isSuspicious": false,
+      "timestamp": "2026-12-03T07:09:20.371Z"
+    },
+    {
+      "id": "lh_1796281672882_696738",
+      "userId": "user_support_helpdesk",
+      "username": "Support",
+      "name": "Support Bantuan Akun TAMVESTA",
+      "role": "support",
+      "status": "failed",
+      "reason": "Password tidak sesuai",
+      "ipAddress": "103.124.196.131",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "deviceName": "Windows (Chrome)",
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
+      "isSuspicious": false,
+      "timestamp": "2026-12-03T07:07:52.882Z"
+    },
+    {
+      "id": "lh_1796281662359_db93d3",
+      "userId": "user_support_helpdesk",
+      "username": "Support",
+      "name": "Support Bantuan Akun TAMVESTA",
+      "role": "support",
+      "status": "failed",
+      "reason": "Password tidak sesuai",
+      "ipAddress": "103.124.196.131",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "deviceName": "Windows (Chrome)",
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
+      "isSuspicious": false,
+      "timestamp": "2026-12-03T07:07:42.359Z"
     },
     {
       "id": "lh_1796281472267_c6aeac",
@@ -1153,6 +1229,139 @@
       "integrityHash": "3eb4add100508f6bbb25733e4fb08ba743ec457c519d5cb6cc400bd055c19ee3"
     },
     {
+      "category": "auth",
+      "action": "login_success",
+      "severity": "info",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "TAMANSISWA",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "user_admin_tamansiswa",
+      "targetUsername": "TAMANSISWA",
+      "summary": "Login berhasil oleh @TAMANSISWA (Windows (Chrome))",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Windows (Chrome)",
+      "id": "audit_1796281780186_5e9255",
+      "timestamp": "2026-12-03T07:09:40.186Z",
+      "integrityHash": "7538d9758113e970efebc10d44810907790390e6f4b6f910b08651c3d2767356"
+    },
+    {
+      "category": "auth",
+      "action": "login_failed",
+      "severity": "warning",
+      "actorId": "user_support_helpdesk",
+      "actorUsername": "Support",
+      "actorName": "Support Bantuan Akun TAMVESTA",
+      "actorRole": "support",
+      "targetUserId": "user_support_helpdesk",
+      "targetUsername": "Support",
+      "summary": "Percobaan login ditolak (failed) untuk \"support\": Password tidak sesuai",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Windows (Chrome)",
+      "id": "audit_1796281760371_ea4aaf",
+      "timestamp": "2026-12-03T07:09:20.371Z",
+      "integrityHash": "4068f0485c7c3ecf1986addad3c5ed87f145bbb2257d6abea03c993ef8093d09"
+    },
+    {
+      "category": "auth",
+      "action": "login_failed",
+      "severity": "warning",
+      "actorId": "user_support_helpdesk",
+      "actorUsername": "Support",
+      "actorName": "Support Bantuan Akun TAMVESTA",
+      "actorRole": "support",
+      "targetUserId": "user_support_helpdesk",
+      "targetUsername": "Support",
+      "summary": "Percobaan login ditolak (failed) untuk \"support\": Password tidak sesuai",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Windows (Chrome)",
+      "id": "audit_1796281672882_d6accf",
+      "timestamp": "2026-12-03T07:07:52.882Z",
+      "integrityHash": "69a0003005775aa81da92e4a57d5de606c84ec257b74afae2a1e7a199bbaa648"
+    },
+    {
+      "category": "auth",
+      "action": "login_failed",
+      "severity": "warning",
+      "actorId": "user_support_helpdesk",
+      "actorUsername": "Support",
+      "actorName": "Support Bantuan Akun TAMVESTA",
+      "actorRole": "support",
+      "targetUserId": "user_support_helpdesk",
+      "targetUsername": "Support",
+      "summary": "Percobaan login ditolak (failed) untuk \"support\": Password tidak sesuai",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Windows (Chrome)",
+      "id": "audit_1796281662359_790cb9",
+      "timestamp": "2026-12-03T07:07:42.359Z",
+      "integrityHash": "6b5ed3f5e2ebe68b02796018fe43ff1dc166187ea9b2391a46b45dbccf488dea"
+    },
+    {
+      "category": "auth",
+      "action": "logout",
+      "severity": "info",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "TAMANSISWA",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "user_admin_tamansiswa",
+      "targetUsername": "TAMANSISWA",
+      "summary": "Logout akun @TAMANSISWA selesai",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Windows (Chrome)",
+      "id": "audit_1796281641656_d4aee9",
+      "timestamp": "2026-12-03T07:07:21.656Z",
+      "integrityHash": "90b13390c8fdc719d9cf4e6adca38b800119bf1f705563fa6765a2a5d47a6988"
+    },
+    {
+      "category": "security",
+      "action": "temp_password_set",
+      "severity": "warning",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "Administrator Tamansiswa Batam",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "user_support_helpdesk",
+      "targetUsername": "Support",
+      "summary": "Password sementara diterbitkan untuk @Support",
+      "details": "Wajib diganti saat login berikutnya.",
+      "id": "audit_1796281638129_ab4302",
+      "timestamp": "2026-12-03T07:07:18.129Z",
+      "integrityHash": "8c435e576d23b6bc749199d9ca1bf65d6c4ad2903618a2d7e18681349fd8e4b5"
+    },
+    {
+      "category": "security",
+      "action": "temp_password_set",
+      "severity": "warning",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "Administrator Tamansiswa Batam",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "user_support_helpdesk",
+      "targetUsername": "Support",
+      "summary": "Password sementara diterbitkan untuk @Support",
+      "details": "Wajib diganti saat login berikutnya.",
+      "id": "audit_1796281637764_14469c",
+      "timestamp": "2026-12-03T07:07:17.764Z",
+      "integrityHash": "d288f9657a1e04d5d6ae94811440753ddc5b829a9fe710ba60ffe13714f66233"
+    },
+    {
+      "category": "security",
+      "action": "temp_password_set",
+      "severity": "warning",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "Administrator Tamansiswa Batam",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "user_support_helpdesk",
+      "targetUsername": "Support",
+      "summary": "Password sementara diterbitkan untuk @Support",
+      "details": "Wajib diganti saat login berikutnya.",
+      "id": "audit_1796281632991_1e68b8",
+      "timestamp": "2026-12-03T07:07:12.991Z",
+      "integrityHash": "7eaedecb81f9a1b30f65f13c55623af0716080aead03c46b767571586f4faf3f"
+    },
+    {
       "category": "security",
       "action": "temp_password_set",
       "severity": "warning",
@@ -1199,6 +1408,22 @@
       "id": "audit_1796281632320_cd6266",
       "timestamp": "2026-12-03T07:07:12.320Z",
       "integrityHash": "d24524661293635ca4445fd9cd859fe6b28838a669ac13c8d35f11150dd5b238"
+    },
+    {
+      "category": "security",
+      "action": "temp_password_set",
+      "severity": "warning",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "Administrator Tamansiswa Batam",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "user_support_helpdesk",
+      "targetUsername": "Support",
+      "summary": "Password sementara diterbitkan untuk @Support",
+      "details": "Wajib diganti saat login berikutnya.",
+      "id": "audit_1796281632145_f11e04",
+      "timestamp": "2026-12-03T07:07:12.145Z",
+      "integrityHash": "dfcb4d232776969edc2ad15370dc59deaadf60ee7efb3fe94ffe3ded8bebd893"
     },
     {
       "category": "security",
@@ -1569,6 +1794,25 @@
       "sizeBytes": 55029
     },
     {
+      "id": "bkp_auto_v2_1796281481718",
+      "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
+      "trigger": "auto_migration",
+      "createdBy": "SYSTEM MIGRATION",
+      "createdAt": "2026-12-03T07:04:41.716Z",
+      "userCount": 23,
+      "recordCounts": {
+        "users": 23,
+        "posts": 2,
+        "stories": 0,
+        "announcements": 0,
+        "quizzes": 0,
+        "attendanceRecords": 0,
+        "auditLogs": 0
+      },
+      "sha256Checksum": "89dbe58b71b10967584864120c44b9430df58fe816b9016eeaac9c452bfa8e11",
+      "sizeBytes": 55029
+    },
+    {
       "id": "bkp_auto_v2_1796281481709",
       "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
       "trigger": "auto_migration",
@@ -1626,11 +1870,11 @@
       "sizeBytes": 55029
     },
     {
-      "id": "bkp_auto_v2_1796281481647",
+      "id": "bkp_auto_v2_1796281481654",
       "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
       "trigger": "auto_migration",
       "createdBy": "SYSTEM MIGRATION",
-      "createdAt": "2026-12-03T07:04:41.645Z",
+      "createdAt": "2026-12-03T07:04:41.652Z",
       "userCount": 23,
       "recordCounts": {
         "users": 23,
@@ -1641,26 +1885,7 @@
         "attendanceRecords": 0,
         "auditLogs": 0
       },
-      "sha256Checksum": "65e73590c2a7058551973d2a232334a01f80108ee7aa0cf2802ef35b6d8d2bf7",
-      "sizeBytes": 55029
-    },
-    {
-      "id": "bkp_auto_v2_1796281202444",
-      "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
-      "trigger": "auto_migration",
-      "createdBy": "SYSTEM MIGRATION",
-      "createdAt": "2026-12-03T07:00:02.441Z",
-      "userCount": 23,
-      "recordCounts": {
-        "users": 23,
-        "posts": 2,
-        "stories": 0,
-        "announcements": 0,
-        "quizzes": 0,
-        "attendanceRecords": 0,
-        "auditLogs": 0
-      },
-      "sha256Checksum": "957dc39c221e1c7ffd0c81eaea8fc249b57ee323f5beb2cb952d977c58646c29",
+      "sha256Checksum": "e0302b4478d971bcfc881da1dec7aa03f08c96e26bfcb4c5d4e3635a9ea38211",
       "sizeBytes": 55029
     }
   ],
@@ -1689,5 +1914,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 154
+  "syncVersion": 168
 }
