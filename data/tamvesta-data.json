@@ -442,7 +442,7 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T05:17:08.979Z",
+      "createdAt": "2026-12-03T05:17:08.949Z",
       "updatedAt": "2026-12-03T05:17:08.979Z"
     },
     {
@@ -470,8 +470,10 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-03T05:17:08.979Z",
-      "updatedAt": "2026-12-03T05:17:08.979Z"
+      "createdAt": "2026-12-03T05:17:08.949Z",
+      "updatedAt": "2026-12-03T05:17:08.979Z",
+      "failedLoginCount": 1,
+      "lastFailedLoginAt": "2026-12-03T05:18:23.842Z"
     },
     {
       "id": "stu_1795997545767_gls23",
@@ -941,11 +943,20 @@
   ],
   "stories": [],
   "highlights": [],
-  "musicLibraries": [],
+  "musicLibraries": [
+    {
+      "userId": "user_admin_tamansiswa",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-03T05:18:00.045Z"
+    }
+  ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BKK9uzu75J9jG3hZtkErin0nDhffs6ZNjGS2oE4GUkj9yUn67ZAI3bQKL_PPLrKsMnwc7XTHD4ycIqotaoH1ONc",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgF27HimRRy4/on965\nxZuUAhCVMPS1z802QytvXHNMPhKhRANCAASivbs7u+SfYxt4WbZBK4p9Jw4X37Om\nTYxktqBOBlJI/clJ+u2QCN20Ci/zzy6yrDJ8HO10xw+MnCKqLWqB9TjX\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BPmWNYOUq5UyFiItrTHl7vAMBkHYkNqO4sK3RDezXHbGBY9hdPBLNnnbJYs-_pEneJ8eGgWiyqhn0U1291r1VzY",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgbWJZuLcEO5crvuQq\nQIkg8SQg/iIyE1z76PV7zXSeP5mhRANCAAT5ljWDlKuVMhYiLa0x5e7wDAZB2JDa\njuLCt0Q3s1x2xgWPYXTwSzZ52yWLPv6RJ3ifHhoFosqoZ9FNdvda9Vc2\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -2044,7 +2055,7 @@
       "os": "Android",
       "browser": "Chrome",
       "deviceName": "Android (Chrome)",
-      "id": "sess_1796275076502_z3c1e",
+      "id": "sess_1796275022568_mqqkg",
       "userId": "user_admin_tamansiswa",
       "username": "TAMANSISWA",
       "userName": "Administrator Tamansiswa Batam",
@@ -2052,8 +2063,8 @@
       "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-03T05:18:00.142Z",
-      "lastActive": "2026-12-03T05:18:00.000Z",
+      "lastActivityAt": "2026-12-03T05:17:09.627Z",
+      "lastActive": "2026-12-03T05:17:06.498Z",
       "createdAt": "2026-11-30T00:10:47.514Z"
     },
     {
@@ -2250,6 +2261,23 @@
       "id": "sess_1796267836780_48zu",
       "lastActive": "2026-12-03T03:17:16.780Z",
       "createdAt": "2026-11-30T00:30:43.140Z"
+    },
+    {
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceName": "Android (Chrome)",
+      "id": "sess_1796275076502_z3c1e",
+      "userId": "user_admin_tamansiswa",
+      "username": "TAMANSISWA",
+      "userName": "Administrator Tamansiswa Batam",
+      "userRole": "admin",
+      "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "ip": "103.124.196.131",
+      "ipAddress": "103.124.196.131",
+      "lastActivityAt": "2026-12-03T05:18:00.142Z",
+      "lastActive": "2026-12-03T05:18:00.000Z",
+      "createdAt": "2026-11-30T00:10:47.514Z"
     }
   ],
   "schoolClasses": [
@@ -2756,6 +2784,24 @@
   "hasSeededDefaultNotifications": true,
   "loginHistory": [
     {
+      "id": "lh_1796275103842_8be4b1",
+      "userId": "user_osis_tamansiswa",
+      "username": "osistamsisbatam",
+      "name": "OSIS Perguruan Tamansiswa Batam",
+      "role": "osis",
+      "status": "failed",
+      "reason": "Password tidak sesuai",
+      "ipAddress": "103.124.196.131",
+      "userAgent": "Mozilla/5.0 (Linux; Android 15; itel A6611L Build/AP3A.240905.015.A2; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/157.0.8103.50 Mobile Safari/537.36",
+      "deviceName": "Android (Chrome)",
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
+      "isSuspicious": false,
+      "timestamp": "2026-12-03T05:18:23.842Z"
+    },
+    {
       "id": "lh_1796275076510_8ec998",
       "userId": "user_admin_tamansiswa",
       "username": "TAMANSISWA",
@@ -2794,6 +2840,23 @@
   ],
   "suspiciousActivities": [],
   "securityAuditLogs": [
+    {
+      "category": "auth",
+      "action": "login_failed",
+      "severity": "warning",
+      "actorId": "user_osis_tamansiswa",
+      "actorUsername": "osistamsisbatam",
+      "actorName": "OSIS Perguruan Tamansiswa Batam",
+      "actorRole": "osis",
+      "targetUserId": "user_osis_tamansiswa",
+      "targetUsername": "osistamsisbatam",
+      "summary": "Percobaan login ditolak (failed) untuk \"osistamsisbatam\": Password tidak sesuai",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Android (Chrome)",
+      "id": "audit_1796275103842_378fa1",
+      "timestamp": "2026-12-03T05:18:23.842Z",
+      "integrityHash": "c344dfc6648647a0555cfb7f9aec3aa9eac6fbda81421834d33720676b0023dc"
+    },
     {
       "category": "auth",
       "action": "login_success",
@@ -2850,6 +2913,25 @@
       "sizeBytes": 55029
     },
     {
+      "id": "bkp_auto_v2_1796275028952",
+      "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
+      "trigger": "auto_migration",
+      "createdBy": "SYSTEM MIGRATION",
+      "createdAt": "2026-12-03T05:17:08.949Z",
+      "userCount": 23,
+      "recordCounts": {
+        "users": 23,
+        "posts": 2,
+        "stories": 0,
+        "announcements": 0,
+        "quizzes": 0,
+        "attendanceRecords": 0,
+        "auditLogs": 0
+      },
+      "sha256Checksum": "d92619c4fd8df46828933ef671cb2b4f8c80aa375d24f29e335a5d45d295ea0d",
+      "sizeBytes": 55029
+    },
+    {
       "id": "bkp_auto_v2_1796274984509",
       "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
       "trigger": "auto_migration",
@@ -2894,5 +2976,5 @@
   "securitySecrets": {
     "tokenSecret": "c8eef302ae9c911a5fdc79450b9abc9f392b48355402acefc8da09ab3864b6a4"
   },
-  "syncVersion": 2590
+  "syncVersion": 2595
 }
