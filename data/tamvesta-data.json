@@ -699,6 +699,14 @@
       "recentlyPlayed": [],
       "playlists": [],
       "updatedAt": "2026-12-03T09:25:37.301Z"
+    },
+    {
+      "userId": "stu_dab6b402-dfd",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-03T09:28:48.866Z"
     }
   ],
   "pushSubscriptions": [],
@@ -872,20 +880,20 @@
   "schedules": [],
   "deviceSessions": [
     {
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceName": "Android (Chrome)",
       "id": "sess_1796290123567_71xzp",
       "userId": "stu_dab6b402-dfd",
       "username": "kimel",
       "userName": "Alvaro Pratama Herlen",
       "userRole": "siswa",
       "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
-      "deviceName": "Android (Chrome)",
-      "deviceType": "mobile",
-      "os": "Android",
-      "browser": "Chrome",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActive": "2026-12-03T09:28:43.567Z",
-      "lastActivityAt": "2026-12-03T09:28:43.567Z",
+      "lastActivityAt": "2026-12-03T09:28:48.866Z",
+      "lastActive": "2026-12-03T09:28:48.753Z",
       "createdAt": "2026-12-03T09:28:43.567Z"
     },
     {
@@ -2899,5 +2907,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 414
+  "syncVersion": 417
 }
