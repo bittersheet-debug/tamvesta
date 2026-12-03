@@ -20,6 +20,7 @@ interface ClassManagementTabProps {
   students: User[];
   onSaveClass: (data: Partial<SchoolClass> & { name: string; grade: string }) => Promise<void>;
   onDeleteClass: (classId: string) => Promise<void>;
+  onAssignStudents?: (classId: string, studentIds: string[]) => Promise<void>;
   onRefresh: () => void;
 }
 
@@ -29,10 +30,15 @@ export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
   students,
   onSaveClass,
   onDeleteClass,
+  onAssignStudents,
   onRefresh,
 }) => {
   const [search, setSearch] = useState('');
   const [gradeFilter, setGradeFilter] = useState<'all' | '7' | '8' | '9'>('all');
+  const [assignModalClass, setAssignModalClass] = useState<SchoolClass | null>(null);
+  const [assignSearch, setAssignSearch] = useState('');
+  const [selectedAssignIds, setSelectedAssignIds] = useState<string[]>([]);
+  const [savingAssign, setSavingAssign] = useState(false);
 
   // Modal State
   const [showModal, setShowModal] = useState(false);
@@ -279,21 +285,37 @@ export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
                   </div>
                 </div>
 
-                <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
-                  <button
-                    onClick={() => handleOpenEdit(cls)}
-                    className="p-2 text-slate-600 hover:text-blue-700 hover:bg-blue-50 rounded-xl transition cursor-pointer"
-                    title="Edit Kelas"
-                  >
-                    <Edit2 className="w-4 h-4" />
-                  </button>
-                  <button
-                    onClick={() => setClassToDelete(cls)}
-                    className="p-2 text-slate-600 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition cursor-pointer"
-                    title="Hapus Kelas"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
+                <div className="flex items-center justify-between gap-2 pt-3 border-t border-slate-100">
+                  {onAssignStudents ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAssignModalClass(cls);
+                        setAssignSearch('');
+                        setSelectedAssignIds([]);
+                      }}
+                      className="px-3 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-bold flex items-center gap-1 transition cursor-pointer"
+                    >
+                      <Plus className="w-3.5 h-3.5" />
+                      <span>Masukkan Siswa</span>
+                    </button>
+                  ) : <span />}
+                  <div className="flex items-center gap-1.5">
+                    <button
+                      onClick={() => handleOpenEdit(cls)}
+                      className="p-2 text-slate-600 hover:text-blue-700 hover:bg-blue-50 rounded-xl transition cursor-pointer"
+                      title="Edit Kelas"
+                    >
+                      <Edit2 className="w-4 h-4" />
+                    </button>
+                    <button
+                      onClick={() => setClassToDelete(cls)}
+                      className="p-2 text-slate-600 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition cursor-pointer"
+                      title="Hapus Kelas"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
               </div>
             );
@@ -473,6 +495,121 @@ export const ClassManagementTab: React.FC<ClassManagementTabProps> = ({
               >
                 Tutup
               </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* MODAL: MASUKKAN SISWA KE KELAS */}
+      {assignModalClass && onAssignStudents && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+          <div className="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl border border-slate-100 space-y-4 max-h-[85vh] flex flex-col">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <div>
+                <h3 className="font-black text-slate-900 text-base flex items-center gap-2">
+                  <Users className="w-5 h-5 text-blue-600" />
+                  <span>Masukkan Siswa ke {assignModalClass.name}</span>
+                </h3>
+                <p className="text-xs text-slate-500">Pilih siswa yang akan ditempatkan ke kelas ini (tersimpan permanen ke database).</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setAssignModalClass(null)}
+                className="p-1 text-slate-400 hover:text-slate-600 rounded-lg"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="relative">
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-2.5" />
+              <input
+                type="text"
+                value={assignSearch}
+                onChange={(e) => setAssignSearch(e.target.value)}
+                placeholder="Cari nama, username, atau kelas siswa..."
+                className="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl"
+              />
+            </div>
+
+            <div className="flex-1 overflow-y-auto space-y-1.5 pr-1">
+              {students
+                .filter((s) => {
+                  const q = assignSearch.trim().toLowerCase();
+                  if (!q) return true;
+                  return (
+                    s.name.toLowerCase().includes(q) ||
+                    s.username.toLowerCase().includes(q) ||
+                    (s.kelas || '').toLowerCase().includes(q)
+                  );
+                })
+                .map((stu) => {
+                  const alreadyIn = (stu.kelas || '').toLowerCase() === assignModalClass.name.toLowerCase();
+                  const checked = selectedAssignIds.includes(stu.id);
+                  return (
+                    <label
+                      key={stu.id}
+                      className={`p-2.5 rounded-xl border flex items-center justify-between gap-2 text-xs cursor-pointer transition ${
+                        checked ? 'bg-blue-50 border-blue-400' : 'bg-slate-50 border-slate-100 hover:border-blue-200'
+                      }`}
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          disabled={alreadyIn}
+                          onChange={(e) => {
+                            setSelectedAssignIds((prev) =>
+                              e.target.checked ? [...prev, stu.id] : prev.filter((id) => id !== stu.id)
+                            );
+                          }}
+                          className="rounded border-slate-300 text-blue-600"
+                        />
+                        <div className="min-w-0">
+                          <p className="font-bold text-slate-900 truncate">{stu.name}</p>
+                          <p className="text-[11px] text-slate-500 truncate">
+                            @{stu.username} • Saat ini: {stu.kelas || 'Belum ada kelas'}
+                          </p>
+                        </div>
+                      </div>
+                      {alreadyIn && (
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 shrink-0">
+                          Sudah di Kelas Ini
+                        </span>
+                      )}
+                    </label>
+                  );
+                })}
+            </div>
+
+            <div className="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <span className="text-xs font-bold text-slate-500">{selectedAssignIds.length} siswa dipilih</span>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setAssignModalClass(null)}
+                  className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl"
+                >
+                  Batal
+                </button>
+                <button
+                  type="button"
+                  disabled={savingAssign || selectedAssignIds.length === 0}
+                  onClick={async () => {
+                    setSavingAssign(true);
+                    try {
+                      await onAssignStudents(assignModalClass.id, selectedAssignIds);
+                      setAssignModalClass(null);
+                      onRefresh();
+                    } finally {
+                      setSavingAssign(false);
+                    }
+                  }}
+                  className="px-4 py-2 bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white text-xs font-bold rounded-xl shadow-sm"
+                >
+                  {savingAssign ? 'Menyimpan...' : 'Masukkan ke Kelas'}
+                </button>
+              </div>
             </div>
           </div>
         </div>

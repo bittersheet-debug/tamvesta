@@ -198,12 +198,8 @@ export const SupportHelpdeskPanel: React.FC<{ onOpenFeed?: () => void }> = ({ on
 
   const handleResetPassword = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!selectedUserId || newPassword.trim().length < 12) {
-      showError('Data Tidak Lengkap', 'Pilih siswa dan isi password baru minimal 12 karakter.');
-      return;
-    }
-    if (!/[A-Z]/.test(newPassword) || !/[a-z]/.test(newPassword) || !/[0-9]/.test(newPassword)) {
-      showError('Password Kurang Kuat', 'Password wajib mengandung huruf besar, huruf kecil, dan angka.');
+    if (!selectedUserId || newPassword.trim().length < 6) {
+      showError('Data Tidak Lengkap', 'Pilih siswa dan isi password baru minimal 6 karakter.');
       return;
     }
     setResetLoading(true);
@@ -352,13 +348,13 @@ export const SupportHelpdeskPanel: React.FC<{ onOpenFeed?: () => void }> = ({ on
               </select>
             </div>
             <div>
-              <label className="block text-xs font-bold text-slate-700 mb-1">Password Baru (Min. 12 Karakter: Huruf Besar, Kecil & Angka)</label>
+              <label className="block text-xs font-bold text-slate-700 mb-1">Password Baru (Min. 6 Karakter)</label>
               <input
                 type="password"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                placeholder="Min. 12 karakter..."
-                minLength={12}
+                placeholder="Min. 6 karakter..."
+                minLength={6}
                 className="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono"
                 required
               />

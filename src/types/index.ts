@@ -1,4 +1,4 @@
-export type UserRole = 'admin' | 'guru' | 'siswa' | 'osis' | 'kepala_sekolah' | 'tata_usaha' | 'panitia' | 'support' | 'satpam';
+export type UserRole = 'admin' | 'administrasi' | 'guru' | 'siswa' | 'osis' | 'kepala_sekolah' | 'tata_usaha' | 'panitia' | 'support' | 'satpam';
 
 export type UserBadgeCode = 'blue' | 'sa' | 'dt' | 'developer';
 
@@ -183,6 +183,7 @@ export interface Announcement {
   authorName: string;
   authorRole: string;
   isPublished: boolean;
+  publishedAt?: string;
   createdAt: string;
   updatedAt: string;
 }

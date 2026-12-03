@@ -201,12 +201,8 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack, defaultTab = '
     setResetSuccess(null);
     setResetError(null);
 
-    if (!resetNewPass || resetNewPass.length < 12) {
-      setResetError('Password baru minimal 12 karakter.');
-      return;
-    }
-    if (!/[A-Z]/.test(resetNewPass) || !/[a-z]/.test(resetNewPass) || !/[0-9]/.test(resetNewPass)) {
-      setResetError('Password baru wajib mengandung huruf besar, huruf kecil, dan angka.');
+    if (!resetNewPass || resetNewPass.length < 6) {
+      setResetError('Password baru minimal 6 karakter.');
       return;
     }
     if (resetNewPass !== resetConfirmPass) {
@@ -751,14 +747,14 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack, defaultTab = '
       <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-sm space-y-5">
         <h3 className="font-black text-sm uppercase tracking-wider text-slate-800 border-b border-slate-100 pb-3 flex items-center gap-2">
           <UserIcon className="w-4 h-4 text-blue-600" />
-          <span>Informasi Akun Siswa</span>
+          <span>{user.role === 'siswa' ? 'Informasi Akun Siswa' : 'Informasi Akun Pengguna'}</span>
         </h3>
 
         {/* 1. Nama Lengkap (Admin Assigned - Read Only) */}
         <div className="space-y-1.5">
           <div className="flex items-center justify-between">
             <label className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
-              <span>{user.role === 'guru' ? 'Nama Lengkap Guru' : 'Nama Lengkap Siswa'}</span>
+              <span>{user.role === 'siswa' ? 'Nama Lengkap Siswa' : 'Nama Lengkap Akun'}</span>
               {user.isVerified && <VerifiedBadge size="sm" />}
             </label>
             <span className="text-[10px] text-slate-400 font-semibold bg-slate-100 px-2 py-0.5 rounded-full">
@@ -783,13 +779,15 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack, defaultTab = '
           </p>
         </div>
 
-        {/* 2. Kelas & NISN */}
+        {/* 2. Kelas / Jabatan & Jenis Kelamin */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <label className="text-xs font-bold text-slate-700 block mb-1.5">Kelas</label>
+            <label className="text-xs font-bold text-slate-700 block mb-1.5">
+              {user.role === 'siswa' ? 'Kelas' : 'Jabatan / Unit'}
+            </label>
             <input
               type="text"
-              value={user.kelas || 'Tamansiswa Batam'}
+              value={user.role === 'siswa' ? (user.kelas || 'Tamansiswa Batam') : (user.jabatan || user.role.toUpperCase())}
               disabled
               className="w-full px-3.5 py-2.5 bg-slate-100/80 border border-slate-200 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 cursor-not-allowed"
             />
@@ -805,17 +803,31 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack, defaultTab = '
           </div>
         </div>
 
-        {/* Status Kategori & Verifikasi Akun Siswa */}
+        {/* Status Kategori & Verifikasi Akun */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 bg-slate-50 border border-slate-200 rounded-2xl">
           <div>
-            <label className="text-xs font-bold text-slate-700 block mb-1">Kategori Akun Siswa</label>
+            <label className="text-xs font-bold text-slate-700 block mb-1">
+              {user.role === 'siswa' ? 'Kategori Akun Siswa' : 'Role & Status Akun'}
+            </label>
             <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-black border ${
               user.isAlumni
                 ? 'bg-sky-50 text-sky-800 border-sky-200'
                 : 'bg-blue-50 text-blue-800 border-blue-200'
             }`}>
               <School className="w-3.5 h-3.5" />
-              <span>{user.isAlumni ? 'Alumni Tamansiswa Batam' : 'Siswa Aktif Tamansiswa'}</span>
+              <span>
+                {user.role === 'siswa'
+                  ? user.isAlumni
+                    ? 'Alumni Tamansiswa Batam'
+                    : 'Siswa Aktif Tamansiswa'
+                  : user.role === 'administrasi' || user.role === 'tata_usaha'
+                  ? 'Administrasi Sekolah'
+                  : user.role === 'admin'
+                  ? 'Admin Sekolah'
+                  : user.role === 'guru'
+                  ? 'Guru / Pendidik'
+                  : (user.jabatan || user.role.toUpperCase())}
+              </span>
             </span>
           </div>
           <div>
@@ -1039,14 +1051,14 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack, defaultTab = '
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="text-[11px] font-bold text-slate-700 block mb-1">Password Baru (Min. 12 Karakter) *</label>
+                <label className="text-[11px] font-bold text-slate-700 block mb-1">Password Baru (Min. 6 Karakter) *</label>
                 <input
                   type="password"
                   value={resetNewPass}
                   onChange={(e) => setResetNewPass(e.target.value)}
-                  placeholder="Min. 12 karakter (Huruf besar, kecil & angka)"
+                  placeholder="Min. 6 karakter"
                   required
-                  minLength={12}
+                  minLength={6}
                   className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2196F3]"
                 />
               </div>
@@ -1058,7 +1070,7 @@ export const ProfilePage: React.FC<ProfilePageProps> = ({ onBack, defaultTab = '
                   onChange={(e) => setResetConfirmPass(e.target.value)}
                   placeholder="Ketik ulang password baru"
                   required
-                  minLength={12}
+                  minLength={6}
                   className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-[#2196F3]"
                 />
               </div>

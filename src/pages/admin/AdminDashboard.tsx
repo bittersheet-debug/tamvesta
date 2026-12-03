@@ -142,7 +142,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
   const [activityLogs, setActivityLogs] = useState<SchoolActivityLog[]>([]);
   const [feedPosts, setFeedPosts] = useState<StudentPost[]>([]);
   const [allStories, setAllStories] = useState<Story[]>([]);
-  const [newStaffRole, setNewStaffRole] = useState<'guru' | 'admin' | 'tata_usaha' | 'kepala_sekolah' | 'satpam' | 'panitia' | 'osis' | 'support'>('guru');
+  const [newStaffRole, setNewStaffRole] = useState<'guru' | 'admin' | 'administrasi' | 'tata_usaha' | 'kepala_sekolah' | 'satpam' | 'panitia' | 'osis' | 'support'>('guru');
   const [resetRequests, setResetRequests] = useState<PasswordResetRequest[]>([]);
   const [lastSyncTime, setLastSyncTime] = useState<Date>(new Date());
   const [isSyncingMultiDevice, setIsSyncingMultiDevice] = useState<boolean>(false);
@@ -455,6 +455,12 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
     await api.deleteSchoolClass(id);
     const updated = await api.getSchoolClasses();
     setSchoolClasses(updated);
+    notifyMultiDeviceSync();
+  };
+
+  const handleAssignStudentsToClass = async (classId: string, studentIds: string[]) => {
+    await api.assignStudentsToClass(classId, studentIds);
+    await loadAllData();
     notifyMultiDeviceSync();
   };
 
@@ -1453,8 +1459,8 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
     if (!resettingStudent || !resetNewPassword) return;
     setResetSuccess(null);
     setResetError(null);
-    if (resetNewPassword.trim().length < 12) {
-      setResetError('Password baru wajib minimal 12 karakter (kombinasi huruf besar, huruf kecil, dan angka).');
+    if (resetNewPassword.trim().length < 6) {
+      setResetError('Password baru wajib minimal 6 karakter.');
       return;
     }
 
@@ -2173,6 +2179,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
           students={students}
           onSaveClass={handleSaveClass}
           onDeleteClass={handleDeleteClass}
+          onAssignStudents={handleAssignStudentsToClass}
           onRefresh={loadAllData}
         />
       )}
@@ -2338,15 +2345,15 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                 {/* 5. Password */}
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1.5">
-                    5. Password Awal (Min. 12 Karakter: Huruf Besar, Kecil & Angka) *
+                    5. Password Awal (Min. 6 Karakter) *
                   </label>
                   <input
                     type="password"
                     value={newStudentPassword}
                     onChange={(e) => setNewStudentPassword(e.target.value)}
                     required
-                    minLength={12}
-                    placeholder="Min. 12 karakter (wajib diganti siswa saat login)"
+                    minLength={6}
+                    placeholder="Min. 6 karakter (password tetap untuk login siswa)"
                     className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 font-medium"
                   />
                 </div>
@@ -4341,15 +4348,15 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
             <form onSubmit={handleResetPasswordSubmit} className="space-y-4">
               <div>
                 <label className="block text-xs font-bold text-slate-700 mb-1">
-                  Password Baru Siswa (Min. 12 Karakter: Huruf Besar, Kecil & Angka)
+                  Password Baru Siswa (Min. 6 Karakter)
                 </label>
                 <input
                   type="password"
                   value={resetNewPassword}
                   onChange={(e) => setResetNewPassword(e.target.value)}
                   required
-                  minLength={12}
-                  placeholder="Min. 12 karakter"
+                  minLength={6}
+                  placeholder="Min. 6 karakter"
                   className="w-full px-3.5 py-2.5 text-xs bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500/20 font-medium"
                 />
               </div>
@@ -5309,10 +5316,10 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">Password Baru (Opsional, Min. 12 Karakter)</label>
+                <label className="block font-bold text-slate-700 mb-1">Password Baru (Opsional, Min. 6 Karakter)</label>
                 <input
                   type="password"
-                  minLength={12}
+                  minLength={6}
                   value={editTeacherForm.password}
                   onChange={(e) => setEditTeacherForm({ ...editTeacherForm, password: e.target.value })}
                   placeholder="Kosongkan jika tidak ingin mengganti password"
@@ -5440,14 +5447,14 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                 </div>
 
                 <div>
-                  <label className="block font-bold text-slate-700 mb-1">Password Awal (Min. 12 Karakter) *</label>
+                  <label className="block font-bold text-slate-700 mb-1">Password Awal (Min. 6 Karakter) *</label>
                   <input
                     type="text"
                     required
-                    minLength={12}
+                    minLength={6}
                     value={newTeacherForm.password}
                     onChange={(e) => setNewTeacherForm({ ...newTeacherForm, password: e.target.value })}
-                    placeholder="Min. 12 karakter (Huruf besar, kecil & angka)"
+                    placeholder="Min. 6 karakter (password tetap untuk login)"
                     className="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl font-mono text-slate-900 font-bold"
                   />
                 </div>
@@ -5597,10 +5604,10 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
               </div>
 
               <div>
-                <label className="block font-bold text-slate-700 mb-1">Password Baru (Opsional, Min. 12 Karakter)</label>
+                <label className="block font-bold text-slate-700 mb-1">Password Baru (Opsional, Min. 6 Karakter)</label>
                 <input
                   type="password"
-                  minLength={12}
+                  minLength={6}
                   value={editTeacherForm.password}
                   onChange={(e) => setEditTeacherForm({ ...editTeacherForm, password: e.target.value })}
                   placeholder="Kosongkan jika tidak ingin mengganti password"

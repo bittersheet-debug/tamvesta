@@ -5,14 +5,27 @@ import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { db, hashPassword, verifyPassword, verifyPasswordDetailed, generateRandomQuizToken, getEffectiveBadges, OFFICIAL_STAFF_LIST, OFFICIAL_STUDENT_LIST } from './src/server/db.ts';
 import { generateCuratedTrackWav, searchLicensedMusicCatalog } from './src/server/musicCatalog.ts';
-import type { RealtimeEvent } from './src/types/index.ts';
+import type { RealtimeEvent, UserRole } from './src/types/index.ts';
 import {
   createSessionToken,
+  createRefreshToken,
+  verifyRefreshToken,
   authMiddleware,
   optionalAuthMiddleware,
   requireRole,
   type AuthenticatedRequest,
 } from './src/server/auth.ts';
+
+const ADMIN_AND_ADMINISTRASI_ROLES: UserRole[] = ['admin', 'administrasi', 'tata_usaha'];
+
+function canManageTargetUser(actorRole: UserRole, targetUser?: { role?: UserRole } | null): boolean {
+  if (actorRole === 'admin') return true;
+  if (actorRole === 'administrasi' || actorRole === 'tata_usaha') {
+    if (!targetUser?.role) return true;
+    return targetUser.role !== 'admin';
+  }
+  return false;
+}
 import {
   securityHeadersMiddleware,
   createSanitizationMiddleware,
@@ -537,7 +550,8 @@ app.post('/api/auth/login', authLoginAccountLimiter, async (req, res) => {
   const ctx = extractClientContext(req);
 
   // Ensure multi-lambda Vercel deployments always load the latest GitHub DB snapshot before login checks
-  await db.reloadFromGitHub(true).catch(() => {});
+  await db.ensureCloudReady();
+  await db.reloadFromGitHub().catch(() => {});
 
   const user = db.findUserByUsername(cleanUsername, true) || db.findUserByUsername(rawUsername, true);
 
@@ -690,20 +704,88 @@ app.post('/api/auth/login', authLoginAccountLimiter, async (req, res) => {
     ...ctx,
   });
 
+  // Pastikan password tidak pernah berubah otomatis & tidak ada kewajiban ganti password saat login
+  if (user.mustChangePassword) {
+    user.mustChangePassword = false;
+  }
+
   try {
     await db.saveAsync();
   } catch (_) {}
 
   const token = createSessionToken(user.id, user.tokenVersion ?? 0);
-  const mustChange = Boolean(user.mustChangePassword);
+  const refreshToken = createRefreshToken(user.id, user.tokenVersion ?? 0, deviceSession.id);
   const sanitized = sanitizeUser(user);
-  if (sanitized) sanitized.mustChangePassword = mustChange;
+  if (sanitized) sanitized.mustChangePassword = false;
   return res.json({
     token,
+    refreshToken,
     sessionId: deviceSession.id,
     user: sanitized,
-    mustChangePassword: mustChange,
+    mustChangePassword: false,
+    persistentSession: true,
     sessionIdleMinutes: db.getSystemSecuritySettings().sessionIdleMinutes || 30,
+  });
+});
+
+// POST /api/auth/refresh - Perbarui access token secara otomatis menggunakan refresh token permanen
+app.post('/api/auth/refresh', async (req, res) => {
+  const { refreshToken } = req.body || {};
+  if (!refreshToken || typeof refreshToken !== 'string') {
+    return res.status(401).json({ error: 'Refresh token tidak tersedia.', code: 'NO_REFRESH_TOKEN' });
+  }
+
+  await db.ensureCloudReady();
+
+  let verified = verifyRefreshToken(refreshToken);
+  if (!verified) {
+    await db.reloadFromGitHub(true).catch(() => {});
+    verified = verifyRefreshToken(refreshToken);
+  }
+  if (!verified) {
+    return res.status(401).json({ error: 'Sesi login telah berakhir. Silakan masuk kembali.', code: 'SESSION_REVOKED' });
+  }
+
+  if (db.isUserDeleted(verified.userId)) {
+    return res.status(401).json({ error: 'Akun telah dihapus dari sistem.', code: 'SESSION_REVOKED' });
+  }
+
+  let user = db.findUserById(verified.userId, true);
+  if (!user) {
+    await db.reloadFromGitHub(true).catch(() => {});
+    user = db.findUserById(verified.userId, true);
+  }
+  if (!user || user.isDeleted || db.isUserDeleted(verified.userId)) {
+    return res.status(401).json({ error: 'Akun pengguna tidak ditemukan.', code: 'SESSION_REVOKED' });
+  }
+  if (user.isLocked) {
+    return res.status(423).json({ error: 'Akun sedang dikunci oleh Administrator.', code: 'ACCOUNT_LOCKED' });
+  }
+  if (!user.isActive || user.registrationStatus === 'rejected') {
+    return res.status(403).json({ error: 'Akun dinonaktifkan oleh Administrator.', code: 'ACCOUNT_DISABLED' });
+  }
+  if ((user.tokenVersion ?? 0) !== verified.tokenVersion) {
+    return res.status(401).json({ error: 'Sesi Anda telah dicabut atau password telah diubah.', code: 'SESSION_REVOKED' });
+  }
+  if (verified.sessionId && db.isDeviceSessionDeleted(verified.sessionId)) {
+    return res.status(401).json({ error: 'Sesi perangkat ini telah diakhiri.', code: 'SESSION_REVOKED' });
+  }
+
+  if (verified.sessionId) {
+    db.checkAndTouchSessionActivity(verified.sessionId, user.id);
+  }
+
+  const nextToken = createSessionToken(user.id, user.tokenVersion ?? 0);
+  const nextRefreshToken = createRefreshToken(user.id, user.tokenVersion ?? 0, verified.sessionId);
+  const sanitized = sanitizeUser(user);
+  if (sanitized) sanitized.mustChangePassword = false;
+  return res.json({
+    token: nextToken,
+    refreshToken: nextRefreshToken,
+    sessionId: verified.sessionId,
+    user: sanitized,
+    mustChangePassword: false,
+    persistentSession: true,
   });
 });
 
@@ -746,12 +828,11 @@ app.get('/api/auth/me', authMiddleware, async (req: AuthenticatedRequest, res) =
   if (!freshUser.isActive) {
     return res.status(403).json({ error: 'Akun dinonaktifkan oleh Admin.', code: 'ACCOUNT_DISABLED' });
   }
-  const mustChange = Boolean(freshUser.mustChangePassword);
   const sanitized = sanitizeUser(freshUser);
-  if (sanitized) sanitized.mustChangePassword = mustChange;
+  if (sanitized) sanitized.mustChangePassword = false;
   return res.json({
     user: sanitized,
-    mustChangePassword: mustChange,
+    mustChangePassword: false,
     sessionIdleMinutes: db.getSystemSecuritySettings().sessionIdleMinutes || 30,
     dbVersion: db.getSyncVersion(),
   });
@@ -776,10 +857,12 @@ app.post('/api/auth/change-password', authMiddleware, async (req: AuthenticatedR
 
   const updatedUser = db.findUserById(req.user!.id);
   const newToken = createSessionToken(req.user!.id, updatedUser?.tokenVersion ?? 0);
+  const newRefreshToken = createRefreshToken(req.user!.id, updatedUser?.tokenVersion ?? 0, req.sessionId);
   return res.json({
     message: 'Password berhasil diperbarui!',
     user: sanitizeUser(updatedUser),
     token: newToken,
+    refreshToken: newRefreshToken,
   });
 });
 
@@ -804,10 +887,12 @@ app.put('/api/auth/username', authMiddleware, async (req: AuthenticatedRequest, 
   } catch (_) {}
 
   const newToken = createSessionToken(result.user!.id, result.user!.tokenVersion ?? 0);
+  const newRefreshToken = createRefreshToken(result.user!.id, result.user!.tokenVersion ?? 0, req.sessionId);
   return res.json({
     message: 'Username berhasil diperbarui!',
     user: sanitizeUser(result.user),
     token: newToken,
+    refreshToken: newRefreshToken,
   });
 });
 
@@ -917,7 +1002,7 @@ app.get('/api/users/deleted-ids', authMiddleware, (_req, res) => {
 });
 
 // GET /api/admin/students
-app.get('/api/admin/students', authMiddleware, requireRole(['admin', 'kepala_sekolah']), async (req, res) => {
+app.get('/api/admin/students', authMiddleware, requireRole(['admin', 'administrasi', 'tata_usaha', 'kepala_sekolah']), async (req, res) => {
   try {
     await db.reloadFromGitHub();
   } catch (_) {}
@@ -981,8 +1066,8 @@ app.post('/api/admin/sync-local-tickets', authMiddleware, async (req: Authentica
   }
 });
 
-// Unified Admin Users Endpoints (Siswa, Guru, Admin, TU, Kepsek, Satpam, Panitia, Support)
-app.get('/api/admin/users', authMiddleware, requireRole(['admin', 'kepala_sekolah']), async (req, res) => {
+// Unified Admin & Administrasi Users Endpoints (Siswa, Guru, Administrasi, TU, Kepsek, Satpam, Panitia, Support)
+app.get('/api/admin/users', authMiddleware, requireRole(['admin', 'administrasi', 'tata_usaha', 'kepala_sekolah']), async (req, res) => {
   try { await db.reloadFromGitHub(); } catch (_) {}
   const includeDeleted = req.query.includeDeleted === 'true';
   const users = db.getAllUsers(includeDeleted).map(sanitizeUser);
@@ -991,21 +1076,25 @@ app.get('/api/admin/users', authMiddleware, requireRole(['admin', 'kepala_sekola
   return res.json({ users, deletedUserIds, dbVersion: db.getSyncVersion() });
 });
 
-app.post('/api/admin/users', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
+app.post('/api/admin/users', authMiddleware, requireRole(ADMIN_AND_ADMINISTRASI_ROLES), async (req: AuthenticatedRequest, res) => {
   await db.reloadFromGitHub(true).catch(() => {});
-  const { name, username, password, role, gender, kelas, jabatan, email, phone, isActive, mustChangePassword } = req.body;
+  const { name, username, password, role, gender, kelas, jabatan, email, phone, isActive } = req.body;
+  const requestedRole = (role || 'siswa') as UserRole;
+  if (requestedRole === 'admin' && req.user!.role !== 'admin') {
+    return res.status(403).json({ error: 'Hanya Admin Sekolah yang diizinkan membuat akun dengan role Admin Sekolah.' });
+  }
   const result = db.createUserByAdmin({
     name,
     username,
     password,
-    role: role || 'siswa',
+    role: requestedRole,
     gender,
     kelas,
     jabatan,
     email,
     phone,
     isActive,
-    mustChangePassword,
+    mustChangePassword: false,
     issuedBy: req.user?.name || 'Admin Administrasi',
     actor: req.user ? { id: req.user.id, username: req.user.username, name: req.user.name, role: req.user.role } : undefined,
   });
@@ -1042,9 +1131,16 @@ app.post('/api/admin/users', authMiddleware, requireRole(['admin']), async (req:
   });
 });
 
-app.put('/api/admin/users/:id', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
+app.put('/api/admin/users/:id', authMiddleware, requireRole(ADMIN_AND_ADMINISTRASI_ROLES), async (req: AuthenticatedRequest, res) => {
   await db.reloadFromGitHub(true).catch(() => {});
   const { id } = req.params;
+  const targetUser = db.findUserById(id, true);
+  if (targetUser && !canManageTargetUser(req.user!.role, targetUser)) {
+    return res.status(403).json({ error: 'Administrasi tidak diizinkan mengubah akun Admin Sekolah.' });
+  }
+  if (req.body?.role === 'admin' && req.user!.role !== 'admin') {
+    return res.status(403).json({ error: 'Hanya Admin Sekolah yang dapat menetapkan role Admin Sekolah.' });
+  }
   const result = db.updateStudent(id, req.body);
   if (!result.success || !result.user) {
     return res.status(result.conflict ? 409 : 400).json({ error: result.error });
@@ -1060,9 +1156,13 @@ app.put('/api/admin/users/:id', authMiddleware, requireRole(['admin']), async (r
   return res.json({ message: 'Informasi akun berhasil diperbarui.', user: sanitizeUser(result.user) });
 });
 
-app.patch('/api/admin/users/:id/toggle-active', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
+app.patch('/api/admin/users/:id/toggle-active', authMiddleware, requireRole(ADMIN_AND_ADMINISTRASI_ROLES), async (req: AuthenticatedRequest, res) => {
   await db.reloadFromGitHub(true).catch(() => {});
   const { id } = req.params;
+  const targetUser = db.findUserById(id, true);
+  if (targetUser && !canManageTargetUser(req.user!.role, targetUser)) {
+    return res.status(403).json({ error: 'Administrasi tidak diizinkan menonaktifkan akun Admin Sekolah.' });
+  }
   const result = db.toggleUserActive(id);
   if (!result.success || !result.user) {
     return res.status(400).json({ error: result.error });
@@ -1166,9 +1266,13 @@ app.post('/api/admin/users/:id/restore', authMiddleware, requireRole(['admin']),
   });
 });
 
-app.delete('/api/admin/users/:id', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
+app.delete('/api/admin/users/:id', authMiddleware, requireRole(ADMIN_AND_ADMINISTRASI_ROLES), async (req: AuthenticatedRequest, res) => {
   await db.reloadFromGitHub(true).catch(() => {});
   const { id } = req.params;
+  const targetCheck = db.findUserById(id, true);
+  if (targetCheck && !canManageTargetUser(req.user!.role, targetCheck)) {
+    return res.status(403).json({ error: 'Administrasi tidak diizinkan menghapus akun Admin Sekolah.' });
+  }
   const isPermanent = req.query.permanent === 'true';
   try {
     if (isPermanent) {
@@ -1221,9 +1325,9 @@ app.delete('/api/admin/users/:id', authMiddleware, requireRole(['admin']), async
   }
 });
 
-app.post('/api/admin/students', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
+app.post('/api/admin/students', authMiddleware, requireRole(ADMIN_AND_ADMINISTRASI_ROLES), async (req: AuthenticatedRequest, res) => {
   await db.reloadFromGitHub(true).catch(() => {});
-  const { name, username, password, gender, kelas, nisn, phone, email, mustChangePassword } = req.body;
+  const { name, username, password, gender, kelas, nisn, phone, email } = req.body;
   const result = db.createStudent({
     name,
     username,
@@ -1233,7 +1337,7 @@ app.post('/api/admin/students', authMiddleware, requireRole(['admin']), async (r
     nisn,
     phone,
     email,
-    mustChangePassword,
+    mustChangePassword: false,
     issuedBy: req.user?.name || 'Admin Administrasi',
     actor: req.user ? { id: req.user.id, username: req.user.username, name: req.user.name, role: req.user.role } : undefined,
   });
@@ -1272,7 +1376,7 @@ app.post('/api/admin/students', authMiddleware, requireRole(['admin']), async (r
 });
 
 // PATCH /api/admin/students/:id/toggle-active
-app.patch('/api/admin/students/:id/toggle-active', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
+app.patch('/api/admin/students/:id/toggle-active', authMiddleware, requireRole(ADMIN_AND_ADMINISTRASI_ROLES), async (req: AuthenticatedRequest, res) => {
   await db.reloadFromGitHub(true).catch(() => {});
   const { id } = req.params;
   const result = db.toggleUserActive(id);
@@ -1297,11 +1401,11 @@ app.patch('/api/admin/students/:id/toggle-active', authMiddleware, requireRole([
   });
 });
 
-// POST /api/admin/registrations/:id/approve (ACC Pendaftaran Siswa oleh Admin atau TU)
-app.post('/api/admin/registrations/:id/approve', authMiddleware, requireRole(['admin', 'tata_usaha']), async (req: AuthenticatedRequest, res) => {
+// POST /api/admin/registrations/:id/approve (ACC Pendaftaran Siswa oleh Admin atau Administrasi/TU)
+app.post('/api/admin/registrations/:id/approve', authMiddleware, requireRole(ADMIN_AND_ADMINISTRASI_ROLES), async (req: AuthenticatedRequest, res) => {
   await db.reloadFromGitHub(true).catch(() => {});
   const { id } = req.params;
-  const approverName = req.user?.name || (req.user?.role === 'tata_usaha' ? 'Tata Usaha' : 'Administrator');
+  const approverName = req.user?.name || (req.user?.role === 'tata_usaha' || req.user?.role === 'administrasi' ? 'Administrasi' : 'Administrator');
   const result = db.approveRegistration(id, approverName);
   if (!result.success) {
     return res.status(400).json({ error: result.error });
@@ -1338,7 +1442,7 @@ app.post('/api/admin/registrations/:id/approve', authMiddleware, requireRole(['a
 });
 
 // POST /api/admin/registrations/:id/reject (Tolak Pendaftaran Siswa)
-app.post('/api/admin/registrations/:id/reject', authMiddleware, requireRole(['admin', 'tata_usaha']), async (req: AuthenticatedRequest, res) => {
+app.post('/api/admin/registrations/:id/reject', authMiddleware, requireRole(ADMIN_AND_ADMINISTRASI_ROLES), async (req: AuthenticatedRequest, res) => {
   await db.reloadFromGitHub(true).catch(() => {});
   const { id } = req.params;
   const result = db.rejectRegistration(id);
@@ -1356,9 +1460,16 @@ app.post('/api/admin/registrations/:id/reject', authMiddleware, requireRole(['ad
 });
 
 // PUT /api/admin/students/:id
-app.put('/api/admin/students/:id', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
+app.put('/api/admin/students/:id', authMiddleware, requireRole(ADMIN_AND_ADMINISTRASI_ROLES), async (req: AuthenticatedRequest, res) => {
   await db.reloadFromGitHub(true).catch(() => {});
   const { id } = req.params;
+  const targetUser = db.findUserById(id, true);
+  if (targetUser && !canManageTargetUser(req.user!.role, targetUser)) {
+    return res.status(403).json({ error: 'Administrasi tidak diizinkan mengubah akun Admin Sekolah.' });
+  }
+  if (req.body?.role === 'admin' && req.user!.role !== 'admin') {
+    return res.status(403).json({ error: 'Hanya Admin Sekolah yang dapat menetapkan role Admin Sekolah.' });
+  }
   const { name, gender, kelas, username, phone, email, bio, isActive, password, role, jabatan, expectedUpdatedAt } = req.body;
   const result = db.updateStudent(id, { name, gender, kelas, username, phone, email, bio, isActive, password, role, jabatan, expectedUpdatedAt });
   if (!result.success) {
@@ -1379,9 +1490,13 @@ app.put('/api/admin/students/:id', authMiddleware, requireRole(['admin']), async
   return res.json({ message: 'Data siswa berhasil diperbarui.', student: sanitizeUser(result.user) });
 });
 
-app.delete('/api/admin/students/:id', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
+app.delete('/api/admin/students/:id', authMiddleware, requireRole(ADMIN_AND_ADMINISTRASI_ROLES), async (req: AuthenticatedRequest, res) => {
   await db.reloadFromGitHub(true).catch(() => {});
   const { id } = req.params;
+  const targetCheck = db.findUserById(id, true);
+  if (targetCheck && !canManageTargetUser(req.user!.role, targetCheck)) {
+    return res.status(403).json({ error: 'Administrasi tidak diizinkan menghapus akun Admin Sekolah.' });
+  }
   const isPermanent = req.query.permanent === 'true';
   try {
     if (isPermanent) {
@@ -1417,9 +1532,13 @@ app.delete('/api/admin/students/:id', authMiddleware, requireRole(['admin']), as
 });
 
 // POST /api/admin/students/:id/reset-password
-app.post('/api/admin/students/:id/reset-password', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
+app.post('/api/admin/students/:id/reset-password', authMiddleware, requireRole(ADMIN_AND_ADMINISTRASI_ROLES), async (req: AuthenticatedRequest, res) => {
   await db.reloadFromGitHub(true).catch(() => {});
   const { id } = req.params;
+  const targetUser = db.findUserById(id, true);
+  if (targetUser && !canManageTargetUser(req.user!.role, targetUser)) {
+    return res.status(403).json({ error: 'Administrasi tidak diizinkan mereset password akun Admin Sekolah.' });
+  }
   const { newPassword, note } = req.body;
   const result = db.resetUserPassword(
     id,
@@ -1438,7 +1557,7 @@ app.post('/api/admin/students/:id/reset-password', authMiddleware, requireRole([
 });
 
 // PATCH /api/admin/users/:id/badges (Kelola Centang Biru, Siswa Aktif S.A, Developer Tamvesta D.T)
-app.patch('/api/admin/users/:id/badges', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
+app.patch('/api/admin/users/:id/badges', authMiddleware, requireRole(ADMIN_AND_ADMINISTRASI_ROLES), async (req: AuthenticatedRequest, res) => {
   await db.reloadFromGitHub(true).catch(() => {});
   const { id } = req.params;
   const { badges } = req.body;
@@ -1477,7 +1596,7 @@ app.patch('/api/admin/students/:id/followers-display', authMiddleware, requireRo
 });
 
 // POST /api/admin/students/:id/tsid/regenerate (Penerbitan ulang TSID & QR Token baru)
-app.post('/api/admin/students/:id/tsid/regenerate', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
+app.post('/api/admin/students/:id/tsid/regenerate', authMiddleware, requireRole(ADMIN_AND_ADMINISTRASI_ROLES), async (req: AuthenticatedRequest, res) => {
   await db.reloadFromGitHub(true).catch(() => {});
   const { id } = req.params;
   const result = db.regenerateStudentTsid(id, {
@@ -1494,7 +1613,7 @@ app.post('/api/admin/students/:id/tsid/regenerate', authMiddleware, requireRole(
 });
 
 // PATCH /api/admin/students/:id/tsid/status (Aktif / Cabut / Nonaktifkan TSID)
-app.patch('/api/admin/students/:id/tsid/status', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
+app.patch('/api/admin/students/:id/tsid/status', authMiddleware, requireRole(ADMIN_AND_ADMINISTRASI_ROLES), async (req: AuthenticatedRequest, res) => {
   await db.reloadFromGitHub(true).catch(() => {});
   const { id } = req.params;
   const { status } = req.body;
@@ -1515,7 +1634,7 @@ app.patch('/api/admin/students/:id/tsid/status', authMiddleware, requireRole(['a
 });
 
 // GET /api/admin/analytics (Statistik Dashboard Administrasi & OSIS)
-app.get('/api/admin/analytics', authMiddleware, requireRole(['admin', 'kepala_sekolah', 'osis']), (_req, res) => {
+app.get('/api/admin/analytics', authMiddleware, requireRole(['admin', 'administrasi', 'tata_usaha', 'kepala_sekolah', 'osis']), (_req, res) => {
   const allUsers = db.getAllUsers();
   const students = allUsers.filter((u) => u.role === 'siswa');
   const activeAccounts = allUsers.filter((u) => u.isActive);
@@ -1802,8 +1921,8 @@ app.get('/api/osis/permissions', authMiddleware, requireRole(['osis', 'admin']),
   return res.json(db.getSystemSecuritySettings().osisPermissions);
 });
 
-// GET /api/osis/students (Data Siswa Read-Only khusus OSIS & Petugas)
-app.get('/api/osis/students', authMiddleware, requireRole(['osis', 'admin', 'panitia', 'guru', 'kepala_sekolah']), (req: AuthenticatedRequest, res) => {
+// GET /api/osis/students (Data Siswa Read-Only khusus OSIS, Guru & Petugas)
+app.get('/api/osis/students', authMiddleware, requireRole(['osis', 'admin', 'administrasi', 'tata_usaha', 'panitia', 'guru', 'kepala_sekolah']), (req: AuthenticatedRequest, res) => {
   if (req.user?.role === 'osis' && !db.getSystemSecuritySettings().osisPermissions.viewStudentDirectory) {
     return res.status(403).json({ error: 'Akses direktori siswa untuk OSIS sedang dinonaktifkan oleh Administrator.' });
   }
@@ -1829,8 +1948,8 @@ app.get('/api/osis/students', authMiddleware, requireRole(['osis', 'admin', 'pan
 // 2B. ADMIN: STAFF & TEACHER ACCOUNTS (Daftar Akun Guru & Staf)
 // -------------------------------------------------------------
 
-// GET /api/admin/staff (Admin & Kepala Sekolah)
-app.get('/api/admin/staff', authMiddleware, requireRole(['admin', 'kepala_sekolah']), async (req, res) => {
+// GET /api/admin/staff (Admin, Administrasi & Kepala Sekolah)
+app.get('/api/admin/staff', authMiddleware, requireRole(['admin', 'administrasi', 'tata_usaha', 'kepala_sekolah']), async (req, res) => {
   await db.reloadFromGitHub(true).catch(() => {});
   const staff = db.getStaffUsers();
   return res.json(staff.map(sanitizeUser));
@@ -1982,24 +2101,26 @@ app.get('/api/announcements', authMiddleware, async (req, res) => {
   return res.json(announcements);
 });
 
-// POST /api/announcements (Admin, OSIS & Support Tamvesta)
-app.post('/api/announcements', authMiddleware, requireRole(['admin', 'osis', 'support']), async (req: AuthenticatedRequest, res) => {
+// POST /api/announcements (Admin, Administrasi/TU, OSIS & Support Tamvesta)
+app.post('/api/announcements', authMiddleware, requireRole(['admin', 'administrasi', 'tata_usaha', 'osis', 'support']), async (req: AuthenticatedRequest, res) => {
   if (req.user?.role === 'osis' && !db.getSystemSecuritySettings().osisPermissions.publishAnnouncements) {
     return res.status(403).json({ error: 'Izin publikasi pengumuman untuk OSIS sedang dinonaktifkan Administrator.' });
   }
-  const { title, content, category } = req.body;
+  const { title, content, category, publishedAt } = req.body;
   if (!title || !content) {
     return res.status(400).json({ error: 'Judul dan isi pengumuman wajib diisi.' });
   }
   const isDev = req.user?.role === 'support' || req.user?.isDeveloper || req.user?.username.toLowerCase() === 'tamvesta';
   const isOsis = req.user?.role === 'osis';
+  const isAdministrasi = req.user?.role === 'administrasi' || req.user?.role === 'tata_usaha';
   const newAnn = db.addAnnouncement({
     title,
     content,
     category: isOsis ? 'Kegiatan' : (category || (isDev ? 'Pembaruan Sistem' : 'Penting')),
-    authorName: req.user?.name || (isOsis ? 'OSIS Tamansiswa Batam' : isDev ? 'Support TAMVESTA' : 'Administrator Tamansiswa'),
-    authorRole: isDev ? 'Developer Resmi TAMVESTA' : isOsis ? 'OSIS Tamansiswa Batam' : (req.user?.role === 'admin' ? 'Admin Sekolah' : 'Pihak Sekolah'),
+    authorName: req.user?.name || (isOsis ? 'OSIS Tamansiswa Batam' : isDev ? 'Support TAMVESTA' : isAdministrasi ? 'Administrasi Tamansiswa' : 'Administrator Tamansiswa'),
+    authorRole: isDev ? 'Developer Resmi TAMVESTA' : isOsis ? 'OSIS Tamansiswa Batam' : isAdministrasi ? 'Administrasi Sekolah' : (req.user?.role === 'admin' ? 'Admin Sekolah' : 'Pihak Sekolah'),
     isPublished: true,
+    publishedAt,
   });
   emitSyncUpdate('announcements', 'created', newAnn.id, req.deviceId);
   try { await db.saveAsync(); } catch (_) {}
@@ -2007,7 +2128,7 @@ app.post('/api/announcements', authMiddleware, requireRole(['admin', 'osis', 'su
 });
 
 // PUT /api/announcements/:id
-app.put('/api/announcements/:id', authMiddleware, requireRole(['admin', 'osis', 'support']), async (req: AuthenticatedRequest, res) => {
+app.put('/api/announcements/:id', authMiddleware, requireRole(['admin', 'administrasi', 'tata_usaha', 'osis', 'support']), async (req: AuthenticatedRequest, res) => {
   if (req.user?.role === 'osis' && !db.getSystemSecuritySettings().osisPermissions.publishAnnouncements) {
     return res.status(403).json({ error: 'Izin kelola pengumuman OSIS dinonaktifkan Administrator.' });
   }
@@ -2022,7 +2143,7 @@ app.put('/api/announcements/:id', authMiddleware, requireRole(['admin', 'osis', 
 });
 
 // DELETE /api/announcements/:id
-app.delete('/api/announcements/:id', authMiddleware, requireRole(['admin', 'osis', 'support']), async (req: AuthenticatedRequest, res) => {
+app.delete('/api/announcements/:id', authMiddleware, requireRole(['admin', 'administrasi', 'tata_usaha', 'osis', 'support']), async (req: AuthenticatedRequest, res) => {
   if (req.user?.role === 'osis' && !db.getSystemSecuritySettings().osisPermissions.publishAnnouncements) {
     return res.status(403).json({ error: 'Izin hapus pengumuman OSIS dinonaktifkan Administrator.' });
   }
@@ -3101,8 +3222,8 @@ app.delete('/api/notifications/:id', authMiddleware, async (req: AuthenticatedRe
   return res.json({ message: 'Notifikasi berhasil dihapus dari daftar Anda.' });
 });
 
-// POST /api/notifications (Admin, OSIS, TU, Kepala Sekolah, Guru, Support menerbitkan siaran notifikasi)
-app.post('/api/notifications', authMiddleware, requireRole(['admin', 'osis', 'tata_usaha', 'kepala_sekolah', 'guru', 'support']), async (req: AuthenticatedRequest, res) => {
+// POST /api/notifications (Admin, Administrasi/TU, OSIS, Kepala Sekolah, Guru, Support menerbitkan siaran notifikasi)
+app.post('/api/notifications', authMiddleware, requireRole(['admin', 'administrasi', 'tata_usaha', 'osis', 'kepala_sekolah', 'guru', 'support']), async (req: AuthenticatedRequest, res) => {
   try {
     const { title, message, type, isImportant, linkType, linkId, targetRole, targetClass, targetUserId } = req.body;
     if (!title || !message) {
@@ -3151,7 +3272,7 @@ app.post('/api/notifications', authMiddleware, requireRole(['admin', 'osis', 'ta
 });
 
 // GET /api/admin/notifications (Daftar seluruh riwayat siaran notifikasi)
-app.get('/api/admin/notifications', authMiddleware, requireRole(['admin', 'osis', 'tata_usaha', 'kepala_sekolah', 'guru', 'support']), async (req: AuthenticatedRequest, res) => {
+app.get('/api/admin/notifications', authMiddleware, requireRole(['admin', 'administrasi', 'tata_usaha', 'osis', 'kepala_sekolah', 'guru', 'support']), async (req: AuthenticatedRequest, res) => {
   try {
     await db.reloadFromGitHub();
   } catch (_) {}
@@ -3162,7 +3283,7 @@ app.get('/api/admin/notifications', authMiddleware, requireRole(['admin', 'osis'
 });
 
 // DELETE /api/admin/notifications/:id (Hapus siaran notifikasi oleh Admin/TU/OSIS)
-app.delete('/api/admin/notifications/:id', authMiddleware, requireRole(['admin', 'osis', 'tata_usaha', 'kepala_sekolah', 'guru', 'support']), async (req: AuthenticatedRequest, res) => {
+app.delete('/api/admin/notifications/:id', authMiddleware, requireRole(['admin', 'administrasi', 'tata_usaha', 'osis', 'kepala_sekolah', 'guru', 'support']), async (req: AuthenticatedRequest, res) => {
   const ok = db.deleteNotificationAdmin(req.params.id);
   if (!ok) return res.status(404).json({ error: 'Notifikasi tidak ditemukan.' });
   emitSyncUpdate('notifications', 'deleted', req.params.id, req.deviceId);
@@ -3272,7 +3393,7 @@ app.get('/api/tu/bills', authMiddleware, (req: AuthenticatedRequest, res) => {
   return res.json(bills);
 });
 
-app.post('/api/tu/bills', authMiddleware, requireRole(['admin', 'tata_usaha']), async (req: AuthenticatedRequest, res) => {
+app.post('/api/tu/bills', authMiddleware, requireRole(ADMIN_AND_ADMINISTRASI_ROLES), async (req: AuthenticatedRequest, res) => {
   const bill = db.createTuitionBill(req.body);
   emitSyncUpdate('tu_bills', 'created', bill.id, req.deviceId);
   try { await db.saveAsync(); } catch (_) {}
@@ -3289,6 +3410,9 @@ app.put('/api/tu/bills/:id', authMiddleware, async (req: AuthenticatedRequest, r
       try { await db.saveAsync(); } catch (_) {}
       return res.json(updated);
     }
+    if (!ADMIN_AND_ADMINISTRASI_ROLES.includes(req.user!.role)) {
+      return res.status(403).json({ error: 'Hanya Administrasi / Admin Sekolah yang dapat memperbarui tagihan.' });
+    }
     const updated = db.updateTuitionBill(req.params.id, req.body);
     emitSyncUpdate('tu_bills', 'updated', req.params.id, req.deviceId);
     try { await db.saveAsync(); } catch (_) {}
@@ -3298,7 +3422,7 @@ app.put('/api/tu/bills/:id', authMiddleware, async (req: AuthenticatedRequest, r
   }
 });
 
-app.delete('/api/tu/bills/:id', authMiddleware, requireRole(['admin', 'tata_usaha']), async (req: AuthenticatedRequest, res) => {
+app.delete('/api/tu/bills/:id', authMiddleware, requireRole(ADMIN_AND_ADMINISTRASI_ROLES), async (req: AuthenticatedRequest, res) => {
   const ok = db.deleteTuitionBill(req.params.id);
   if (!ok) return res.status(404).json({ error: 'Tagihan tidak ditemukan' });
   emitSyncUpdate('tu_bills', 'deleted', req.params.id, req.deviceId);
@@ -3306,12 +3430,12 @@ app.delete('/api/tu/bills/:id', authMiddleware, requireRole(['admin', 'tata_usah
   return res.json({ message: 'Tagihan berhasil dihapus permanen' });
 });
 
-app.get('/api/tu/transactions', authMiddleware, requireRole(['admin', 'tata_usaha', 'kepala_sekolah']), (req, res) => {
+app.get('/api/tu/transactions', authMiddleware, requireRole(['admin', 'administrasi', 'tata_usaha', 'kepala_sekolah']), (req, res) => {
   const trxs = db.getTuitionTransactions(req.query.type as string);
   return res.json(trxs);
 });
 
-app.post('/api/tu/transactions', authMiddleware, requireRole(['admin', 'tata_usaha']), async (req: AuthenticatedRequest, res) => {
+app.post('/api/tu/transactions', authMiddleware, requireRole(ADMIN_AND_ADMINISTRASI_ROLES), async (req: AuthenticatedRequest, res) => {
   const trx = db.createTuitionTransaction({
     ...req.body,
     verifiedBy: req.user!.name,
@@ -3321,19 +3445,19 @@ app.post('/api/tu/transactions', authMiddleware, requireRole(['admin', 'tata_usa
   return res.status(201).json(trx);
 });
 
-app.get('/api/tu/documents', authMiddleware, requireRole(['admin', 'tata_usaha', 'kepala_sekolah']), (req, res) => {
+app.get('/api/tu/documents', authMiddleware, requireRole(['admin', 'administrasi', 'tata_usaha', 'kepala_sekolah']), (req, res) => {
   const docs = db.getTuDocuments(req.query.category as string);
   return res.json(docs);
 });
 
-app.post('/api/tu/documents', authMiddleware, requireRole(['admin', 'tata_usaha']), async (req: AuthenticatedRequest, res) => {
+app.post('/api/tu/documents', authMiddleware, requireRole(ADMIN_AND_ADMINISTRASI_ROLES), async (req: AuthenticatedRequest, res) => {
   const doc = db.createTuDocument(req.body);
   emitSyncUpdate('tu_documents', 'created', doc.id, req.deviceId);
   try { await db.saveAsync(); } catch (_) {}
   return res.status(201).json(doc);
 });
 
-app.delete('/api/tu/documents/:id', authMiddleware, requireRole(['admin', 'tata_usaha']), async (req: AuthenticatedRequest, res) => {
+app.delete('/api/tu/documents/:id', authMiddleware, requireRole(ADMIN_AND_ADMINISTRASI_ROLES), async (req: AuthenticatedRequest, res) => {
   const ok = db.deleteTuDocument(req.params.id);
   if (!ok) return res.status(404).json({ error: 'Dokumen tidak ditemukan' });
   emitSyncUpdate('tu_documents', 'deleted', req.params.id, req.deviceId);
@@ -3373,7 +3497,7 @@ app.get('/api/tu/monthly-reports', authMiddleware, async (_req, res) => {
 });
 
 // POST /api/tu/monthly-reports - Kirim laporan bulanan TU ke Pemimpin & Kepala Sekolah
-app.post('/api/tu/monthly-reports', authMiddleware, requireRole(['admin', 'tata_usaha']), async (req: AuthenticatedRequest, res) => {
+app.post('/api/tu/monthly-reports', authMiddleware, requireRole(ADMIN_AND_ADMINISTRASI_ROLES), async (req: AuthenticatedRequest, res) => {
   const report = db.createTuMonthlyReport({
     ...req.body,
     sentBy: req.user?.name,
@@ -3387,7 +3511,7 @@ app.post('/api/tu/monthly-reports', authMiddleware, requireRole(['admin', 'tata_
 // -------------------------------------------------------------
 // MANAJEMEN PENGGUNA (GURU, ADMINISTRASI, ALUMNI & CENTANG HIJAU/BIRU)
 // -------------------------------------------------------------
-app.post('/api/admin/teachers', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
+app.post('/api/admin/teachers', authMiddleware, requireRole(ADMIN_AND_ADMINISTRASI_ROLES), async (req: AuthenticatedRequest, res) => {
   try {
     await db.reloadFromGitHub(true).catch(() => {});
     const teacher = db.createTeacherAccount(req.body);
@@ -3409,9 +3533,12 @@ app.post('/api/admin/teachers', authMiddleware, requireRole(['admin']), async (r
 });
 
 // Pembuatan Akun Staf/Administrasi Antarperangkat
-app.post('/api/admin/staff', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
+app.post('/api/admin/staff', authMiddleware, requireRole(ADMIN_AND_ADMINISTRASI_ROLES), async (req: AuthenticatedRequest, res) => {
   try {
     await db.reloadFromGitHub(true).catch(() => {});
+    if (req.body?.role === 'admin' && req.user!.role !== 'admin') {
+      return res.status(403).json({ error: 'Hanya Admin Sekolah yang diizinkan membuat akun Admin Sekolah.' });
+    }
     const staff = db.createStaffAccount(req.body);
     db.notifyAdminsAccountActivity({
       action: 'created',
@@ -3434,9 +3561,16 @@ app.post('/api/admin/staff', authMiddleware, requireRole(['admin']), async (req:
   }
 });
 
-app.put('/api/admin/teachers/:id', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
+app.put('/api/admin/teachers/:id', authMiddleware, requireRole(ADMIN_AND_ADMINISTRASI_ROLES), async (req: AuthenticatedRequest, res) => {
   try {
     await db.reloadFromGitHub(true).catch(() => {});
+    const targetCheck = db.findUserById(req.params.id, true);
+    if (targetCheck && !canManageTargetUser(req.user!.role, targetCheck)) {
+      return res.status(403).json({ error: 'Administrasi tidak diizinkan mengubah akun Admin Sekolah.' });
+    }
+    if (req.body?.role === 'admin' && req.user!.role !== 'admin') {
+      return res.status(403).json({ error: 'Hanya Admin Sekolah yang dapat menetapkan role Admin Sekolah.' });
+    }
     const teacher = db.updateTeacherAccount(req.params.id, req.body);
     db.notifyAdminsAccountActivity({
       action: 'updated',
@@ -3455,9 +3589,13 @@ app.put('/api/admin/teachers/:id', authMiddleware, requireRole(['admin']), async
   }
 });
 
-app.delete('/api/admin/teachers/:id', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
+app.delete('/api/admin/teachers/:id', authMiddleware, requireRole(ADMIN_AND_ADMINISTRASI_ROLES), async (req: AuthenticatedRequest, res) => {
   try {
     await db.reloadFromGitHub(true).catch(() => {});
+    const targetCheck = db.findUserById(req.params.id, true);
+    if (targetCheck && !canManageTargetUser(req.user!.role, targetCheck)) {
+      return res.status(403).json({ error: 'Administrasi tidak diizinkan menghapus akun Admin Sekolah.' });
+    }
     const isPermanent = req.query.permanent === 'true';
     if (isPermanent) {
       const removal = db.deleteUserAccount(req.params.id);
@@ -3513,7 +3651,7 @@ app.patch('/api/admin/users/:id/verified', authMiddleware, requireRole(['admin']
   }
 });
 
-app.patch('/api/admin/students/:id/alumni', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
+app.patch('/api/admin/students/:id/alumni', authMiddleware, requireRole(ADMIN_AND_ADMINISTRASI_ROLES), async (req: AuthenticatedRequest, res) => {
   try {
     const result = db.toggleAlumniStatus(req.params.id);
     emitSyncUpdate('users', 'updated', req.params.id, req.deviceId);
@@ -3533,12 +3671,12 @@ app.get('/api/schedules', optionalAuthMiddleware, async (req: AuthenticatedReque
   try {
     await db.reloadFromGitHub().catch(() => {});
   } catch (_) {}
-  const isAdmin = req.user?.role === 'admin' || req.user?.role === 'tata_usaha' || req.user?.role === 'kepala_sekolah';
+  const isAdmin = req.user?.role === 'admin' || req.user?.role === 'administrasi' || req.user?.role === 'tata_usaha' || req.user?.role === 'kepala_sekolah';
   const schedules = db.getSchedules(!isAdmin);
   return res.json({ schedules });
 });
 
-app.post('/api/schedules', authMiddleware, requireRole(['admin', 'tata_usaha', 'kepala_sekolah']), async (req: AuthenticatedRequest, res) => {
+app.post('/api/schedules', authMiddleware, requireRole(['admin', 'administrasi', 'tata_usaha', 'kepala_sekolah']), async (req: AuthenticatedRequest, res) => {
   try {
     const { grade, imageUrl } = req.body;
     if (!grade || !imageUrl) {
@@ -3559,7 +3697,7 @@ app.post('/api/schedules', authMiddleware, requireRole(['admin', 'tata_usaha', '
   }
 });
 
-app.put('/api/schedules/:id', authMiddleware, requireRole(['admin', 'tata_usaha', 'kepala_sekolah']), async (req: AuthenticatedRequest, res) => {
+app.put('/api/schedules/:id', authMiddleware, requireRole(['admin', 'administrasi', 'tata_usaha', 'kepala_sekolah']), async (req: AuthenticatedRequest, res) => {
   try {
     const schedule = db.saveSchedule({
       ...req.body,
@@ -3577,7 +3715,7 @@ app.put('/api/schedules/:id', authMiddleware, requireRole(['admin', 'tata_usaha'
   }
 });
 
-app.delete('/api/schedules/:id', authMiddleware, requireRole(['admin', 'tata_usaha', 'kepala_sekolah']), async (req: AuthenticatedRequest, res) => {
+app.delete('/api/schedules/:id', authMiddleware, requireRole(['admin', 'administrasi', 'tata_usaha', 'kepala_sekolah']), async (req: AuthenticatedRequest, res) => {
   const ok = db.deleteSchedule(req.params.id);
   if (!ok) return res.status(404).json({ error: 'Jadwal tidak ditemukan.' });
   emitSyncUpdate('schedules', 'deleted', req.params.id, req.deviceId);
@@ -3644,7 +3782,7 @@ app.get('/api/classes', optionalAuthMiddleware, async (req, res) => {
   return res.json({ classes });
 });
 
-app.post('/api/classes', authMiddleware, requireRole(['admin', 'tata_usaha', 'kepala_sekolah']), async (req: AuthenticatedRequest, res) => {
+app.post('/api/classes', authMiddleware, requireRole(['admin', 'administrasi', 'tata_usaha', 'kepala_sekolah']), async (req: AuthenticatedRequest, res) => {
   try {
     const item = db.saveSchoolClass(req.body);
     emitSyncUpdate('classes', 'updated', item.id, req.deviceId);
@@ -3657,7 +3795,30 @@ app.post('/api/classes', authMiddleware, requireRole(['admin', 'tata_usaha', 'ke
   }
 });
 
-app.delete('/api/classes/:id', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
+app.post('/api/classes/:id/assign-students', authMiddleware, requireRole(['admin', 'administrasi', 'tata_usaha', 'kepala_sekolah']), async (req: AuthenticatedRequest, res) => {
+  try {
+    await db.reloadFromGitHub(true).catch(() => {});
+    const { studentIds } = req.body;
+    const result = db.assignStudentsToClass(req.params.id, Array.isArray(studentIds) ? studentIds : []);
+    if (!result.success) {
+      return res.status(404).json({ error: result.error || 'Kelas tidak ditemukan.' });
+    }
+    emitSyncUpdate('classes', 'updated', req.params.id, req.deviceId);
+    emitSyncUpdate('users', 'updated', undefined, req.deviceId);
+    try {
+      await db.saveAsync();
+    } catch (_) {}
+    return res.json({
+      message: `${result.updatedCount} siswa berhasil dimasukkan ke kelas ${result.classItem?.name}.`,
+      classItem: result.classItem,
+      updatedCount: result.updatedCount,
+    });
+  } catch (e: any) {
+    return res.status(400).json({ error: e.message });
+  }
+});
+
+app.delete('/api/classes/:id', authMiddleware, requireRole(['admin', 'administrasi', 'tata_usaha', 'kepala_sekolah']), async (req: AuthenticatedRequest, res) => {
   const ok = db.deleteSchoolClass(req.params.id);
   if (!ok) return res.status(404).json({ error: 'Kelas tidak ditemukan.' });
   emitSyncUpdate('classes', 'deleted', req.params.id, req.deviceId);
@@ -3670,7 +3831,7 @@ app.delete('/api/classes/:id', authMiddleware, requireRole(['admin']), async (re
 // -------------------------------------------------------------
 // RIWAYAT AKTIVITAS SEKOLAH (AUDIT LOGS)
 // -------------------------------------------------------------
-app.get('/api/admin/activity-logs', authMiddleware, requireRole(['admin', 'osis', 'support', 'tata_usaha', 'kepala_sekolah']), (req, res) => {
+app.get('/api/admin/activity-logs', authMiddleware, requireRole(['admin', 'administrasi', 'osis', 'support', 'tata_usaha', 'kepala_sekolah']), (req, res) => {
   const logs = db.getActivityLogs();
   return res.json({ logs });
 });

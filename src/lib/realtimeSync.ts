@@ -1,6 +1,6 @@
 import type { RealtimeEvent, User, AppNotification } from '../types/index.ts';
 import { getClientDeviceId, getClientSessionId } from './deviceIdentity.ts';
-import { resolveUrl, getStoredToken } from './api.ts';
+import { resolveUrl, getStoredToken, getStoredRefreshToken, refreshAccessToken } from './api.ts';
 
 class RealtimeSyncManager {
   private eventSource: EventSource | null = null;
@@ -161,9 +161,21 @@ class RealtimeSyncManager {
         if (sessionId) headers['X-Session-Id'] = sessionId;
 
         const res = await fetch(url, { headers, cache: 'no-store' });
-        if (res.status === 401 || res.status === 403) {
+        if (res.status === 401 || res.status === 403 || res.status === 423) {
           const errBody = await res.json().catch(() => ({}));
-          if (errBody?.code === 'SESSION_REVOKED' || errBody?.code === 'ACCOUNT_DISABLED' || errBody?.code === 'INVALID_TOKEN') {
+          if ((errBody?.code === 'TOKEN_EXPIRED' || errBody?.code === 'INVALID_TOKEN') && getStoredRefreshToken()) {
+            const renewed = await refreshAccessToken();
+            if (renewed) {
+              this.currentToken = renewed;
+              return;
+            }
+          }
+          if (
+            errBody?.code === 'SESSION_REVOKED' ||
+            errBody?.code === 'ACCOUNT_DISABLED' ||
+            errBody?.code === 'ACCOUNT_LOCKED' ||
+            (errBody?.code === 'INVALID_TOKEN' && !getStoredRefreshToken())
+          ) {
             window.dispatchEvent(
               new CustomEvent('tamvesta_session_revoked', {
                 detail: { reason: errBody.error || 'Sesi akun Anda telah berakhir atau dicabut.' },

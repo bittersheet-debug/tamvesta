@@ -23,12 +23,12 @@ export const PasswordChangeModal: React.FC<Props> = ({ isOpen, isMandatory = fal
   if (!isOpen) return null;
 
   const trimmedNew = newPassword.trim();
-  const hasMinLength = trimmedNew.length >= 12;
+  const hasMinLength = trimmedNew.length >= 6;
   const hasUpper = /[A-Z]/.test(trimmedNew);
   const hasLower = /[a-z]/.test(trimmedNew);
   const hasDigitOrSymbol = /[0-9!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?~`]/.test(trimmedNew);
   const passedCount = [hasMinLength, hasUpper, hasLower, hasDigitOrSymbol].filter(Boolean).length;
-  const isStrong = hasMinLength && hasUpper && hasLower && hasDigitOrSymbol;
+  const isStrong = hasMinLength;
 
   const handleBackToLogin = () => {
     logout();
@@ -41,7 +41,7 @@ export const PasswordChangeModal: React.FC<Props> = ({ isOpen, isMandatory = fal
     setSuccess(null);
 
     if (!isStrong) {
-      setError('Password baru wajib minimal 12 karakter dengan kombinasi huruf besar, huruf kecil, serta angka atau simbol.');
+      setError('Password baru wajib minimal 6 karakter.');
       return;
     }
 
@@ -150,10 +150,10 @@ export const PasswordChangeModal: React.FC<Props> = ({ isOpen, isMandatory = fal
           <div>
             <div className="flex items-center justify-between mb-1.5">
               <label className="block text-xs font-bold text-[#0B1F3A]">
-                Password Baru (Minimal 12 karakter)
+                Password Baru (Minimal 6 karakter)
               </label>
               <span className={`text-[11px] font-bold ${isStrong ? 'text-blue-600' : 'text-slate-500'}`}>
-                {trimmedNew.length}/12+
+                {trimmedNew.length}/6+
               </span>
             </div>
             <div className="relative">
@@ -162,7 +162,7 @@ export const PasswordChangeModal: React.FC<Props> = ({ isOpen, isMandatory = fal
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 required
-                minLength={12}
+                minLength={6}
                 placeholder="Contoh: TamansiswaBatam#2026"
                 className="w-full px-3.5 py-2.5 pl-10 pr-10 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500/25 focus:border-[#0284C7] font-medium text-slate-900"
               />
@@ -196,7 +196,7 @@ export const PasswordChangeModal: React.FC<Props> = ({ isOpen, isMandatory = fal
               </div>
               <div className="grid grid-cols-2 gap-1.5 text-[11px]">
                 {[
-                  { ok: hasMinLength, text: 'Minimal 12 karakter' },
+                  { ok: hasMinLength, text: 'Minimal 6 karakter' },
                   { ok: hasUpper, text: 'Huruf besar (A-Z)' },
                   { ok: hasLower, text: 'Huruf kecil (a-z)' },
                   { ok: hasDigitOrSymbol, text: 'Angka / Simbol' },
@@ -220,7 +220,7 @@ export const PasswordChangeModal: React.FC<Props> = ({ isOpen, isMandatory = fal
                 value={confirmPassword}
                 onChange={(e) => setConfirmPassword(e.target.value)}
                 required
-                minLength={12}
+                minLength={6}
                 placeholder="Ulangi password baru"
                 className="w-full px-3.5 py-2.5 pl-10 text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500/25 focus:border-[#0284C7] font-medium text-slate-900"
               />

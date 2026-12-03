@@ -67,6 +67,7 @@ import {
 } from './gameEngine.ts';
 
 const TOKEN_KEY = 'tamvesta_auth_token';
+const REFRESH_TOKEN_KEY = 'tamvesta_refresh_token';
 const SERVER_URL_KEY = 'tamvesta_server_url';
 export const DEFAULT_SERVER_URL = 'https://tamvesta.vercel.app';
 
@@ -78,8 +79,17 @@ export function setStoredToken(token: string) {
   localStorage.setItem(TOKEN_KEY, token);
 }
 
+export function getStoredRefreshToken(): string | null {
+  return localStorage.getItem(REFRESH_TOKEN_KEY);
+}
+
+export function setStoredRefreshToken(refreshToken: string) {
+  localStorage.setItem(REFRESH_TOKEN_KEY, refreshToken);
+}
+
 export function removeStoredToken() {
   localStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem(REFRESH_TOKEN_KEY);
   clearClientSessionId();
   offlineStore.setCurrentUserId(null);
 }
@@ -163,11 +173,91 @@ export function resolveUrl(endpoint: string): string {
   return endpoint;
 }
 
-async function tryServerRequest<T>(endpoint: string, options: RequestInit = {}): Promise<T> {
+let refreshInFlight: Promise<string | null> | null = null;
+
+export async function refreshAccessToken(): Promise<string | null> {
+  const refreshToken = getStoredRefreshToken();
+  if (!refreshToken) return null;
+
+  if (refreshInFlight) {
+    return refreshInFlight;
+  }
+
+  refreshInFlight = (async () => {
+    const url = resolveUrl('/api/auth/refresh');
+    const deviceId = getClientDeviceId();
+    const sessionId = getClientSessionId();
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+      'X-Device-Id': deviceId,
+      'Cache-Control': 'no-cache',
+    };
+    if (sessionId) headers['X-Session-Id'] = sessionId;
+
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 12000);
+    try {
+      const res = await fetch(url, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ refreshToken }),
+        cache: 'no-store',
+        signal: controller.signal,
+      });
+      clearTimeout(timer);
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        if (
+          res.status === 401 ||
+          res.status === 403 ||
+          res.status === 423
+        ) {
+          const code = data?.code;
+          if (code === 'SESSION_REVOKED' || code === 'ACCOUNT_DISABLED' || code === 'ACCOUNT_LOCKED' || code === 'INVALID_TOKEN' || code === 'NO_REFRESH_TOKEN') {
+            if (typeof window !== 'undefined') {
+              window.dispatchEvent(
+                new CustomEvent('tamvesta_session_revoked', {
+                  detail: { reason: data?.error || 'Sesi login Anda telah berakhir. Silakan masuk kembali.' },
+                })
+              );
+            }
+          }
+        }
+        return null;
+      }
+
+      if (data?.token) {
+        setStoredToken(data.token);
+        if (data.refreshToken) setStoredRefreshToken(data.refreshToken);
+        if (data.sessionId) setClientSessionId(data.sessionId);
+        if (data.user) {
+          offlineStore.setCurrentUserId(data.user.id);
+          offlineStore.syncUserFromServer(data.user);
+        }
+        return data.token as string;
+      }
+      return null;
+    } catch {
+      clearTimeout(timer);
+      // Kegagalan jaringan sementara TIDAK mencabut sesi permanen pengguna
+      return null;
+    } finally {
+      refreshInFlight = null;
+    }
+  })();
+
+  return refreshInFlight;
+}
+
+async function tryServerRequest<T>(endpoint: string, options: RequestInit = {}, _retried = false): Promise<T> {
   const url = resolveUrl(endpoint);
-  const token = getStoredToken();
+  const isPublicAuthEndpoint =
+    endpoint.startsWith('/api/auth/login') ||
+    endpoint.startsWith('/api/auth/refresh') ||
+    endpoint.startsWith('/api/auth/register');
+  const token = isPublicAuthEndpoint ? null : getStoredToken();
   const deviceId = getClientDeviceId();
-  const sessionId = getClientSessionId();
+  const sessionId = isPublicAuthEndpoint ? null : getClientSessionId();
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
     'X-Device-Id': deviceId,
@@ -183,7 +273,7 @@ async function tryServerRequest<T>(endpoint: string, options: RequestInit = {}):
   }
 
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 12000);
+  const timeoutId = setTimeout(() => controller.abort(), 14000);
 
   try {
     const response = await fetch(url, {
@@ -196,19 +286,32 @@ async function tryServerRequest<T>(endpoint: string, options: RequestInit = {}):
 
     const data = await response.json().catch(() => ({}));
     if (!response.ok) {
+      // Pembaruan token otomatis tanpa mengganggu pengguna jika access token habis masa berlaku
+      if (
+        response.status === 401 &&
+        !isPublicAuthEndpoint &&
+        !_retried &&
+        (data?.code === 'TOKEN_EXPIRED' || data?.code === 'INVALID_TOKEN') &&
+        getStoredRefreshToken()
+      ) {
+        const renewedToken = await refreshAccessToken();
+        if (renewedToken) {
+          return tryServerRequest<T>(endpoint, options, true);
+        }
+      }
+
       if (
         (response.status === 401 || response.status === 403 || response.status === 423) &&
         typeof window !== 'undefined' &&
         (data?.code === 'SESSION_REVOKED' ||
           data?.code === 'ACCOUNT_DISABLED' ||
           data?.code === 'ACCOUNT_LOCKED' ||
-          data?.code === 'SESSION_IDLE_TIMEOUT' ||
-          data?.code === 'INVALID_TOKEN') &&
-        !endpoint.includes('/api/auth/login')
+          (data?.code === 'INVALID_TOKEN' && (_retried || !getStoredRefreshToken()))) &&
+        !isPublicAuthEndpoint
       ) {
         window.dispatchEvent(
           new CustomEvent('tamvesta_session_revoked', {
-            detail: { reason: data.error || 'Sesi atau akun Anda telah dicabut oleh Administrator.' },
+            detail: { reason: data.error || 'Sesi atau akun Anda telah dihentikan.' },
           })
         );
       }
@@ -363,25 +466,19 @@ export const api = {
   },
 
   approveStudentRegistration: async (studentId: string) => {
-    try {
-      return await tryServerRequest<{ message: string; user: User }>(`/api/admin/registrations/${studentId}/approve`, {
-        method: 'POST',
-      });
-    } catch (_) {
-      const user = offlineStore.approveRegistration(studentId);
-      return { message: `Pendaftaran siswa ${user.name} berhasil disetujui (ACC)!`, user };
-    }
+    const res = await tryServerRequest<{ message: string; user: User }>(`/api/admin/registrations/${studentId}/approve`, {
+      method: 'POST',
+    });
+    if (res?.user) offlineStore.syncUserFromServer(res.user);
+    return res;
   },
 
   rejectStudentRegistration: async (studentId: string) => {
-    try {
-      return await tryServerRequest<{ message: string; user: User }>(`/api/admin/registrations/${studentId}/reject`, {
-        method: 'POST',
-      });
-    } catch (_) {
-      const user = offlineStore.rejectRegistration(studentId);
-      return { message: 'Pendaftaran siswa telah ditolak.', user };
-    }
+    const res = await tryServerRequest<{ message: string; user: User }>(`/api/admin/registrations/${studentId}/reject`, {
+      method: 'POST',
+    });
+    if (res?.user) offlineStore.syncUserFromServer(res.user);
+    return res;
   },
 
   login: async (credentials: { username: string; password: string }) => {
@@ -393,21 +490,24 @@ export const api = {
     try {
       const res = await tryServerRequest<{
         token: string;
+        refreshToken?: string;
         sessionId?: string;
         user: User;
         mustChangePassword: boolean;
+        persistentSession?: boolean;
         sessionIdleMinutes?: number;
       }>('/api/auth/login', {
         method: 'POST',
         body: JSON.stringify(cleanCredentials),
       });
       setStoredToken(res.token);
+      if (res.refreshToken) setStoredRefreshToken(res.refreshToken);
       if (res.sessionId) setClientSessionId(res.sessionId);
       offlineStore.setCurrentUserId(res.user.id);
       offlineStore.syncUserFromServer(res.user);
       return {
         ...res,
-        mustChangePassword: Boolean(res.mustChangePassword ?? res.user?.mustChangePassword),
+        mustChangePassword: false,
       };
     } catch (err: any) {
       if ([400, 401, 403, 423, 429].includes(err?.status)) {
@@ -436,48 +536,41 @@ export const api = {
   },
 
   changePassword: async (passwords: { oldPassword: string; newPassword: string }) => {
-    const res = await tryServerRequest<{ message: string; user: User; token?: string }>('/api/auth/change-password', {
+    const res = await tryServerRequest<{ message: string; user: User; token?: string; refreshToken?: string }>('/api/auth/change-password', {
       method: 'POST',
       body: JSON.stringify(passwords),
     });
     if (res.token) setStoredToken(res.token);
+    if (res.refreshToken) setStoredRefreshToken(res.refreshToken);
     if (res.user) offlineStore.syncUserFromServer(res.user);
     return res;
   },
 
   updateUsername: async (newUsername: string) => {
-    const res = await tryServerRequest<{ message: string; user: User; token: string }>('/api/auth/username', {
+    const res = await tryServerRequest<{ message: string; user: User; token: string; refreshToken?: string }>('/api/auth/username', {
       method: 'PUT',
       body: JSON.stringify({ newUsername }),
     });
     if (res.token) setStoredToken(res.token);
+    if (res.refreshToken) setStoredRefreshToken(res.refreshToken);
     if (res.user) offlineStore.syncUserFromServer(res.user);
     return res;
   },
 
   updateProfile: async (data: { avatarUrl?: string; bio?: string; phone?: string; email?: string }) => {
-    try {
-      offlineStore.updateProfile(data);
-    } catch (_) {}
-
+    const res = await tryServerRequest<{ message: string; user: User }>('/api/users/profile', {
+      method: 'PUT',
+      body: JSON.stringify(data),
+    });
+    if (res && res.user) {
+      offlineStore.syncUserFromServer(res.user);
+    }
     try {
       const channel = new BroadcastChannel('tamvesta_admin_sync');
       channel.postMessage({ type: 'REFRESH_ALL', timestamp: Date.now() });
       channel.close();
     } catch (_) {}
-
-    try {
-      const res = await tryServerRequest<{ message: string; user: User }>('/api/users/profile', {
-        method: 'PUT',
-        body: JSON.stringify(data),
-      });
-      if (res && res.user) {
-        offlineStore.syncUserFromServer(res.user);
-      }
-      return res;
-    } catch (_) {
-      return { message: 'Profil berhasil diperbarui', user: offlineStore.getCurrentUser()! };
-    }
+    return res;
   },
 
   requestPasswordReset: async (data: { newPassword: string; confirmPassword?: string; reason?: string }) => {
@@ -599,6 +692,13 @@ export const api = {
     return cleanStudents;
   },
 
+  getDirectoryStudents: async (): Promise<User[]> => {
+    const res = await tryServerRequest<User[]>('/api/osis/students');
+    const clean = Array.isArray(res) ? res.filter((ss) => !isDemoStudent(ss)) : [];
+    offlineStore.mergeUsersFromServer(clean);
+    return clean;
+  },
+
   updateStudent: async (id: string, data: Partial<User> & { password?: string; isActive?: boolean; role?: UserRole; jabatan?: string; expectedUpdatedAt?: string }) => {
     const res = await tryServerRequest<{ message: string; student: User }>(`/api/admin/students/${encodeURIComponent(id)}`, {
       method: 'PUT',
@@ -620,8 +720,8 @@ export const api = {
 
   createStudent: async (studentData: Partial<User> & { password?: string }) => {
     const rawPass = (studentData.password || '').trim();
-    if (!rawPass || rawPass.length < 12) {
-      throw new Error('Password wajib diisi minimal 12 karakter (kombinasi huruf besar, huruf kecil, dan angka).');
+    if (!rawPass || rawPass.length < 6) {
+      throw new Error('Password awal wajib diisi minimal 6 karakter.');
     }
     const res = await tryServerRequest<{ message: string; student: User }>('/api/admin/students', {
       method: 'POST',
@@ -3037,6 +3137,16 @@ export const api = {
     } catch (err: any) {
       throw new Error(err.message || 'Gagal menghapus kelas');
     }
+  },
+
+  assignStudentsToClass: async (classId: string, studentIds: string[]) => {
+    return await tryServerRequest<{ message: string; classItem: SchoolClass; updatedCount: number }>(
+      `/api/classes/${encodeURIComponent(classId)}/assign-students`,
+      {
+        method: 'POST',
+        body: JSON.stringify({ studentIds }),
+      }
+    );
   },
 
   // -------------------------------------------------------------

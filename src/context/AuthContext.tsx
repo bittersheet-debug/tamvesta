@@ -1,6 +1,15 @@
 import React, { createContext, useContext, useState, useEffect, useCallback, useRef } from 'react';
 import type { User } from '../types/index.ts';
-import { api, getStoredToken, setStoredToken, removeStoredToken } from '../lib/api.ts';
+import {
+  api,
+  getStoredToken,
+  getStoredRefreshToken,
+  setStoredToken,
+  setStoredRefreshToken,
+  removeStoredToken,
+  refreshAccessToken,
+} from '../lib/api.ts';
+import { offlineStore } from '../lib/offlineStore.ts';
 import { realtimeSync } from '../lib/realtimeSync.ts';
 import { setClientSessionId } from '../lib/deviceIdentity.ts';
 
@@ -42,7 +51,7 @@ interface AuthContextType {
   idleWarningSeconds: number | null;
   setLoginNotice: (val: string | null) => void;
   acknowledgeLoginAnimation: () => void;
-  login: (username: string, password: string) => Promise<{ mustChangePassword: boolean }>;
+  login: (username: string, password: string) => Promise<{ mustChangePassword: boolean; user: User }>;
   logout: () => void;
   extendSession: () => void;
   refreshUser: () => Promise<void>;
@@ -52,20 +61,41 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [user, setUser] = useState<User | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [user, setUser] = useState<User | null>(() => {
+    try {
+      const hasSession = Boolean(getStoredToken() || getStoredRefreshToken());
+      if (!hasSession) return null;
+      return offlineStore.getCurrentUser();
+    } catch {
+      return null;
+    }
+  });
+  const [loading, setLoading] = useState(() => {
+    try {
+      const hasSession = Boolean(getStoredToken() || getStoredRefreshToken());
+      const cached = offlineStore.getCurrentUser();
+      return hasSession && !cached;
+    } catch {
+      return true;
+    }
+  });
   const [mustChangePassword, setMustChangePassword] = useState(false);
   const [justLoggedIn, setJustLoggedIn] = useState(false);
   const [loginNotice, setLoginNotice] = useState<string | null>(null);
-  const [sessionIdleMinutes, setSessionIdleMinutes] = useState<number>(30);
-  const [idleWarningSeconds, setIdleWarningSeconds] = useState<number | null>(null);
-  const lastActivityRef = useRef<number>(Date.now());
+  const lastLoginAtRef = useRef<number>(0);
 
   const refreshUser = useCallback(async () => {
-    const token = getStoredToken();
-    if (!token) {
+    let token = getStoredToken();
+    const refreshToken = getStoredRefreshToken();
+
+    if (!token && refreshToken) {
+      token = await refreshAccessToken();
+    }
+
+    if (!token && !refreshToken) {
       realtimeSync.stop();
       setUser(null);
+      setMustChangePassword(false);
       setLoading(false);
       return;
     }
@@ -74,31 +104,56 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       const res = await api.getMe();
       if (res?.user) {
         setUser(res.user);
-        setMustChangePassword(!!res.mustChangePassword);
-        if (typeof res.sessionIdleMinutes === 'number' && res.sessionIdleMinutes >= 5) {
-          setSessionIdleMinutes(res.sessionIdleMinutes);
+        setMustChangePassword(false);
+        setLoginNotice(null);
+        const latestToken = getStoredToken();
+        if (latestToken) {
+          realtimeSync.start(latestToken, res.user);
         }
-        lastActivityRef.current = Date.now();
-        realtimeSync.start(token, res.user);
       }
     } catch (err: any) {
-      console.warn('Failed to restore session:', err);
-      if (
+      console.warn('Session check status:', err);
+      const isAuthRevocation =
         err?.status === 401 ||
         err?.status === 403 ||
         err?.status === 423 ||
         err?.code === 'SESSION_REVOKED' ||
         err?.code === 'ACCOUNT_DISABLED' ||
-        err?.code === 'ACCOUNT_LOCKED' ||
-        err?.code === 'SESSION_IDLE_TIMEOUT' ||
-        err?.message?.includes('401') ||
-        err?.message?.includes('kadaluarsa')
-      ) {
+        err?.code === 'ACCOUNT_LOCKED';
+
+      if (isAuthRevocation) {
+        // Coba pulihkan menggunakan refresh token sebelum menyerah
+        const renewed = getStoredRefreshToken() ? await refreshAccessToken() : null;
+        if (renewed) {
+          try {
+            const retried = await api.getMe();
+            if (retried?.user) {
+              setUser(retried.user);
+              setMustChangePassword(false);
+              setLoginNotice(null);
+              realtimeSync.start(renewed, retried.user);
+              return;
+            }
+          } catch (_) {}
+        }
+
         realtimeSync.stop();
         removeStoredToken();
         setUser(null);
-        if (err?.message) {
-          setLoginNotice(err.message);
+        setMustChangePassword(false);
+        if (
+          err?.code === 'ACCOUNT_LOCKED' ||
+          err?.code === 'ACCOUNT_DISABLED' ||
+          err?.code === 'SESSION_REVOKED'
+        ) {
+          setLoginNotice(err.message || null);
+        }
+      } else {
+        // Offline / koneksi sementara terputus: pertahankan sesi yang tersimpan di perangkat
+        const cached = offlineStore.getCurrentUser();
+        if (cached) {
+          setUser(cached);
+          setMustChangePassword(false);
         }
       }
     } finally {
@@ -108,6 +163,25 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   useEffect(() => {
     refreshUser();
+  }, [refreshUser]);
+
+  // Perbarui access token di latar belakang saat aplikasi dibuka kembali ke foreground / secara berkala
+  useEffect(() => {
+    const handleVisibility = () => {
+      if (document.visibilityState === 'visible' && (getStoredToken() || getStoredRefreshToken())) {
+        refreshUser();
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+    const keepAliveTimer = setInterval(() => {
+      if (getStoredRefreshToken()) {
+        refreshAccessToken().catch(() => {});
+      }
+    }, 30 * 60 * 1000);
+    return () => {
+      document.removeEventListener('visibilitychange', handleVisibility);
+      clearInterval(keepAliveTimer);
+    };
   }, [refreshUser]);
 
   // Connect real-time multi-device stream & handle session revocation across devices
@@ -120,12 +194,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
 
     const handleRevoked = (e: Event) => {
+      // Abaikan sinyal usang dalam 5 detik pertama setelah login baru berhasil
+      if (Date.now() - lastLoginAtRef.current < 5000) {
+        return;
+      }
       const detail = (e as CustomEvent)?.detail;
       realtimeSync.stop();
       removeStoredToken();
       setUser(null);
       setMustChangePassword(false);
-      setLoginNotice(detail?.reason || 'Sesi akun Anda telah dicabut atau akun dinonaktifkan oleh Admin.');
+      setLoginNotice(detail?.reason || 'Sesi akun Anda telah berakhir. Silakan masuk kembali.');
     };
 
     const handleRealtimeUserSync = (e: Event) => {
@@ -159,32 +237,34 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const login = async (username: string, password: string) => {
     const res = await api.login({ username, password });
+    lastLoginAtRef.current = Date.now();
     setStoredToken(res.token);
-    if ((res as any).sessionId) {
-      setClientSessionId((res as any).sessionId);
+    if (res.refreshToken) {
+      setStoredRefreshToken(res.refreshToken);
     }
-    if (typeof (res as any).sessionIdleMinutes === 'number' && (res as any).sessionIdleMinutes >= 5) {
-      setSessionIdleMinutes((res as any).sessionIdleMinutes);
+    if (res.sessionId) {
+      setClientSessionId(res.sessionId);
     }
-    lastActivityRef.current = Date.now();
-    setIdleWarningSeconds(null);
+    setLoginNotice(null);
     setUser(res.user);
-    setMustChangePassword(res.mustChangePassword);
+    setMustChangePassword(false);
     setJustLoggedIn(true);
-    sessionStorage.removeItem('tamvesta_welcome_shown');
+    try {
+      sessionStorage.removeItem('tamvesta_welcome_shown');
+    } catch (_) {}
     realtimeSync.start(res.token, res.user);
-    // Keep metadata enriched for device monitor
+    // Perkaya metadata perangkat secara aman di latar belakang tanpa memengaruhi login
     try {
       const meta = detectDeviceMetadata();
       const sessRes = await api.recordDeviceSession({
         ...meta,
-        id: (res as any).sessionId,
+        id: res.sessionId,
       });
       if (sessRes?.session?.id) {
         setClientSessionId(sessRes.session.id);
       }
     } catch (_) {}
-    return { mustChangePassword: res.mustChangePassword };
+    return { mustChangePassword: false, user: res.user };
   };
 
   const acknowledgeLoginAnimation = useCallback(() => {
@@ -201,52 +281,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser(null);
     setMustChangePassword(false);
     setJustLoggedIn(false);
-    setIdleWarningSeconds(null);
-    sessionStorage.removeItem('tamvesta_welcome_shown');
+    setLoginNotice(null);
+    try {
+      sessionStorage.removeItem('tamvesta_welcome_shown');
+    } catch (_) {}
   }, []);
 
   const extendSession = useCallback(() => {
-    lastActivityRef.current = Date.now();
-    setIdleWarningSeconds(null);
-    api.getMe().catch(() => {});
+    refreshAccessToken().catch(() => {});
   }, []);
-
-  // Automatic Idle Logout Guard (default 30 menit tidak aktif)
-  useEffect(() => {
-    if (!user) {
-      setIdleWarningSeconds(null);
-      return;
-    }
-
-    const markActive = () => {
-      lastActivityRef.current = Date.now();
-      setIdleWarningSeconds(null);
-    };
-
-    const events = ['mousedown', 'keydown', 'touchstart', 'scroll', 'click'];
-    events.forEach((ev) => window.addEventListener(ev, markActive, { passive: true }));
-
-    const idleLimitMs = Math.max(5, sessionIdleMinutes) * 60 * 1000;
-    const warningWindowMs = 90 * 1000;
-
-    const timer = setInterval(() => {
-      const elapsed = Date.now() - lastActivityRef.current;
-      const remaining = idleLimitMs - elapsed;
-      if (remaining <= 0) {
-        logout();
-        setLoginNotice(`Sesi berakhir otomatis karena tidak ada aktivitas selama ${sessionIdleMinutes} menit demi keamanan akun.`);
-      } else if (remaining <= warningWindowMs) {
-        setIdleWarningSeconds(Math.max(1, Math.ceil(remaining / 1000)));
-      } else {
-        setIdleWarningSeconds(null);
-      }
-    }, 5000);
-
-    return () => {
-      clearInterval(timer);
-      events.forEach((ev) => window.removeEventListener(ev, markActive));
-    };
-  }, [user?.id, sessionIdleMinutes, logout]);
 
   return (
     <AuthContext.Provider
@@ -256,7 +299,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         mustChangePassword,
         justLoggedIn,
         loginNotice,
-        idleWarningSeconds,
+        idleWarningSeconds: null,
         setLoginNotice,
         acknowledgeLoginAnimation,
         login,

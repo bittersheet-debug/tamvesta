@@ -51,7 +51,9 @@ interface SecurityCenterTabProps {
 }
 
 const ROLE_OPTIONS: { value: UserRole; label: string }[] = [
-  { value: 'admin', label: 'Administrator' },
+  { value: 'admin', label: 'Admin Sekolah' },
+  { value: 'administrasi', label: 'Administrasi' },
+  { value: 'tata_usaha', label: 'Tata Usaha (Administrasi)' },
   { value: 'support', label: 'Support Helpdesk' },
   { value: 'osis', label: 'OSIS' },
   { value: 'guru', label: 'Guru / Pembina' },
@@ -151,7 +153,7 @@ export const SecurityCenterTab: React.FC<SecurityCenterTabProps> = ({ currentUse
     email: '',
     phone: '',
     password: '',
-    mustChangePassword: true,
+    mustChangePassword: false,
     verified: true,
   });
 
@@ -300,7 +302,7 @@ export const SecurityCenterTab: React.FC<SecurityCenterTabProps> = ({ currentUse
         email: '',
         phone: '',
         password: '',
-        mustChangePassword: true,
+        mustChangePassword: false,
         verified: true,
       });
       await loadAllSecurityData();
@@ -1596,14 +1598,6 @@ export const SecurityCenterTab: React.FC<SecurityCenterTabProps> = ({ currentUse
                   onChange={(e) => setCreateForm({ ...createForm, verified: e.target.checked })}
                 />
                 Berikan Centang Biru Otomatis (`verified = true`)
-              </label>
-              <label className="flex items-center gap-2 text-slate-700">
-                <input
-                  type="checkbox"
-                  checked={createForm.mustChangePassword}
-                  onChange={(e) => setCreateForm({ ...createForm, mustChangePassword: e.target.checked })}
-                />
-                Wajib ganti password saat login pertama
               </label>
             </div>
 

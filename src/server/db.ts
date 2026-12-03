@@ -448,7 +448,7 @@ export function isDemoStudent(u: { id?: string; username?: string; name?: string
 export function getInitialData(): DatabaseSchema {
   const now = new Date().toISOString();
 
-  // 1. Akun Admin Utama (TAMANSISWA) — Wajib ganti password saat login pertama
+  // 1. Akun Admin Utama (TAMANSISWA) — Password tetap aman & tidak dipaksa ubah saat login
   const adminUser: User = {
     id: 'user_admin_tamansiswa',
     username: 'TAMANSISWA',
@@ -458,8 +458,8 @@ export function getInitialData(): DatabaseSchema {
     passwordHash: BOOTSTRAP_HASHES.TAMANSISWA,
     salt: 'bcrypt',
     tokenVersion: 0,
-    mustChangePassword: true,
-    passwordChanged: false,
+    mustChangePassword: false,
+    passwordChanged: true,
     isActive: true,
     isVerified: true,
     verified: true,
@@ -503,7 +503,7 @@ export function getInitialData(): DatabaseSchema {
     updatedAt: now,
   };
 
-  // Akun Resmi Support Bantuan & Pemulihan Akun — Wajib ganti password saat login pertama
+  // Akun Resmi Support Bantuan & Pemulihan Akun — Pertahankan password awal tanpa paksa ganti saat login
   const supportHelpdeskUser: User = {
     id: 'user_support_helpdesk',
     username: 'Support',
@@ -514,8 +514,8 @@ export function getInitialData(): DatabaseSchema {
     passwordHash: BOOTSTRAP_HASHES.SUPPORT,
     salt: 'bcrypt',
     tokenVersion: 0,
-    mustChangePassword: true,
-    passwordChanged: false,
+    mustChangePassword: false,
+    passwordChanged: true,
     isActive: true,
     isVerified: true,
     verified: true,
@@ -532,7 +532,7 @@ export function getInitialData(): DatabaseSchema {
     updatedAt: now,
   };
 
-  // Akun Resmi Portal OSIS Tamansiswa Batam — Wajib ganti password saat login pertama
+  // Akun Resmi Portal OSIS Tamansiswa Batam — Pertahankan password awal
   const osisUser: User = {
     id: 'user_osis_tamansiswa',
     username: 'osistamsisbatam',
@@ -542,8 +542,8 @@ export function getInitialData(): DatabaseSchema {
     passwordHash: BOOTSTRAP_HASHES.OSIS,
     salt: 'bcrypt',
     tokenVersion: 0,
-    mustChangePassword: true,
-    passwordChanged: false,
+    mustChangePassword: false,
+    passwordChanged: true,
     isActive: true,
     isVerified: true,
     verified: true,
@@ -573,7 +573,7 @@ export function getInitialData(): DatabaseSchema {
       passwordHash: pass.hash,
       salt: pass.salt,
       tokenVersion: 0,
-      mustChangePassword: true,
+      mustChangePassword: false,
       isActive: true,
       isVerified: true,
       verified: true,
@@ -702,6 +702,7 @@ class DatabaseManager {
   private realtimeSeq = 0;
   private seenCloudAdminNotifIds = new Set<string>();
   private initialCloudPromise: Promise<void> | null = null;
+  private cloudSyncQueue: Promise<void> = Promise.resolve();
 
   constructor() {
     this.data = this.loadData();
@@ -719,8 +720,8 @@ class DatabaseManager {
     if (this.initialCloudPromise) {
       try { await this.initialCloudPromise; } catch (_) {}
     }
-    if (this.lastGitHubLoadAt === 0) {
-      await this.reloadFromGitHub().catch(() => {});
+    if (this.lastGitHubLoadAt === 0 || !this.data.securitySecrets?.tokenSecret) {
+      await this.reloadFromGitHub(true).catch(() => {});
     }
   }
 
@@ -848,42 +849,48 @@ class DatabaseManager {
     try {
       let parsed: any = null;
       if (token) {
-        // Coba muat dari branch data-sync terlebih dahulu
-        const urlSync = `https://api.github.com/repos/bittersheet-debug/tamvesta/contents/data/tamvesta-data.json?ref=data-sync&_t=${Date.now()}`;
-        const resSync = await fetch(urlSync, {
-          headers: {
-            Authorization: `Bearer ${token}`,
-            'User-Agent': 'TAMVESTA-Cloud-Sync',
-            Accept: 'application/vnd.github.v3+json',
-            'Cache-Control': 'no-cache, no-store, must-revalidate',
-            Pragma: 'no-cache',
-          },
-          signal: AbortSignal.timeout(5000),
-        });
-        if (resSync.ok) {
-          const json: any = await resSync.json();
-          if (json.content) {
-            const decoded = Buffer.from(json.content, 'base64').toString('utf-8');
-            parsed = JSON.parse(decoded);
+        // Gunakan Accept: application/vnd.github.raw agar mendukung ukuran database > 1 MB tanpa batas JSON /contents API
+        const urlSyncRaw = `https://api.github.com/repos/bittersheet-debug/tamvesta/contents/data/tamvesta-data.json?ref=data-sync&_t=${Date.now()}`;
+        for (let attempt = 1; attempt <= 2 && !parsed; attempt++) {
+          try {
+            const resSync = await fetch(urlSyncRaw, {
+              headers: {
+                Authorization: `Bearer ${token}`,
+                'User-Agent': 'TAMVESTA-Cloud-Sync',
+                Accept: 'application/vnd.github.raw',
+                'Cache-Control': 'no-cache, no-store, must-revalidate',
+                Pragma: 'no-cache',
+              },
+              signal: AbortSignal.timeout(7000),
+            });
+            if (resSync.ok) {
+              const rawText = await resSync.text();
+              if (rawText && rawText.trim().startsWith('{')) {
+                parsed = JSON.parse(rawText);
+              }
+            }
+          } catch (_) {
+            if (attempt === 1) await new Promise((r) => setTimeout(r, 350));
           }
         }
         if (!parsed) {
-          const urlMain = 'https://api.github.com/repos/bittersheet-debug/tamvesta/contents/data/tamvesta-data.json';
-          const resMain = await fetch(urlMain, {
-            headers: {
-              Authorization: `Bearer ${token}`,
-              'User-Agent': 'TAMVESTA-Cloud-Sync',
-              Accept: 'application/vnd.github.v3+json',
-            },
-            signal: AbortSignal.timeout(5000),
-          });
-          if (resMain.ok) {
-            const json: any = await resMain.json();
-            if (json.content) {
-              const decoded = Buffer.from(json.content, 'base64').toString('utf-8');
-              parsed = JSON.parse(decoded);
+          const urlMainRaw = `https://api.github.com/repos/bittersheet-debug/tamvesta/contents/data/tamvesta-data.json?_t=${Date.now()}`;
+          try {
+            const resMain = await fetch(urlMainRaw, {
+              headers: {
+                Authorization: `Bearer ${token}`,
+                'User-Agent': 'TAMVESTA-Cloud-Sync',
+                Accept: 'application/vnd.github.raw',
+              },
+              signal: AbortSignal.timeout(6000),
+            });
+            if (resMain.ok) {
+              const rawText = await resMain.text();
+              if (rawText && rawText.trim().startsWith('{')) {
+                parsed = JSON.parse(rawText);
+              }
             }
-          }
+          } catch (_) {}
         }
       }
       if (!parsed) {
@@ -904,6 +911,7 @@ class DatabaseManager {
         }
       }
       if (!parsed || !Array.isArray(parsed.users)) return;
+      this.lastGitHubLoadAt = Date.now();
 
       const normalizeId = (val: string) => (val || '').trim().toLowerCase().replace(/^@+/, '');
       const purgedSeedQuizIds = ['quiz_1793433581388', 'quiz_1793438004502', 'quiz_1793438743437'];
@@ -1003,7 +1011,7 @@ class DatabaseManager {
               if (ghUser.badges !== undefined) existing.badges = ghUser.badges;
               if (ghUser.followersCountDisplay !== undefined) existing.followersCountDisplay = ghUser.followersCountDisplay;
               if (ghUser.isSupportHelpdesk !== undefined) existing.isSupportHelpdesk = ghUser.isSupportHelpdesk;
-              if (ghUser.mustChangePassword !== undefined) existing.mustChangePassword = ghUser.mustChangePassword;
+              existing.mustChangePassword = false;
               if (ghUser.isLocked !== undefined) existing.isLocked = ghUser.isLocked;
               if (ghUser.lockedAt !== undefined) existing.lockedAt = ghUser.lockedAt;
               if (ghUser.lockedBy !== undefined) existing.lockedBy = ghUser.lockedBy;
@@ -1512,7 +1520,7 @@ class DatabaseManager {
         }
       }
 
-      if (parsed.securitySecrets?.tokenSecret && !this.data.securitySecrets?.tokenSecret) {
+      if (parsed.securitySecrets?.tokenSecret) {
         this.data.securitySecrets = { tokenSecret: parsed.securitySecrets.tokenSecret };
       }
 
@@ -1625,7 +1633,7 @@ class DatabaseManager {
               passwordHash: pass.hash,
               salt: pass.salt,
               tokenVersion: 0,
-              mustChangePassword: true,
+              mustChangePassword: false,
               isActive: true,
               isVerified: true,
               verified: true,
@@ -1646,7 +1654,7 @@ class DatabaseManager {
               const pass = hashPassword(legacyVal || generateTemporaryPassword(14));
               existing.passwordHash = pass.hash;
               existing.salt = pass.salt;
-              if (!legacyVal) existing.mustChangePassword = true;
+              existing.mustChangePassword = false;
             }
           }
         });
@@ -1876,7 +1884,7 @@ class DatabaseManager {
       } catch (_) {}
     }
 
-    // 1. Administrator Utama: TAMANSISWA
+    // 1. Administrator Utama: TAMANSISWA (Pertahankan hash password yang sudah tersimpan; jangan paksa ganti saat login)
     let admin = target.users.find((u) => u.id === 'user_admin_tamansiswa' || u.username.toUpperCase() === 'TAMANSISWA');
     if (!admin) {
       admin = {
@@ -1888,8 +1896,8 @@ class DatabaseManager {
         passwordHash: BOOTSTRAP_HASHES.TAMANSISWA,
         salt: 'bcrypt',
         tokenVersion: 0,
-        mustChangePassword: true,
-        passwordChanged: false,
+        mustChangePassword: false,
+        passwordChanged: true,
         isActive: true,
         isVerified: true,
         verified: true,
@@ -1904,13 +1912,14 @@ class DatabaseManager {
         updatedAt: now,
       };
       target.users.unshift(admin);
-    } else if (!admin.securityMigratedV2) {
+    } else {
+      if (!admin.passwordHash) {
+        admin.passwordHash = BOOTSTRAP_HASHES.TAMANSISWA;
+        admin.salt = 'bcrypt';
+      }
       admin.username = 'TAMANSISWA';
       admin.role = 'admin';
-      admin.passwordHash = BOOTSTRAP_HASHES.TAMANSISWA;
-      admin.salt = 'bcrypt';
-      admin.mustChangePassword = true;
-      admin.passwordChanged = false;
+      admin.mustChangePassword = false;
       admin.isActive = true;
       admin.isLocked = false;
       admin.isDeleted = false;
@@ -1919,12 +1928,10 @@ class DatabaseManager {
       admin.badges = Array.from(new Set([...(admin.badges || []), 'blue']));
       admin.badgeType = admin.badgeType || 'blue';
       admin.isPermanent = true;
-      admin.tokenVersion = (admin.tokenVersion ?? 0) + 1;
       admin.securityMigratedV2 = true;
-      admin.updatedAt = now;
     }
 
-    // 2. Support Utama: Support
+    // 2. Support Utama: Support (Pertahankan hash password yang sudah tersimpan)
     let supportHelpdesk = target.users.find(
       (u) => u.id === 'user_support_helpdesk' || u.username.toLowerCase() === 'support'
     );
@@ -1939,8 +1946,8 @@ class DatabaseManager {
         passwordHash: BOOTSTRAP_HASHES.SUPPORT,
         salt: 'bcrypt',
         tokenVersion: 0,
-        mustChangePassword: true,
-        passwordChanged: false,
+        mustChangePassword: false,
+        passwordChanged: true,
         isActive: true,
         isVerified: true,
         verified: true,
@@ -1957,14 +1964,15 @@ class DatabaseManager {
         updatedAt: now,
       };
       target.users.push(supportHelpdesk);
-    } else if (!supportHelpdesk.securityMigratedV2) {
+    } else {
+      if (!supportHelpdesk.passwordHash) {
+        supportHelpdesk.passwordHash = BOOTSTRAP_HASHES.SUPPORT;
+        supportHelpdesk.salt = 'bcrypt';
+      }
       supportHelpdesk.username = 'Support';
       supportHelpdesk.role = 'support';
       supportHelpdesk.isSupportHelpdesk = true;
-      supportHelpdesk.passwordHash = BOOTSTRAP_HASHES.SUPPORT;
-      supportHelpdesk.salt = 'bcrypt';
-      supportHelpdesk.mustChangePassword = true;
-      supportHelpdesk.passwordChanged = false;
+      supportHelpdesk.mustChangePassword = false;
       supportHelpdesk.isActive = true;
       supportHelpdesk.isLocked = false;
       supportHelpdesk.isDeleted = false;
@@ -1973,12 +1981,10 @@ class DatabaseManager {
       supportHelpdesk.badges = Array.from(new Set([...(supportHelpdesk.badges || []), 'blue', 'dt']));
       supportHelpdesk.badgeType = 'dt';
       supportHelpdesk.isPermanent = true;
-      supportHelpdesk.tokenVersion = (supportHelpdesk.tokenVersion ?? 0) + 1;
       supportHelpdesk.securityMigratedV2 = true;
-      supportHelpdesk.updatedAt = now;
     }
 
-    // 3. OSIS Utama: osistamsisbatam
+    // 3. OSIS Utama: osistamsisbatam (Pertahankan hash password yang sudah tersimpan)
     let osisUser = target.users.find(
       (u) => u.id === 'user_osis_tamansiswa' || u.username.toLowerCase() === 'osistamsisbatam'
     );
@@ -1992,8 +1998,8 @@ class DatabaseManager {
         passwordHash: BOOTSTRAP_HASHES.OSIS,
         salt: 'bcrypt',
         tokenVersion: 0,
-        mustChangePassword: true,
-        passwordChanged: false,
+        mustChangePassword: false,
+        passwordChanged: true,
         isActive: true,
         isVerified: true,
         verified: true,
@@ -2010,13 +2016,14 @@ class DatabaseManager {
         updatedAt: now,
       };
       target.users.push(osisUser);
-    } else if (!osisUser.securityMigratedV2) {
+    } else {
+      if (!osisUser.passwordHash) {
+        osisUser.passwordHash = BOOTSTRAP_HASHES.OSIS;
+        osisUser.salt = 'bcrypt';
+      }
       osisUser.username = 'osistamsisbatam';
       osisUser.role = 'osis';
-      osisUser.passwordHash = BOOTSTRAP_HASHES.OSIS;
-      osisUser.salt = 'bcrypt';
-      osisUser.mustChangePassword = true;
-      osisUser.passwordChanged = false;
+      osisUser.mustChangePassword = false;
       osisUser.isActive = true;
       osisUser.isLocked = false;
       osisUser.isDeleted = false;
@@ -2025,10 +2032,13 @@ class DatabaseManager {
       osisUser.badges = Array.from(new Set([...(osisUser.badges || []), 'blue']));
       osisUser.badgeType = 'blue';
       osisUser.isPermanent = true;
-      osisUser.tokenVersion = (osisUser.tokenVersion ?? 0) + 1;
       osisUser.securityMigratedV2 = true;
-      osisUser.updatedAt = now;
     }
+
+    // Pastikan seluruh akun tidak dipaksa mengganti password awal secara otomatis saat login
+    target.users.forEach((u) => {
+      if (u.mustChangePassword) u.mustChangePassword = false;
+    });
 
     // 4. Developer Support Tamvesta (opsional pelengkap jika sudah ada atau baru)
     const devSupport = target.users.find((u) => u.username.toLowerCase() === 'tamvesta');
@@ -2059,14 +2069,9 @@ class DatabaseManager {
     this.save();
   }
 
-  private syncPromise: Promise<void> | null = null;
-
-  private async syncToGitHub(dataToSave: DatabaseSchema) {
-    const token = getGitHubToken();
-    if (!token) return;
-
+  private async getRemoteSyncFileSha(token: string): Promise<string> {
     try {
-      const url = 'https://api.github.com/repos/bittersheet-debug/tamvesta/contents/data/tamvesta-data.json?ref=data-sync';
+      const url = `https://api.github.com/repos/bittersheet-debug/tamvesta/contents/data/tamvesta-data.json?ref=data-sync&_t=${Date.now()}`;
       const getRes = await fetch(url, {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -2077,61 +2082,98 @@ class DatabaseManager {
         },
         signal: AbortSignal.timeout(6000),
       });
-      let sha = '';
       if (getRes.ok) {
         const getJson: any = await getRes.json();
-        sha = getJson.sha;
+        if (getJson?.sha) return getJson.sha;
       }
+    } catch (_) {}
 
-      const content = Buffer.from(JSON.stringify(dataToSave, null, 2)).toString('base64');
-      const putUrl = 'https://api.github.com/repos/bittersheet-debug/tamvesta/contents/data/tamvesta-data.json';
-      let putRes = await fetch(putUrl, {
-        method: 'PUT',
+    // Fallback via Git Trees API jika ukuran berkas > 1 MB
+    try {
+      const refRes = await fetch('https://api.github.com/repos/bittersheet-debug/tamvesta/git/ref/heads/data-sync', {
         headers: {
           Authorization: `Bearer ${token}`,
           'User-Agent': 'TAMVESTA-Cloud-Sync',
           Accept: 'application/vnd.github.v3+json',
-          'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          message: 'Sync TAMVESTA cloud database [skip ci]',
-          content,
-          sha: sha || undefined,
-          branch: 'data-sync',
-        }),
-        signal: AbortSignal.timeout(8000),
+        signal: AbortSignal.timeout(5000),
       });
-
-      // Handle 409 Conflict with fresh SHA retry
-      if (!putRes.ok && putRes.status === 409) {
-        const retryGet = await fetch(url, {
+      if (refRes.ok) {
+        const refData: any = await refRes.json();
+        const commitRes = await fetch(`https://api.github.com/repos/bittersheet-debug/tamvesta/git/commits/${refData.object.sha}`, {
           headers: {
             Authorization: `Bearer ${token}`,
             'User-Agent': 'TAMVESTA-Cloud-Sync',
             Accept: 'application/vnd.github.v3+json',
-            'Cache-Control': 'no-cache',
           },
-          signal: AbortSignal.timeout(6000),
+          signal: AbortSignal.timeout(5000),
         });
-        if (retryGet.ok) {
-          const retryJson: any = await retryGet.json();
-          await fetch(putUrl, {
-            method: 'PUT',
+        if (commitRes.ok) {
+          const cData: any = await commitRes.json();
+          const treeRes = await fetch(`https://api.github.com/repos/bittersheet-debug/tamvesta/git/trees/${cData.tree.sha}?recursive=1`, {
             headers: {
               Authorization: `Bearer ${token}`,
               'User-Agent': 'TAMVESTA-Cloud-Sync',
               Accept: 'application/vnd.github.v3+json',
-              'Content-Type': 'application/json',
             },
-            body: JSON.stringify({
-              message: 'Sync TAMVESTA cloud database (retry) [skip ci]',
-              content,
-              sha: retryJson.sha || undefined,
-              branch: 'data-sync',
-            }),
-            signal: AbortSignal.timeout(8000),
+            signal: AbortSignal.timeout(5000),
           });
+          if (treeRes.ok) {
+            const tData: any = await treeRes.json();
+            const entry = (tData.tree || []).find((x: any) => x.path === 'data/tamvesta-data.json');
+            if (entry?.sha) return entry.sha;
+          }
         }
+      }
+    } catch (_) {}
+    return '';
+  }
+
+  private async enqueueSyncToGitHub(): Promise<void> {
+    if (!isGitHubCloudSyncEnabled() || !getGitHubToken()) return;
+    const nextTask = this.cloudSyncQueue.then(() => this.syncToGitHub(this.data)).catch(() => {});
+    this.cloudSyncQueue = nextTask;
+    await nextTask;
+  }
+
+  private async syncToGitHub(dataToSave: DatabaseSchema) {
+    const token = getGitHubToken();
+    if (!token) return;
+
+    const putUrl = 'https://api.github.com/repos/bittersheet-debug/tamvesta/contents/data/tamvesta-data.json';
+    try {
+      for (let attempt = 1; attempt <= 4; attempt++) {
+        const sha = await this.getRemoteSyncFileSha(token);
+        const content = Buffer.from(JSON.stringify(dataToSave, null, 2)).toString('base64');
+        const putRes = await fetch(putUrl, {
+          method: 'PUT',
+          headers: {
+            Authorization: `Bearer ${token}`,
+            'User-Agent': 'TAMVESTA-Cloud-Sync',
+            Accept: 'application/vnd.github.v3+json',
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            message: attempt === 1 ? 'Sync TAMVESTA cloud database [skip ci]' : `Sync TAMVESTA cloud database (merge retry ${attempt}) [skip ci]`,
+            content,
+            sha: sha || undefined,
+            branch: 'data-sync',
+          }),
+          signal: AbortSignal.timeout(9000),
+        });
+
+        if (putRes.ok) {
+          this.lastGitHubLoadAt = Date.now();
+          return;
+        }
+        if (putRes.status === 409 || putRes.status === 422) {
+          // Gabungkan perubahan perangkat lain sebelum mengulang PUT agar data tidak saling menimpa
+          await this.loadFromGitHubAsync().catch(() => {});
+          dataToSave = this.data;
+          await new Promise((r) => setTimeout(r, 300 * attempt));
+          continue;
+        }
+        break;
       }
     } catch (err) {
       console.warn('[Cloud Sync] Failed to sync to GitHub:', err);
@@ -2197,7 +2239,7 @@ class DatabaseManager {
         fs.writeFileSync(DATA_FILE, serialized, 'utf-8');
       }
       if (!skipGitHubSync && isGitHubCloudSyncEnabled() && getGitHubToken()) {
-        this.syncToGitHub(dataToSave).catch(() => {});
+        this.enqueueSyncToGitHub().catch(() => {});
       }
     } catch (err) {
       console.error('[DB] Failed to save database file:', err);
@@ -2215,20 +2257,19 @@ class DatabaseManager {
   }
 
   public async saveAsync(): Promise<void> {
-    this.saveDataDirect(this.data);
-    if (isGitHubCloudSyncEnabled() && getGitHubToken()) {
-      if (this.syncPromise) {
-        try { await this.syncPromise; } catch (_) {}
-      }
-      this.syncPromise = this.syncToGitHub(this.data);
-      try {
-        await this.syncPromise;
-      } catch (err) {
-        console.warn('[DB] saveAsync syncToGitHub failed:', err);
-      } finally {
-        this.syncPromise = null;
-      }
+    this.saveDataDirect(this.data, true);
+    await this.enqueueSyncToGitHub();
+  }
+
+  private validateAccountPassword(rawPassword: string): { valid: boolean; error?: string } {
+    const p = typeof rawPassword === 'string' ? rawPassword.trim() : '';
+    if (p.length < 6) {
+      return { valid: false, error: 'Password minimal 6 karakter demi keamanan akun.' };
     }
+    if (p.length > 128) {
+      return { valid: false, error: 'Password maksimal 128 karakter.' };
+    }
+    return { valid: true };
   }
 
   // --- Users & Authentication ---
@@ -2332,7 +2373,7 @@ class DatabaseManager {
     delete (user as any).password;
     delete (user as any).initialPassword;
     user.tokenVersion = (user.tokenVersion ?? 0) + 1;
-    user.mustChangePassword = true;
+    user.mustChangePassword = false;
     user.passwordChanged = false;
     user.passwordUpdatedAt = new Date().toISOString();
     user.updatedAt = new Date().toISOString();
@@ -2443,8 +2484,7 @@ class DatabaseManager {
     if (!userData.name || !userData.name.trim()) {
       return { success: false, error: 'Nama lengkap siswa wajib diisi.' };
     }
-    const minLen = this.getSystemSecuritySettings().minPasswordLength || 12;
-    const pwCheck = validateStrongPassword(userData.password || '', minLen);
+    const pwCheck = this.validateAccountPassword(userData.password || '');
     if (!pwCheck.valid) {
       return { success: false, error: pwCheck.error };
     }
@@ -2484,7 +2524,7 @@ class DatabaseManager {
       passwordHash: pass.hash,
       salt: pass.salt,
       tokenVersion: 0,
-      mustChangePassword: Boolean(userData.mustChangePassword),
+      mustChangePassword: false,
       isActive: isActiveFlag,
       isVerified: autoVerified,
       verified: autoVerified,
@@ -2789,8 +2829,7 @@ class DatabaseManager {
       }
     }
     if (data.password !== undefined && data.password.trim().length > 0) {
-      const minLen = this.getSystemSecuritySettings().minPasswordLength || 12;
-      const pwCheck = validateStrongPassword(data.password.trim(), minLen);
+      const pwCheck = this.validateAccountPassword(data.password.trim());
       if (!pwCheck.valid) {
         return { success: false, error: pwCheck.error };
       }
@@ -2833,8 +2872,7 @@ class DatabaseManager {
     if (!data.name || !data.name.trim()) {
       return { success: false, error: 'Nama lengkap wajib diisi.' };
     }
-    const minLen = this.getSystemSecuritySettings().minPasswordLength || 12;
-    const pwCheck = validateStrongPassword(data.password || '', minLen);
+    const pwCheck = this.validateAccountPassword(data.password || '');
     if (!pwCheck.valid) {
       return { success: false, error: pwCheck.error };
     }
@@ -2879,7 +2917,7 @@ class DatabaseManager {
       passwordHash: pass.hash,
       salt: pass.salt,
       tokenVersion: 0,
-      mustChangePassword: data.mustChangePassword !== undefined ? Boolean(data.mustChangePassword) : role === 'support',
+      mustChangePassword: false,
       isSupportHelpdesk: role === 'support',
       isActive: data.isActive !== undefined ? data.isActive : true,
       isVerified: autoVerified,
@@ -2893,7 +2931,7 @@ class DatabaseManager {
       email: data.email?.trim() || undefined,
       phone: data.phone?.trim() || undefined,
       qrToken: generateQrToken(id, cleanUsername),
-      avatarUrl: `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(data.name.trim())}&backgroundColor=059669`,
+      avatarUrl: `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(data.name.trim())}&backgroundColor=0D47A1`,
       createdAt: now,
       updatedAt: now,
     };
@@ -2991,8 +3029,7 @@ class DatabaseManager {
     if (actor?.role === 'support' && user.role !== 'siswa') {
       return { success: false, error: 'Akun Support hanya diizinkan melakukan reset password akun siswa.' };
     }
-    const minLen = this.getSystemSecuritySettings().minPasswordLength || 12;
-    const pwCheck = validateStrongPassword(newPassword || '', minLen);
+    const pwCheck = this.validateAccountPassword(newPassword || '');
     if (!pwCheck.valid) {
       return { success: false, error: pwCheck.error };
     }
@@ -3003,8 +3040,8 @@ class DatabaseManager {
     delete (user as any).password;
     delete (user as any).initialPassword;
     user.tokenVersion = (user.tokenVersion ?? 0) + 1;
-    (user as any).passwordChanged = !requireChangeOnLogin;
-    user.mustChangePassword = Boolean(requireChangeOnLogin);
+    (user as any).passwordChanged = true;
+    user.mustChangePassword = false;
     user.passwordUpdatedAt = new Date().toISOString();
     user.failedLoginCount = 0;
     user.lockedUntil = undefined;
@@ -3084,8 +3121,7 @@ class DatabaseManager {
       return { success: false, error: 'Password lama tidak sesuai.' };
     }
     const cleanNew = (newPassword || '').trim();
-    const minLen = this.getSystemSecuritySettings().minPasswordLength || 12;
-    const pwCheck = validateStrongPassword(cleanNew, minLen);
+    const pwCheck = this.validateAccountPassword(cleanNew);
     if (!pwCheck.valid) {
       return { success: false, error: pwCheck.error };
     }
@@ -3686,10 +3722,14 @@ class DatabaseManager {
 
   public addAnnouncement(ann: Omit<Announcement, 'id' | 'createdAt' | 'updatedAt'>): Announcement {
     const now = new Date().toISOString();
+    const pubDate = ann.publishedAt && !Number.isNaN(new Date(ann.publishedAt).getTime())
+      ? new Date(ann.publishedAt).toISOString()
+      : now;
     const newAnn: Announcement = {
       ...ann,
       id: `ann_${Date.now()}`,
-      createdAt: now,
+      publishedAt: pubDate,
+      createdAt: pubDate,
       updatedAt: now,
     };
     this.data.announcements.unshift(newAnn);
@@ -5913,10 +5953,9 @@ class DatabaseManager {
     if (existing) throw new Error('Username guru sudah digunakan.');
 
     const rawPassword = data.password?.trim() || generateTemporaryPassword(14);
-    const minLen = this.getSystemSecuritySettings().minPasswordLength || 12;
-    const pwCheck = validateStrongPassword(rawPassword, minLen);
+    const pwCheck = this.validateAccountPassword(rawPassword);
     if (!pwCheck.valid) {
-      throw new Error(pwCheck.error || `Password minimal ${minLen} karakter.`);
+      throw new Error(pwCheck.error || 'Password minimal 6 karakter.');
     }
     const pass = hashPassword(rawPassword);
     const id = `user_teacher_${crypto.randomUUID().slice(0, 10)}`;
@@ -5933,7 +5972,7 @@ class DatabaseManager {
       passwordHash: pass.hash,
       salt: pass.salt,
       tokenVersion: 0,
-      mustChangePassword: !data.password?.trim(),
+      mustChangePassword: false,
       isActive: true,
       isVerified: true,
       verified: true,
@@ -5946,7 +5985,7 @@ class DatabaseManager {
       email: data.email?.trim() || undefined,
       phone: data.phone?.trim() || undefined,
       qrToken: generateQrToken(id, cleanUsername),
-      avatarUrl: `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(data.name.trim())}&backgroundColor=059669`,
+      avatarUrl: `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(data.name.trim())}&backgroundColor=0D47A1`,
       createdAt: now,
       updatedAt: now,
     };
@@ -5990,10 +6029,9 @@ class DatabaseManager {
       }
     }
     if (data.password !== undefined && data.password.trim().length > 0) {
-      const minLen = this.getSystemSecuritySettings().minPasswordLength || 12;
-      const pwCheck = validateStrongPassword(data.password.trim(), minLen);
+      const pwCheck = this.validateAccountPassword(data.password.trim());
       if (!pwCheck.valid) {
-        throw new Error(pwCheck.error || `Password minimal ${minLen} karakter.`);
+        throw new Error(pwCheck.error || 'Password minimal 6 karakter.');
       }
       const pass = hashPassword(data.password.trim());
       teacher.passwordHash = pass.hash;
@@ -7150,10 +7188,9 @@ class DatabaseManager {
     if (existing) throw new Error(`Username @${cleanU} sudah digunakan.`);
 
     const rawPassword = data.password?.trim() || generateTemporaryPassword(14);
-    const minLen = this.getSystemSecuritySettings().minPasswordLength || 12;
-    const pwCheck = validateStrongPassword(rawPassword, minLen);
+    const pwCheck = this.validateAccountPassword(rawPassword);
     if (!pwCheck.valid) {
-      throw new Error(pwCheck.error || `Password minimal ${minLen} karakter.`);
+      throw new Error(pwCheck.error || 'Password minimal 6 karakter.');
     }
     const pass = hashPassword(rawPassword);
     const id = `user_staff_${crypto.randomUUID().slice(0, 10)}`;
@@ -7167,11 +7204,11 @@ class DatabaseManager {
       username: cleanU,
       name: data.name.trim(),
       role,
-      jabatan: data.jabatan || (role === 'admin' ? 'Administrator' : role === 'kepala_sekolah' ? 'Kepala Sekolah' : 'Staf Tata Usaha'),
+      jabatan: data.jabatan || (role === 'admin' ? 'Administrator Sekolah' : role === 'kepala_sekolah' ? 'Kepala Sekolah' : 'Staf Administrasi / TU'),
       passwordHash: pass.hash,
       salt: pass.salt,
       tokenVersion: 0,
-      mustChangePassword: data.mustChangePassword !== undefined ? Boolean(data.mustChangePassword) : !data.password?.trim() || role === 'support',
+      mustChangePassword: false,
       isSupportHelpdesk: role === 'support',
       isActive: true,
       isVerified: true,
@@ -7185,7 +7222,7 @@ class DatabaseManager {
       email: data.email?.trim() || undefined,
       phone: data.phone?.trim() || undefined,
       qrToken: generateQrToken(id, cleanU),
-      avatarUrl: `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(data.name.trim())}&backgroundColor=059669`,
+      avatarUrl: `https://api.dicebear.com/7.x/initials/svg?seed=${encodeURIComponent(data.name.trim())}&backgroundColor=0D47A1`,
       createdAt: now,
       updatedAt: now,
     };
@@ -7395,6 +7432,7 @@ class DatabaseManager {
       id,
       name: item.name.trim(),
       grade: item.grade,
+      academicYear: item.academicYear || (idx !== -1 ? classes[idx].academicYear : '2026/2027') || '2026/2027',
       homeroomTeacherId: item.homeroomTeacherId,
       homeroomTeacherName: item.homeroomTeacherName,
       description: item.description || '',
@@ -7410,6 +7448,25 @@ class DatabaseManager {
     this.data.schoolClasses = classes;
     this.save();
     return fullClass;
+  }
+
+  assignStudentsToClass(classId: string, studentIds: string[]): { success: boolean; classItem?: SchoolClass; updatedCount: number; error?: string } {
+    const cls = this.getSchoolClasses().find((c) => c.id === classId);
+    if (!cls) return { success: false, updatedCount: 0, error: 'Kelas tidak ditemukan.' };
+    const idSet = new Set(Array.isArray(studentIds) ? studentIds : []);
+    let updatedCount = 0;
+    const now = new Date().toISOString();
+    this.data.users.forEach((u) => {
+      if (u.role === 'siswa' && !u.isDeleted && idSet.has(u.id)) {
+        u.kelas = cls.name;
+        u.updatedAt = now;
+        updatedCount++;
+      }
+    });
+    if (updatedCount > 0) {
+      this.save();
+    }
+    return { success: true, classItem: cls, updatedCount };
   }
 
   deleteSchoolClass(id: string): boolean {
@@ -8018,19 +8075,8 @@ class DatabaseManager {
     if (!session) return 'ok';
     if (session.isRevoked) return 'revoked';
 
-    const idleMinutes = this.getSystemSecuritySettings().sessionIdleMinutes || 30;
-    const idleMs = idleMinutes * 60 * 1000;
+    // Sesi persisten: tidak pernah mengakhiri sesi otomatis karena idle; hanya dicabut saat logout/revoke eksplisit
     const lastMs = new Date(session.lastActivityAt || session.lastActive || session.createdAt).getTime();
-    if (Number.isFinite(lastMs) && Date.now() - lastMs > idleMs) {
-      session.isRevoked = true;
-      session.revokedAt = new Date().toISOString();
-      this.recordTombstone('deletedDeviceIds', session.id);
-      this.data.deviceSessions = this.data.deviceSessions.filter((s) => s.id !== session.id);
-      this.save();
-      return 'idle_expired';
-    }
-
-    // Touch timestamp cleanly (save throttled every 60 seconds)
     const nowIso = new Date().toISOString();
     session.lastActivityAt = nowIso;
     if (!Number.isFinite(lastMs) || Date.now() - lastMs > 60000) {

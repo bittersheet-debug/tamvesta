@@ -5,16 +5,16 @@ import { MusicPlayerProvider } from './context/MusicPlayerContext.tsx';
 import { Login } from './pages/Login.tsx';
 import { Navbar } from './components/Navbar.tsx';
 import { OfflineStatusBanner } from './components/OfflineStatusBanner.tsx';
+import { RoleWorkspaceShell } from './components/RoleWorkspaceShell.tsx';
 import { StudentDashboard } from './pages/student/StudentDashboard.tsx';
 import { AdminDashboard } from './pages/admin/AdminDashboard.tsx';
+import { AdministrasiDashboard } from './pages/administrasi/AdministrasiDashboard.tsx';
 import { TeacherDashboard } from './pages/teacher/TeacherDashboard.tsx';
 import { PrincipalDashboard } from './pages/principal/PrincipalDashboard.tsx';
-import { TuDashboard } from './pages/tu/TuDashboard.tsx';
 import { SatpamDashboard } from './pages/satpam/SatpamDashboard.tsx';
 import { OsisDashboard } from './pages/osis/OsisDashboard.tsx';
 import { SupportHelpdeskPanel } from './pages/support/SupportHelpdeskPanel.tsx';
 import { ScannerPage } from './pages/attendance/ScannerPage.tsx';
-import { PasswordChangeModal } from './components/PasswordChangeModal.tsx';
 import { WelcomeAnimation } from './components/WelcomeAnimation.tsx';
 import { AppPermissionModal } from './components/AppPermissionModal.tsx';
 import { InAppNotificationBanner } from './components/InAppNotificationBanner.tsx';
@@ -71,6 +71,7 @@ class ErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBoundarySta
               onClick={() => {
                 try {
                   localStorage.removeItem('tamvesta_auth_token');
+                  localStorage.removeItem('tamvesta_refresh_token');
                   sessionStorage.clear();
                 } catch (_) {}
                 window.location.reload();
@@ -91,19 +92,20 @@ function AppContent() {
   const {
     user,
     loading,
-    mustChangePassword,
     justLoggedIn,
     acknowledgeLoginAnimation,
-    idleWarningSeconds,
-    extendSession,
-    logout,
   } = useAuth();
   const [loginPrefillUsername] = useState<string>('');
+  const [showRoleScanner, setShowRoleScanner] = useState(false);
 
   React.useEffect(() => {
     const stopSync = startNotificationSync();
     return () => stopSync();
   }, []);
+
+  React.useEffect(() => {
+    setShowRoleScanner(false);
+  }, [user?.id]);
 
   if (loading) {
     return (
@@ -118,7 +120,7 @@ function AppContent() {
         </div>
         <h2 className="text-xl font-black text-white mt-4 tracking-tight">TAMVESTA</h2>
         <p className="text-xs text-[#E3F2FD] font-semibold">Perguruan Tamansiswa Batam</p>
-        <p className="text-xs text-[#64B5F6] mt-2">Memuat sistem TAMVESTA...</p>
+        <p className="text-xs text-[#64B5F6] mt-2">Memuat sesi TAMVESTA...</p>
       </div>
     );
   }
@@ -133,7 +135,7 @@ function AppContent() {
     );
   }
 
-  // ScratchBook Style Login Success Transition (runs strictly on successful authentication)
+  // ScratchBook Style Login Success Transition (hanya berjalan pada login baru yang valid)
   if (justLoggedIn) {
     return (
       <WelcomeAnimation
@@ -141,9 +143,6 @@ function AppContent() {
         username={user.username}
         onFinish={() => {
           acknowledgeLoginAnimation();
-          try {
-            window.dispatchEvent(new CustomEvent('tamvesta_navigate', { detail: 'beranda' }));
-          } catch (_) {}
         }}
       />
     );
@@ -151,87 +150,120 @@ function AppContent() {
 
   const userRole = (user.role || 'siswa').toLowerCase();
 
-  const rolePortalLabelMap: Record<string, string> = {
-    admin: 'Admin & Security Center',
-    guru: 'Portal Guru Pengampu',
-    osis: 'Portal OSIS',
-    support: 'Portal Support & Helpdesk',
-    kepala_sekolah: 'Dashboard Kepala Sekolah',
-    tata_usaha: 'Portal Tata Usaha',
-    satpam: 'Pos Satpam Sekolah',
-    panitia: 'Scanner Panitia OSIS',
-  };
+  const renderRoleContent = () => {
+    if (showRoleScanner) {
+      return <ScannerPage onBackToDashboard={() => setShowRoleScanner(false)} />;
+    }
 
-  const renderRolePortal =
-    userRole === 'siswa'
-      ? undefined
-      : ({ onOpenScanner, onBackHome }: { onOpenScanner: () => void; onBackHome: () => void }) => {
-          if (userRole === 'admin') return <AdminDashboard onOpenScanner={onOpenScanner} />;
-          if (userRole === 'guru') return <TeacherDashboard onOpenScanner={onOpenScanner} />;
-          if (userRole === 'osis') return <OsisDashboard />;
-          if (userRole === 'support') return <SupportHelpdeskPanel onOpenFeed={onBackHome} />;
-          if (userRole === 'tata_usaha') return <TuDashboard />;
-          if (userRole === 'kepala_sekolah') return <PrincipalDashboard onOpenScanner={onOpenScanner} />;
-          if (userRole === 'satpam') return <SatpamDashboard />;
-          if (userRole === 'panitia') return <ScannerPage onBackToDashboard={onBackHome} />;
-          return null;
-        };
+    // 1. Role Admin Sekolah -> Dashboard Admin Sekolah (+ Security Center)
+    if (userRole === 'admin') {
+      return (
+        <RoleWorkspaceShell
+          roleBadge="ADMIN SEKOLAH"
+          roleTitle="Administrator Sekolah TAMVESTA"
+          showScannerButton={true}
+          onOpenScanner={() => setShowRoleScanner(true)}
+        >
+          <AdminDashboard onOpenScanner={() => setShowRoleScanner(true)} />
+        </RoleWorkspaceShell>
+      );
+    }
+
+    // 2. Role Administrasi / Tata Usaha -> Langsung ke Dashboard Administrasi lengkap (10 menu)
+    if (userRole === 'administrasi' || userRole === 'tata_usaha') {
+      return <AdministrasiDashboard />;
+    }
+
+    // 3. Role Guru -> Langsung ke Dashboard Guru
+    if (userRole === 'guru') {
+      return (
+        <RoleWorkspaceShell
+          roleBadge="GURU PENGAJAR"
+          roleTitle="Dashboard Guru TAMVESTA"
+          showScannerButton={true}
+          onOpenScanner={() => setShowRoleScanner(true)}
+        >
+          <div className="max-w-7xl mx-auto p-3 sm:p-6">
+            <TeacherDashboard onOpenScanner={() => setShowRoleScanner(true)} />
+          </div>
+        </RoleWorkspaceShell>
+      );
+    }
+
+    // 4. Role Khusus Tambahan (Kepala Sekolah, OSIS, Support, Satpam, Panitia)
+    if (userRole === 'kepala_sekolah') {
+      return (
+        <RoleWorkspaceShell
+          roleBadge="KEPALA SEKOLAH"
+          roleTitle="Dashboard Pimpinan Sekolah"
+          showScannerButton={true}
+          onOpenScanner={() => setShowRoleScanner(true)}
+        >
+          <div className="max-w-7xl mx-auto p-3 sm:p-6">
+            <PrincipalDashboard onOpenScanner={() => setShowRoleScanner(true)} />
+          </div>
+        </RoleWorkspaceShell>
+      );
+    }
+
+    if (userRole === 'osis') {
+      return (
+        <RoleWorkspaceShell
+          roleBadge="OSIS TAMANSISWA"
+          roleTitle="Portal OSIS TAMVESTA"
+          showScannerButton={true}
+          onOpenScanner={() => setShowRoleScanner(true)}
+        >
+          <div className="max-w-7xl mx-auto p-3 sm:p-6">
+            <OsisDashboard />
+          </div>
+        </RoleWorkspaceShell>
+      );
+    }
+
+    if (userRole === 'support') {
+      return (
+        <RoleWorkspaceShell roleBadge="SUPPORT HELPDESK" roleTitle="Support Bantuan Akun">
+          <div className="max-w-7xl mx-auto p-3 sm:p-6">
+            <SupportHelpdeskPanel onOpenFeed={() => {}} />
+          </div>
+        </RoleWorkspaceShell>
+      );
+    }
+
+    if (userRole === 'satpam') {
+      return (
+        <RoleWorkspaceShell roleBadge="SATPAM SEKOLAH" roleTitle="Portal Keamanan Sekolah">
+          <div className="max-w-7xl mx-auto p-3 sm:p-6">
+            <SatpamDashboard />
+          </div>
+        </RoleWorkspaceShell>
+      );
+    }
+
+    if (userRole === 'panitia') {
+      return (
+        <RoleWorkspaceShell roleBadge="PANITIA QR" roleTitle="Scanner Absensi Sekolah">
+          <ScannerPage onBackToDashboard={() => setShowRoleScanner(false)} />
+        </RoleWorkspaceShell>
+      );
+    }
+
+    // 5. Role Siswa -> Dashboard Siswa (Beranda Sosial, E-TAMVESTA, Profil/TSID, Laporan)
+    return <StudentDashboard renderScanner={({ onBack }) => <ScannerPage onBackToDashboard={onBack} />} />;
+  };
 
   return (
     <div className="min-h-screen bg-[#F4F8FF] text-[#082B55] flex flex-col">
-      {/* Minimalist Top Brand Header (Logo + TAMVESTA + Perguruan Tamansiswa Batam only) */}
-      <Navbar
-        onNavigate={(tab) => {
-          try {
-            window.dispatchEvent(new CustomEvent('tamvesta_navigate', { detail: tab }));
-          } catch (_) {}
-        }}
-      />
+      {/* Minimalist Top Brand Header (Logo + TAMVESTA + Perguruan Tamansiswa Batam) */}
+      <Navbar />
 
       {/* Offline / Reconnect Status Strip */}
       <OfflineStatusBanner />
 
-      {/* Idle Session Auto-Logout Warning */}
-      {idleWarningSeconds !== null && idleWarningSeconds > 0 && (
-        <div className="fixed bottom-20 lg:bottom-6 right-4 z-[90] max-w-sm bg-[#082B55] text-white border border-[#64B5F6]/50 rounded-2xl p-4 shadow-2xl flex items-center justify-between gap-3 animate-in fade-in duration-200">
-          <div className="text-xs leading-snug">
-            <p className="font-black text-[#64B5F6]">Peringatan Logout Otomatis</p>
-            <p className="text-[#E3F2FD] mt-0.5">
-              Tidak ada aktivitas. Sesi berakhir dalam{' '}
-              <span className="font-mono font-bold text-white">{idleWarningSeconds}d</span>.
-            </p>
-          </div>
-          <div className="flex items-center gap-1.5 shrink-0">
-            <button
-              type="button"
-              onClick={extendSession}
-              className="px-3 py-1.5 rounded-xl bg-[#2196F3] hover:bg-[#64B5F6] text-white font-black text-xs transition cursor-pointer"
-            >
-              Tetap Masuk
-            </button>
-            <button
-              type="button"
-              onClick={logout}
-              className="px-2.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition cursor-pointer"
-            >
-              Keluar
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* Mandatory Password Change Gate for First Login */}
-      {mustChangePassword && <PasswordChangeModal isOpen={true} isMandatory={true} />}
-
-      {/* Unified 4-Menu Platform Shell */}
+      {/* Role-Separated Dashboard Workspace */}
       <main className="flex-1">
-        <ErrorBoundary>
-          <StudentDashboard
-            rolePortalLabel={rolePortalLabelMap[userRole]}
-            renderRolePortal={renderRolePortal}
-            renderScanner={({ onBack }) => <ScannerPage onBackToDashboard={onBack} />}
-          />
-        </ErrorBoundary>
+        <ErrorBoundary>{renderRoleContent()}</ErrorBoundary>
       </main>
 
       <AppPermissionModal />

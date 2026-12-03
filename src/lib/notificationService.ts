@@ -1,4 +1,4 @@
-import { api, offlineStore } from './api.ts';
+import { api, getStoredToken, offlineStore } from './api.ts';
 import { playNotificationChime } from './audio.ts';
 import {
   requestAppPermission,
@@ -285,7 +285,7 @@ export function startNotificationSync(options?: {
   let isFirstRun = true;
 
   const checkUpdates = async () => {
-    if (isChecking) return;
+    if (isChecking || !getStoredToken()) return;
     isChecking = true;
 
     try {

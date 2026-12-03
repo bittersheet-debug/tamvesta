@@ -267,7 +267,7 @@ export const TeacherDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOp
   const handleRefreshAttendanceStudents = async () => {
     setRefreshingStudents(true);
     try {
-      const stuList = await api.getStudents();
+      const stuList = await api.getDirectoryStudents();
       if (Array.isArray(stuList)) {
         setAllStudents(stuList);
         setAttendanceSuccess(`Data siswa berhasil disegarkan! ${stuList.length} siswa termuat.`);
@@ -326,7 +326,7 @@ export const TeacherDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOp
         api.getQuizAttempts(),
         api.getSubjects(),
         api.getArticles(),
-        api.getStudents(),
+        api.getDirectoryStudents(),
         api.getQuizViolations(),
         api.getQuizParticipants(),
       ]);

@@ -179,7 +179,8 @@ textarea {
     visibility: hidden;
   }
   #student-card-print, #student-card-print *,
-  .tsid-print-sheet, .tsid-print-sheet * {
+  .tsid-print-sheet, .tsid-print-sheet *,
+  .report-print-area, .report-print-area * {
     visibility: visible !important;
   }
   #student-card-print {
@@ -191,6 +192,15 @@ textarea {
     padding: 20px;
     border: 2px solid #0D47A1 !important;
     box-shadow: none !important;
+  }
+  .report-print-area {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    padding: 12mm !important;
+    background: #ffffff !important;
+    color: #082B55 !important;
   }
   .tsid-print-sheet {
     position: fixed !important;
@@ -207,12 +217,13 @@ textarea {
     print-color-adjust: exact !important;
   }
   .tsid-print-card {
-    width: 85.6mm !important;
-    height: 53.98mm !important;
-    overflow: hidden !important;
+    width: 105mm !important;
+    min-height: 62mm !important;
+    height: auto !important;
+    overflow: visible !important;
     page-break-inside: avoid !important;
     break-inside: avoid !important;
-    border-radius: 3.18mm !important;
+    border-radius: 4mm !important;
     -webkit-print-color-adjust: exact !important;
     print-color-adjust: exact !important;
   }
