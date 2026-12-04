@@ -1025,7 +1025,20 @@
     }
   ],
   "attendanceRecords": [],
-  "attendanceScanLogs": [],
+  "attendanceScanLogs": [
+    {
+      "eventId": "event_1796406883668",
+      "eventName": "CLASS MEEATING",
+      "scannerId": "user_osis_tamansiswa",
+      "scannerName": "OSIS Perguruan Tamansiswa Batam",
+      "scannerRole": "osis",
+      "qrValid": false,
+      "resultStatus": "EVENT_ENDED",
+      "reason": "Waktu kegiatan berakhir pada 15:00",
+      "id": "scanlog_1796407040811_4bu7",
+      "timestamp": "2026-12-04T17:57:20.811Z"
+    }
+  ],
   "passwordResetRequests": [
     {
       "id": "pr_1793377899590",
@@ -1867,8 +1880,8 @@
       "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
       "ip": "103.124.197.58",
       "ipAddress": "103.124.197.58",
-      "lastActivityAt": "2026-12-04T17:55:26.131Z",
-      "lastActive": "2026-12-04T17:55:25.670Z",
+      "lastActivityAt": "2026-12-04T17:56:32.842Z",
+      "lastActive": "2026-12-04T17:56:32.094Z",
       "createdAt": "2026-12-03T23:47:06.394Z"
     },
     {
@@ -1884,8 +1897,8 @@
       "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-04T17:55:26.474Z",
-      "lastActive": "2026-12-04T17:54:11.169Z",
+      "lastActivityAt": "2026-12-04T17:57:20.784Z",
+      "lastActive": "2026-12-04T17:56:27.637Z",
       "createdAt": "2026-12-04T17:54:07.100Z"
     }
   ],
@@ -4542,5 +4555,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 1137
+  "syncVersion": 1172
 }
