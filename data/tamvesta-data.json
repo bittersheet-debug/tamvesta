@@ -1006,7 +1006,24 @@
   "quizAttempts": [],
   "quizViolations": [],
   "quizParticipants": [],
-  "attendanceEvents": [],
+  "attendanceEvents": [
+    {
+      "name": "CLASS MEEATING",
+      "category": "Kegiatan OSIS",
+      "description": "",
+      "location": "Perguruan Tamansiswa Batam",
+      "eventDate": "2026-12-04",
+      "startTime": "08:00",
+      "endTime": "15:00",
+      "isOpen": true,
+      "isActive": true,
+      "createdBy": "OSIS Perguruan Tamansiswa Batam",
+      "createdByRole": "osis",
+      "status": "DIBUKA",
+      "id": "event_1796406883668",
+      "createdAt": "2026-12-04T17:54:43.668Z"
+    }
+  ],
   "attendanceRecords": [],
   "attendanceScanLogs": [],
   "passwordResetRequests": [
@@ -1117,6 +1134,24 @@
   },
   "notes": [],
   "notifications": [
+    {
+      "id": "notif_1796406883671_1mzht",
+      "title": "📅 Kegiatan Baru: CLASS MEEATING",
+      "message": "Kegiatan CLASS MEEATING telah dijadwalkan pada 2026-12-04 pukul 08:00.",
+      "type": "announcement",
+      "isImportant": false,
+      "linkType": "events",
+      "linkId": "event_1796406883668",
+      "targetRoles": [
+        "siswa",
+        "osis",
+        "admin",
+        "guru"
+      ],
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-04T17:54:43.671Z"
+    },
     {
       "id": "notif_1796406817015_eawd4",
       "title": "AKUN PENGGUNA DIPERBARUI",
@@ -1788,7 +1823,7 @@
       "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-04T17:54:15.462Z",
+      "lastActivityAt": "2026-12-04T17:54:43.668Z",
       "lastActive": "2026-12-04T17:54:11.169Z",
       "createdAt": "2026-12-04T17:54:07.100Z"
     },
@@ -1913,6 +1948,16 @@
     }
   ],
   "activityLogs": [
+    {
+      "type": "admin_action",
+      "title": "Pembuatan Kegiatan Absensi",
+      "description": "Kegiatan \"CLASS MEEATING\" (2026-12-04) dibuat oleh OSIS Perguruan Tamansiswa Batam.",
+      "userId": "OSIS Perguruan Tamansiswa Batam",
+      "userName": "OSIS Perguruan Tamansiswa Batam",
+      "userRole": "osis",
+      "id": "log_1796406883668_oorl",
+      "timestamp": "2026-12-04T17:54:43.668Z"
+    },
     {
       "type": "account_created",
       "title": "Pembuatan Akun Siswa & Penerbitan TSID",
@@ -4505,5 +4550,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 1114
+  "syncVersion": 1124
 }
