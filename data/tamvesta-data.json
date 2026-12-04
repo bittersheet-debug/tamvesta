@@ -535,7 +535,7 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-04T17:53:03.514Z",
+      "createdAt": "2026-12-04T17:41:00.383Z",
       "updatedAt": "2026-12-04T17:53:03.514Z",
       "isLocked": false,
       "isDeleted": false
@@ -565,7 +565,7 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-04T17:53:03.514Z",
+      "createdAt": "2026-12-04T17:41:00.383Z",
       "updatedAt": "2026-12-04T17:53:37.012Z",
       "isLocked": false,
       "isDeleted": false,
@@ -1008,6 +1008,22 @@
   "quizParticipants": [],
   "attendanceEvents": [
     {
+      "name": "sho",
+      "category": "Kegiatan OSIS",
+      "description": "",
+      "location": "Perguruan Tamansiswa Batam",
+      "eventDate": "2026-12-04",
+      "startTime": "08:00",
+      "endTime": "15:00",
+      "isOpen": true,
+      "isActive": true,
+      "createdBy": "OSIS Perguruan Tamansiswa Batam",
+      "createdByRole": "osis",
+      "status": "DIBUKA",
+      "id": "event_1796407180020",
+      "createdAt": "2026-12-04T17:59:40.020Z"
+    },
+    {
       "name": "CLASS MEEATING",
       "category": "Kegiatan OSIS",
       "description": "",
@@ -1025,44 +1041,7 @@
     }
   ],
   "attendanceRecords": [],
-  "attendanceScanLogs": [
-    {
-      "eventId": "event_1796406883668",
-      "eventName": "CLASS MEEATING",
-      "scannerId": "user_osis_tamansiswa",
-      "scannerName": "OSIS Perguruan Tamansiswa Batam",
-      "scannerRole": "osis",
-      "qrValid": false,
-      "resultStatus": "EVENT_ENDED",
-      "reason": "Waktu kegiatan berakhir pada 15:00",
-      "id": "scanlog_1796407084093_lwb4",
-      "timestamp": "2026-12-04T17:58:04.093Z"
-    },
-    {
-      "eventId": "event_1796406883668",
-      "eventName": "CLASS MEEATING",
-      "scannerId": "user_osis_tamansiswa",
-      "scannerName": "OSIS Perguruan Tamansiswa Batam",
-      "scannerRole": "osis",
-      "qrValid": false,
-      "resultStatus": "EVENT_ENDED",
-      "reason": "Waktu kegiatan berakhir pada 15:00",
-      "id": "scanlog_1796407070067_p04v",
-      "timestamp": "2026-12-04T17:57:50.067Z"
-    },
-    {
-      "eventId": "event_1796406883668",
-      "eventName": "CLASS MEEATING",
-      "scannerId": "user_osis_tamansiswa",
-      "scannerName": "OSIS Perguruan Tamansiswa Batam",
-      "scannerRole": "osis",
-      "qrValid": false,
-      "resultStatus": "EVENT_ENDED",
-      "reason": "Waktu kegiatan berakhir pada 15:00",
-      "id": "scanlog_1796407040811_4bu7",
-      "timestamp": "2026-12-04T17:57:20.811Z"
-    }
-  ],
+  "attendanceScanLogs": [],
   "passwordResetRequests": [
     {
       "id": "pr_1793377899590",
@@ -1140,12 +1119,12 @@
   "highlights": [],
   "musicLibraries": [
     {
-      "userId": "user_osis_tamansiswa",
+      "userId": "user_admin_tamansiswa",
       "favoriteIds": [],
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-04T17:54:47.744Z"
+      "updatedAt": "2026-12-04T17:41:03.182Z"
     },
     {
       "userId": "stu_dab6b402-dfd",
@@ -1153,16 +1132,34 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-04T17:55:25.683Z"
+      "updatedAt": "2026-12-04T17:42:43.053Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BG4hkaeyRrug-o_jrHSsIC9jtfaNrjDuEgKHEjP_UACV88V9EWoGlz6b-Ac3Jg2s7bDNYi3mC-g66K7QT4BIcNA",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgCPcboINo46IeZI9k\ngJh2PM+k+lfo8d76LvoH32dZ5x6hRANCAARuIZGnska7oPqP46x0rCAvY7X2ja4w\n7hIChxIz/1AAlfPFfRFqBpc+m/gHNyYNrO2wzWIt5gvoOuiu0E+ASHDQ\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BB9fhWrF86P681e-ggDbkFTtWXOBSvEML5C5SYAm1BqbgxoyaTIBDbLPwlpkb-0_7TU5r_VwS9PVafmQdlaWXfg",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgXP0L6nYjKWdzwcHT\nMu6XEGdKMfgce/9pL9+dOLMbSomhRANCAAQfX4VqxfOj+vNXvoIA25BU7VlzgUrx\nDC+QuUmAJtQam4MaMmkyAQ2yz8JaZG/tP+01Oa/1cEvT1Wn5kHZWll34\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
+    {
+      "id": "notif_1796407180023_ce0et",
+      "title": "📅 Kegiatan Baru: sho",
+      "message": "Kegiatan sho telah dijadwalkan pada 2026-12-04 pukul 08:00.",
+      "type": "announcement",
+      "isImportant": false,
+      "linkType": "events",
+      "linkId": "event_1796407180020",
+      "targetRoles": [
+        "siswa",
+        "osis",
+        "admin",
+        "guru"
+      ],
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-04T17:59:40.023Z"
+    },
     {
       "id": "notif_1796406883671_1mzht",
       "title": "📅 Kegiatan Baru: CLASS MEEATING",
@@ -1921,8 +1918,8 @@
       "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-04T17:58:05.653Z",
-      "lastActive": "2026-12-04T17:56:27.637Z",
+      "lastActivityAt": "2026-12-04T17:59:40.135Z",
+      "lastActive": "2026-12-04T17:56:52.142Z",
       "createdAt": "2026-12-04T17:54:07.100Z"
     }
   ],
@@ -1977,6 +1974,16 @@
     }
   ],
   "activityLogs": [
+    {
+      "type": "admin_action",
+      "title": "Pembuatan Kegiatan Absensi",
+      "description": "Kegiatan \"sho\" (2026-12-04) dibuat oleh OSIS Perguruan Tamansiswa Batam.",
+      "userId": "OSIS Perguruan Tamansiswa Batam",
+      "userName": "OSIS Perguruan Tamansiswa Batam",
+      "userRole": "osis",
+      "id": "log_1796407180020_4z21",
+      "timestamp": "2026-12-04T17:59:40.020Z"
+    },
     {
       "type": "admin_action",
       "title": "Pembuatan Kegiatan Absensi",
@@ -4579,5 +4586,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 1186
+  "syncVersion": 1211
 }
