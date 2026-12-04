@@ -535,7 +535,7 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-04T17:41:03.212Z",
+      "createdAt": "2026-12-04T17:53:03.514Z",
       "updatedAt": "2026-12-04T17:53:03.514Z",
       "isLocked": false,
       "isDeleted": false
@@ -565,7 +565,7 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-04T17:41:03.212Z",
+      "createdAt": "2026-12-04T17:53:03.514Z",
       "updatedAt": "2026-12-04T17:53:37.012Z",
       "isLocked": false,
       "isDeleted": false,
@@ -1103,34 +1103,26 @@
   "highlights": [],
   "musicLibraries": [
     {
-      "userId": "stu_dab6b402-dfd",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-12-04T17:51:24.732Z"
-    },
-    {
-      "userId": "user_admin_tamansiswa",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-12-04T17:52:47.925Z"
-    },
-    {
       "userId": "user_osis_tamansiswa",
       "favoriteIds": [],
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-04T17:54:11.191Z"
+      "updatedAt": "2026-12-04T17:54:47.744Z"
+    },
+    {
+      "userId": "stu_dab6b402-dfd",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-04T17:55:25.683Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BLBonbL8yETukHZO-zbuc8HCOiUKDl0DOEGCpZXL6oW5GhX0ge4dotrzR67ESTyaU-H2FJjJ65Klmr92Kfi9AB0",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgWanfwyvgn2szIYq4\nDcoEdEnVXkJDZBAnNxJt5xu33iyhRANCAASwaJ2y/MhE7pB2Tvs27nPBwjolCg5d\nAzhBgqWVy+qFuRoV9IHuHaLa80euxEk8mlPh9hSYyeuSpZq/din4vQAd\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BG4hkaeyRrug-o_jrHSsIC9jtfaNrjDuEgKHEjP_UACV88V9EWoGlz6b-Ac3Jg2s7bDNYi3mC-g66K7QT4BIcNA",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgCPcboINo46IeZI9k\ngJh2PM+k+lfo8d76LvoH32dZ5x6hRANCAARuIZGnska7oPqP46x0rCAvY7X2ja4w\n7hIChxIz/1AAlfPFfRFqBpc+m/gHNyYNrO2wzWIt5gvoOuiu0E+ASHDQ\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1875,8 +1867,8 @@
       "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
       "ip": "103.124.197.58",
       "ipAddress": "103.124.197.58",
-      "lastActivityAt": "2026-12-03T23:47:16.976Z",
-      "lastActive": "2026-12-03T23:47:16.976Z",
+      "lastActivityAt": "2026-12-04T17:55:26.131Z",
+      "lastActive": "2026-12-04T17:55:25.670Z",
       "createdAt": "2026-12-03T23:47:06.394Z"
     },
     {
@@ -1892,7 +1884,7 @@
       "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-04T17:54:47.484Z",
+      "lastActivityAt": "2026-12-04T17:55:26.474Z",
       "lastActive": "2026-12-04T17:54:11.169Z",
       "createdAt": "2026-12-04T17:54:07.100Z"
     }
@@ -4550,5 +4542,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 1130
+  "syncVersion": 1137
 }
