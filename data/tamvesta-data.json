@@ -1041,7 +1041,20 @@
     }
   ],
   "attendanceRecords": [],
-  "attendanceScanLogs": [],
+  "attendanceScanLogs": [
+    {
+      "eventId": "event_1796407180020",
+      "eventName": "sho",
+      "scannerId": "user_osis_tamansiswa",
+      "scannerName": "OSIS Perguruan Tamansiswa Batam",
+      "scannerRole": "osis",
+      "qrValid": false,
+      "resultStatus": "EVENT_ENDED",
+      "reason": "Waktu kegiatan berakhir pada 15:00",
+      "id": "scanlog_1796407190004_xfk2",
+      "timestamp": "2026-12-04T17:59:50.004Z"
+    }
+  ],
   "passwordResetRequests": [
     {
       "id": "pr_1793377899590",
@@ -1926,7 +1939,7 @@
       "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-04T17:59:47.871Z",
+      "lastActivityAt": "2026-12-04T17:59:49.976Z",
       "lastActive": "2026-12-04T17:56:52.142Z",
       "createdAt": "2026-12-04T17:54:07.100Z"
     }
@@ -4594,5 +4607,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 1214
+  "syncVersion": 1216
 }
