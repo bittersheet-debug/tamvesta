@@ -535,7 +535,7 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-04T17:41:03.257Z",
+      "createdAt": "2026-12-04T17:41:03.156Z",
       "updatedAt": "2026-12-04T17:41:03.257Z",
       "isLocked": false,
       "isDeleted": false
@@ -565,7 +565,7 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-04T17:41:03.257Z",
+      "createdAt": "2026-12-04T17:41:03.156Z",
       "updatedAt": "2026-12-04T17:41:03.257Z",
       "isLocked": false,
       "isDeleted": false
@@ -1084,13 +1084,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-04T17:42:57.508Z"
+      "updatedAt": "2026-12-04T17:45:20.070Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BEx45-cNoXKIOiClgWqAO5aHxx6u5zTqdh0eQMf0SLlp4_0P_6hM9krbwsWsYFFuAxWsaNsVkRuLCuULFtxpV2Q",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgxB7KW14Ocs6NeR6b\nCD7inWuo76FKcU1UClMSI7bxRnOhRANCAARMeOfnDaFyiDogpYFqgDuWh8ceruc0\n6nYdHkDH9Ei5aeP9D/+oTPZK28LFrGBRbgMVrGjbFZEbiwrlCxbcaVdk\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BNPVV8zRITBr0nQ2_51sdXmyCTiH85T58F5SKTWQpUYFLMeDoIA7Crb6_31DTK9emSDovs6hRqetzAneGx6fhLI",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgj5x1Chemutz1S6Fk\n94xF1HhXrdiigpBvOkAxW/zU/fihRANCAATT1VfM0SEwa9J0Nv+dbHV5sgk4h/OU\n+fBeUik1kKVGBSzHg6CAOwq2+v99Q0yvXpkg6L7OoUanrcwJ3hsen4Sy\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1805,8 +1805,8 @@
       "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-04T17:42:43.053Z",
-      "lastActive": "2026-12-04T17:42:42.286Z",
+      "lastActivityAt": "2026-12-04T17:45:20.070Z",
+      "lastActive": "2026-12-04T17:43:45.577Z",
       "createdAt": "2026-12-04T17:42:35.142Z"
     }
   ],
@@ -4151,6 +4151,25 @@
       "sizeBytes": 55029
     },
     {
+      "id": "bkp_auto_v2_1796406063158",
+      "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
+      "trigger": "auto_migration",
+      "createdBy": "SYSTEM MIGRATION",
+      "createdAt": "2026-12-04T17:41:03.156Z",
+      "userCount": 23,
+      "recordCounts": {
+        "users": 23,
+        "posts": 2,
+        "stories": 0,
+        "announcements": 0,
+        "quizzes": 0,
+        "attendanceRecords": 0,
+        "auditLogs": 0
+      },
+      "sha256Checksum": "b5ec7b47818b69a8a02882b51305d43d647670a965c438781e8c077b223c93c0",
+      "sizeBytes": 55029
+    },
+    {
       "id": "bkp_auto_v2_1796406060386",
       "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
       "trigger": "auto_migration",
@@ -4301,25 +4320,6 @@
       },
       "sha256Checksum": "a2853bb04e4b2ad98662e77b33a72edb458a6464bbc2503f61c89bc6702fc817",
       "sizeBytes": 55029
-    },
-    {
-      "id": "bkp_auto_v2_1796308905942",
-      "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
-      "trigger": "auto_migration",
-      "createdBy": "SYSTEM MIGRATION",
-      "createdAt": "2026-12-03T14:41:45.935Z",
-      "userCount": 23,
-      "recordCounts": {
-        "users": 23,
-        "posts": 2,
-        "stories": 0,
-        "announcements": 0,
-        "quizzes": 0,
-        "attendanceRecords": 0,
-        "auditLogs": 0
-      },
-      "sha256Checksum": "583ebab85f7e27f463e574977f06f2c1f8642fe614c083548dce1b31cbea7a46",
-      "sizeBytes": 55029
     }
   ],
   "systemSecuritySettings": {
@@ -4347,5 +4347,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 1006
+  "syncVersion": 1026
 }
