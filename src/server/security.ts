@@ -108,17 +108,27 @@ export function validateStrongPassword(
   return { valid: true };
 }
 
-export function generateTemporaryPassword(length: number = 14): string {
+export const SPECIAL_PASSWORD_CATEGORY_ROLES = new Set(['osis', 'support', 'administrasi', 'tata_usaha']);
+
+export function isSpecialPasswordCategoryRole(role?: string): boolean {
+  return SPECIAL_PASSWORD_CATEGORY_ROLES.has((role || '').trim().toLowerCase());
+}
+
+export function generateStrongPassword(length: number = 14): string {
   const upper = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
   const lower = 'abcdefghijkmnpqrstuvwxyz';
   const digits = '23456789';
-  const symbols = '!@#$%';
+  const symbols = '!@#$%^&*_-+=';
   const all = upper + lower + digits + symbols;
 
   const chars = [
     upper[crypto.randomInt(0, upper.length)],
+    upper[crypto.randomInt(0, upper.length)],
+    lower[crypto.randomInt(0, lower.length)],
     lower[crypto.randomInt(0, lower.length)],
     digits[crypto.randomInt(0, digits.length)],
+    digits[crypto.randomInt(0, digits.length)],
+    symbols[crypto.randomInt(0, symbols.length)],
     symbols[crypto.randomInt(0, symbols.length)],
   ];
   while (chars.length < Math.max(12, length)) {
@@ -130,6 +140,8 @@ export function generateTemporaryPassword(length: number = 14): string {
   }
   return chars.join('');
 }
+
+export const generateTemporaryPassword = generateStrongPassword;
 
 export interface ClientContextInfo {
   ipAddress: string;

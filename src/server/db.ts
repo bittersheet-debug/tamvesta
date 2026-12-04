@@ -21,6 +21,7 @@ import type {
   QuizAttempt,
   AttendanceEvent,
   AttendanceRecord,
+  PresenceHistoryEntry,
   PasswordResetRequest,
   StudentPost,
   PostComment,
@@ -68,7 +69,9 @@ import {
   hashPasswordSecure,
   verifyPasswordSecure,
   validateStrongPassword,
+  generateStrongPassword,
   generateTemporaryPassword,
+  isSpecialPasswordCategoryRole,
 } from './security.ts';
 
 // Precomputed cost-12 bcrypt hashes for initial bootstrap accounts (no plaintext secrets in source code)
@@ -250,6 +253,16 @@ export function generateTsidQrToken(userId: string, username: string, tsidNumber
     .digest('hex')
     .substring(0, 16);
   return `TAMVESTA:TSID:${userId}:${tsidNumber}:v${version}:${sig}`;
+}
+
+export function generateEventQrToken(eventId: string): string {
+  const secret = 'TAMVESTA-EVENT-SECRET-2026';
+  const sig = crypto
+    .createHmac('sha256', secret)
+    .update(`event:${eventId}`)
+    .digest('hex')
+    .substring(0, 16);
+  return `TAMVESTA:EVENT:${eventId}:${sig}`;
 }
 
 export function getEffectiveBadges(user?: Partial<User> | null): UserBadgeCode[] {
@@ -2359,14 +2372,21 @@ class DatabaseManager {
 
   public resetStaffPasswordToInitial(
     userId: string,
-    actor?: { id: string; name: string; role: UserRole }
-  ): { success: boolean; error?: string; temporaryPassword?: string } {
+    actor?: { id: string; name: string; role: UserRole },
+    options?: { fromAutoPolicy?: boolean }
+  ): { success: boolean; error?: string; generatedPassword?: string; temporaryPassword?: string } {
     const user = this.findUserById(userId);
     if (!user) return { success: false, error: 'Pengguna tidak ditemukan.' };
     if (user.role === 'admin' && user.username === 'TAMANSISWA') {
       return { success: false, error: 'Password Admin Utama hanya dapat diganti melalui menu Ganti Password pemilik akun.' };
     }
-    const resetPass = generateTemporaryPassword(14);
+    if (options?.fromAutoPolicy && isSpecialPasswordCategoryRole(user.role)) {
+      return {
+        success: false,
+        error: 'Kategori khusus OSIS, Support, dan Administrasi dikecualikan dari kebijakan perubahan password otomatis.',
+      };
+    }
+    const resetPass = generateStrongPassword(14);
     const pass = hashPassword(resetPass);
     user.passwordHash = pass.hash;
     user.salt = pass.salt;
@@ -2374,22 +2394,22 @@ class DatabaseManager {
     delete (user as any).initialPassword;
     user.tokenVersion = (user.tokenVersion ?? 0) + 1;
     user.mustChangePassword = false;
-    user.passwordChanged = false;
+    user.passwordChanged = true;
     user.passwordUpdatedAt = new Date().toISOString();
     user.updatedAt = new Date().toISOString();
     this.save();
     this.recordSecurityAudit({
       category: 'security',
-      action: 'temp_password_set',
-      severity: 'warning',
+      action: 'password_reset',
+      severity: 'info',
       actorId: actor?.id || 'system_admin',
       actorUsername: actor?.name || 'Admin',
       actorName: actor?.name || 'Administrator',
       actorRole: actor?.role || 'admin',
       targetUserId: user.id,
       targetUsername: user.username,
-      summary: `Password sementara diterbitkan untuk @${user.username}`,
-      details: 'Wajib diganti saat login berikutnya.',
+      summary: `Password baru diterbitkan untuk @${user.username} dan langsung aktif`,
+      details: 'Password langsung aktif untuk login tanpa kewajiban ganti sandi.',
     });
     this.emitRealtimeEvent({
       type: 'sync_update',
@@ -2397,7 +2417,7 @@ class DatabaseManager {
       action: 'updated',
       entityId: user.id,
     });
-    return { success: true, temporaryPassword: resetPass };
+    return { success: true, generatedPassword: resetPass, temporaryPassword: resetPass };
   }
 
   public syncMultipleUsers(incomingUsers: User[]): { added: number; updated: number; users: User[] } {
@@ -2753,6 +2773,7 @@ class DatabaseManager {
       jabatan?: string;
       password?: string;
       expectedUpdatedAt?: string;
+      actor?: { id: string; username: string; name: string; role: UserRole };
     }
   ): { success: boolean; user?: User; error?: string; conflict?: boolean } {
     const user = this.findUserById(id);
@@ -2789,10 +2810,10 @@ class DatabaseManager {
         category: 'account',
         action: 'username_changed',
         severity: 'warning',
-        actorId: 'admin',
-        actorUsername: 'TAMANSISWA',
-        actorName: 'Administrator',
-        actorRole: 'admin',
+        actorId: data.actor?.id || 'admin',
+        actorUsername: data.actor?.username || 'TAMANSISWA',
+        actorName: data.actor?.name || 'Administrator',
+        actorRole: data.actor?.role || 'admin',
         targetUserId: user.id,
         targetUsername: trimmed,
         summary: `Username diubah dari @${prevUn} menjadi @${trimmed}`,
@@ -2813,10 +2834,10 @@ class DatabaseManager {
         category: 'role',
         action: 'role_changed',
         severity: 'warning',
-        actorId: 'admin',
-        actorUsername: 'TAMANSISWA',
-        actorName: 'Administrator',
-        actorRole: 'admin',
+        actorId: data.actor?.id || 'admin',
+        actorUsername: data.actor?.username || 'TAMANSISWA',
+        actorName: data.actor?.name || 'Administrator',
+        actorRole: data.actor?.role || 'admin',
         targetUserId: user.id,
         targetUsername: user.username,
         summary: `Role @${user.username} diubah dari ${prevRole.toUpperCase()} menjadi ${data.role.toUpperCase()}`,
@@ -2839,8 +2860,21 @@ class DatabaseManager {
       delete (user as any).password;
       delete (user as any).initialPassword;
       user.passwordChanged = true;
+      user.mustChangePassword = false;
       user.passwordUpdatedAt = new Date().toISOString();
       user.tokenVersion = (user.tokenVersion ?? 0) + 1;
+      this.recordSecurityAudit({
+        category: 'security',
+        action: 'password_reset',
+        severity: 'info',
+        actorId: data.actor?.id || 'admin',
+        actorUsername: data.actor?.username || 'TAMANSISWA',
+        actorName: data.actor?.name || 'Administrator',
+        actorRole: data.actor?.role || 'admin',
+        targetUserId: user.id,
+        targetUsername: user.username,
+        summary: `Password akun @${user.username} diperbarui dan langsung aktif`,
+      });
     }
     user.updatedAt = new Date().toISOString();
     this.save();
@@ -3061,23 +3095,21 @@ class DatabaseManager {
       actorName,
       actorRole,
       action: actionType,
-      note: note || (requireChangeOnLogin ? `Password sementara diterbitkan oleh ${actorName}` : `Reset password oleh ${actorName}`),
+      note: note || `Password diperbarui langsung aktif oleh ${actorName}`,
       securityNotified: true,
     });
 
     this.recordSecurityAudit({
       category: 'security',
-      action: requireChangeOnLogin ? 'temp_password_set' : 'password_reset',
-      severity: 'warning',
+      action: 'password_reset',
+      severity: 'info',
       actorId,
       actorUsername: actorName,
       actorName,
       actorRole,
       targetUserId: user.id,
       targetUsername: user.username,
-      summary: requireChangeOnLogin
-        ? `Password sementara disetel untuk @${user.username}`
-        : `Password @${user.username} direset oleh ${actorName}`,
+      summary: `Password @${user.username} diperbarui oleh ${actorName} (langsung aktif)`,
       details: note || undefined,
     });
 
@@ -4341,6 +4373,7 @@ class DatabaseManager {
     }
 
     let student: User | undefined;
+    let rejectedCandidate: User | undefined;
     let qrValid = false;
     let mismatchReason = '';
     const parts = rawQr.split(':');
@@ -4352,13 +4385,17 @@ class DatabaseManager {
       const candidate = this.findUserById(studentId);
       if (!candidate) {
         mismatchReason = 'QR Code tidak ditemukan dalam database siswa.';
-      } else if (candidate.role !== 'siswa') {
+      } else if (candidate.role !== 'siswa' && candidate.role !== 'osis') {
+        rejectedCandidate = candidate;
         mismatchReason = 'Identitas tidak cocok: QR Code bukan milik akun siswa.';
       } else if (candidate.tsidStatus === 'revoked') {
+        rejectedCandidate = candidate;
         mismatchReason = 'QR Code tidak valid / TSID telah dicabut oleh Administrasi.';
       } else if ((candidate.tsidNumber || '').toUpperCase() !== (tsidNum || '').toUpperCase()) {
+        rejectedCandidate = candidate;
         mismatchReason = 'Identitas tidak cocok: Nomor TSID pada QR berbeda dengan data akun siswa.';
       } else if ((candidate.tsidVersion || 1) !== versionNum) {
+        rejectedCandidate = candidate;
         mismatchReason = 'QR Code tidak valid / versi kartu TSID lama telah diperbarui.';
       } else {
         const expected = generateTsidQrToken(candidate.id, candidate.username, candidate.tsidNumber || '', candidate.tsidVersion || 1);
@@ -4367,6 +4404,7 @@ class DatabaseManager {
           student = candidate;
           qrValid = true;
         } else {
+          rejectedCandidate = candidate;
           mismatchReason = 'QR Code tidak valid: tanda tangan keamanan tidak cocok.';
         }
       }
@@ -4376,9 +4414,11 @@ class DatabaseManager {
       const candidate = this.findUserById(studentId);
       if (!candidate) {
         mismatchReason = 'QR Code tidak ditemukan dalam sistem Tamansiswa Batam.';
-      } else if (candidate.role !== 'siswa') {
+      } else if (candidate.role !== 'siswa' && candidate.role !== 'osis') {
+        rejectedCandidate = candidate;
         mismatchReason = 'Identitas tidak cocok: bukan akun siswa aktif.';
       } else if (candidate.tsidStatus === 'revoked') {
+        rejectedCandidate = candidate;
         mismatchReason = 'QR Code / TSID siswa telah dicabut.';
       } else {
         const expectedLegacy = generateQrToken(candidate.id, candidate.username);
@@ -4387,6 +4427,7 @@ class DatabaseManager {
           student = candidate;
           qrValid = true;
         } else {
+          rejectedCandidate = candidate;
           mismatchReason = 'QR Code tidak valid: token keamanan rusak atau palsu.';
         }
       }
@@ -4395,7 +4436,7 @@ class DatabaseManager {
       const cleanManual = rawQr.replace(/^@+/, '').toLowerCase();
       const candidate = this.data.users.find(
         (u) =>
-          u.role === 'siswa' &&
+          (u.role === 'siswa' || u.role === 'osis') &&
           (u.username.toLowerCase() === cleanManual || (u.tsidNumber || '').toLowerCase() === cleanManual)
       );
       if (candidate) {
@@ -4414,15 +4455,16 @@ class DatabaseManager {
         : mismatchReason.includes('versi') || mismatchReason.includes('dicabut')
           ? 'EXPIRED_QR'
           : 'INVALID_QR';
+      const loggedCandidate = student || rejectedCandidate;
       const log = this.recordScanLog({
         eventId: event.id,
         eventName: event.name,
         scannerId,
         scannerName: payload.verifiedBy,
         scannerRole,
-        studentId: student?.id,
-        studentName: student?.name,
-        tsidNumber: student?.tsidNumber,
+        studentId: loggedCandidate?.id,
+        studentName: loggedCandidate?.name,
+        tsidNumber: loggedCandidate?.tsidNumber,
         qrValid: false,
         resultStatus: failStatus,
         reason: mismatchReason || 'QR Code tidak valid',
@@ -4576,13 +4618,20 @@ class DatabaseManager {
     });
 
     try {
+      const formattedTime = `${tglWib}, ${jamWib} WIB`;
       this.createNotification({
-        title: 'Absensi Berhasil!',
-        message: `Anda telah berhasil melakukan absensi pada kegiatan ${event.name}.\n\nStatus: HADIR\nWaktu: ${jamWib}\nTanggal: ${tglWib}`,
+        title: 'BERHASIL ABSEN!',
+        message: [
+          `Nama: ${student.name}`,
+          `Kode TSID: ${student.tsidNumber || '-'}`,
+          `Kegiatan: ${event.name}`,
+          `Status: HADIR`,
+          `Waktu: ${formattedTime}`,
+        ].join('\n'),
         type: 'attendance',
         isImportant: true,
-        linkType: 'events',
-        linkId: event.id,
+        linkType: 'presence',
+        linkId: newRecord.id,
         targetUserId: student.id,
         actorId: scannerId,
         actorName: payload.verifiedBy,
@@ -4590,10 +4639,13 @@ class DatabaseManager {
         metadata: {
           eventId: event.id,
           eventName: event.name,
-          tsidNumber: student.tsidNumber,
+          studentName: student.name,
+          tsidNumber: student.tsidNumber || '-',
+          status: 'HADIR',
           scanTime: nowIso,
           jamWib,
           tglWib,
+          formattedTime,
         },
       });
     } catch (_) {}
@@ -4618,6 +4670,260 @@ class DatabaseManager {
       event: { id: event.id, name: event.name, eventDate: event.eventDate, startTime: event.startTime, endTime: event.endTime },
       scanTime: nowIso,
     };
+  }
+
+  public validateQrIdentity(qrString: string): {
+    valid: boolean;
+    kind: 'tsid' | 'event' | 'unknown';
+    status: string;
+    message: string;
+    user?: Partial<User>;
+    event?: AttendanceEvent;
+  } {
+    const raw = (qrString || '').trim();
+    if (!raw) {
+      return {
+        valid: false,
+        kind: 'unknown',
+        status: 'INVALID_QR',
+        message: 'QR Code kosong atau tidak terbaca.',
+      };
+    }
+    const parts = raw.split(':');
+    if (parts[0] === 'TAMVESTA' && parts[1] === 'EVENT' && parts.length >= 4) {
+      const [, , eventId, sig16] = parts;
+      const expectedSig = generateEventQrToken(eventId).split(':')[3];
+      const event = this.findEventById(eventId);
+      if (!event || sig16 !== expectedSig) {
+        return {
+          valid: false,
+          kind: 'event',
+          status: 'INVALID_QR',
+          message: 'QR Code kegiatan tidak valid atau tidak terdaftar di database.',
+        };
+      }
+      if (!event.isOpen || event.isActive === false || event.status === 'DITUTUP' || event.status === 'SELESAI') {
+        return {
+          valid: false,
+          kind: 'event',
+          status: 'SESSION_CLOSED',
+          message: `Sesi absensi untuk "${event.name}" saat ini sudah ditutup.`,
+          event,
+        };
+      }
+      return {
+        valid: true,
+        kind: 'event',
+        status: 'VALID_EVENT',
+        message: `QR Kegiatan valid: ${event.name}`,
+        event,
+      };
+    }
+
+    if (parts[0] === 'TAMVESTA' && parts[1] === 'TSID' && parts.length >= 6) {
+      const [, , userId, tsidNum, versionTag, sig16] = parts;
+      const candidate = this.findUserById(userId);
+      if (!candidate) {
+        return { valid: false, kind: 'tsid', status: 'INVALID_QR', message: 'Identitas TSID tidak ditemukan di database.' };
+      }
+      const versionNum = parseInt(versionTag.replace(/^v/i, ''), 10) || 1;
+      const expectedSig = generateTsidQrToken(
+        candidate.id,
+        candidate.username,
+        candidate.tsidNumber || '',
+        candidate.tsidVersion || 1
+      ).split(':')[5];
+      if (!candidate.isActive || candidate.tsidStatus === 'revoked' || candidate.tsidStatus === 'inactive') {
+        return {
+          valid: false,
+          kind: 'tsid',
+          status: 'ACCOUNT_INACTIVE',
+          message: `Akun/TSID @${candidate.username} sedang nonaktif atau dicabut.`,
+        };
+      }
+      if (
+        (candidate.tsidNumber || '').toUpperCase() !== (tsidNum || '').toUpperCase() ||
+        (candidate.tsidVersion || 1) !== versionNum ||
+        (sig16 !== expectedSig && raw !== candidate.qrToken)
+      ) {
+        return {
+          valid: false,
+          kind: 'tsid',
+          status: 'INVALID_QR',
+          message: 'QR TSID tidak cocok atau sudah diperbarui ke versi baru.',
+        };
+      }
+      const { passwordHash, salt, password, initialPassword, securitySecrets, ...safe } = candidate as any;
+      return {
+        valid: true,
+        kind: 'tsid',
+        status: 'VALID_TSID',
+        message: `TSID Terverifikasi: ${candidate.name} (${candidate.tsidNumber || candidate.username})`,
+        user: safe,
+      };
+    }
+
+    if (parts[0] === 'TAMVESTA' && parts[1] === 'STUDENT' && parts.length >= 4) {
+      const [, , userId, sig16] = parts;
+      const candidate = this.findUserById(userId);
+      if (!candidate) {
+        return { valid: false, kind: 'tsid', status: 'INVALID_QR', message: 'QR akun tidak ditemukan di database.' };
+      }
+      const expectedSig = generateQrToken(candidate.id, candidate.username).split(':')[3];
+      if (sig16 !== expectedSig) {
+        return { valid: false, kind: 'tsid', status: 'INVALID_QR', message: 'Tanda tangan QR akun tidak valid.' };
+      }
+      if (!candidate.isActive) {
+        return { valid: false, kind: 'tsid', status: 'ACCOUNT_INACTIVE', message: 'Akun saat ini nonaktif.' };
+      }
+      const { passwordHash, salt, password, initialPassword, securitySecrets, ...safe } = candidate as any;
+      return {
+        valid: true,
+        kind: 'tsid',
+        status: 'VALID_TSID',
+        message: `Identitas Terverifikasi: ${candidate.name}`,
+        user: safe,
+      };
+    }
+
+    return {
+      valid: false,
+      kind: 'unknown',
+      status: 'INVALID_QR',
+      message: 'Format QR bukan QR Code resmi TAMVESTA.',
+    };
+  }
+
+  public processSelfCheckinQr(payload: { eventQrString: string; userId: string }) {
+    const student = this.findUserById(payload.userId);
+    if (!student) {
+      return {
+        status: 'SERVER_ERROR' as const,
+        qrValid: false,
+        message: 'Akun pengguna tidak ditemukan.',
+      };
+    }
+    const raw = (payload.eventQrString || '').trim();
+    const parts = raw.split(':');
+    let eventId = raw;
+    if (parts[0] === 'TAMVESTA' && parts[1] === 'EVENT' && parts.length >= 4) {
+      const [, , id, sig16] = parts;
+      const expectedSig = generateEventQrToken(id).split(':')[3];
+      if (sig16 !== expectedSig) {
+        return {
+          status: 'INVALID_QR' as const,
+          qrValid: false,
+          message: 'QR Absensi kegiatan tidak valid atau palsu.',
+        };
+      }
+      eventId = id;
+    } else if (!this.findEventById(raw)) {
+      return {
+        status: 'INVALID_QR' as const,
+        qrValid: false,
+        message: 'QR yang dipindai bukan QR Sesi Kegiatan TAMVESTA yang aktif.',
+      };
+    }
+
+    const tokenToScan =
+      student.qrToken ||
+      (student.tsidNumber
+        ? generateTsidQrToken(student.id, student.username, student.tsidNumber, student.tsidVersion || 1)
+        : generateQrToken(student.id, student.username));
+
+    return this.processQrScan({
+      eventId,
+      qrString: tokenToScan,
+      verifiedBy: `${student.name} (Scan Mandiri)`,
+      scannerId: student.id,
+      scannerRole: student.role,
+    });
+  }
+
+  public getUserPresenceHistory(userId: string): PresenceHistoryEntry[] {
+    const user = this.findUserById(userId, true);
+    const eventsById = new Map((this.data.attendanceEvents || []).map((e) => [e.id, e]));
+    const items: PresenceHistoryEntry[] = [];
+
+    // 1. Successful official event attendance records owned ONLY by userId
+    for (const r of this.data.attendanceRecords || []) {
+      if (r.studentId !== userId) continue;
+      const ev = eventsById.get(r.eventId);
+      items.push({
+        id: r.id,
+        eventId: r.eventId,
+        eventName: r.eventName || ev?.name || 'Kegiatan Sekolah',
+        eventDate: ev?.eventDate || r.verifiedAt.slice(0, 10),
+        eventLocation: ev?.location || 'Perguruan Tamansiswa Batam',
+        timestamp: r.verifiedAt,
+        studentId: r.studentId,
+        studentName: r.studentName || user?.name || '-',
+        username: r.username || user?.username || '-',
+        tsidNumber: r.tsidNumber || user?.tsidNumber,
+        status: 'HADIR',
+        verificationOutcome: 'BERHASIL',
+        resultStatus: 'SUCCESS',
+        reason: r.correctedReason || 'Absensi QR TSID valid dan tercatat resmi sebagai HADIR.',
+        verifiedBy: r.verifiedBy || 'Petugas OSIS',
+        scannerRole: r.scannerRole || 'osis',
+        source: 'event_qr',
+      });
+    }
+
+    // 2. Rejected/duplicate scan logs belonging ONLY to userId
+    for (const log of this.data.attendanceScanLogs || []) {
+      if (log.studentId !== userId || log.resultStatus === 'SUCCESS') continue;
+      const ev = eventsById.get(log.eventId);
+      items.push({
+        id: log.id,
+        eventId: log.eventId,
+        eventName: log.eventName || ev?.name || 'Kegiatan Sekolah',
+        eventDate: ev?.eventDate || log.timestamp.slice(0, 10),
+        eventLocation: ev?.location || 'Perguruan Tamansiswa Batam',
+        timestamp: log.timestamp,
+        studentId: userId,
+        studentName: log.studentName || user?.name || '-',
+        username: user?.username || '-',
+        tsidNumber: log.tsidNumber || user?.tsidNumber,
+        status: 'DITOLAK',
+        verificationOutcome: 'DITOLAK',
+        resultStatus: log.resultStatus,
+        reason: log.reason || 'Pemindaian QR ditolak sistem.',
+        verifiedBy: log.scannerName || 'Scanner TAMVESTA',
+        scannerRole: log.scannerRole,
+        source: 'event_qr',
+      });
+    }
+
+    // 3. Class daily attendance entries owned by userId (if recorded)
+    for (const ca of this.data.classAttendance || []) {
+      if (ca.studentId !== userId) continue;
+      const rawStatus = (ca.status || 'Hadir').toLowerCase();
+      const isPresent = rawStatus === 'hadir';
+      const ts = ca.createdAt || `${ca.date}T${ca.time || '07:30'}:00.000Z`;
+      items.push({
+        id: ca.id,
+        eventId: `class_${ca.date}`,
+        eventName: ca.subjectName ? `Absensi Kelas — ${ca.subjectName}` : `Absensi Harian Kelas ${ca.kelas || user?.kelas || ''}`.trim(),
+        eventDate: ca.date,
+        eventLocation: ca.kelas || user?.kelas || 'Ruang Kelas',
+        timestamp: ts,
+        studentId: userId,
+        studentName: ca.studentName || user?.name || '-',
+        username: ca.studentUsername || user?.username || '-',
+        tsidNumber: user?.tsidNumber,
+        status: isPresent ? 'HADIR' : 'DITOLAK',
+        verificationOutcome: isPresent ? 'BERHASIL' : 'DITOLAK',
+        resultStatus: 'CLASS_ATTENDANCE',
+        reason: `Status Kehadiran: ${(ca.status || 'Hadir').toUpperCase()}${ca.notes ? ` (${ca.notes})` : ''}`,
+        verifiedBy: ca.recordedBy || ca.teacherName || 'Guru Kelas',
+        scannerRole: ca.recordedRole || 'guru',
+        source: 'class_attendance',
+      });
+    }
+
+    items.sort((a, b) => new Date(b.timestamp).getTime() - new Date(a.timestamp).getTime());
+    return items;
   }
 
   // -------------------------------------------------------------

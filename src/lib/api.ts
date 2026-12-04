@@ -23,6 +23,7 @@ import type {
   QuizAttempt,
   AttendanceEvent,
   AttendanceRecord,
+  PresenceHistoryEntry,
   ScanResultPayload,
   PasswordResetRequest,
   StudentPost,
@@ -1204,6 +1205,40 @@ export const api = {
     } catch (_) {
       return offlineStore.getAttendanceStats();
     }
+  },
+
+  getMyPresenceHistory: async (): Promise<PresenceHistoryEntry[]> => {
+    const res = await tryServerRequest<PresenceHistoryEntry[]>('/api/presence/my-history');
+    return Array.isArray(res) ? res : [];
+  },
+
+  validateQrIdentity: async (qrData: string): Promise<{
+    valid: boolean;
+    kind: 'tsid' | 'event' | 'unknown';
+    status: string;
+    message: string;
+    user?: Partial<User>;
+    event?: AttendanceEvent;
+  }> => {
+    return await tryServerRequest('/api/attendance/validate-qr', {
+      method: 'POST',
+      body: JSON.stringify({ qrData }),
+    });
+  },
+
+  selfCheckinAttendance: async (payload: { qrData?: string; eventId?: string }): Promise<ScanResultPayload> => {
+    if (!isAppOnline()) {
+      return {
+        status: 'SERVER_ERROR',
+        reasonCode: 'OFFLINE',
+        message: 'Koneksi internet diperlukan untuk melakukan absensi QR.',
+        scanTime: new Date().toISOString(),
+      };
+    }
+    return await tryServerRequest<ScanResultPayload>('/api/attendance/self-checkin', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
   },
 
   // Student Feed Posts (Hanya diisi oleh akun terdaftar)
@@ -3406,7 +3441,7 @@ export const api = {
   },
 
   setTemporaryPassword: async (userId: string, newPassword?: string, note?: string) => {
-    return await tryServerRequest<{ message: string; temporaryPassword: string; user: User }>(
+    return await tryServerRequest<{ message: string; generatedPassword?: string; temporaryPassword?: string; user: User }>(
       `/api/admin/users/${encodeURIComponent(userId)}/temporary-password`,
       {
         method: 'POST',

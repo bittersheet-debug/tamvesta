@@ -3,7 +3,7 @@ import express from 'express';
 import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { db, hashPassword, verifyPassword, verifyPasswordDetailed, generateRandomQuizToken, getEffectiveBadges, OFFICIAL_STAFF_LIST, OFFICIAL_STUDENT_LIST } from './src/server/db.ts';
+import { db, hashPassword, verifyPassword, verifyPasswordDetailed, generateRandomQuizToken, generateEventQrToken, getEffectiveBadges, OFFICIAL_STAFF_LIST, OFFICIAL_STUDENT_LIST } from './src/server/db.ts';
 import { generateCuratedTrackWav, searchLicensedMusicCatalog } from './src/server/musicCatalog.ts';
 import type { RealtimeEvent, UserRole } from './src/types/index.ts';
 import {
@@ -32,6 +32,8 @@ import {
   createRateLimiter,
   extractClientContext,
   validateStrongPassword,
+  generateStrongPassword,
+  isSpecialPasswordCategoryRole,
 } from './src/server/security.ts';
 import {
   createGameRoom,
@@ -1141,7 +1143,12 @@ app.put('/api/admin/users/:id', authMiddleware, requireRole(ADMIN_AND_ADMINISTRA
   if (req.body?.role === 'admin' && req.user!.role !== 'admin') {
     return res.status(403).json({ error: 'Hanya Admin Sekolah yang dapat menetapkan role Admin Sekolah.' });
   }
-  const result = db.updateStudent(id, req.body);
+  const result = db.updateStudent(id, {
+    ...req.body,
+    actor: req.user
+      ? { id: req.user.id, username: req.user.username, name: req.user.name, role: req.user.role }
+      : undefined,
+  });
   if (!result.success || !result.user) {
     return res.status(result.conflict ? 409 : 400).json({ error: result.error });
   }
@@ -1219,19 +1226,24 @@ app.patch('/api/admin/users/:id/lock', authMiddleware, requireRole(['admin']), a
   });
 });
 
-// POST /api/admin/users/:id/temporary-password (Atur Password Sementara - Wajib Ganti Saat Login)
+// POST /api/admin/users/:id/temporary-password (Diubah menjadi Atur Password Aktif Permanen Tanpa Wajib Ganti Login)
 app.post('/api/admin/users/:id/temporary-password', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
   await db.reloadFromGitHub(true).catch(() => {});
   const { id } = req.params;
-  const { newPassword, password, note } = req.body;
-  const { generateTemporaryPassword } = await import('./src/server/security.ts');
-  const chosenPassword = (newPassword || password || '').trim() || generateTemporaryPassword(14);
+  const { newPassword, password, note, fromAutoPolicy } = req.body;
+  const targetUser = db.findUserById(id, true);
+  if (fromAutoPolicy && targetUser && isSpecialPasswordCategoryRole(targetUser.role)) {
+    return res.status(403).json({
+      error: 'Kategori khusus OSIS, Support, dan Administrasi dikecualikan dari kebijakan perubahan password otomatis.',
+    });
+  }
+  const chosenPassword = (newPassword || password || '').trim() || generateStrongPassword(14);
   const result = db.resetUserPassword(
     id,
     chosenPassword,
     { id: req.user!.id, name: req.user!.name, role: req.user!.role },
-    note || 'Password sementara diterbitkan oleh Administrator (wajib ganti saat login)',
-    true
+    note || 'Password baru diterbitkan oleh Administrator (langsung aktif tanpa kewajiban ganti saat login)',
+    false
   );
   if (!result.success) {
     return res.status(400).json({ error: result.error });
@@ -1239,7 +1251,8 @@ app.post('/api/admin/users/:id/temporary-password', authMiddleware, requireRole(
   emitSyncUpdate('users', 'updated', id, req.deviceId);
   try { await db.saveAsync(); } catch (_) {}
   return res.json({
-    message: 'Password sementara berhasil diatur. Pengguna wajib mengganti sandi saat login berikutnya.',
+    message: 'Password baru berhasil diatur dan langsung aktif untuk login (tanpa wajib ganti saat login pertama).',
+    generatedPassword: chosenPassword,
     temporaryPassword: chosenPassword,
     user: sanitizeUser(db.findUserById(id)),
   });
@@ -1966,7 +1979,7 @@ app.get('/api/admin/staff', authMiddleware, requireRole(['admin', 'administrasi'
   return res.json(staff.map(sanitizeUser));
 });
 
-// POST /api/admin/staff/:id/reset-initial (Terbitkan Password Sementara Baru - Wajib Ganti Login)
+// POST /api/admin/staff/:id/reset-initial (Terbitkan Password Kuat Aktif Permanen)
 app.post('/api/admin/staff/:id/reset-initial', authMiddleware, requireRole(['admin']), async (req: AuthenticatedRequest, res) => {
   await db.reloadFromGitHub(true).catch(() => {});
   const { id } = req.params;
@@ -1974,7 +1987,7 @@ app.post('/api/admin/staff/:id/reset-initial', authMiddleware, requireRole(['adm
     id: req.user!.id,
     name: req.user!.name,
     role: req.user!.role,
-  });
+  }, { fromAutoPolicy: Boolean(req.body?.fromAutoPolicy) });
   if (!result.success) {
     return res.status(400).json({ error: result.error });
   }
@@ -1982,8 +1995,10 @@ app.post('/api/admin/staff/:id/reset-initial', authMiddleware, requireRole(['adm
     await db.saveAsync();
   } catch (_) {}
   return res.json({
-    message: 'Password sementara baru berhasil dibuat. Salin dan bagikan secara aman kepada pemilik akun (wajib diganti saat login).',
-    temporaryPassword: result.temporaryPassword,
+    message: 'Password baru berhasil dibuat dan langsung aktif untuk login tanpa kewajiban ganti sandi.',
+    generatedPassword: result.generatedPassword || result.temporaryPassword,
+    initialPassword: result.generatedPassword || result.temporaryPassword,
+    temporaryPassword: result.generatedPassword || result.temporaryPassword,
   });
 });
 
@@ -2536,12 +2551,13 @@ app.get('/api/attendance/events', authMiddleware, (req, res) => {
   const events = db.getAttendanceEvents();
   const records = db.getAttendanceRecords();
 
-  // Attach live attendance counts to each event
+  // Attach live attendance counts + signed QR event token to each event
   const eventsWithCount = events.map((e) => {
     const attendees = records.filter((r) => r.eventId === e.id);
     return {
       ...e,
       totalAttendees: attendees.length,
+      eventQrToken: generateEventQrToken(e.id),
     };
   });
 
@@ -2688,6 +2704,47 @@ app.get('/api/attendance/events/:eventId/report', authMiddleware, requireRole(['
 app.get('/api/attendance/scan-logs', authMiddleware, requireRole(['admin', 'osis', 'panitia', 'guru']), (req, res) => {
   const { eventId } = req.query;
   return res.json(db.getAttendanceScanLogs(eventId as string | undefined));
+});
+
+// GET /api/presence/my-history (Riwayat absensi pribadi milik pengguna yang sedang login)
+app.get('/api/presence/my-history', authMiddleware, async (req: AuthenticatedRequest, res) => {
+  try { await db.reloadFromGitHub(); } catch (_) {}
+  const history = db.getUserPresenceHistory(req.user!.id);
+  return res.json(history);
+});
+
+// POST /api/attendance/validate-qr (Validasi QR TSID / Kegiatan resmi TAMVESTA ke database)
+app.post('/api/attendance/validate-qr', authMiddleware, async (req: AuthenticatedRequest, res) => {
+  try { await db.reloadFromGitHub(); } catch (_) {}
+  const { qrData } = req.body || {};
+  const result = db.validateQrIdentity(String(qrData || ''));
+  return res.status(result.valid ? 200 : 200).json(result);
+});
+
+// POST /api/attendance/self-checkin (Siswa/pengguna memindai QR kegiatan menggunakan kamera E-TAMVESTA QR Absen)
+app.post('/api/attendance/self-checkin', authMiddleware, async (req: AuthenticatedRequest, res) => {
+  await db.reloadFromGitHub(true).catch(() => {});
+  const { qrData, eventId } = req.body || {};
+  const payload = String(qrData || eventId || '').trim();
+  if (!payload) {
+    return res.status(400).json({
+      status: 'INVALID_QR',
+      qrValid: false,
+      message: 'QR Code kegiatan tidak valid atau kosong.',
+    });
+  }
+  const scanResult = db.processSelfCheckinQr({
+    eventQrString: payload,
+    userId: req.user!.id,
+  });
+  if (scanResult.status === 'SUCCESS') {
+    emitSyncUpdate('events', 'updated', scanResult.event?.id || payload, req.deviceId);
+    emitSyncUpdate('notifications', 'created', undefined, req.deviceId, {
+      targetUserId: req.user!.id,
+    });
+  }
+  try { await db.saveAsync(); } catch (_) {}
+  return res.status(200).json(scanResult);
 });
 
 // GET /api/attendance/export/:eventId (Unduh Laporan CSV)

@@ -374,8 +374,20 @@ export function startNotificationSync(options?: {
             return true;
           });
           if (isFirstRun) {
+            const unreadAtt = filteredNotifs.filter(
+              (n: any) => !n.isRead && !seenNotifs.has(n.id) && n.type === 'attendance'
+            );
             filteredNotifs.forEach((n: AppNotification) => seenNotifs.add(n.id));
             saveSeenIdSet(SEEN_NOTIF_IDS_KEY, seenNotifs);
+            if (unreadAtt.length > 0) {
+              const latest = unreadAtt[0];
+              playNotificationChime();
+              sendNativeNotification(latest.title, {
+                body: latest.message,
+                icon: '/assets/tamvesta_mascot.jpg',
+                tag: `tamvesta-notif-${latest.id}`,
+              });
+            }
           } else {
             const unreadNotifs = filteredNotifs.filter((n: any) => !n.isRead && !seenNotifs.has(n.id));
             if (unreadNotifs.length > 0) {
@@ -384,8 +396,8 @@ export function startNotificationSync(options?: {
               saveSeenIdSet(SEEN_NOTIF_IDS_KEY, seenNotifs);
 
               playNotificationChime();
-              sendNativeNotification(`🔔 ${latest.title}`, {
-                body: latest.message.length > 100 ? `${latest.message.slice(0, 100)}...` : latest.message,
+              sendNativeNotification(latest.type === 'attendance' ? latest.title : `🔔 ${latest.title}`, {
+                body: latest.message.length > 260 ? `${latest.message.slice(0, 260)}...` : latest.message,
                 icon: '/assets/tamvesta_mascot.jpg',
                 tag: `tamvesta-notif-${latest.id}`,
               });
@@ -411,6 +423,7 @@ export function startNotificationSync(options?: {
   };
   window.addEventListener('tamvesta_sync_notifications', onRealtimeNotif);
   window.addEventListener('tamvesta_sync_announcements', onRealtimeNotif);
+  window.addEventListener('tamvesta_realtime_sync', onRealtimeNotif);
 
   // Jalankan segera setelah 1 detik, lalu berkala setiap 10 detik
   const initialTimeout = setTimeout(checkUpdates, 1200);
@@ -421,5 +434,6 @@ export function startNotificationSync(options?: {
     clearInterval(interval);
     window.removeEventListener('tamvesta_sync_notifications', onRealtimeNotif);
     window.removeEventListener('tamvesta_sync_announcements', onRealtimeNotif);
+    window.removeEventListener('tamvesta_realtime_sync', onRealtimeNotif);
   };
 }

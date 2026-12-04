@@ -774,13 +774,13 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
     try {
       const res = await api.resetStaffPasswordToInitial(staffUser.id);
       const pwNotice = res.initialPassword
-        ? ` Password sementara sekali-lihat: ${res.initialPassword} (wajib ganti saat login).`
+        ? ` Password baru (langsung aktif): ${res.initialPassword}`
         : '';
       setStaffActionSuccess(`${res.message}${pwNotice}`);
       const updatedStaff = await api.getStaff();
       setStaffList(updatedStaff);
     } catch (err: any) {
-      setStaffActionError(err.message || 'Gagal menerbitkan password sementara.');
+      setStaffActionError(err.message || 'Gagal mereset password staf.');
     }
   };
 
@@ -3237,7 +3237,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
               <div className="pt-1 flex flex-wrap items-center gap-2 text-xs">
                 <span className="px-3 py-1 rounded-xl bg-sky-400/20 border border-sky-300/30 text-sky-100 font-semibold flex items-center gap-1.5">
                   <Shield className="w-3.5 h-3.5 text-sky-300" />
-                  Password di-hash penuh & wajib diganti saat login perdana untuk keamanan
+                  Password di-hash penuh dengan bcrypt & langsung aktif untuk keamanan akun
                 </span>
               </div>
             </div>
@@ -3317,7 +3317,7 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                   </span>
                 </h3>
                 <p className="text-xs text-slate-500">
-                  Direktori internal terproteksi enkripsi bcrypt — kelola verifikasi centang biru & reset sandi sementara
+                  Direktori internal terproteksi enkripsi bcrypt — kelola verifikasi centang biru & reset password langsung aktif
                 </p>
               </div>
 
@@ -3551,9 +3551,9 @@ export const AdminDashboard: React.FC<{ onOpenScanner: () => void }> = ({ onOpen
                                   <button
                                     onClick={() => handleResetStaffToInitial(staff)}
                                     className="px-2.5 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-lg text-[11px] font-bold transition"
-                                    title="Terbitkan password sementara baru (sekali lihat & wajib ganti)"
+                                    title="Generate & aktifkan password baru (langsung dapat digunakan)"
                                   >
-                                    Sandi Sementara
+                                    Reset Password
                                   </button>
 
                                   <button

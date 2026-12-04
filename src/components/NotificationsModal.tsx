@@ -12,6 +12,7 @@ import {
   ChevronRight,
   Reply,
   MessageSquare,
+  CheckCircle2,
 } from 'lucide-react';
 import { api } from '../lib/api.ts';
 import { useAuth } from '../context/AuthContext.tsx';
@@ -121,7 +122,12 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
       handleMarkRead(notif.id);
     }
 
-    if (notif.linkType === 'announcement') {
+    if (notif.linkType === 'presence' || notif.type === 'attendance') {
+      onClose();
+      try {
+        window.dispatchEvent(new CustomEvent('tamvesta_navigate', { detail: 'presence' }));
+      } catch (_) {}
+    } else if (notif.linkType === 'announcement') {
       onClose();
       if (onNavigateToAnnouncement) onNavigateToAnnouncement(notif.linkId);
     } else if (notif.linkType === 'subject') {
@@ -279,7 +285,9 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
                   {/* Icon Indicator */}
                   <div
                     className={`w-9 h-9 rounded-xl flex items-center justify-center shrink-0 mt-0.5 ${
-                      notif.type === 'announcement'
+                      notif.type === 'attendance'
+                        ? 'bg-emerald-100 text-emerald-700'
+                        : notif.type === 'announcement'
                         ? 'bg-amber-100 text-amber-700'
                         : notif.type === 'subject_change'
                         ? 'bg-blue-100 text-blue-700'
@@ -290,7 +298,9 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
                         : 'bg-blue-100 text-blue-700'
                     }`}
                   >
-                    {notif.type === 'announcement' ? (
+                    {notif.type === 'attendance' ? (
+                      <CheckCircle2 className="w-4.5 h-4.5" />
+                    ) : notif.type === 'announcement' ? (
                       <Megaphone className="w-4 h-4" />
                     ) : notif.type === 'subject_change' ? (
                       <BookOpen className="w-4 h-4" />
@@ -307,8 +317,14 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
                   <div className="flex-1 min-w-0 pr-6">
                     <div className="flex items-center gap-2">
                       {notif.isImportant && (
-                        <span className="px-1.5 py-0.2 rounded bg-rose-500 text-white font-black text-[9px] uppercase tracking-wide">
-                          Penting
+                        <span
+                          className={`px-1.5 py-0.2 rounded font-black text-[9px] uppercase tracking-wide ${
+                            notif.type === 'attendance'
+                              ? 'bg-emerald-600 text-white'
+                              : 'bg-rose-500 text-white'
+                          }`}
+                        >
+                          {notif.type === 'attendance' ? 'HADIR' : 'Penting'}
                         </span>
                       )}
                       <h4
@@ -319,11 +335,17 @@ export const NotificationsModal: React.FC<NotificationsModalProps> = ({
                         {notif.title}
                       </h4>
                     </div>
-                    <p className="text-[11px] text-slate-600 mt-1 line-clamp-3 leading-relaxed">
+                    <p className="text-[11px] text-slate-600 mt-1 whitespace-pre-line leading-relaxed">
                       {notif.message}
                     </p>
                     {notif.statusLabel && (
-                      <span className="inline-block text-[10px] font-bold text-blue-700 bg-blue-100/80 px-2 py-0.5 rounded-md mt-1">
+                      <span
+                        className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-md mt-1 ${
+                          notif.type === 'attendance'
+                            ? 'text-emerald-800 bg-emerald-100'
+                            : 'text-blue-700 bg-blue-100/80'
+                        }`}
+                      >
                         {notif.statusLabel}
                       </span>
                     )}

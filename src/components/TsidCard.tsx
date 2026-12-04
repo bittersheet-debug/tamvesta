@@ -14,6 +14,7 @@ import {
 import type { User } from '../types/index.ts';
 import { UserBadges } from './VerifiedBadge.tsx';
 import { ensurePermissionForFeature } from '../lib/permissionService.ts';
+import { triggerPdfDownload } from '../lib/pdfExport.ts';
 
 interface TsidCardProps {
   student: Partial<User>;
@@ -55,7 +56,7 @@ export const TsidCard: React.FC<TsidCardProps> = ({ student, compact = false }) 
       .catch(console.error);
   }, [qrPayload]);
 
-  const handleDownloadTsid = async () => {
+  const handleDownloadTsid = async (format: 'pdf' | 'png' = 'pdf') => {
     await ensurePermissionForFeature('files', 'Download Kartu Digital TSID');
     setDownloading(true);
     try {
@@ -224,11 +225,15 @@ export const TsidCard: React.FC<TsidCardProps> = ({ student, compact = false }) 
       ctx.fillText(`ID: ${tsidNumber} • @${student.username || ''}`, 102, 1340);
       restoreBack();
 
-      const dataUrl = canvas.toDataURL('image/png');
-      const link = document.createElement('a');
-      link.download = `TSID-${tsidNumber}.png`;
-      link.href = dataUrl;
-      link.click();
+      if (format === 'pdf') {
+        triggerPdfDownload(canvas, `TSID-${tsidNumber}.pdf`);
+      } else {
+        const dataUrl = canvas.toDataURL('image/png');
+        const link = document.createElement('a');
+        link.download = `TSID-${tsidNumber}.png`;
+        link.href = dataUrl;
+        link.click();
+      }
     } finally {
       setDownloading(false);
     }
@@ -426,7 +431,7 @@ export const TsidCard: React.FC<TsidCardProps> = ({ student, compact = false }) 
         )}
 
         {/* Action Buttons */}
-        <div className="grid grid-cols-3 gap-2.5 mt-3.5 print:hidden">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3.5 print:hidden">
           <button
             type="button"
             onClick={() => setIsModalOpen(true)}
@@ -437,12 +442,21 @@ export const TsidCard: React.FC<TsidCardProps> = ({ student, compact = false }) 
           </button>
           <button
             type="button"
-            onClick={handleDownloadTsid}
+            onClick={() => handleDownloadTsid('pdf')}
             disabled={downloading}
             className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-[#082B55] hover:bg-[#0D47A1] text-white font-bold text-xs shadow-sm transition disabled:opacity-60 cursor-pointer"
           >
             <Download className="w-4 h-4" />
-            <span>{downloading ? 'Mengunduh...' : 'Unduh PNG'}</span>
+            <span>{downloading ? 'Memproses...' : 'Unduh PDF'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => handleDownloadTsid('png')}
+            disabled={downloading}
+            className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-[#E3F2FD] hover:bg-blue-100 text-[#0D47A1] border border-[#90CAF9] font-bold text-xs shadow-xs transition disabled:opacity-60 cursor-pointer"
+          >
+            <Download className="w-4 h-4" />
+            <span>Unduh PNG</span>
           </button>
           <button
             type="button"
@@ -450,7 +464,7 @@ export const TsidCard: React.FC<TsidCardProps> = ({ student, compact = false }) 
             className="flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-2xl bg-[#2196F3] hover:bg-[#1976D2] text-white font-bold text-xs shadow-sm transition cursor-pointer"
           >
             <Printer className="w-4 h-4" />
-            <span>Print Kartu</span>
+            <span>Cetak Kartu</span>
           </button>
         </div>
       </div>
@@ -513,18 +527,26 @@ export const TsidCard: React.FC<TsidCardProps> = ({ student, compact = false }) 
             <div className="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-[#E3F2FD]">
               <button
                 type="button"
-                onClick={handleDownloadTsid}
+                onClick={() => handleDownloadTsid('pdf')}
                 disabled={downloading}
-                className="px-4 py-2 rounded-xl bg-[#082B55] hover:bg-[#0D47A1] text-white font-bold text-xs flex items-center gap-1.5 transition"
+                className="px-4 py-2 rounded-xl bg-[#082B55] hover:bg-[#0D47A1] text-white font-bold text-xs flex items-center gap-1.5 transition cursor-pointer"
               >
-                <Download className="w-4 h-4" /> Unduh TSID (PNG)
+                <Download className="w-4 h-4" /> Unduh TSID (PDF)
+              </button>
+              <button
+                type="button"
+                onClick={() => handleDownloadTsid('png')}
+                disabled={downloading}
+                className="px-4 py-2 rounded-xl bg-[#E3F2FD] hover:bg-blue-100 text-[#0D47A1] border border-[#90CAF9] font-bold text-xs flex items-center gap-1.5 transition cursor-pointer"
+              >
+                <Download className="w-4 h-4" /> Unduh PNG
               </button>
               <button
                 type="button"
                 onClick={handlePrintTsid}
-                className="px-4 py-2 rounded-xl bg-[#2196F3] hover:bg-[#1976D2] text-white font-bold text-xs flex items-center gap-1.5 transition"
+                className="px-4 py-2 rounded-xl bg-[#2196F3] hover:bg-[#1976D2] text-white font-bold text-xs flex items-center gap-1.5 transition cursor-pointer"
               >
-                <Printer className="w-4 h-4" /> Print Dua Sisi
+                <Printer className="w-4 h-4" /> Cetak Dua Sisi
               </button>
             </div>
           </div>

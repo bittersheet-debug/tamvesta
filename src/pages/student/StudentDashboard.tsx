@@ -1,13 +1,22 @@
 import React, { useState } from 'react';
-import { AlertTriangle, ArrowLeft } from 'lucide-react';
-import { StudentBottomNav, DesktopSidebarNav, type MainNavTab } from '../../components/StudentBottomNav.tsx';
+import { AlertTriangle, ArrowLeft, CreditCard } from 'lucide-react';
+import {
+  StudentBottomNav,
+  DesktopSidebarNav,
+  ETamvestaBottomNav,
+  type MainNavTab,
+  type ETamvestaBottomTab,
+} from '../../components/StudentBottomNav.tsx';
 import { StudentFeedPage } from './StudentFeedPage.tsx';
 import { ETamvestaPage } from './ETamvestaPage.tsx';
+import { ETamvestaLearningPage } from './ETamvestaLearningPage.tsx';
+import { ETamvestaReportsPage } from './ETamvestaReportsPage.tsx';
 import { StudentArticlesPage } from './StudentArticlesPage.tsx';
 import { QuizPage } from './QuizPage.tsx';
 import { ArchiveNotesPage } from './ArchiveNotesPage.tsx';
 import { StudentQrPage } from './StudentQrPage.tsx';
 import { ProfilePage } from '../profile/ProfilePage.tsx';
+import { PresencePage } from '../presence/PresencePage.tsx';
 import { AnnouncementsPage } from './AnnouncementsPage.tsx';
 import { SubjectsPage } from './SubjectsPage.tsx';
 import { GamesPage } from '../games/GamesPage.tsx';
@@ -16,11 +25,15 @@ import { MiniMusicPlayerBar } from '../../components/MiniMusicPlayerBar.tsx';
 import { DirectMessagesPage } from '../dm/DirectMessagesPage.tsx';
 import { ReportsHubPage } from '../reports/ReportsHubPage.tsx';
 import { StudentContactModal } from '../../components/StudentContactModal.tsx';
+import { TsidCard } from '../../components/TsidCard.tsx';
 import { playQuizExitAlertSound } from '../../lib/audio.ts';
 import { useAuth } from '../../context/AuthContext.tsx';
 
 export type StudentViewTab =
   | MainNavTab
+  | 'e_learning'
+  | 'e_laporan'
+  | 'tsid_card'
   | 'articles'
   | 'announcements'
   | 'subjects'
@@ -32,6 +45,20 @@ export type StudentViewTab =
   | 'qr'
   | 'role_portal'
   | 'scanner';
+
+const E_TAMVESTA_TABS = new Set<StudentViewTab>([
+  'e_tamvesta',
+  'e_learning',
+  'e_laporan',
+  'tsid_card',
+  'subjects',
+  'articles',
+  'quiz',
+  'archive',
+  'announcements',
+  'music',
+  'qr',
+]);
 
 interface StudentDashboardProps {
   renderRolePortal?: (opts: { onOpenScanner: () => void; onBackHome: () => void }) => React.ReactNode;
@@ -59,12 +86,42 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
     return false;
   });
 
+  const isInsideETamvesta = E_TAMVESTA_TABS.has(activeTab);
+
   const activeMainNav: MainNavTab = (() => {
     if (activeTab === 'beranda') return 'beranda';
-    if (activeTab === 'profil' || activeTab === 'qr') return 'profil';
+    if (activeTab === 'presence') return 'presence';
+    if (activeTab === 'profil') return 'profil';
     if (activeTab === 'laporan') return 'laporan';
     return 'e_tamvesta';
   })();
+
+  const activeETamvestaNav: ETamvestaBottomTab = (() => {
+    if (activeTab === 'qr') return 'qr_absen';
+    if (activeTab === 'e_laporan') return 'laporan';
+    if (
+      activeTab === 'e_learning' ||
+      activeTab === 'subjects' ||
+      activeTab === 'articles' ||
+      activeTab === 'quiz' ||
+      activeTab === 'archive' ||
+      activeTab === 'announcements' ||
+      activeTab === 'music'
+    ) {
+      return 'pembelajaran';
+    }
+    return 'beranda';
+  })();
+
+  const blockIfQuizLocked = () => {
+    if (!isQuizActive) return false;
+    playQuizExitAlertSound();
+    setQuizWarningNotice(
+      'PERINGATAN UJIAN: Anda sedang mengerjakan kuis aktif! Dilarang keluar atau berpindah halaman sebelum kuis selesai dikerjakan.'
+    );
+    setTimeout(() => setQuizWarningNotice(null), 4500);
+    return true;
+  };
 
   React.useEffect(() => {
     const handleNavEvent = (e: any) => {
@@ -73,19 +130,25 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
         setActiveTab('beranda');
       } else if (tab === 'e_tamvesta' || tab === 'dashboard') {
         setActiveTab('e_tamvesta');
+      } else if (tab === 'presence') {
+        setActiveTab('presence');
       } else if (tab === 'profil' || tab === 'profile') {
         setProfileDefaultTab('feed');
         setActiveTab('profil');
       } else if (tab === 'laporan' || tab === 'reports' || tab === 'lost_found') {
         setActiveTab('laporan');
+      } else if (tab === 'e_laporan') {
+        setActiveTab('e_laporan');
       } else if (tab === 'permainan' || tab === 'games') {
         setActiveTab('games');
       } else if (tab === 'music' || tab === 'musik') {
         setActiveTab('music');
-      } else if (tab === 'qr' || tab === 'tsid') {
+      } else if (tab === 'qr') {
         setActiveTab('qr');
-      } else if (tab === 'mapel' || tab === 'subjects') {
-        setActiveTab('subjects');
+      } else if (tab === 'tsid' || tab === 'tsid_card') {
+        setActiveTab('tsid_card');
+      } else if (tab === 'mapel' || tab === 'subjects' || tab === 'e_learning') {
+        setActiveTab(tab === 'e_learning' ? 'e_learning' : 'subjects');
       } else if (tab === 'pengumuman' || tab === 'announcements') {
         setActiveTab('announcements');
       } else if (tab === 'quiz') {
@@ -107,18 +170,20 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
   }, []);
 
   const handleMainTabChange = (tab: MainNavTab) => {
-    if (isQuizActive) {
-      playQuizExitAlertSound();
-      setQuizWarningNotice(
-        'PERINGATAN UJIAN: Anda sedang mengerjakan kuis aktif! Dilarang keluar atau berpindah halaman sebelum kuis selesai dikerjakan.'
-      );
-      setTimeout(() => setQuizWarningNotice(null), 4500);
-      return;
-    }
+    if (blockIfQuizLocked()) return;
     if (tab === 'profil') {
       setProfileDefaultTab('feed');
     }
     setActiveTab(tab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const handleETamvestaNavChange = (tab: ETamvestaBottomTab) => {
+    if (blockIfQuizLocked()) return;
+    if (tab === 'beranda') setActiveTab('e_tamvesta');
+    else if (tab === 'pembelajaran') setActiveTab('e_learning');
+    else if (tab === 'qr_absen') setActiveTab('qr');
+    else if (tab === 'laporan') setActiveTab('e_laporan');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
@@ -145,9 +210,9 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
         onClose={() => setShowContactModal(false)}
       />
 
-      {/* Unified Desktop Sidebar + Main Content Layout */}
+      {/* Unified Layout: Main Desktop Sidebar only shown OUTSIDE E-TAMVESTA (no double navigation) */}
       <div className="flex-1 w-full max-w-7xl mx-auto flex gap-6 lg:px-6 lg:pt-4 min-h-0">
-        {!isFullscreenInteractive && (
+        {!isFullscreenInteractive && !isInsideETamvesta && (
           <DesktopSidebarNav
             activeTab={activeMainNav}
             onTabChange={handleMainTabChange}
@@ -156,7 +221,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
           />
         )}
 
-        <div className={`flex-1 min-w-0 ${isFullscreenInteractive ? 'flex flex-col overflow-hidden min-h-0' : 'pb-20 lg:pb-8'}`}>
+        <div className={`flex-1 min-w-0 ${isFullscreenInteractive ? 'flex flex-col overflow-hidden min-h-0' : 'pb-24 lg:pb-24'}`}>
           {activeTab === 'beranda' && (
             <StudentFeedPage
               onOpenAnnouncements={() => setActiveTab('announcements')}
@@ -179,26 +244,71 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
             />
           )}
 
+          {activeTab === 'presence' && <PresencePage />}
+
           {activeTab === 'e_tamvesta' && (
             <ETamvestaPage
+              onExitETamvesta={() => {
+                if (blockIfQuizLocked()) return;
+                setActiveTab('beranda');
+              }}
               onOpenAnnouncements={() => setActiveTab('announcements')}
               onOpenSubjects={() => setActiveTab('subjects')}
               onOpenGames={() => setActiveTab('games')}
               onOpenMusic={() => setActiveTab('music')}
               onOpenArticles={() => setActiveTab('articles')}
-              onOpenReports={() => setActiveTab('laporan')}
+              onOpenReports={() => setActiveTab('e_laporan')}
               onOpenArchive={() => setActiveTab('archive')}
               onOpenQuiz={() => setActiveTab('quiz')}
               onOpenDm={() => setActiveTab('dm')}
               onOpenQr={() => setActiveTab('qr')}
+              onOpenTsidCard={() => setActiveTab('tsid_card')}
               onOpenProfile={() => {
-                setProfileDefaultTab('feed');
+                setProfileDefaultTab('tsid');
                 setActiveTab('profil');
               }}
               onOpenRolePortal={openRolePortal}
               onOpenScanner={openScanner}
               rolePortalLabel={rolePortalLabel}
             />
+          )}
+
+          {activeTab === 'e_learning' && (
+            <ETamvestaLearningPage
+              onBackHome={() => setActiveTab('e_tamvesta')}
+              onOpenSubjects={() => setActiveTab('subjects')}
+              onOpenQuiz={() => setActiveTab('quiz')}
+              onOpenArticles={() => setActiveTab('articles')}
+              onOpenArchive={() => setActiveTab('archive')}
+              onOpenAnnouncements={() => setActiveTab('announcements')}
+              onOpenMusic={() => setActiveTab('music')}
+              onOpenGames={() => setActiveTab('games')}
+            />
+          )}
+
+          {activeTab === 'e_laporan' && (
+            <ETamvestaReportsPage onBackHome={() => setActiveTab('e_tamvesta')} />
+          )}
+
+          {activeTab === 'tsid_card' && user && (
+            <div className="max-w-2xl mx-auto px-3 sm:px-5 py-4 space-y-4 pb-28 sm:pb-32 page-transition-enter">
+              <div className="flex items-center justify-between gap-2">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('e_tamvesta')}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-white hover:bg-[#E3F2FD] text-[#0D47A1] border border-[#E3F2FD] text-xs font-extrabold shadow-xs transition cursor-pointer"
+                >
+                  <ArrowLeft className="w-4 h-4 text-[#2196F3]" />
+                  <span>Beranda E-TAMVESTA</span>
+                </button>
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E3F2FD] text-[#0D47A1] text-[11px] font-extrabold">
+                  <CreditCard className="w-3.5 h-3.5 text-[#2196F3]" /> Kartu Identitas TSID
+                </span>
+              </div>
+              <div className="bg-white rounded-3xl p-4 sm:p-6 border border-[#E3F2FD] shadow-sm">
+                <TsidCard student={user} />
+              </div>
+            </div>
           )}
 
           {activeTab === 'profil' && (
@@ -240,7 +350,10 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
           )}
 
           {activeTab === 'qr' && (
-            <StudentQrPage onBack={() => setActiveTab('e_tamvesta')} />
+            <StudentQrPage
+              onBack={() => setActiveTab('e_tamvesta')}
+              onOpenTsidCard={() => setActiveTab('tsid_card')}
+            />
           )}
 
           {activeTab === 'announcements' && (
@@ -252,7 +365,7 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
           )}
 
           {activeTab === 'scanner' && renderScanner && renderScanner({
-            onBack: () => setActiveTab('e_tamvesta'),
+            onBack: () => setActiveTab('beranda'),
           })}
 
           {activeTab === 'role_portal' && renderRolePortal && (
@@ -260,11 +373,11 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
               <div className="px-3 sm:px-4 pt-3 flex items-center justify-between gap-2">
                 <button
                   type="button"
-                  onClick={() => setActiveTab('e_tamvesta')}
+                  onClick={() => setActiveTab('beranda')}
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-white hover:bg-[#E3F2FD] text-[#0D47A1] border border-[#E3F2FD] text-xs font-extrabold shadow-xs transition cursor-pointer"
                 >
                   <ArrowLeft className="w-4 h-4 text-[#2196F3]" />
-                  <span>Kembali ke E-TAMVESTA</span>
+                  <span>Kembali ke Beranda</span>
                 </button>
               </div>
               {renderRolePortal({
@@ -276,18 +389,26 @@ export const StudentDashboard: React.FC<StudentDashboardProps> = ({
         </div>
       </div>
 
-      {/* Persistent Bottom Navigation Bar (Mobile) + Mini Music Bar */}
+      {/* Bottom Navigation Switcher: Dedicated E-TAMVESTA Bottom Nav INSIDE E-TAMVESTA, Main Nav OUTSIDE E-TAMVESTA (Zero double bars) */}
       {!isFullscreenInteractive && (
         <>
           {activeTab !== 'music' && (
             <MiniMusicPlayerBar onOpenMusicPage={() => setActiveTab('music')} />
           )}
-          <StudentBottomNav
-            activeTab={activeMainNav}
-            onTabChange={handleMainTabChange}
-            isQuizActive={isQuizActive}
-            user={user}
-          />
+          {isInsideETamvesta ? (
+            <ETamvestaBottomNav
+              activeTab={activeETamvestaNav}
+              onSelect={handleETamvestaNavChange}
+              isQuizActive={isQuizActive}
+            />
+          ) : (
+            <StudentBottomNav
+              activeTab={activeMainNav}
+              onTabChange={handleMainTabChange}
+              isQuizActive={isQuizActive}
+              user={user}
+            />
+          )}
         </>
       )}
     </div>

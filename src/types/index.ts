@@ -328,6 +328,7 @@ export interface AttendanceEvent {
   createdByRole?: string;
   timestamp?: string;
   type?: string;
+  eventQrToken?: string;
   studentName?: string;
   studentKelas?: string;
 }
@@ -404,6 +405,26 @@ export interface ScanResultPayload {
     endTime?: string;
   };
   scanTime?: string;
+}
+
+export interface PresenceHistoryEntry {
+  id: string;
+  eventId: string;
+  eventName: string;
+  eventDate: string;
+  eventLocation?: string;
+  timestamp: string;
+  studentId: string;
+  studentName: string;
+  username: string;
+  tsidNumber?: string;
+  status: 'HADIR' | 'DITOLAK';
+  verificationOutcome: 'BERHASIL' | 'DITOLAK';
+  resultStatus: ScanVerificationStatus | 'CLASS_ATTENDANCE';
+  reason: string;
+  verifiedBy: string;
+  scannerRole?: string;
+  source: 'event_qr' | 'class_attendance';
 }
 
 // -------------------------------------------------------------
@@ -703,7 +724,7 @@ export interface AppNotification {
     | 'admin_account_event'
     | 'system';
   isImportant?: boolean;
-  linkType?: 'announcement' | 'subject' | 'quiz' | 'tuition' | 'article' | 'post' | 'dm' | 'reports' | 'students' | 'staff' | 'tsid' | 'events' | 'music' | 'none';
+  linkType?: 'announcement' | 'subject' | 'quiz' | 'tuition' | 'article' | 'post' | 'dm' | 'reports' | 'students' | 'staff' | 'tsid' | 'events' | 'presence' | 'music' | 'none';
   linkId?: string;
   targetRole?: UserRole;
   targetRoles?: UserRole[];

@@ -394,7 +394,7 @@ export const SecurityCenterTab: React.FC<SecurityCenterTabProps> = ({ currentUse
     if (tempPwInput.trim()) {
       const check = isStrongPasswordLocal(tempPwInput.trim(), minPwLen);
       if (!check.valid) {
-        notify('error', check.reason || 'Password sementara terlalu lemah.');
+        notify('error', check.reason || 'Password baru terlalu lemah.');
         return;
       }
     }
@@ -407,14 +407,14 @@ export const SecurityCenterTab: React.FC<SecurityCenterTabProps> = ({ currentUse
       );
       setIssuedTempPassword({
         username: tempPwTarget.username,
-        password: res.temporaryPassword,
+        password: res.generatedPassword || res.temporaryPassword || tempPwInput.trim() || '',
       });
       setTempPwTarget(null);
       setTempPwInput('');
-      notify('success', res.message || 'Password sementara berhasil ditetapkan.');
+      notify('success', res.message || 'Password baru langsung diaktifkan.');
       await loadAllSecurityData();
     } catch (err: any) {
-      notify('error', err?.message || 'Gagal menetapkan password sementara.');
+      notify('error', err?.message || 'Gagal menetapkan password baru.');
     } finally {
       setBusyAction(null);
     }
@@ -616,16 +616,16 @@ export const SecurityCenterTab: React.FC<SecurityCenterTabProps> = ({ currentUse
         </div>
       )}
 
-      {/* One-time Issued Temporary Password Display (never stored in DOM table) */}
+      {/* Issued Active Password Display (never stored in DB plaintext or DOM table) */}
       {issuedTempPassword && (
         <div className="rounded-2xl bg-[#0B1F3A] text-white p-4 border-2 border-sky-400 shadow-lg flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2 text-sky-300 text-xs font-bold uppercase tracking-wider">
               <KeyRound className="w-4 h-4" />
-              Password Sementara Sekali Lihat — @{issuedTempPassword.username}
+              Password Baru Langsung Aktif — @{issuedTempPassword.username}
             </div>
             <p className="text-xs text-sky-100/80 mt-1">
-              Salin dan kirimkan secara aman kepada pemilik akun. Pemilik wajib mengganti sandi saat login berikutnya.
+              Salin dan kirimkan secara aman kepada pemilik akun. Password langsung aktif untuk login tanpa wajib ganti sandi.
             </p>
             <code className="inline-block mt-2 px-3 py-1.5 rounded-lg bg-white/10 font-mono text-sm font-bold tracking-wider text-sky-200">
               {issuedTempPassword.password}
@@ -633,7 +633,7 @@ export const SecurityCenterTab: React.FC<SecurityCenterTabProps> = ({ currentUse
           </div>
           <div className="flex items-center gap-2 shrink-0">
             <button
-              onClick={() => handleCopy(issuedTempPassword.password, 'Password sementara')}
+              onClick={() => handleCopy(issuedTempPassword.password, 'Password baru')}
               className="px-3.5 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold flex items-center gap-1.5"
             >
               <Copy className="w-3.5 h-3.5" />
@@ -970,7 +970,7 @@ export const SecurityCenterTab: React.FC<SecurityCenterTabProps> = ({ currentUse
                                     setTempPwTarget(u);
                                     setTempPwInput(generateStrongPasswordClient(14));
                                   }}
-                                  title="Atur Password Sementara"
+                                  title="Atur / Generate Password Baru (Langsung Aktif)"
                                   className="p-1.5 rounded-lg border border-slate-200 hover:bg-sky-50 text-sky-700"
                                 >
                                   <KeyRound className="w-3.5 h-3.5" />
@@ -1726,7 +1726,7 @@ export const SecurityCenterTab: React.FC<SecurityCenterTabProps> = ({ currentUse
         </div>
       )}
 
-      {/* TEMPORARY PASSWORD MODAL */}
+      {/* SET ACTIVE PASSWORD MODAL */}
       {tempPwTarget && (
         <div className="fixed inset-0 z-50 bg-[#0B1F3A]/60 backdrop-blur-sm flex items-center justify-center p-4">
           <form
@@ -1735,7 +1735,7 @@ export const SecurityCenterTab: React.FC<SecurityCenterTabProps> = ({ currentUse
           >
             <div className="flex items-center justify-between">
               <h3 className="font-extrabold text-[#0B1F3A] text-sm">
-                Password Sementara — @{tempPwTarget.username}
+                Atur Password Baru — @{tempPwTarget.username}
               </h3>
               <button type="button" onClick={() => setTempPwTarget(null)} className="p-1 rounded-lg hover:bg-slate-100">
                 <X className="w-4 h-4" />
@@ -1743,11 +1743,11 @@ export const SecurityCenterTab: React.FC<SecurityCenterTabProps> = ({ currentUse
             </div>
             <div className="p-3 rounded-xl bg-sky-50 border border-sky-200 text-sky-900 flex items-start gap-2">
               <EyeOff className="w-4 h-4 text-sky-600 shrink-0 mt-0.5" />
-              <span>Password di-hash langsung dengan bcrypt & akun otomatis diwajibkan mengganti sandi saat login.</span>
+              <span>Password di-hash langsung dengan bcrypt dan langsung aktif untuk login tanpa wajib ganti sandi sementara.</span>
             </div>
             <label className="block">
               <div className="flex justify-between mb-1">
-                <span className="font-semibold text-slate-700">Password Sementara (min {minPwLen} kar)</span>
+                <span className="font-semibold text-slate-700">Password Baru (min {minPwLen} kar)</span>
                 <button
                   type="button"
                   onClick={() => setTempPwInput(generateStrongPasswordClient(14))}
@@ -1782,7 +1782,7 @@ export const SecurityCenterTab: React.FC<SecurityCenterTabProps> = ({ currentUse
                 Batal
               </button>
               <button type="submit" className="px-4 py-2 rounded-xl bg-[#0B1F3A] text-white font-bold">
-                Terapkan Sandi Sementara
+                Aktifkan Password Baru
               </button>
             </div>
           </form>

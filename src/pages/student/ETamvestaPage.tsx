@@ -18,6 +18,7 @@ import {
   ShieldCheck,
   Sparkles,
   ScanLine,
+  ArrowLeft,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext.tsx';
 import { useToast } from '../../context/ToastContext.tsx';
@@ -37,7 +38,9 @@ interface ETamvestaPageProps {
   onOpenQuiz: () => void;
   onOpenDm: () => void;
   onOpenQr: () => void;
+  onOpenTsidCard?: () => void;
   onOpenProfile: () => void;
+  onExitETamvesta?: () => void;
   onOpenRolePortal?: () => void;
   onOpenScanner?: () => void;
   rolePortalLabel?: string;
@@ -54,7 +57,9 @@ export const ETamvestaPage: React.FC<ETamvestaPageProps> = ({
   onOpenQuiz,
   onOpenDm,
   onOpenQr,
+  onOpenTsidCard,
   onOpenProfile,
+  onExitETamvesta,
   onOpenRolePortal,
   onOpenScanner,
   rolePortalLabel,
@@ -174,6 +179,22 @@ export const ETamvestaPage: React.FC<ETamvestaPageProps> = ({
 
   return (
     <div className="max-w-4xl mx-auto px-3 sm:px-5 py-4 space-y-4 pb-28 sm:pb-32 page-transition-enter">
+      {onExitETamvesta && (
+        <div className="flex items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={onExitETamvesta}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-2xl bg-white hover:bg-[#E3F2FD] text-[#0D47A1] border border-[#E3F2FD] text-xs font-extrabold shadow-xs transition cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4 text-[#2196F3]" />
+            <span>Keluar ke Beranda TAMVESTA</span>
+          </button>
+          <span className="px-3 py-1 rounded-full bg-[#E3F2FD] text-[#0D47A1] text-[10px] font-black uppercase tracking-wider">
+            Mode E-TAMVESTA
+          </span>
+        </div>
+      )}
+
       {/* TOP MODERN BANKING STYLE HERO CARD */}
       <div
         className="rounded-3xl p-4 sm:p-6 text-white shadow-[0_18px_40px_-12px_rgba(8,43,85,0.55)] relative overflow-hidden"
@@ -303,11 +324,11 @@ export const ETamvestaPage: React.FC<ETamvestaPageProps> = ({
             </span>
             <button
               type="button"
-              onClick={onOpenQr}
+              onClick={onOpenTsidCard || onOpenQr}
               className="px-3 py-1 rounded-full bg-white text-[#0D47A1] hover:bg-[#E3F2FD] text-[11px] font-extrabold shadow-xs transition cursor-pointer flex items-center gap-1"
             >
               <CreditCard className="w-3 h-3" />
-              <span>Kartu TSID</span>
+              <span>Kartu TSID Digital</span>
             </button>
           </div>
         </div>

@@ -166,7 +166,7 @@ export const OsisDashboard: React.FC = () => {
 
   const navItems: { id: OsisTab; label: string; icon: any }[] = [
     { id: 'dashboard', label: 'Dashboard OSIS', icon: LayoutDashboard },
-    ...(osisPerms.manageEvents || osisPerms.scanAttendance ? [{ id: 'absensi' as OsisTab, label: 'Absensi Event', icon: QrCode }] : []),
+    ...(osisPerms.manageEvents || osisPerms.scanAttendance ? [{ id: 'absensi' as OsisTab, label: 'Scan QR Absensi', icon: QrCode }] : []),
     ...(osisPerms.exportReports ? [{ id: 'laporan' as OsisTab, label: 'Laporan Absensi', icon: FileSpreadsheet }] : []),
     { id: 'riwayat', label: 'Riwayat Kegiatan', icon: History },
     ...(osisPerms.viewStudentDirectory ? [{ id: 'siswa' as OsisTab, label: 'Data Siswa', icon: Users }] : []),
@@ -213,9 +213,9 @@ export const OsisDashboard: React.FC = () => {
           <button
             type="button"
             onClick={() => setActiveTab('absensi')}
-            className="px-4 py-2.5 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white font-black text-xs flex items-center gap-2 shadow-lg transition"
+            className="px-4 py-2.5 rounded-2xl bg-sky-500 hover:bg-sky-400 text-white font-black text-xs flex items-center gap-2 shadow-lg transition cursor-pointer"
           >
-            <QrCode className="w-4 h-4" /> Buka Scanner Absensi Event
+            <QrCode className="w-4 h-4" /> Scan QR Absensi
           </button>
         )}
       </div>
@@ -314,10 +314,16 @@ export const OsisDashboard: React.FC = () => {
         </div>
       )}
 
-      {/* 2. ABSENSI EVENT (Scanner Lengkap & Manajemen Event) */}
+      {/* 2. SCAN QR ABSENSI OSIS (Scanner Otomatis + Riwayat Pemindaian) */}
       {activeTab === 'absensi' && (
         osisPerms.manageEvents || osisPerms.scanAttendance ? (
-          <ScannerPage onBackToDashboard={() => setActiveTab('dashboard')} />
+          <ScannerPage
+            autoStartCamera={true}
+            onBackToDashboard={() => {
+              loadOsisData();
+              setActiveTab('dashboard');
+            }}
+          />
         ) : (
           <div className="bg-white rounded-3xl p-6 border border-slate-200 text-center text-xs text-slate-600">
             Akses Scanner & Acara OSIS saat ini dinonaktifkan oleh Administrator.

@@ -7,6 +7,8 @@ export interface PasswordFieldProps
   leftIcon?: React.ReactNode;
   containerClassName?: string;
   defaultVisible?: boolean;
+  visible?: boolean;
+  onVisibleChange?: (visible: boolean) => void;
 }
 
 /** Password input with mobile- and desktop-safe eye visibility toggle. */
@@ -16,10 +18,21 @@ export const PasswordField: React.FC<PasswordFieldProps> = ({
   containerClassName = '',
   className = '',
   defaultVisible = false,
+  visible: controlledVisible,
+  onVisibleChange,
   disabled,
   ...rest
 }) => {
-  const [visible, setVisible] = useState(defaultVisible);
+  const [internalVisible, setInternalVisible] = useState(defaultVisible);
+  const visible = controlledVisible !== undefined ? controlledVisible : internalVisible;
+  const toggleVisible = () => {
+    const next = !visible;
+    if (onVisibleChange) {
+      onVisibleChange(next);
+    } else {
+      setInternalVisible(next);
+    }
+  };
 
   const paddingLeftClass = leftIcon ? 'pl-10' : '';
   const mergedClassName = `${className} pr-11`.trim();
@@ -42,7 +55,7 @@ export const PasswordField: React.FC<PasswordFieldProps> = ({
         type="button"
         disabled={disabled}
         onMouseDown={(e) => e.preventDefault()}
-        onClick={() => setVisible((prev) => !prev)}
+        onClick={toggleVisible}
         aria-label={visible ? 'Sembunyikan password' : 'Tampilkan password'}
         aria-pressed={visible}
         title={visible ? 'Sembunyikan password' : 'Tampilkan password'}
