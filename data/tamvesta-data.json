@@ -1133,6 +1133,14 @@
       "recentlyPlayed": [],
       "playlists": [],
       "updatedAt": "2026-12-04T17:42:43.053Z"
+    },
+    {
+      "userId": "user_osis_tamansiswa",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-04T17:59:47.855Z"
     }
   ],
   "pushSubscriptions": [],
@@ -1918,7 +1926,7 @@
       "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-04T17:59:43.632Z",
+      "lastActivityAt": "2026-12-04T17:59:47.871Z",
       "lastActive": "2026-12-04T17:56:52.142Z",
       "createdAt": "2026-12-04T17:54:07.100Z"
     }
@@ -4586,5 +4594,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 1212
+  "syncVersion": 1214
 }
