@@ -535,7 +535,7 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-04T17:56:53.220Z",
+      "createdAt": "2026-12-04T17:53:00.156Z",
       "updatedAt": "2026-12-04T17:56:53.220Z",
       "isLocked": false,
       "isDeleted": false
@@ -548,7 +548,7 @@
       "jabatan": "Pengurus OSIS Terverifikasi",
       "passwordHash": "$2b$12$WDYaHuFmpeSRJCcGuO170uraBqid/Fnpkw8IgCANmzQeYPMD7Ohya",
       "salt": "bcrypt",
-      "tokenVersion": 0,
+      "tokenVersion": 1,
       "mustChangePassword": false,
       "passwordChanged": true,
       "isActive": true,
@@ -565,11 +565,17 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-04T17:56:53.220Z",
+      "createdAt": "2026-12-04T17:53:00.156Z",
       "updatedAt": "2026-12-04T17:56:53.220Z",
       "isLocked": false,
       "isDeleted": false,
+      "passwordUpdatedAt": "2026-12-04T17:53:37.012Z",
+      "phone": "",
+      "email": "",
       "failedLoginCount": 1,
+      "lastLoginAt": "2026-12-04T17:54:07.105Z",
+      "lastLoginIp": "103.124.196.131",
+      "lastLoginDevice": "Windows (Chrome)",
       "lastFailedLoginAt": "2026-12-04T18:02:15.562Z"
     },
     {
@@ -1119,13 +1125,13 @@
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-04T18:02:57.126Z"
+      "updatedAt": "2026-12-04T18:03:01.129Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BCo6ge7vze-5LaZ7U7wstyb6kMhr89A4ZIvXfy6qWt972zulzN-v8JVBYjNHd_aRjNBq8O6_xZ82OywhyKAXpNA",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgsAG7D97yCV2pmqQF\nRAUKkeLK4612tfYAT7TZlp+Okn2hRANCAAQqOoHu783vuS2me1O8LLcm+pDIa/PQ\nOGSL138uqlrfe9s7pczfr/CVQWIzR3f2kYzQavDuv8WfNjssIcigF6TQ\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BPEOyOW9G-bbBE6ijomUAWymXbf3dy5is4wupCkfUqcTWIkeXH6FBL_6YM42cUTM4L2mLq8oHcdrEq0GzC6DXug",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg6Zx86wcciA2dCOfl\nsKz5TQ8x/alFyiwAkeVCdpEnH6mhRANCAATxDsjlvRvm2wROoo6JlAFspl2393cu\nYrOMLqQpH1KnE1iJHlx+hQS/+mDONnFEzOC9pi6vKB3HaxKtBswug17o\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1824,23 +1830,6 @@
   "schedules": [],
   "deviceSessions": [
     {
-      "deviceType": "desktop",
-      "os": "Windows",
-      "browser": "Chrome",
-      "deviceName": "Windows (Chrome)",
-      "id": "sess_1796407373251_64y01",
-      "userId": "user_admin_tamansiswa",
-      "username": "TAMANSISWA",
-      "userName": "Administrator Tamansiswa Batam",
-      "userRole": "admin",
-      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
-      "ip": "103.124.196.131",
-      "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-04T18:03:00.581Z",
-      "lastActive": "2026-12-04T18:02:57.016Z",
-      "createdAt": "2026-12-04T18:02:53.252Z"
-    },
-    {
       "deviceType": "mobile",
       "os": "Android",
       "browser": "Chrome",
@@ -1922,9 +1911,26 @@
       "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-04T17:59:50.634Z",
-      "lastActive": "2026-12-04T17:56:52.142Z",
+      "lastActivityAt": "2026-12-04T18:02:08.213Z",
+      "lastActive": "2026-12-04T18:02:08.187Z",
       "createdAt": "2026-12-04T17:54:07.100Z"
+    },
+    {
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "deviceName": "Windows (Chrome)",
+      "id": "sess_1796407373251_64y01",
+      "userId": "user_admin_tamansiswa",
+      "username": "TAMANSISWA",
+      "userName": "Administrator Tamansiswa Batam",
+      "userRole": "admin",
+      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
+      "ip": "103.124.196.131",
+      "ipAddress": "103.124.196.131",
+      "lastActivityAt": "2026-12-04T18:03:00.581Z",
+      "lastActive": "2026-12-04T18:02:57.016Z",
+      "createdAt": "2026-12-04T18:02:53.252Z"
     }
   ],
   "schoolClasses": [
@@ -4518,6 +4524,25 @@
       "sizeBytes": 55029
     },
     {
+      "id": "bkp_auto_v2_1796406780159",
+      "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
+      "trigger": "auto_migration",
+      "createdBy": "SYSTEM MIGRATION",
+      "createdAt": "2026-12-04T17:53:00.156Z",
+      "userCount": 23,
+      "recordCounts": {
+        "users": 23,
+        "posts": 2,
+        "stories": 0,
+        "announcements": 0,
+        "quizzes": 0,
+        "attendanceRecords": 0,
+        "auditLogs": 0
+      },
+      "sha256Checksum": "0ef5a90532830b28048b262564798c35b367821894116500c00e08115937d3a5",
+      "sizeBytes": 55029
+    },
+    {
       "id": "bkp_auto_v2_1796406063260",
       "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
       "trigger": "auto_migration",
@@ -4649,25 +4674,6 @@
       },
       "sha256Checksum": "6af0e192175cfa29b6d95203647d16c26f6ec524f84f8bbbac54b31f05b46d9d",
       "sizeBytes": 55029
-    },
-    {
-      "id": "bkp_auto_v2_1796341271283",
-      "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
-      "trigger": "auto_migration",
-      "createdBy": "SYSTEM MIGRATION",
-      "createdAt": "2026-12-03T23:41:11.281Z",
-      "userCount": 23,
-      "recordCounts": {
-        "users": 23,
-        "posts": 2,
-        "stories": 0,
-        "announcements": 0,
-        "quizzes": 0,
-        "attendanceRecords": 0,
-        "auditLogs": 0
-      },
-      "sha256Checksum": "14735a8c95f3fbd1a729de1681006c22281f4fcf074b94811db0595fd61147cb",
-      "sizeBytes": 55029
     }
   ],
   "systemSecuritySettings": {
@@ -4695,5 +4701,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 1230
+  "syncVersion": 1233
 }
