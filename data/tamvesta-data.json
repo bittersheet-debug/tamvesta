@@ -1747,23 +1747,6 @@
       "createdAt": "2026-12-03T09:32:52.500Z"
     },
     {
-      "deviceType": "desktop",
-      "os": "Windows",
-      "browser": "Chrome",
-      "deviceName": "Windows (Chrome)",
-      "id": "sess_1796406055392_r5rcz",
-      "userId": "user_admin_tamansiswa",
-      "username": "TAMANSISWA",
-      "userName": "Administrator Tamansiswa Batam",
-      "userRole": "admin",
-      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
-      "ip": "103.124.196.131",
-      "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-04T17:41:02.543Z",
-      "lastActive": "2026-12-04T17:40:59.654Z",
-      "createdAt": "2026-12-03T07:09:40.184Z"
-    },
-    {
       "deviceType": "mobile",
       "os": "Android",
       "browser": "Chrome",
@@ -2070,7 +2053,8 @@
     "sess_1796284291616_xynvw",
     "sess_1796288881486_bd2ew",
     "sess_1796290123567_71xzp",
-    "sess_1796290441098_k5kc1"
+    "sess_1796290441098_k5kc1",
+    "sess_1796406055392_r5rcz"
   ],
   "deletedMessageIds": [],
   "deletedNotificationIds": [],
@@ -2727,6 +2711,23 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "auth",
+      "action": "logout",
+      "severity": "info",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "TAMANSISWA",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "user_admin_tamansiswa",
+      "targetUsername": "TAMANSISWA",
+      "summary": "Logout akun @TAMANSISWA selesai",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Windows (Chrome)",
+      "id": "audit_1796406083265_c60596",
+      "timestamp": "2026-12-04T17:41:23.265Z",
+      "integrityHash": "a365fddc3431407d966bf903770791c3c0fab388d50dc7b7ddbf441f961a6b41"
+    },
     {
       "category": "auth",
       "action": "login_success",
@@ -4250,5 +4251,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 980
+  "syncVersion": 988
 }
