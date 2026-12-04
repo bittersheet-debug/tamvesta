@@ -571,7 +571,11 @@
       "isDeleted": false,
       "email": "",
       "phone": "",
-      "passwordUpdatedAt": "2026-12-04T17:53:37.012Z"
+      "passwordUpdatedAt": "2026-12-04T17:53:37.012Z",
+      "failedLoginCount": 0,
+      "lastLoginAt": "2026-12-04T17:54:07.105Z",
+      "lastLoginIp": "103.124.196.131",
+      "lastLoginDevice": "Windows (Chrome)"
     },
     {
       "id": "stu_dab6b402-dfd",
@@ -1764,6 +1768,23 @@
   "schedules": [],
   "deviceSessions": [
     {
+      "id": "sess_1796406847100_cl2ge",
+      "userId": "user_osis_tamansiswa",
+      "username": "osistamsisbatam",
+      "userName": "OSIS Perguruan Tamansiswa Batam",
+      "userRole": "osis",
+      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
+      "deviceName": "Windows (Chrome)",
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "ip": "103.124.196.131",
+      "ipAddress": "103.124.196.131",
+      "lastActive": "2026-12-04T17:54:07.100Z",
+      "lastActivityAt": "2026-12-04T17:54:07.100Z",
+      "createdAt": "2026-12-04T17:54:07.100Z"
+    },
+    {
       "deviceType": "mobile",
       "os": "Android",
       "browser": "Chrome",
@@ -2120,6 +2141,24 @@
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
   "loginHistory": [
+    {
+      "id": "lh_1796406847105_27a2aa",
+      "userId": "user_osis_tamansiswa",
+      "username": "osistamsisbatam",
+      "name": "OSIS Perguruan Tamansiswa Batam",
+      "role": "osis",
+      "status": "success",
+      "reason": "Login terverifikasi",
+      "ipAddress": "103.124.196.131",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "deviceName": "Windows (Chrome)",
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
+      "isSuspicious": false,
+      "timestamp": "2026-12-04T17:54:07.105Z"
+    },
     {
       "id": "lh_1796406761055_6eca19",
       "userId": "user_admin_tamansiswa",
@@ -2815,6 +2854,23 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "auth",
+      "action": "login_success",
+      "severity": "info",
+      "actorId": "user_osis_tamansiswa",
+      "actorUsername": "osistamsisbatam",
+      "actorName": "OSIS Perguruan Tamansiswa Batam",
+      "actorRole": "osis",
+      "targetUserId": "user_osis_tamansiswa",
+      "targetUsername": "osistamsisbatam",
+      "summary": "Login berhasil oleh @osistamsisbatam (Windows (Chrome))",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Windows (Chrome)",
+      "id": "audit_1796406847105_ded85d",
+      "timestamp": "2026-12-04T17:54:07.105Z",
+      "integrityHash": "cdf62e6763df751dd113c923d15e54cd503210e0e7a836abe4e69597c6928f8f"
+    },
     {
       "category": "auth",
       "action": "logout",
@@ -4441,5 +4497,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 1106
+  "syncVersion": 1110
 }
