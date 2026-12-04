@@ -535,7 +535,7 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-04T17:41:03.212Z",
+      "createdAt": "2026-12-04T17:41:03.218Z",
       "updatedAt": "2026-12-04T17:41:03.257Z",
       "isLocked": false,
       "isDeleted": false
@@ -546,9 +546,9 @@
       "name": "OSIS Perguruan Tamansiswa Batam",
       "role": "osis",
       "jabatan": "Pengurus OSIS Terverifikasi",
-      "passwordHash": "$2b$12$WDYaHuFmpeSRJCcGuO170uraBqid/Fnpkw8IgCANmzQeYPMD7Ohya",
+      "passwordHash": "$2b$12$73Qtb6TwESrnq2gwHogds.F/l2zIiABelQAhbgfiVsYPY8z4koNzW",
       "salt": "bcrypt",
-      "tokenVersion": 0,
+      "tokenVersion": 1,
       "mustChangePassword": false,
       "passwordChanged": true,
       "isActive": true,
@@ -565,10 +565,13 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-04T17:41:03.212Z",
-      "updatedAt": "2026-12-04T17:41:03.257Z",
+      "createdAt": "2026-12-04T17:41:03.218Z",
+      "updatedAt": "2026-12-04T17:53:37.012Z",
       "isLocked": false,
-      "isDeleted": false
+      "isDeleted": false,
+      "email": "",
+      "phone": "",
+      "passwordUpdatedAt": "2026-12-04T17:53:37.012Z"
     },
     {
       "id": "stu_dab6b402-dfd",
@@ -1079,29 +1082,58 @@
   "highlights": [],
   "musicLibraries": [
     {
-      "userId": "stu_dab6b402-dfd",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-12-04T17:51:24.732Z"
-    },
-    {
       "userId": "user_admin_tamansiswa",
       "favoriteIds": [],
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-04T17:52:47.925Z"
+      "updatedAt": "2026-12-04T17:41:21.251Z"
+    },
+    {
+      "userId": "stu_dab6b402-dfd",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-04T17:42:42.313Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BLBonbL8yETukHZO-zbuc8HCOiUKDl0DOEGCpZXL6oW5GhX0ge4dotrzR67ESTyaU-H2FJjJ65Klmr92Kfi9AB0",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgWanfwyvgn2szIYq4\nDcoEdEnVXkJDZBAnNxJt5xu33iyhRANCAASwaJ2y/MhE7pB2Tvs27nPBwjolCg5d\nAzhBgqWVy+qFuRoV9IHuHaLa80euxEk8mlPh9hSYyeuSpZq/din4vQAd\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BN7jUEAc6_ckr-SS2A_UdTBnNjfoo6-Ss5-wy1SLeOIf_4s49LyTdN6li1H_-SlLzVQnbFaX3iLr4YPcUUTxSRw",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg/EQpRPbv89Z3EL7u\nC0KrdGmEMemwbrlcK0LlQMtW7lmhRANCAATe41BAHOv3JK/kktgP1HUwZzY36KOv\nkrOfsMtUi3jiH/+LOPS8k3TepYtR//kpS81UJ2xWl94i6+GD3FFE8Ukc\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
+    {
+      "id": "notif_1796406817015_eawd4",
+      "title": "AKUN PENGGUNA DIPERBARUI",
+      "message": "Admin lain (Administrator Tamansiswa Batam) memperbarui data akun OSIS Perguruan Tamansiswa Batam (@osistamsisbatam • OSIS).",
+      "type": "admin_account_event",
+      "isImportant": true,
+      "linkType": "staff",
+      "linkId": "user_osis_tamansiswa",
+      "targetRole": "admin",
+      "targetRoles": [
+        "admin"
+      ],
+      "excludeUserId": "user_admin_tamansiswa",
+      "excludeDeviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
+      "dedupeKey": "admin_acct:updated:user_osis_tamansiswa:updated_598802272",
+      "actorId": "user_admin_tamansiswa",
+      "actorName": "Administrator Tamansiswa Batam",
+      "statusLabel": "Status: Perubahan disimpan.",
+      "metadata": {
+        "action": "updated",
+        "targetUserId": "user_osis_tamansiswa",
+        "targetUsername": "osistamsisbatam",
+        "targetName": "OSIS Perguruan Tamansiswa Batam",
+        "targetRole": "osis"
+      },
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-04T17:53:37.015Z"
+    },
     {
       "id": "notif_1796406155148_7d4w9",
       "title": "⚠️ Login dari Perangkat Baru Terdeteksi",
@@ -1732,23 +1764,6 @@
   "schedules": [],
   "deviceSessions": [
     {
-      "deviceType": "desktop",
-      "os": "Windows",
-      "browser": "Chrome",
-      "deviceName": "Windows (Chrome)",
-      "id": "sess_1796406761051_odam9",
-      "userId": "user_admin_tamansiswa",
-      "username": "TAMANSISWA",
-      "userName": "Administrator Tamansiswa Batam",
-      "userRole": "admin",
-      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
-      "ip": "103.124.196.131",
-      "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-04T17:52:48.802Z",
-      "lastActive": "2026-12-04T17:52:45.047Z",
-      "createdAt": "2026-12-04T17:52:41.051Z"
-    },
-    {
       "deviceType": "mobile",
       "os": "Android",
       "browser": "Chrome",
@@ -1816,6 +1831,23 @@
       "lastActivityAt": "2026-12-03T23:47:16.976Z",
       "lastActive": "2026-12-03T23:47:16.976Z",
       "createdAt": "2026-12-03T23:47:06.394Z"
+    },
+    {
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "deviceName": "Windows (Chrome)",
+      "id": "sess_1796406761051_odam9",
+      "userId": "user_admin_tamansiswa",
+      "username": "TAMANSISWA",
+      "userName": "Administrator Tamansiswa Batam",
+      "userRole": "admin",
+      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
+      "ip": "103.124.196.131",
+      "ipAddress": "103.124.196.131",
+      "lastActivityAt": "2026-12-04T17:53:37.113Z",
+      "lastActive": "2026-12-04T17:52:45.047Z",
+      "createdAt": "2026-12-04T17:52:41.051Z"
     }
   ],
   "schoolClasses": [
@@ -4408,5 +4440,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 1072
+  "syncVersion": 1095
 }
