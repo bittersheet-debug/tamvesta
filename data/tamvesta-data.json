@@ -1724,20 +1724,20 @@
   "schedules": [],
   "deviceSessions": [
     {
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "deviceName": "Windows (Chrome)",
       "id": "sess_1796406761051_odam9",
       "userId": "user_admin_tamansiswa",
       "username": "TAMANSISWA",
       "userName": "Administrator Tamansiswa Batam",
       "userRole": "admin",
       "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
-      "deviceName": "Windows (Chrome)",
-      "deviceType": "desktop",
-      "os": "Windows",
-      "browser": "Chrome",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActive": "2026-12-04T17:52:41.051Z",
-      "lastActivityAt": "2026-12-04T17:52:41.051Z",
+      "lastActivityAt": "2026-12-04T17:52:45.047Z",
+      "lastActive": "2026-12-04T17:52:45.047Z",
       "createdAt": "2026-12-04T17:52:41.051Z"
     },
     {
@@ -4400,5 +4400,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 1069
+  "syncVersion": 1071
 }
