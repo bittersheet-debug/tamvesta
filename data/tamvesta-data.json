@@ -1112,7 +1112,16 @@
   ],
   "stories": [],
   "highlights": [],
-  "musicLibraries": [],
+  "musicLibraries": [
+    {
+      "userId": "user_admin_tamansiswa",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-04T18:02:57.126Z"
+    }
+  ],
   "pushSubscriptions": [],
   "vapidKeys": {
     "publicKey": "BCo6ge7vze-5LaZ7U7wstyb6kMhr89A4ZIvXfy6qWt972zulzN-v8JVBYjNHd_aRjNBq8O6_xZ82OywhyKAXpNA",
@@ -1815,20 +1824,20 @@
   "schedules": [],
   "deviceSessions": [
     {
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "deviceName": "Windows (Chrome)",
       "id": "sess_1796407373251_64y01",
       "userId": "user_admin_tamansiswa",
       "username": "TAMANSISWA",
       "userName": "Administrator Tamansiswa Batam",
       "userRole": "admin",
       "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
-      "deviceName": "Windows (Chrome)",
-      "deviceType": "desktop",
-      "os": "Windows",
-      "browser": "Chrome",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActive": "2026-12-04T18:02:53.252Z",
-      "lastActivityAt": "2026-12-04T18:02:53.251Z",
+      "lastActivityAt": "2026-12-04T18:02:57.126Z",
+      "lastActive": "2026-12-04T18:02:57.016Z",
       "createdAt": "2026-12-04T18:02:53.252Z"
     },
     {
@@ -4686,5 +4695,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 1227
+  "syncVersion": 1230
 }
