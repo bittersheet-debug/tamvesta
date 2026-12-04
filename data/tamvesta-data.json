@@ -1895,23 +1895,6 @@
       "os": "Windows",
       "browser": "Chrome",
       "deviceName": "Windows (Chrome)",
-      "id": "sess_1796407373251_64y01",
-      "userId": "user_admin_tamansiswa",
-      "username": "TAMANSISWA",
-      "userName": "Administrator Tamansiswa Batam",
-      "userRole": "admin",
-      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
-      "ip": "103.124.196.131",
-      "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-04T18:47:23.905Z",
-      "lastActive": "2026-12-04T18:47:21.559Z",
-      "createdAt": "2026-12-04T18:02:53.252Z"
-    },
-    {
-      "deviceType": "desktop",
-      "os": "Windows",
-      "browser": "Chrome",
-      "deviceName": "Windows (Chrome)",
       "id": "sess_1796406847100_cl2ge",
       "userId": "user_osis_tamansiswa",
       "username": "osistamsisbatam",
@@ -2220,7 +2203,8 @@
     "sess_1796290441098_k5kc1",
     "sess_1796406055392_r5rcz",
     "sess_1796406155141_ijjj3",
-    "sess_1796406761051_odam9"
+    "sess_1796406761051_odam9",
+    "sess_1796407373251_64y01"
   ],
   "deletedMessageIds": [],
   "deletedNotificationIds": [],
@@ -2999,6 +2983,23 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "auth",
+      "action": "logout",
+      "severity": "info",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "TAMANSISWA",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "user_admin_tamansiswa",
+      "targetUsername": "TAMANSISWA",
+      "summary": "Logout akun @TAMANSISWA selesai",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Windows (Chrome)",
+      "id": "audit_1796410045372_c34ba9",
+      "timestamp": "2026-12-04T18:47:25.372Z",
+      "integrityHash": "17f575defff951f4648ab49a6616ce5dde4cf777eb9c694470cd2f4403e8f17b"
+    },
     {
       "category": "auth",
       "action": "login_success",
@@ -4693,5 +4694,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 1280
+  "syncVersion": 1282
 }
