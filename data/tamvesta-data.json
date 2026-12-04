@@ -1831,23 +1831,6 @@
       "lastActivityAt": "2026-12-03T23:47:16.976Z",
       "lastActive": "2026-12-03T23:47:16.976Z",
       "createdAt": "2026-12-03T23:47:06.394Z"
-    },
-    {
-      "deviceType": "desktop",
-      "os": "Windows",
-      "browser": "Chrome",
-      "deviceName": "Windows (Chrome)",
-      "id": "sess_1796406761051_odam9",
-      "userId": "user_admin_tamansiswa",
-      "username": "TAMANSISWA",
-      "userName": "Administrator Tamansiswa Batam",
-      "userRole": "admin",
-      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
-      "ip": "103.124.196.131",
-      "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-04T17:53:39.566Z",
-      "lastActive": "2026-12-04T17:52:45.047Z",
-      "createdAt": "2026-12-04T17:52:41.051Z"
     }
   ],
   "schoolClasses": [
@@ -2124,7 +2107,8 @@
     "sess_1796290123567_71xzp",
     "sess_1796290441098_k5kc1",
     "sess_1796406055392_r5rcz",
-    "sess_1796406155141_ijjj3"
+    "sess_1796406155141_ijjj3",
+    "sess_1796406761051_odam9"
   ],
   "deletedMessageIds": [],
   "deletedNotificationIds": [],
@@ -2831,6 +2815,23 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "auth",
+      "action": "logout",
+      "severity": "info",
+      "actorId": "user_admin_tamansiswa",
+      "actorUsername": "TAMANSISWA",
+      "actorName": "Administrator Tamansiswa Batam",
+      "actorRole": "admin",
+      "targetUserId": "user_admin_tamansiswa",
+      "targetUsername": "TAMANSISWA",
+      "summary": "Logout akun @TAMANSISWA selesai",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Windows (Chrome)",
+      "id": "audit_1796406835416_05b877",
+      "timestamp": "2026-12-04T17:53:55.416Z",
+      "integrityHash": "8f711087de1e316a6a74c81cee3c6280dddb2488c0c1247a289ee4356a18b838"
+    },
     {
       "category": "auth",
       "action": "login_success",
@@ -4440,5 +4441,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 1096
+  "syncVersion": 1106
 }
