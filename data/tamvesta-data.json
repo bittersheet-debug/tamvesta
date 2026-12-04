@@ -1791,23 +1791,6 @@
       "lastActivityAt": "2026-12-03T23:47:16.976Z",
       "lastActive": "2026-12-03T23:47:16.976Z",
       "createdAt": "2026-12-03T23:47:06.394Z"
-    },
-    {
-      "deviceType": "desktop",
-      "os": "Windows",
-      "browser": "Chrome",
-      "deviceName": "Windows (Chrome)",
-      "id": "sess_1796406155141_ijjj3",
-      "userId": "stu_dab6b402-dfd",
-      "username": "kimel",
-      "userName": "Alvaro Pratama Herlen",
-      "userRole": "siswa",
-      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
-      "ip": "103.124.196.131",
-      "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-04T17:51:27.143Z",
-      "lastActive": "2026-12-04T17:49:11.054Z",
-      "createdAt": "2026-12-04T17:42:35.142Z"
     }
   ],
   "schoolClasses": [
@@ -2083,7 +2066,8 @@
     "sess_1796288881486_bd2ew",
     "sess_1796290123567_71xzp",
     "sess_1796290441098_k5kc1",
-    "sess_1796406055392_r5rcz"
+    "sess_1796406055392_r5rcz",
+    "sess_1796406155141_ijjj3"
   ],
   "deletedMessageIds": [],
   "deletedNotificationIds": [],
@@ -2772,6 +2756,23 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "auth",
+      "action": "logout",
+      "severity": "info",
+      "actorId": "stu_dab6b402-dfd",
+      "actorUsername": "kimel",
+      "actorName": "Alvaro Pratama Herlen",
+      "actorRole": "siswa",
+      "targetUserId": "stu_dab6b402-dfd",
+      "targetUsername": "kimel",
+      "summary": "Logout akun @kimel selesai",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Windows (Chrome)",
+      "id": "audit_1796406740771_2a0827",
+      "timestamp": "2026-12-04T17:52:20.771Z",
+      "integrityHash": "3a2aed4d264425310ddcccd1b7af6e2fb83b70dfb1822a70ba09ddc9ee5ef2f8"
+    },
     {
       "category": "auth",
       "action": "login_success",
@@ -4347,5 +4348,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 1049
+  "syncVersion": 1065
 }
