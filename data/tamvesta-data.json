@@ -611,9 +611,9 @@
       "isDemo": false,
       "isDeveloper": false,
       "failedLoginCount": 0,
-      "lastLoginAt": "2026-12-03T23:47:06.397Z",
-      "lastLoginIp": "103.124.197.58",
-      "lastLoginDevice": "Android (Chrome)"
+      "lastLoginAt": "2026-12-04T17:42:35.145Z",
+      "lastLoginIp": "103.124.196.131",
+      "lastLoginDevice": "Windows (Chrome)"
     },
     {
       "id": "stu_91a3b662-b2f",
@@ -1094,6 +1094,18 @@
   },
   "notes": [],
   "notifications": [
+    {
+      "id": "notif_1796406155148_7d4w9",
+      "title": "⚠️ Login dari Perangkat Baru Terdeteksi",
+      "message": "Akun @kimel baru saja login melalui Windows (Chrome) (IP: 103.124.196.131). Jika bukan Anda, segera ganti kata sandi dan hubungi Administrator.",
+      "type": "security",
+      "isImportant": true,
+      "linkType": "none",
+      "targetUserId": "stu_dab6b402-dfd",
+      "readBy": [],
+      "deletedBy": [],
+      "createdAt": "2026-12-04T17:42:35.148Z"
+    },
     {
       "id": "notif_1796341626400_71itn",
       "title": "⚠️ Login dari Perangkat Baru Terdeteksi",
@@ -1712,6 +1724,23 @@
   "schedules": [],
   "deviceSessions": [
     {
+      "id": "sess_1796406155141_ijjj3",
+      "userId": "stu_dab6b402-dfd",
+      "username": "kimel",
+      "userName": "Alvaro Pratama Herlen",
+      "userRole": "siswa",
+      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
+      "deviceName": "Windows (Chrome)",
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "ip": "103.124.196.131",
+      "ipAddress": "103.124.196.131",
+      "lastActive": "2026-12-04T17:42:35.142Z",
+      "lastActivityAt": "2026-12-04T17:42:35.141Z",
+      "createdAt": "2026-12-04T17:42:35.142Z"
+    },
+    {
       "deviceType": "mobile",
       "os": "Android",
       "browser": "Chrome",
@@ -2066,6 +2095,25 @@
   "hasSeededDefaultClasses": true,
   "hasSeededDefaultNotifications": true,
   "loginHistory": [
+    {
+      "id": "lh_1796406155159_19db0c",
+      "userId": "stu_dab6b402-dfd",
+      "username": "kimel",
+      "name": "Alvaro Pratama Herlen",
+      "role": "siswa",
+      "status": "success",
+      "reason": "Login terverifikasi",
+      "ipAddress": "103.124.196.131",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "deviceName": "Windows (Chrome)",
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
+      "isSuspicious": true,
+      "suspiciousReason": "Login dari perangkat/jaringan baru: Windows (Chrome) (103.124.196.131)",
+      "timestamp": "2026-12-04T17:42:35.145Z"
+    },
     {
       "id": "lh_1796406055397_687dbd",
       "userId": "user_admin_tamansiswa",
@@ -2671,6 +2719,19 @@
   ],
   "suspiciousActivities": [
     {
+      "id": "susp_1796406155145_67d7b6",
+      "type": "new_device",
+      "severity": "medium",
+      "userId": "stu_dab6b402-dfd",
+      "username": "kimel",
+      "title": "Deteksi Login Perangkat Baru",
+      "description": "@kimel masuk dari Windows (Chrome) dengan IP 103.124.196.131.",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Windows (Chrome)",
+      "status": "open",
+      "timestamp": "2026-12-04T17:42:35.145Z"
+    },
+    {
       "id": "susp_1796341626397_096cb4",
       "type": "new_device",
       "severity": "medium",
@@ -2711,6 +2772,41 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "auth",
+      "action": "login_success",
+      "severity": "info",
+      "actorId": "stu_dab6b402-dfd",
+      "actorUsername": "kimel",
+      "actorName": "Alvaro Pratama Herlen",
+      "actorRole": "siswa",
+      "targetUserId": "stu_dab6b402-dfd",
+      "targetUsername": "kimel",
+      "summary": "Login berhasil oleh @kimel (Windows (Chrome))",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Windows (Chrome)",
+      "id": "audit_1796406155159_272d7f",
+      "timestamp": "2026-12-04T17:42:35.158Z",
+      "integrityHash": "09590833d84ae9b4752a37d17d864fe8958b5efd076247ae20829cdd546d2839"
+    },
+    {
+      "category": "security",
+      "action": "suspicious_detected",
+      "severity": "warning",
+      "actorId": "stu_dab6b402-dfd",
+      "actorUsername": "kimel",
+      "actorName": "Alvaro Pratama Herlen",
+      "actorRole": "siswa",
+      "targetUserId": "stu_dab6b402-dfd",
+      "targetUsername": "kimel",
+      "summary": "Deteksi Login Perangkat Baru",
+      "details": "@kimel masuk dari Windows (Chrome) dengan IP 103.124.196.131.",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Windows (Chrome)",
+      "id": "audit_1796406155145_f20e0e",
+      "timestamp": "2026-12-04T17:42:35.145Z",
+      "integrityHash": "8ac31c44fbca15f8f2a393d576389cbfa5b85e2b0b6ad77b30b5ecf42498450b"
+    },
     {
       "category": "auth",
       "action": "logout",
@@ -4251,5 +4347,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 988
+  "syncVersion": 994
 }
