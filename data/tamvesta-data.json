@@ -1085,6 +1085,14 @@
       "recentlyPlayed": [],
       "playlists": [],
       "updatedAt": "2026-12-04T17:41:03.182Z"
+    },
+    {
+      "userId": "stu_dab6b402-dfd",
+      "favoriteIds": [],
+      "favoriteTracks": [],
+      "recentlyPlayed": [],
+      "playlists": [],
+      "updatedAt": "2026-12-04T17:42:43.053Z"
     }
   ],
   "pushSubscriptions": [],
@@ -1736,7 +1744,7 @@
       "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-04T17:42:42.286Z",
+      "lastActivityAt": "2026-12-04T17:42:43.053Z",
       "lastActive": "2026-12-04T17:42:42.286Z",
       "createdAt": "2026-12-04T17:42:35.142Z"
     },
@@ -4347,5 +4355,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 996
+  "syncVersion": 997
 }
