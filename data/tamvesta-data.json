@@ -523,7 +523,7 @@
       "isActive": true,
       "isVerified": true,
       "verified": true,
-      "verifiedAt": "2026-12-04T17:41:03.257Z",
+      "verifiedAt": "2026-12-04T17:53:03.514Z",
       "verifiedBy": "System Initialization",
       "isPermanent": true,
       "badgeType": "dt",
@@ -535,8 +535,8 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-04T17:41:03.218Z",
-      "updatedAt": "2026-12-04T17:41:03.257Z",
+      "createdAt": "2026-12-04T17:53:03.514Z",
+      "updatedAt": "2026-12-04T17:53:03.514Z",
       "isLocked": false,
       "isDeleted": false
     },
@@ -565,13 +565,13 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-04T17:41:03.218Z",
+      "createdAt": "2026-12-04T17:53:03.514Z",
       "updatedAt": "2026-12-04T17:53:37.012Z",
       "isLocked": false,
       "isDeleted": false,
-      "email": "",
-      "phone": "",
       "passwordUpdatedAt": "2026-12-04T17:53:37.012Z",
+      "phone": "",
+      "email": "",
       "failedLoginCount": 0,
       "lastLoginAt": "2026-12-04T17:54:07.105Z",
       "lastLoginIp": "103.124.196.131",
@@ -1103,34 +1103,18 @@
   "highlights": [],
   "musicLibraries": [
     {
-      "userId": "user_admin_tamansiswa",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-12-04T17:41:21.251Z"
-    },
-    {
-      "userId": "stu_dab6b402-dfd",
-      "favoriteIds": [],
-      "favoriteTracks": [],
-      "recentlyPlayed": [],
-      "playlists": [],
-      "updatedAt": "2026-12-04T17:42:42.313Z"
-    },
-    {
       "userId": "user_osis_tamansiswa",
       "favoriteIds": [],
       "favoriteTracks": [],
       "recentlyPlayed": [],
       "playlists": [],
-      "updatedAt": "2026-12-04T17:54:15.462Z"
+      "updatedAt": "2026-12-04T17:54:47.744Z"
     }
   ],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BN7jUEAc6_ckr-SS2A_UdTBnNjfoo6-Ss5-wy1SLeOIf_4s49LyTdN6li1H_-SlLzVQnbFaX3iLr4YPcUUTxSRw",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQg/EQpRPbv89Z3EL7u\nC0KrdGmEMemwbrlcK0LlQMtW7lmhRANCAATe41BAHOv3JK/kktgP1HUwZzY36KOv\nkrOfsMtUi3jiH/+LOPS8k3TepYtR//kpS81UJ2xWl94i6+GD3FFE8Ukc\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BG4hkaeyRrug-o_jrHSsIC9jtfaNrjDuEgKHEjP_UACV88V9EWoGlz6b-Ac3Jg2s7bDNYi3mC-g66K7QT4BIcNA",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgCPcboINo46IeZI9k\ngJh2PM+k+lfo8d76LvoH32dZ5x6hRANCAARuIZGnska7oPqP46x0rCAvY7X2ja4w\n7hIChxIz/1AAlfPFfRFqBpc+m/gHNyYNrO2wzWIt5gvoOuiu0E+ASHDQ\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1811,23 +1795,6 @@
   "schedules": [],
   "deviceSessions": [
     {
-      "deviceType": "desktop",
-      "os": "Windows",
-      "browser": "Chrome",
-      "deviceName": "Windows (Chrome)",
-      "id": "sess_1796406847100_cl2ge",
-      "userId": "user_osis_tamansiswa",
-      "username": "osistamsisbatam",
-      "userName": "OSIS Perguruan Tamansiswa Batam",
-      "userRole": "osis",
-      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
-      "ip": "103.124.196.131",
-      "ipAddress": "103.124.196.131",
-      "lastActivityAt": "2026-12-04T17:54:47.484Z",
-      "lastActive": "2026-12-04T17:54:11.169Z",
-      "createdAt": "2026-12-04T17:54:07.100Z"
-    },
-    {
       "deviceType": "mobile",
       "os": "Android",
       "browser": "Chrome",
@@ -1895,6 +1862,23 @@
       "lastActivityAt": "2026-12-03T23:47:16.976Z",
       "lastActive": "2026-12-03T23:47:16.976Z",
       "createdAt": "2026-12-03T23:47:06.394Z"
+    },
+    {
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "deviceName": "Windows (Chrome)",
+      "id": "sess_1796406847100_cl2ge",
+      "userId": "user_osis_tamansiswa",
+      "username": "osistamsisbatam",
+      "userName": "OSIS Perguruan Tamansiswa Batam",
+      "userRole": "osis",
+      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
+      "ip": "103.124.196.131",
+      "ipAddress": "103.124.196.131",
+      "lastActivityAt": "2026-12-04T17:54:47.484Z",
+      "lastActive": "2026-12-04T17:54:11.169Z",
+      "createdAt": "2026-12-04T17:54:07.100Z"
     }
   ],
   "schoolClasses": [
@@ -4335,6 +4319,25 @@
   ],
   "securityBackups": [
     {
+      "id": "bkp_auto_v2_1796406783517",
+      "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
+      "trigger": "auto_migration",
+      "createdBy": "SYSTEM MIGRATION",
+      "createdAt": "2026-12-04T17:53:03.514Z",
+      "userCount": 23,
+      "recordCounts": {
+        "users": 23,
+        "posts": 2,
+        "stories": 0,
+        "announcements": 0,
+        "quizzes": 0,
+        "attendanceRecords": 0,
+        "auditLogs": 0
+      },
+      "sha256Checksum": "2bc2e597176a4ed50a2fdb71d66cd4d1ab51fe5fe477df90d883f4b306e77f76",
+      "sizeBytes": 55029
+    },
+    {
       "id": "bkp_auto_v2_1796406063260",
       "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
       "trigger": "auto_migration",
@@ -4504,25 +4507,6 @@
       },
       "sha256Checksum": "293a9ce6d13bb878de5a50b0de16a0dbcb96fc69157f96c439018b6ccf0df765",
       "sizeBytes": 55029
-    },
-    {
-      "id": "bkp_auto_v2_1796341271132",
-      "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
-      "trigger": "auto_migration",
-      "createdBy": "SYSTEM MIGRATION",
-      "createdAt": "2026-12-03T23:41:11.130Z",
-      "userCount": 23,
-      "recordCounts": {
-        "users": 23,
-        "posts": 2,
-        "stories": 0,
-        "announcements": 0,
-        "quizzes": 0,
-        "attendanceRecords": 0,
-        "auditLogs": 0
-      },
-      "sha256Checksum": "7883e9c857ad1dcedfc4602be08e25d1c20d73278cb2ac17502069350b9093ad",
-      "sizeBytes": 55029
     }
   ],
   "systemSecuritySettings": {
@@ -4550,5 +4534,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 1124
+  "syncVersion": 1127
 }
