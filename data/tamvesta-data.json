@@ -568,7 +568,9 @@
       "createdAt": "2026-12-05T02:14:54.147Z",
       "updatedAt": "2026-12-05T02:15:11.313Z",
       "isLocked": false,
-      "isDeleted": false
+      "isDeleted": false,
+      "failedLoginCount": 1,
+      "lastFailedLoginAt": "2026-12-05T02:16:36.002Z"
     },
     {
       "id": "stu_dab6b402-dfd",
@@ -2217,6 +2219,24 @@
   "hasSeededDefaultNotifications": true,
   "loginHistory": [
     {
+      "id": "lh_1796436996002_82578c",
+      "userId": "user_osis_tamansiswa",
+      "username": "osistamsisbatam",
+      "name": "OSIS Perguruan Tamansiswa Batam",
+      "role": "osis",
+      "status": "failed",
+      "reason": "Password tidak sesuai",
+      "ipAddress": "103.124.196.131",
+      "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+      "deviceName": "Windows (Chrome)",
+      "deviceType": "desktop",
+      "os": "Windows",
+      "browser": "Chrome",
+      "deviceId": "dev_4da96397-d38a-4a0b-8003-a96ededeff3e",
+      "isSuspicious": false,
+      "timestamp": "2026-12-05T02:16:36.002Z"
+    },
+    {
       "id": "lh_1796436894851_57a0f9",
       "userId": "stu_dab6b402-dfd",
       "username": "kimel",
@@ -3001,6 +3021,23 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "auth",
+      "action": "login_failed",
+      "severity": "warning",
+      "actorId": "user_osis_tamansiswa",
+      "actorUsername": "osistamsisbatam",
+      "actorName": "OSIS Perguruan Tamansiswa Batam",
+      "actorRole": "osis",
+      "targetUserId": "user_osis_tamansiswa",
+      "targetUsername": "osistamsisbatam",
+      "summary": "Percobaan login ditolak (failed) untuk \"osistamsisbatam\": Password tidak sesuai",
+      "ipAddress": "103.124.196.131",
+      "deviceInfo": "Windows (Chrome)",
+      "id": "audit_1796436996002_e62340",
+      "timestamp": "2026-12-05T02:16:36.002Z",
+      "integrityHash": "85b257bac73c125234120ed4208f18b3f13e899865967c95b025e05bdb7bc12a"
+    },
     {
       "category": "auth",
       "action": "login_success",
@@ -4729,5 +4766,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 1295
+  "syncVersion": 1311
 }
