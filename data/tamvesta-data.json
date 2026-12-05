@@ -523,7 +523,7 @@
       "isActive": true,
       "isVerified": true,
       "verified": true,
-      "verifiedAt": "2026-12-05T02:14:54.147Z",
+      "verifiedAt": "2026-12-05T02:14:59.900Z",
       "verifiedBy": "System Initialization",
       "isPermanent": true,
       "badgeType": "dt",
@@ -535,8 +535,8 @@
       "bio": "Akun Resmi Layanan Bantuan Akun, Verifikasi Identitas, dan Keamanan Password TAMVESTA.",
       "qrToken": "TAMVESTA:STUDENT:user_support_helpdesk:f1f3f1dcce2ecef8",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-05T02:14:54.147Z",
-      "updatedAt": "2026-12-05T02:14:54.147Z",
+      "createdAt": "2026-12-05T02:14:59.900Z",
+      "updatedAt": "2026-12-05T02:14:59.900Z",
       "isLocked": false,
       "isDeleted": false
     },
@@ -554,7 +554,7 @@
       "isActive": true,
       "isVerified": true,
       "verified": true,
-      "verifiedAt": "2026-12-05T02:14:54.147Z",
+      "verifiedAt": "2026-12-05T02:14:59.900Z",
       "verifiedBy": "System Initialization",
       "isPermanent": true,
       "badgeType": "blue",
@@ -565,8 +565,8 @@
       "bio": "Portal Resmi OSIS Perguruan Tamansiswa Batam — Pengelolaan Event & Absensi QR Siswa.",
       "qrToken": "TAMVESTA:STUDENT:user_osis_tamansiswa:e78040b3afc2cd84",
       "securityMigratedV2": true,
-      "createdAt": "2026-12-05T02:14:54.147Z",
-      "updatedAt": "2026-12-05T02:14:54.147Z",
+      "createdAt": "2026-12-05T02:14:59.900Z",
+      "updatedAt": "2026-12-05T02:14:59.900Z",
       "isLocked": false,
       "isDeleted": false
     },
@@ -1113,8 +1113,8 @@
   "musicLibraries": [],
   "pushSubscriptions": [],
   "vapidKeys": {
-    "publicKey": "BE-RWkIE0bEAkHSbpf1EiSGXsEtWMzq_ETfAZjzy3-9iF2g6PIH3zv4ElM3O-CKdf8iyPYZ54zW6fgQ6u7mcpdo",
-    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgf4orQEYfv5+54Zoz\naJadJEcK+bhFZYC4R07zy27QqIWhRANCAARPkVpCBNGxAJB0m6X9RIkhl7BLVjM6\nvxE3wGY88t/vYhdoOjyB987+BJTNzvginX/Isj2GeeM1un4EOru5nKXa\n-----END PRIVATE KEY-----\n"
+    "publicKey": "BBu__mOoDi_jU_JwCI3AGThQqbM2mdOCkLlTcRuWB5GKuplSwM9aUajLYgR6L6vEZEM0n7UHGmCcdPyTPzsKvRw",
+    "privateKeyPem": "-----BEGIN PRIVATE KEY-----\nMIGHAgEAMBMGByqGSM49AgEGCCqGSM49AwEHBG0wawIBAQQgfSUn3xQcB1N2HvYh\ngvY4RcLRvO6LXmL6ZMt5qPzW4HGhRANCAAQbv/5jqA4v41PycAiNwBk4UKmzNpnT\ngpC5U3EblgeRirqZUsDPWlGoy2IEei+rxGRDNJ+1BxpgnHT8kz87Cr0c\n-----END PRIVATE KEY-----\n"
   },
   "notes": [],
   "notifications": [
@@ -1865,20 +1865,20 @@
       "createdAt": "2026-12-03T09:33:41.441Z"
     },
     {
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceName": "Android (Chrome)",
       "id": "sess_1796436894846_4fe6y",
       "userId": "stu_dab6b402-dfd",
       "username": "kimel",
       "userName": "Alvaro Pratama Herlen",
       "userRole": "siswa",
       "deviceId": "dev_b85e8af9-04e8-45bc-8637-4e5e3eff251c",
-      "deviceName": "Android (Chrome)",
-      "deviceType": "mobile",
-      "os": "Android",
-      "browser": "Chrome",
       "ip": "103.124.196.131",
       "ipAddress": "103.124.196.131",
-      "lastActive": "2026-12-05T02:14:54.846Z",
-      "lastActivityAt": "2026-12-05T02:14:54.846Z",
+      "lastActivityAt": "2026-12-05T02:15:00.221Z",
+      "lastActive": "2026-12-05T02:15:00.221Z",
       "createdAt": "2026-12-03T23:47:06.394Z"
     },
     {
@@ -4505,6 +4505,25 @@
   ],
   "securityBackups": [
     {
+      "id": "bkp_auto_v2_1796436899903",
+      "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
+      "trigger": "auto_migration",
+      "createdBy": "SYSTEM MIGRATION",
+      "createdAt": "2026-12-05T02:14:59.900Z",
+      "userCount": 23,
+      "recordCounts": {
+        "users": 23,
+        "posts": 2,
+        "stories": 0,
+        "announcements": 0,
+        "quizzes": 0,
+        "attendanceRecords": 0,
+        "auditLogs": 0
+      },
+      "sha256Checksum": "b5a9944d12b75fa10d407d118027c520537b1b05f8a57db13a44c91436092865",
+      "sizeBytes": 55029
+    },
+    {
       "id": "bkp_auto_v2_1796436894150",
       "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
       "trigger": "auto_migration",
@@ -4674,25 +4693,6 @@
       },
       "sha256Checksum": "7de68f37c28f13a121c68dc1a20a435a5fc6e40a85866b97c2468b6c83fb71f6",
       "sizeBytes": 55029
-    },
-    {
-      "id": "bkp_auto_v2_1796406063221",
-      "label": "Backup Otomatis Pra-Migrasi Sistem Keamanan V2",
-      "trigger": "auto_migration",
-      "createdBy": "SYSTEM MIGRATION",
-      "createdAt": "2026-12-04T17:41:03.218Z",
-      "userCount": 23,
-      "recordCounts": {
-        "users": 23,
-        "posts": 2,
-        "stories": 0,
-        "announcements": 0,
-        "quizzes": 0,
-        "attendanceRecords": 0,
-        "auditLogs": 0
-      },
-      "sha256Checksum": "689d3f21c48c54bc47f0aab77a5d1c9cd997ee8afc7134a8b0fec4056ea3f6ea",
-      "sizeBytes": 55029
     }
   ],
   "systemSecuritySettings": {
@@ -4720,5 +4720,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 1286
+  "syncVersion": 1289
 }
