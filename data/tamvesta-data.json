@@ -2209,6 +2209,21 @@
   "hasSeededDefaultNotifications": true,
   "loginHistory": [
     {
+      "id": "lh_1796440960154_80ccf4",
+      "username": "agnes jessica pohan",
+      "status": "failed",
+      "reason": "Username tidak terdaftar",
+      "ipAddress": "180.242.197.183",
+      "userAgent": "Mozilla/5.0 (Linux; Android 15; Infinix X6853 Build/AP3A.240905.015.A2; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/158.0.8127.92 Mobile Safari/537.36",
+      "deviceName": "Android (Chrome)",
+      "deviceType": "mobile",
+      "os": "Android",
+      "browser": "Chrome",
+      "deviceId": "dev_adb698b8-e8ca-47cb-aba4-9b394ad640c7",
+      "isSuspicious": false,
+      "timestamp": "2026-12-05T03:22:40.154Z"
+    },
+    {
       "id": "lh_1796440909061_566587",
       "username": "jwskca",
       "status": "failed",
@@ -3062,6 +3077,22 @@
     }
   ],
   "securityAuditLogs": [
+    {
+      "category": "auth",
+      "action": "login_failed",
+      "severity": "warning",
+      "actorId": "unknown",
+      "actorUsername": "agnes jessica pohan",
+      "actorName": "agnes jessica pohan",
+      "actorRole": "unknown",
+      "targetUsername": "agnes jessica pohan",
+      "summary": "Percobaan login ditolak (failed) untuk \"agnes jessica pohan\": Username tidak terdaftar",
+      "ipAddress": "180.242.197.183",
+      "deviceInfo": "Android (Chrome)",
+      "id": "audit_1796440960154_88b00c",
+      "timestamp": "2026-12-05T03:22:40.154Z",
+      "integrityHash": "afa8bc3d0bae6ae1b1d23a2384f3c116245de5040b739a23a0a537a2ba043a5b"
+    },
     {
       "category": "auth",
       "action": "login_failed",
@@ -4890,5 +4921,5 @@
   "securitySecrets": {
     "tokenSecret": "07701f86fa896642ffefccbe9e619982dca637c31f94c83e89a8bdd37e858dbd"
   },
-  "syncVersion": 1349
+  "syncVersion": 1352
 }
